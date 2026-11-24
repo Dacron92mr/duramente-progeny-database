@@ -11,7 +11,7 @@
     "registered_foal_order_confirmed": 726,
     "biological_parity_rate": 1.0,
     "registered_foal_order_rate": 1.0,
-    "updated_at": "2026-11-16"
+    "updated_at": "2026-11-24"
   },
   "buckets": [
     {
@@ -22,7 +22,7 @@
       "graded_winners": 9,
       "stakes_winners": 10,
       "g1_winners": 5,
-      "total_earnings": 381401.6,
+      "total_earnings": 381417.6,
       "representatives": [
         {
           "name": "スターズオンアース",
@@ -66,8 +66,8 @@
       "graded_foal_rate": 0.09,
       "graded_runner_rate": 0.0978,
       "g1_foal_rate": 0.05,
-      "avg_earnings_per_foal": 3814.0,
-      "avg_earnings_per_runner": 4145.7,
+      "avg_earnings_per_foal": 3814.2,
+      "avg_earnings_per_runner": 4145.8,
       "median_earnings_per_runner": 883.5,
       "earnings_q25": 88.8,
       "earnings_q75": 3215.5,
@@ -78,10 +78,10 @@
       "foals": 301,
       "runners": 266,
       "winners": 187,
-      "graded_winners": 9,
-      "stakes_winners": 11,
+      "graded_winners": 10,
+      "stakes_winners": 12,
       "g1_winners": 4,
-      "total_earnings": 664492.8,
+      "total_earnings": 669029.8,
       "representatives": [
         {
           "name": "タイトルホルダー",
@@ -122,11 +122,11 @@
       "runner_rate": 0.8837,
       "winner_foal_rate": 0.6213,
       "winner_runner_rate": 0.703,
-      "graded_foal_rate": 0.0299,
-      "graded_runner_rate": 0.0338,
+      "graded_foal_rate": 0.0332,
+      "graded_runner_rate": 0.0376,
       "g1_foal_rate": 0.0133,
-      "avg_earnings_per_foal": 2207.6,
-      "avg_earnings_per_runner": 2498.1,
+      "avg_earnings_per_foal": 2222.7,
+      "avg_earnings_per_runner": 2515.1,
       "median_earnings_per_runner": 605.2,
       "earnings_q25": 46.4,
       "earnings_q75": 1973.0,
@@ -140,7 +140,7 @@
       "graded_winners": 7,
       "stakes_winners": 8,
       "g1_winners": 1,
-      "total_earnings": 435476.4,
+      "total_earnings": 435741.7,
       "representatives": [
         {
           "name": "マスカレードボール",
@@ -184,8 +184,8 @@
       "graded_foal_rate": 0.0311,
       "graded_runner_rate": 0.034,
       "g1_foal_rate": 0.0044,
-      "avg_earnings_per_foal": 1935.5,
-      "avg_earnings_per_runner": 2114.0,
+      "avg_earnings_per_foal": 1936.6,
+      "avg_earnings_per_runner": 2115.3,
       "median_earnings_per_runner": 464.9,
       "earnings_q25": 6.5,
       "earnings_q75": 1810.4,
@@ -199,7 +199,7 @@
       "graded_winners": 4,
       "stakes_winners": 5,
       "g1_winners": 1,
-      "total_earnings": 186825.3,
+      "total_earnings": 186837.3,
       "representatives": [
         {
           "name": "エネルジコ",
@@ -243,8 +243,8 @@
       "graded_foal_rate": 0.044,
       "graded_runner_rate": 0.0488,
       "g1_foal_rate": 0.011,
-      "avg_earnings_per_foal": 2053.0,
-      "avg_earnings_per_runner": 2278.4,
+      "avg_earnings_per_foal": 2053.2,
+      "avg_earnings_per_runner": 2278.5,
       "median_earnings_per_runner": 448.4,
       "earnings_q25": 0.0,
       "earnings_q75": 1565.2,
@@ -643,7 +643,7 @@
       "graded_winners": 0,
       "winner_rate": 0.7391,
       "graded_rate": 0.0,
-      "total_earnings": 14188.1,
+      "total_earnings": 14191.1,
       "horses": [
         {
           "id": 105,
@@ -816,7 +816,7 @@
       "graded_winners": 0,
       "winner_rate": 0.5417,
       "graded_rate": 0.0,
-      "total_earnings": 81240.5,
+      "total_earnings": 81383.5,
       "horses": [
         {
           "id": 25,
@@ -1108,7 +1108,7 @@
       "graded_winners": 3,
       "winner_rate": 0.5385,
       "graded_rate": 0.0769,
-      "total_earnings": 77682.9,
+      "total_earnings": 77742.9,
       "horses": [
         {
           "id": 14,
@@ -1393,7 +1393,7 @@
       "graded_winners": 0,
       "winner_rate": 0.5714,
       "graded_rate": 0.0,
-      "total_earnings": 54532.2,
+      "total_earnings": 54591.5,
       "horses": [
         {
           "id": 38,
@@ -2379,7 +2379,7 @@
       "graded_winners": 1,
       "winner_rate": 0.625,
       "graded_rate": 0.125,
-      "total_earnings": 38036.3,
+      "total_earnings": 38048.3,
       "horses": [
         {
           "id": 7,
@@ -3472,7 +3472,7 @@
       "graded_winners": 1,
       "winner_rate": 0.6364,
       "graded_rate": 0.0909,
-      "total_earnings": 19613.1,
+      "total_earnings": 19629.1,
       "horses": [
         {
           "id": 18,
@@ -4016,10 +4016,10 @@
       "foal_order": "3",
       "foals": 82,
       "winners": 54,
-      "graded_winners": 3,
+      "graded_winners": 4,
       "winner_rate": 0.6585,
-      "graded_rate": 0.0366,
-      "total_earnings": 257093.2,
+      "graded_rate": 0.0488,
+      "total_earnings": 261572.2,
       "horses": [
         {
           "id": 1,
@@ -4075,7 +4075,7 @@
           "name": "マリアイリダータ",
           "hkjc_name_zh": null,
           "birth_year": 2022,
-          "achievement_class": "3勝クラス"
+          "achievement_class": "G3"
         },
         {
           "id": 57,
@@ -4311,7 +4311,7 @@
       "graded_winners": 0,
       "winner_rate": 0.64,
       "graded_rate": 0.0,
-      "total_earnings": 91098.2,
+      "total_earnings": 91156.2,
       "horses": [
         {
           "id": 30,
@@ -5243,7 +5243,7 @@
           "graded_winners": 0,
           "winner_rate": 0.7391,
           "graded_rate": 0.0,
-          "total_earnings": 14188.1,
+          "total_earnings": 14191.1,
           "horses": [
             {
               "id": 105,
@@ -5416,7 +5416,7 @@
           "graded_winners": 0,
           "winner_rate": 0.5417,
           "graded_rate": 0.0,
-          "total_earnings": 81240.5,
+          "total_earnings": 81383.5,
           "horses": [
             {
               "id": 25,
@@ -5708,7 +5708,7 @@
           "graded_winners": 3,
           "winner_rate": 0.5385,
           "graded_rate": 0.0769,
-          "total_earnings": 77682.9,
+          "total_earnings": 77742.9,
           "horses": [
             {
               "id": 14,
@@ -5993,7 +5993,7 @@
           "graded_winners": 0,
           "winner_rate": 0.5714,
           "graded_rate": 0.0,
-          "total_earnings": 54532.2,
+          "total_earnings": 54591.5,
           "horses": [
             {
               "id": 38,
@@ -6979,7 +6979,7 @@
           "graded_winners": 1,
           "winner_rate": 0.625,
           "graded_rate": 0.125,
-          "total_earnings": 38036.3,
+          "total_earnings": 38048.3,
           "horses": [
             {
               "id": 7,
@@ -8072,7 +8072,7 @@
           "graded_winners": 1,
           "winner_rate": 0.6364,
           "graded_rate": 0.0909,
-          "total_earnings": 19613.1,
+          "total_earnings": 19629.1,
           "horses": [
             {
               "id": 18,
@@ -8616,10 +8616,10 @@
           "foal_order": "3",
           "foals": 82,
           "winners": 54,
-          "graded_winners": 3,
+          "graded_winners": 4,
           "winner_rate": 0.6585,
-          "graded_rate": 0.0366,
-          "total_earnings": 257093.2,
+          "graded_rate": 0.0488,
+          "total_earnings": 261572.2,
           "horses": [
             {
               "id": 1,
@@ -8675,7 +8675,7 @@
               "name": "マリアイリダータ",
               "hkjc_name_zh": null,
               "birth_year": 2022,
-              "achievement_class": "3勝クラス"
+              "achievement_class": "G3"
             },
             {
               "id": 57,
@@ -8911,7 +8911,7 @@
           "graded_winners": 0,
           "winner_rate": 0.64,
           "graded_rate": 0.0,
-          "total_earnings": 91098.2,
+          "total_earnings": 91156.2,
           "horses": [
             {
               "id": 30,
@@ -9754,7 +9754,7 @@
           "graded_winners": 0,
           "winner_rate": 0.4667,
           "graded_rate": 0.0,
-          "total_earnings": 7024.0,
+          "total_earnings": 7027.0,
           "horses": [
             {
               "id": 141,
@@ -10072,7 +10072,7 @@
           "graded_winners": 0,
           "winner_rate": 0.5476,
           "graded_rate": 0.0,
-          "total_earnings": 77098.0,
+          "total_earnings": 77241.0,
           "horses": [
             {
               "id": 25,
@@ -10364,7 +10364,7 @@
           "graded_winners": 3,
           "winner_rate": 0.5,
           "graded_rate": 0.0682,
-          "total_earnings": 84322.4,
+          "total_earnings": 84382.4,
           "horses": [
             {
               "id": 14,
@@ -10656,7 +10656,7 @@
           "graded_winners": 1,
           "winner_rate": 0.6667,
           "graded_rate": 0.0238,
-          "total_earnings": 128575.3,
+          "total_earnings": 128634.6,
           "horses": [
             {
               "id": 3,
@@ -11511,7 +11511,7 @@
           "graded_winners": 0,
           "winner_rate": 0.7,
           "graded_rate": 0.0,
-          "total_earnings": 5973.7,
+          "total_earnings": 5985.7,
           "horses": [
             {
               "id": 129,
@@ -12686,7 +12686,7 @@
           "graded_winners": 1,
           "winner_rate": 0.6,
           "graded_rate": 0.1,
-          "total_earnings": 18185.7,
+          "total_earnings": 18201.7,
           "horses": [
             {
               "id": 18,
@@ -13244,10 +13244,10 @@
           "foal_order": "3",
           "foals": 90,
           "winners": 56,
-          "graded_winners": 2,
+          "graded_winners": 3,
           "winner_rate": 0.6222,
-          "graded_rate": 0.0222,
-          "total_earnings": 151689.3,
+          "graded_rate": 0.0333,
+          "total_earnings": 156168.3,
           "horses": [
             {
               "id": 8,
@@ -13296,7 +13296,7 @@
               "name": "マリアイリダータ",
               "hkjc_name_zh": null,
               "birth_year": 2022,
-              "achievement_class": "3勝クラス"
+              "achievement_class": "G3"
             },
             {
               "id": 57,
@@ -13539,7 +13539,7 @@
           "graded_winners": 1,
           "winner_rate": 0.6812,
           "graded_rate": 0.0145,
-          "total_earnings": 136110.3,
+          "total_earnings": 136168.3,
           "horses": [
             {
               "id": 5,

@@ -4,10 +4,10 @@
     "foals": 115,
     "runners": 106,
     "winners": 74,
-    "graded_winners": 6,
-    "stakes_winners": 7,
+    "graded_winners": 7,
+    "stakes_winners": 8,
     "g1_winners": 2,
-    "total_earnings": 234795.9,
+    "total_earnings": 239309.9,
     "representatives": [
       {
         "name": "マスカレードボール",
@@ -31,28 +31,28 @@
         "earnings": 12768.0
       },
       {
+        "name": "マリアイリダータ",
+        "hkjc_name_zh": null,
+        "achievement_class": "G3",
+        "major_win": "26'福島記念(G3)",
+        "earnings": 11637.0
+      },
+      {
         "name": "ケリフレッドアスク",
         "hkjc_name_zh": "機靈發問",
         "achievement_class": "G2",
         "major_win": "25'紫苑S(G2)",
         "earnings": 9792.0
-      },
-      {
-        "name": "ロードアヴニール",
-        "hkjc_name_zh": null,
-        "achievement_class": "Listed",
-        "major_win": "24'師走S(L)",
-        "earnings": 9410.8
       }
     ],
     "runner_rate": 0.9217,
     "winner_foal_rate": 0.6435,
     "winner_runner_rate": 0.6981,
-    "graded_foal_rate": 0.0522,
-    "graded_runner_rate": 0.0566,
+    "graded_foal_rate": 0.0609,
+    "graded_runner_rate": 0.066,
     "g1_foal_rate": 0.0174,
-    "avg_earnings_per_foal": 2041.7,
-    "avg_earnings_per_runner": 2215.1,
+    "avg_earnings_per_foal": 2081.0,
+    "avg_earnings_per_runner": 2257.6,
     "median_earnings_per_runner": 444.6,
     "earnings_q25": 29.0,
     "earnings_q75": 1007.6,
@@ -66,7 +66,7 @@
     "graded_winners": 2,
     "stakes_winners": 2,
     "g1_winners": 2,
-    "total_earnings": 191044.4,
+    "total_earnings": 191047.4,
     "representatives": [
       {
         "name": "リバティアイランド",
@@ -89,8 +89,8 @@
     "graded_foal_rate": 0.0435,
     "graded_runner_rate": 0.0488,
     "g1_foal_rate": 0.0435,
-    "avg_earnings_per_foal": 4153.1,
-    "avg_earnings_per_runner": 4659.6,
+    "avg_earnings_per_foal": 4153.2,
+    "avg_earnings_per_runner": 4659.7,
     "median_earnings_per_runner": 811.0,
     "earnings_q25": 49.8,
     "earnings_q75": 1513.8,
@@ -104,7 +104,7 @@
     "graded_winners": 10,
     "stakes_winners": 12,
     "g1_winners": 3,
-    "total_earnings": 613364.5,
+    "total_earnings": 613442.8,
     "representatives": [
       {
         "name": "タイトルホルダー",
@@ -148,8 +148,8 @@
     "graded_foal_rate": 0.0333,
     "graded_runner_rate": 0.0361,
     "g1_foal_rate": 0.01,
-    "avg_earnings_per_foal": 2044.5,
-    "avg_earnings_per_runner": 2214.3,
+    "avg_earnings_per_foal": 2044.8,
+    "avg_earnings_per_runner": 2214.6,
     "median_earnings_per_runner": 523.0,
     "earnings_q25": 50.0,
     "earnings_q75": 1783.9,
@@ -215,7 +215,7 @@
     "graded_winners": 4,
     "stakes_winners": 4,
     "g1_winners": 2,
-    "total_earnings": 295187.8,
+    "total_earnings": 295422.8,
     "representatives": [
       {
         "name": "スターズオンアース",
@@ -252,11 +252,11 @@
     "graded_foal_rate": 0.036,
     "graded_runner_rate": 0.0426,
     "g1_foal_rate": 0.018,
-    "avg_earnings_per_foal": 2659.3,
-    "avg_earnings_per_runner": 3140.3,
+    "avg_earnings_per_foal": 2661.5,
+    "avg_earnings_per_runner": 3142.8,
     "median_earnings_per_runner": 612.0,
     "earnings_q25": 0.0,
-    "earnings_q75": 2121.5,
+    "earnings_q75": 2201.5,
     "max_earnings": 84098.1
   },
   {

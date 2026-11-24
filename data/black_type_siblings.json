@@ -7095,6 +7095,13 @@
         "localId": 47,
         "evidence": [
           {
+            "date": "2026/11/21",
+            "race": "福島記念(GIII)",
+            "grade": "G3",
+            "finish": 1,
+            "source_url": "https://db.netkeiba.com/race/202603030511/"
+          },
+          {
             "date": "2025/05/03",
             "race": "スイートピーS(L)",
             "grade": "L",
