@@ -859,6 +859,15 @@
           "source_url": "https://db.netkeiba.com/horse/2019102044/",
           "source_name": "netkeiba",
           "kind": "observation"
+        },
+        {
+          "trainer": "打越勇児",
+          "owner": "出越茂毅",
+          "affiliation": "高知",
+          "observed_at": "2026-11-30",
+          "source_url": "https://db.netkeiba.com/horse/2019102044/",
+          "source_name": "netkeiba",
+          "kind": "observation"
         }
       ],
       "registration": [],
@@ -11546,6 +11555,15 @@
           "owner": "里見治",
           "affiliation": "東",
           "observed_at": "2026-07-06",
+          "source_url": "https://db.netkeiba.com/horse/2021103440/",
+          "source_name": "netkeiba",
+          "kind": "observation"
+        },
+        {
+          "trainer": "迫田清美",
+          "owner": "樋口秀行",
+          "affiliation": "愛知",
+          "observed_at": "2026-11-30",
           "source_url": "https://db.netkeiba.com/horse/2021103440/",
           "source_name": "netkeiba",
           "kind": "observation"

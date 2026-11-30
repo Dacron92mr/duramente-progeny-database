@@ -104,7 +104,7 @@
     "graded_winners": 10,
     "stakes_winners": 12,
     "g1_winners": 3,
-    "total_earnings": 613442.8,
+    "total_earnings": 613607.1,
     "representatives": [
       {
         "name": "タイトルホルダー",
@@ -148,8 +148,8 @@
     "graded_foal_rate": 0.0333,
     "graded_runner_rate": 0.0361,
     "g1_foal_rate": 0.01,
-    "avg_earnings_per_foal": 2044.8,
-    "avg_earnings_per_runner": 2214.6,
+    "avg_earnings_per_foal": 2045.4,
+    "avg_earnings_per_runner": 2215.2,
     "median_earnings_per_runner": 523.0,
     "earnings_q25": 50.0,
     "earnings_q75": 1783.9,
@@ -215,7 +215,7 @@
     "graded_winners": 4,
     "stakes_winners": 4,
     "g1_winners": 2,
-    "total_earnings": 295422.8,
+    "total_earnings": 295437.8,
     "representatives": [
       {
         "name": "スターズオンアース",
@@ -252,8 +252,8 @@
     "graded_foal_rate": 0.036,
     "graded_runner_rate": 0.0426,
     "g1_foal_rate": 0.018,
-    "avg_earnings_per_foal": 2661.5,
-    "avg_earnings_per_runner": 3142.8,
+    "avg_earnings_per_foal": 2661.6,
+    "avg_earnings_per_runner": 3143.0,
     "median_earnings_per_runner": 612.0,
     "earnings_q25": 0.0,
     "earnings_q75": 2201.5,
@@ -313,7 +313,7 @@
     "graded_winners": 3,
     "stakes_winners": 5,
     "g1_winners": 0,
-    "total_earnings": 192223.4,
+    "total_earnings": 192303.4,
     "representatives": [
       {
         "name": "フォーヴィスム",
@@ -357,8 +357,8 @@
     "graded_foal_rate": 0.04,
     "graded_runner_rate": 0.0441,
     "g1_foal_rate": 0.0,
-    "avg_earnings_per_foal": 2563.0,
-    "avg_earnings_per_runner": 2826.8,
+    "avg_earnings_per_foal": 2564.0,
+    "avg_earnings_per_runner": 2828.0,
     "median_earnings_per_runner": 1143.0,
     "earnings_q25": 138.3,
     "earnings_q75": 2967.6,
