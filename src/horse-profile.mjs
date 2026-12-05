@@ -55,10 +55,9 @@ export function latestProfileEvent(vm) {
   return candidates.sort((a,b) => b.date.localeCompare(a.date))[0];
 }
 
-export function renderHorseIdentity(vm) {
+export function renderHorseIdentity(vm, recent = latestProfileEvent(vm)) {
   const i = vm.identity;
   const status = profileStatus(vm);
-  const recent = latestProfileEvent(vm);
   const basics = [i.born, i.sex && uiValue(i.sex,'sex'), i.color && uiValue(i.color,'color')].filter(Boolean);
   const source = recent?.url && /^https:\/\//.test(recent.url)
     ? `<a class="profile-event-source" data-link-purpose="source" href="${html(recent.url)}" target="_blank" rel="noreferrer">${html(recent.source || '查看来源')} ${icon('external')}</a>` : '';
@@ -119,7 +118,11 @@ export function renderProfile(vm,helpers) {
   const breeding = renderBreedingRecords(vm, helpers);
   const records = vm.racing.records.length > 0;
   const registration = renderRegistration(vm);
+  const recent = latestProfileEvent(vm);
   const news = renderHorseNews(vm.news);
+  const otherNews = renderHorseNews((vm.news || []).filter(event =>
+    !(recent?.kind === '近况' && event.source_url === recent.url && event.title === recent.title)
+  ));
   const career = renderPostRacing(vm.postRacing);
   const racing = records || registration || news || career;
   const links = [
@@ -139,9 +142,9 @@ export function renderProfile(vm,helpers) {
     <div class="profile-modes" role="group" aria-label="资料显示方式"><button type="button" data-profile="quick">快速查看</button><button type="button" data-profile="full">完整资料</button></div>
     <nav class="profile-sections" aria-label="资料分段"><a href="#profile-identity">身份与血统</a>${racing ? '<a href="#profile-racing">竞赛生涯</a>' : ''}${breeding ? '<a href="#profile-breeding">繁殖生涯</a>' : ''}</nav>
   </div>`;
-  return {hasBreeding:Boolean(breeding),html:`${navigation}${renderHorseIdentity(vm)}
+  return {hasBreeding:Boolean(breeding),html:`${navigation}${renderHorseIdentity(vm, recent)}
     <div class="profile-quick">
-      ${renderRacingSummary(vm)}${news}${career}
+      ${renderRacingSummary(vm)}${otherNews}${career}
       ${related.length ? group('相关产驹',related.map(([name,key,value]) => fact(name,explore(key,value))).join('')) : ''}
     </div>
     <div class="profile-columns">
