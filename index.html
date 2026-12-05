@@ -31,21 +31,21 @@
     </a>
     <p class="sidebar-label">资料库</p>
     <nav class="main-nav" aria-label="主导航">
-      <button class="active" type="button" data-view="progeny" title="产驹列表"><span class="nav-symbol" aria-hidden="true">▤</span><span class="nav-label">产驹列表</span></button>
-      <button type="button" data-view="sire" title="种牡马生涯"><span class="nav-symbol" aria-hidden="true">▥</span><span class="nav-label">种牡马生涯</span></button>
-      <button type="button" data-view="pedigree" title="血统分析"><span class="nav-symbol" aria-hidden="true">⋈</span><span class="nav-label">血统分析</span></button>
-      <button type="button" data-view="production" title="生产与繁殖"><span class="nav-symbol" aria-hidden="true">♧</span><span class="nav-label">生产与繁殖</span></button>
-      <button type="button" data-view="racecourse" title="赛马场"><span class="nav-symbol" aria-hidden="true">◎</span><span class="nav-label">赛马场</span></button>
+      <button class="active" type="button" data-view="progeny" title="产驹列表"><span class="nav-symbol" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#collection"></use></svg></span><span class="nav-label">产驹列表</span></button>
+      <button type="button" data-view="sire" title="种牡马生涯"><span class="nav-symbol" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#podium"></use></svg></span><span class="nav-label">种牡马生涯</span></button>
+      <button type="button" data-view="pedigree" title="血统分析"><span class="nav-symbol" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#pedigree"></use></svg></span><span class="nav-label">血统分析</span></button>
+      <button type="button" data-view="production" title="生产与繁殖"><span class="nav-symbol" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#leaf"></use></svg></span><span class="nav-label">生产与繁殖</span></button>
+      <button type="button" data-view="racecourse" title="赛马场"><span class="nav-symbol" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#course"></use></svg></span><span class="nav-label">赛马场</span></button>
     </nav>
     <section id="sidebarUpdates" class="sidebar-updates" aria-label="最近动态"></section>
     <div class="sidebar-footer">
-      <div class="collection-note"><span class="sidebar-label">研究样本</span><strong id="collectionCount">产驹资料</strong><small>2018—2022 年出生世代</small></div>
-      <a class="source-link" href="https://github.com/Dacron92mr/duramente-progeny-database" target="_blank" rel="noreferrer">资料来源与项目 ↗</a>
+      <div class="collection-note"><span class="sidebar-label">收录范围</span><strong id="collectionCount">产驹资料</strong><small>2018—2022 年出生世代</small></div>
+      <a class="source-link" href="https://github.com/Dacron92mr/duramente-progeny-database" target="_blank" rel="noreferrer">资料来源与项目 <svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#external"></use></svg></a>
     </div>
   </aside>
   <header class="workspace-header">
-    <button class="icon-button" id="sidebarToggle" type="button" aria-controls="appSidebar" aria-expanded="true" aria-label="折叠导航侧栏" title="折叠导航侧栏">☰</button>
-    <span class="workspace-title">ドゥラメンテ产驹数据库</span>
+    <button class="icon-button" id="sidebarToggle" type="button" aria-controls="appSidebar" aria-expanded="true" aria-label="折叠导航侧栏" title="折叠导航侧栏"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#sidebar"></use></svg></button>
+    <div class="workspace-title"><span id="viewTitle" role="heading" aria-level="1">产驹列表</span><span class="context-separator" aria-hidden="true">·</span><span id="resultCount" role="status" aria-live="polite">载入中</span></div>
     <label class="theme-picker"><span class="sr-only">外观</span><select id="themeMode" aria-label="外观模式"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
   </header>
 
@@ -54,7 +54,7 @@
     <aside class="filters" id="filtersPanel" role="dialog" aria-modal="true" aria-label="产驹筛选" tabindex="-1" hidden>
       <div class="filters-head">
         <div><strong>筛选</strong><small>选择筛选条件</small></div>
-        <button class="icon-button filter-close" id="filterClose" type="button" aria-label="关闭筛选面板">×</button>
+        <button class="icon-button filter-close" id="filterClose" type="button" aria-label="关闭筛选面板"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#close"></use></svg></button>
       </div>
       <div class="filter-search-row">
         <label class="search">
@@ -63,6 +63,13 @@
         </label>
         <button id="resetFilters" class="reset-filters" type="button">重置</button>
       </div>
+
+      <div id="filterShortcuts"></div>
+      <div class="quick-filters additional-shortcuts" role="group" aria-label="更多快捷筛选">
+        <button type="button" data-quick="hkjc" aria-pressed="false"><span>香港译名</span></button>
+        <button type="button" data-quick="breeding" aria-pressed="false"><span>繁殖记录</span></button>
+      </div>
+      <details class="classification-note"><summary>关于快捷筛选</summary><p>「现役」收录来源明确标为「現役」的马匹。「重赏冠军」包括 G1、G2 和 G3 冠军，具体赛事体系见各马的赛绩。</p></details>
 
       <details class="filter-group" open>
         <summary>基础</summary>
@@ -173,40 +180,38 @@
 
     <section class="content">
       <div id="discoveryOverview"></div>
-      <div class="explorer-controls">
+      <div class="explorer-controls" role="group" aria-label="产驹列表工具">
         <div class="search-field">
-          <span class="search-symbol" aria-hidden="true">⌕</span>
-          <label class="mobile-search"><span class="sr-only">搜索产驹</span><input id="mobileSearch" type="search" placeholder="日文、英文、香港译名或相关资料" aria-keyshortcuts="Meta+K Control+K"></label>
-          <button id="clearSearch" type="button" aria-label="清除搜索" hidden>×</button><kbd aria-hidden="true">⌘ K</kbd>
+          <svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#search"></use></svg>
+          <label class="mobile-search"><span class="sr-only">搜索产驹</span><input id="mobileSearch" type="search" placeholder="搜索马名或译名"></label>
+          <button id="clearSearch" type="button" aria-label="清除搜索" hidden><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#close"></use></svg></button>
+          <button id="commandOpen" type="button" aria-label="打开快速搜索与跳转" aria-keyshortcuts="Meta+K Control+K" title="快速搜索与跳转"><kbd>⌘ K</kbd></button>
         </div>
-        <button id="filterOpen" class="filter-open" type="button" aria-controls="filtersPanel" aria-expanded="false">筛选 <span id="filterCountBadge">0</span></button>
-        <div class="toolbar-actions">
-          <select id="sort" aria-label="排序依据">
-            <option value="earnings_netkeiba">奖金</option>
-            <option value="birth_year">出生年</option>
-            <option value="name">马名</option>
-          </select>
-          <button id="direction" type="button" aria-label="排序方向">↓</button>
-        </div>
-      </div>
-      <div class="quick-filters" role="group" aria-label="快捷筛选">
-        <button type="button" data-quick="" aria-pressed="true"><span>全部产驹</span></button>
+        <button id="filterOpen" class="filter-open" type="button" aria-label="筛选产驹" aria-controls="filtersPanel" aria-expanded="false"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#filter"></use></svg><span>筛选</span><span id="filterCountBadge">0</span></button>
+      <div class="quick-filters primary-shortcuts" role="group" aria-label="快捷筛选">
+        <button type="button" data-quick="" aria-pressed="true"><span>全部</span></button>
+        <button type="button" data-quick="active" aria-pressed="false"><span>现役</span></button>
         <button type="button" data-quick="g1" aria-pressed="false"><span>G1 冠军</span></button>
-        <button type="button" data-quick="graded" aria-pressed="false"><span>重赏冠军（含 G1）</span></button>
-        <button type="button" data-quick="hkjc" aria-pressed="false"><span>有香港译名</span></button>
-        <button type="button" data-quick="breeding" aria-pressed="false"><span>有繁殖记录</span></button>
+        <button type="button" data-quick="graded" aria-pressed="false"><span>重赏冠军</span></button>
       </div>
-      <details class="classification-note"><summary>等级分类说明</summary><p>快捷筛选沿用数据库的 G1、G2、G3 成就分类；中央、地方交流及海外赛事的具体级别见马匹详情。</p></details>
-      <div class="active-filters" id="activeFilters" aria-live="polite"></div>
-
-      <div class="toolbar">
-        <div>
-          <h2>产驹列表</h2>
-          <p id="resultCount" role="status" aria-live="polite">正在载入产驹资料…</p>
+        <div class="mobile-shortcut quick-filters"></div>
+        <div class="display-modes" role="group" aria-label="浏览方式">
+          <button type="button" data-list-layout="list" aria-label="列表" title="列表" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#compact"></use></svg></button>
+          <button type="button" data-list-layout="cards" aria-label="卡片" title="卡片" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#cards"></use></svg></button>
         </div>
-        <div class="table-tools">        <div class="display-modes" role="group" aria-label="列表显示模式"><button type="button" data-display-mode="compact" aria-pressed="true">紧凑</button><button type="button" data-display-mode="detailed" aria-pressed="false">详细</button></div>
-        <button id="exportCsv" class="export-button" type="button" title="导出全部筛选结果，包含固定完整字段">导出 CSV</button></div>
+        <button class="list-options-button" type="button" popovertarget="listOptions" title="更多列表选项" aria-label="更多列表选项"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#more"></use></svg></button>
+        <div class="list-options" id="listOptions" popover>
+          <div class="density-select" role="group" aria-label="资料密度">
+            <button type="button" data-display-mode="compact" aria-pressed="true">紧凑</button>
+            <button type="button" data-display-mode="detailed" aria-pressed="false">详细</button>
+          </div>
+          <label for="sort">排序依据</label>
+          <div class="sort-options"><select id="sort" aria-label="排序依据"><option value="earnings_netkeiba">奖金</option><option value="birth_year">出生年</option><option value="name">马名</option></select>
+          <button id="direction" type="button" aria-label="排序方向"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#arrow-down"></use></svg></button></div>
+          <button id="exportCsv" class="export-button" type="button"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#download"></use></svg> 导出 CSV</button>
+        </div>
       </div>
+      <div class="active-filters" id="activeFilters" aria-live="polite"></div>
       <div class="table-wrap progeny-table-wrap" tabindex="0" role="region" aria-label="产驹数据表，可滚动">
         <table class="progeny-table">
           <caption class="sr-only">产驹资料；奖金单位为万日元，空缺以破折号显示。</caption>
@@ -233,9 +238,9 @@
 
       <div class="pager">
         <label class="page-size">每页 <select id="pageSize" aria-label="每页显示数量"><option value="20">20</option><option value="50" selected>50</option><option value="100">100</option></select> 匹</label>
-        <button id="prev" type="button" aria-label="上一页">‹</button>
+        <button id="prev" type="button" aria-label="上一页"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#chevron-left"></use></svg></button>
         <span id="pageLabel" role="status"></span>
-        <button id="next" type="button" aria-label="下一页">›</button>
+        <button id="next" type="button" aria-label="下一页"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#chevron-right"></use></svg></button>
       </div>
     </section>
   </main>
@@ -261,10 +266,10 @@
     <button class="drawer-backdrop" id="closeBackdrop" type="button" aria-label="关闭详情"></button>
     <aside class="drawer-panel" id="drawerPanel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
       <header id="drawerHeader" class="drawer-header"><div class="drawer-toolbar">
-      <button class="icon-button close" id="closeDrawer" type="button" aria-label="关闭详情">×</button>
+      <button class="icon-button close" id="closeDrawer" type="button" aria-label="关闭详情"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#close"></use></svg></button>
       <div class="drawer-nav" aria-label="产驹连续浏览">
-        <button id="previousHorse" type="button">← 前一匹</button>
-        <button id="nextHorse" type="button">后一匹 →</button>
+        <button id="previousHorse" type="button"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#arrow-left"></use></svg> 前一匹</button>
+        <button id="nextHorse" type="button">后一匹 <svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#arrow-right"></use></svg></button>
       </div>
       <strong id="drawerCompactName"></strong></div></header>
       <div id="detail"></div>

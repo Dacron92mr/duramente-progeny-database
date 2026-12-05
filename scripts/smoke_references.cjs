@@ -40,6 +40,8 @@ const path = require('node:path');
         await page.selectOption('#themeMode', theme);
         if (testCase.tab) await page.locator(testCase.tab).click();
 
+        const depth = page.locator(".analysis-depth:visible > summary").first();
+        if (await depth.count()) await depth.click();
         for (const topic of testCase.topics) {
           const section = page.locator(`[data-research-topic="${topic}"]:visible`).first();
           await section.waitFor();
@@ -75,8 +77,7 @@ const path = require('node:path');
             assert.equal(await link.getAttribute('target'), '_blank');
             assert.match(await link.getAttribute('rel'), /noopener/);
             assert.equal(await link.getAttribute('data-link-purpose'), 'research');
-            assert.match(await link.innerText(), /↗/);
-            assert.equal((await link.innerText()).match(/↗/g)?.length, 1, `${topic} single external arrow`);
+            assert.equal(await link.locator('use[href$="#external"]').count(), 1, `${topic} single external arrow`);
           }
           if (mobile) {
             await detailDisclosure.locator(':scope > summary').click();
@@ -103,30 +104,31 @@ const path = require('node:path');
 
   // Exercise real internal actions while ignoring controls in inactive panels.
   await page.goto(`${base}?view=pedigree&pedigree=family`);
-  await page.locator('.comparison-tool > summary').click();
+  await page.locator('.comparison-tool').click();
   const drill = page.locator('[data-open-population]:visible').first();
   await drill.waitFor();
   assert.equal(await drill.getAttribute('data-link-purpose'), 'drill');
-  assert.doesNotMatch(await drill.innerText(), /↗/);
-  assert.match(await drill.innerText(), /→/);
+  assert.equal(await drill.locator('use[href$="#external"]').count(),0);
+  assert.equal(await drill.locator('use[href$="#arrow-right"]').count(),1);
   await drill.click();
   await page.locator('#horseRows').waitFor();
   assert.match(page.url(), /broodmare_sire|bms_line|female_family/);
 
   // Representative-card and update-history links are dynamic internal actions.
   await page.goto(`${base}?view=pedigree`);
+  await page.locator(".analysis-depth:visible > summary").click();
   const representative = page.locator('.representative-horse-item:visible').first();
   await representative.waitFor();
   assert.equal(await representative.getAttribute('data-link-purpose'), 'drill');
-  assert.match(await representative.innerText(), /→/);
-  assert.doesNotMatch(await representative.innerText(), /↗/);
+  assert.equal(await representative.locator('use[href$="#arrow-right"]').count(),1);
+  assert.equal(await representative.locator('use[href$="#external"]').count(),0);
 
   await page.goto(`${base}?view=sire`);
   const chartAction = page.locator('.chart-actions button:visible').first();
   await chartAction.waitFor();
   assert.equal(await chartAction.getAttribute('data-link-purpose'), 'drill');
-  assert.match(await chartAction.innerText(), /→/);
-  assert.doesNotMatch(await chartAction.innerText(), /↗/);
+  assert.equal(await chartAction.locator('use[href$="#arrow-right"]').count(),1);
+  assert.equal(await chartAction.locator('use[href$="#external"]').count(),0);
 
   await page.goto(`${base}updates.html`);
   const updateHorse = page.locator('.update-horse:visible').first();
@@ -134,10 +136,10 @@ const path = require('node:path');
   await updateHorse.waitFor();
   await updateSource.waitFor();
   assert.equal(await updateHorse.getAttribute('data-link-purpose'), 'drill');
-  assert.match(await updateHorse.innerText(), /→/);
-  assert.doesNotMatch(await updateHorse.innerText(), /↗/);
+  assert.equal(await updateHorse.locator('use[href$="#arrow-right"]').count(),1);
+  assert.equal(await updateHorse.locator('use[href$="#external"]').count(),0);
   assert.equal(await updateSource.getAttribute('data-link-purpose'), 'source');
-  assert.match(await updateSource.innerText(), /↗/);
+  assert.equal(await updateSource.locator('use[href$="#external"]').count(),1);
   assert.equal(await updateSource.evaluate((link) => getComputedStyle(link).textDecorationStyle), 'dotted');
 
   // Drawer content is inserted after installation; the observer must classify it.
@@ -146,7 +148,7 @@ const path = require('node:path');
   const profileDrill = page.locator('.profile-explore:visible').first();
   await profileDrill.waitFor();
   assert.equal(await profileDrill.getAttribute('data-link-purpose'), 'drill');
-  assert.match(await profileDrill.innerText(), /→/);
+  assert.equal(await profileDrill.locator('use[href$="#arrow-right"]').count(),1);
   const profileSources = page.locator('.source-section a:visible');
   for (const link of await profileSources.all()) {
     assert.equal(await link.getAttribute('data-link-purpose'), 'source');

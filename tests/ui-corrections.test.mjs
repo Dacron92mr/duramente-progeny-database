@@ -6,13 +6,16 @@ import {selectionSeries} from '../src/research-workbench.mjs';
 import {courseBubbleSize,clusterPoints} from '../src/racecourse-map.mjs';
 import {renderProgenyRows,renderHorseCards} from '../src/progeny-renderer.mjs';
 const data=async p=>JSON.parse(await readFile(new URL('../'+p,import.meta.url),'utf8'));
-test('major win badges retain explicit race systems and reconcile two summaries to winning records',async()=>{
+test('major win badges retain explicit race systems and reconcile summaries to winning records',async()=>{
  for(const code of ['G1','G2','G3','JpnI','JpnII','JpnIII','J.G2','J.GIII'])assert.match(raceLabel(`Race(${code})`),new RegExp(`>${code.replace('.','\\.')}<`));
  for(const text of ['',null,'Race','Race(G)'])assert(!majorWinLabel(text).includes('grade-pill'));
  for(const [id,grade] of [[15,'JpnIII'],[18,'JpnI']]){
   const detail=await data(`data/horses/${id}.json`);assert(detail.races.some(r=>r.finish===1&&r.race_name.includes(`(${grade})`)));
   assert(majorWinLabel(detail.horse.major_win).includes(`>${grade}<`));
  }
+ const kokura=await data('data/horses/10.json');
+ assert(kokura.races.some(r=>r.finish===1 && r.race_name==='小倉日経賞(OP)' && r.race_url.endsWith('/202510010611/')));
+ assert.match(majorWinLabel(kokura.horse.major_win,kokura.horse),/>OP</);
 });
 test('list and mobile card render only the major-win badge, never infer grade from achievement',()=>{
  const h={id:1,name:'Test',major_win:'Race',achievement_class:'G1'};

@@ -15,14 +15,14 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   await page.setViewportSize({width,height:1000});await page.goto(base);await page.locator('#horseRows [data-id]').first().waitFor({state:'attached'});await page.selectOption('#themeMode',theme);
   assert.equal(await page.locator('.progeny-table th').filter({hasText:'最高成就'}).count(),0);
   for(const mode of ['compact','detailed']){
-   await page.locator(`button[data-display-mode="${mode}"]`).click();
+   await page.getByRole('button',{name:'更多列表选项'}).click();await page.locator(`button[data-display-mode="${mode}"]`).click();
    await badges('#horseRows .grade-pill, #horseCards .grade-pill');assert.equal(await page.locator('.achievement-cell, .horse-card-head .grade-pill').count(),0);
    if(width===1440&&theme==='light'){
     if(mode==='detailed')await page.locator('.progeny-table-wrap').evaluate(e=>e.scrollLeft=e.scrollWidth);
     await page.screenshot({path:`${out}/list-${mode}.png`});
    }
   }
-  await page.goto(base+'?view=pedigree');await page.locator('.comparison-tool > summary').click();await page.locator('[data-study-result]').waitFor();await page.selectOption('#themeMode',theme);
+  await page.goto(base+'?view=pedigree');await page.locator('.comparison-tool').click();await page.locator('[data-study-result]').waitFor();await page.selectOption('#themeMode',theme);
   const chartState=()=>page.evaluate(()=>window.echarts.getInstanceByDom(document.querySelector('#pedigreeInvestigationChart')).getOption());
   const state=await chartState(),groups=state.series.find(s=>s.id==='groups').data;
   const coincident=groups.find(d=>groups.some(other=>other.key!==d.key&&String(other.value)===String(d.value)));
@@ -71,7 +71,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   await page.goto(base+`?q=${encodeURIComponent(horse.name)}`);await page.locator(`#horseRows [data-id="${id}"]`).waitFor({state:'attached'});
   const expected={1:'G1',20:'G2',17:'G3',15:'JpnIII',11:'J.G2',10:'OP',202:null}[id];
   for(const display of ['compact','detailed']){
-    await page.locator(`button[data-display-mode="${display}"]`).click();await badges('#horseRows .grade-pill, #horseCards .grade-pill');
+    await page.getByRole('button',{name:'更多列表选项'}).click();await page.locator(`button[data-display-mode="${display}"]`).click();await badges('#horseRows .grade-pill, #horseCards .grade-pill');
     const badge=page.locator(`#horseRows tr[data-horse-row="${id}"] .record-cell .grade-pill`);
     assert.equal(await badge.count(),expected?1:0);if(expected)assert.equal(await badge.innerText(),expected);
   }
@@ -79,7 +79,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   for(const mode of ['quick','full']){
    await page.locator(`button[data-profile="${mode}"]`).click();assert.equal(await page.locator('#drawerPanel dt').filter({hasText:'最高成就'}).count(),0);
    await badges('#drawerPanel .profile-group .grade-pill');
-   if(id===1&&((width===390&&mode==='quick')||(width===1440&&mode==='full'))){await page.locator('#horsePhoto .photo-empty').waitFor();await page.screenshot({path:`${out}/profile-${mode}.png`});}
+   if(id===1&&((width===390&&mode==='quick')||(width===1440&&mode==='full'))){await page.waitForFunction(()=>document.querySelector('#horsePhoto img')?.naturalWidth>0);await page.screenshot({path:`${out}/profile-${mode}.png`});}
   }
  }
  assert.deepEqual(errors,[]);console.log('PASS seven grade cases and no runtime errors');await browser.close();

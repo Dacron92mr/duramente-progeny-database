@@ -53,7 +53,7 @@ test('genuine owner changes and returns to an earlier trainer remain distinct',(
 });
 test('internal horse links and external evidence use different arrows',()=>{
  const rows=updateRows([{horse_id:45,horse_name:'星象古盤',title:'资料补充',recorded_at:'2026-10-26',source_url:'https://www.hkjc.com/'}]);
- assert.match(rows,/星象古盤 →/);assert.match(rows,/来源 ↗/);
+ assert.match(rows,/星象古盤 <svg[^>]*><use href="\.\/icons\.svg#arrow-right"/);assert.match(rows,/来源 <svg[^>]*><use href="\.\/icons\.svg#external"/);
 });
 
 test('one retirement announcement is displayed once while registration changes remain',()=>{

@@ -1,20 +1,13 @@
-/* Import order: foundations, domain content, then isolated application components. */
+/* Shared foundations and shell, followed by their owning views. */
 @import url("styles/tokens.css");
 @import url("styles/foundations.css");
+@import url("styles/shell.css");
 @import url("styles/analysis.css");
 @import url("styles/detail.css");
-@import url("styles/shell.css");
-@import url("styles/progeny.css");
-
 @import url("styles/racing.css");
+@import url("styles/progeny.css");
 @import url("styles/profile.css");
-
 @import url("styles/research-workspace.css");
-
 @import url("styles/discovery.css");
-
-@import url("styles/refinements.css");
-
 @import url("styles/life-records.css");
-
-@import url("styles/reading-polish.css");
+@import url("styles/navigation.css");

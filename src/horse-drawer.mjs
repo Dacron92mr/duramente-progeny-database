@@ -1,5 +1,6 @@
 import { createProfileModel } from './profile-model.mjs';
 import { renderProfile, bindProfile } from './horse-profile.mjs';
+import {mountHorsePhoto} from './horse-photo.mjs';
 import { setBackgroundInert } from './dialog.mjs';
 
 /** Owns drawer lifecycle, async identity checks and focus restoration. */
@@ -85,9 +86,9 @@ export function createHorseDrawer({ state, els, writeUrlState, getHorseIds, ensu
     els.drawerPanel.classList.toggle('has-breeding', profile.hasBreeding);
     bindProfile(els.detail, els.drawerPanel, state, writeUrlState, vm, helpers, {
       openHorse,
-      explore(filters) { closeDrawer({ updateHistory: false, restoreFocus: false }); navigateToProgeny(filters); },
+      explore: navigateToProgeny,
     });
-    window.DuramenteAnalysis.horsePhoto(horse, document.getElementById("horsePhoto"));
+    mountHorsePhoto(horse, els.detail.querySelector("#horsePhoto"), fetchStaticData);
     updateHorseNavigation();
   }
 

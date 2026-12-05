@@ -63,6 +63,8 @@ jobs:
           exit 1
       - name: Main UI and navigation
         run: pnpm test:browser
+      - name: Command search and exploration history
+        run: pnpm test:exploration
       - name: Horse profiles
         run: pnpm test:profile
       - name: Research analysis and map

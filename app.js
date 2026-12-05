@@ -1,3 +1,5 @@
+import { icon } from './src/icons.mjs';
+import { mountCommandPalette } from './src/command-palette.mjs';
 import {renderResearchSection} from './src/research-rendering.mjs';
 import {mountRecentUpdates} from './src/updates.mjs';
 import {historyNames} from './src/life-records.mjs';
@@ -22,7 +24,7 @@ import { exportHorsesCsv } from "./src/csv.mjs";
 import { loadChartLibrary } from "./src/chart-loader.mjs";
 import { setBackgroundInert, trapFocus } from "./src/dialog.mjs";
 
-const { staticData, isStaticMode, fetchStaticData, getStaticHorses, getJson, getAnalytics } = createDataClient();
+const { listPopulation, staticData, isStaticMode, fetchStaticData, getStaticHorses, getJson, getAnalytics } = createDataClient();
 const { writeUrlState, readUrlState } = createRouter(state);
 const els = {
   search: document.querySelector("#search"),
@@ -409,7 +411,7 @@ function renderActiveFilters() {
   els.filterOpen?.classList.toggle("has-filters", active.length > 0);
   els.activeFilters.innerHTML = active.map((key) => `
     <button class="filter-chip" type="button" data-remove-filter="${key}" title="移除${escapeHtml(FILTER_META[key].label)}筛选">
-      ${escapeHtml(FILTER_META[key].label)}: ${escapeHtml(key === "quick" ? QUICK_FILTER_LABELS[state[key]] : uiValue(state[key], key))}
+      ${escapeHtml(FILTER_META[key].label)}: ${escapeHtml(key === "quick" ? QUICK_FILTER_LABELS[state[key]] : uiValue(state[key], key))} ${icon('close')}
     </button>
   `).join("") + (active.length ? `<button class="clear-filter-chips" type="button" data-clear-filters>清除全部</button>` : "");
 }
@@ -446,15 +448,15 @@ function fillFacet(select, rows) {
 }
 
 function updateDirectionButton() {
-  const arrow = state.dir === "asc" ? "↑" : "↓";
-  els.direction.textContent = arrow;
+  const arrow = icon(state.dir === "asc" ? "arrow-up" : "arrow-down");
+  els.direction.innerHTML = arrow;
   els.direction.setAttribute("aria-label", `排序方向：${state.dir === "asc" ? "升序" : "降序"}`);
   for (const button of els.tableSortButtons) {
     const active = button.dataset.tableSort === state.sort;
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
     button.closest('th')?.setAttribute('aria-sort', active ? (state.dir === 'asc' ? 'ascending' : 'descending') : 'none');
-    button.querySelector("span").textContent = active ? arrow : "";
+    button.querySelector("span").innerHTML = active ? arrow : "";
   }
 }
 
@@ -525,7 +527,7 @@ function representativeItem(rep) {
   `;
   return `
     ${horse
-      ? `<a class="representative-horse-item rep-${representativeGradeClass(grade)}" data-link-purpose="drill" href="${escapeHtml(`${window.location.pathname}?horse=${horse.id}`)}" title="查看${escapeHtml(rep.name)}的产驹资料">${content}<span class="representative-arrow" aria-hidden="true">→</span></a>`
+      ? `<a class="representative-horse-item rep-${representativeGradeClass(grade)}" data-link-purpose="drill" href="${escapeHtml(`${window.location.pathname}?horse=${horse.id}`)}" title="查看${escapeHtml(rep.name)}的产驹资料">${content}<span class="representative-arrow" aria-hidden="true">${icon('arrow-right')}</span></a>`
       : `<span class="representative-horse-item rep-${representativeGradeClass(grade)}">${content}</span>`}
   `;
 }
@@ -739,7 +741,7 @@ function showChartDialog(id, trigger) {
     chartDialog = document.createElement("dialog");
     chartDialog.className = "chart-dialog";
     chartDialog.setAttribute("aria-labelledby", "chartDialogTitle");
-    chartDialog.innerHTML = '<header><h2 id="chartDialogTitle"></h2><button type="button" class="chart-dialog-close" aria-label="关闭放大图表">关闭 ×</button></header><div class="chart-dialog-scroll"><div class="chart-dialog-canvas"></div></div><p>点选图例可隐藏或显示系列，点选数据查看数值。</p>';
+    chartDialog.innerHTML = `<header><h2 id="chartDialogTitle"></h2><button type="button" class="chart-dialog-close" aria-label="关闭放大图表">关闭 ${icon('close')}</button></header><div class="chart-dialog-scroll"><div class="chart-dialog-canvas"></div></div><p>点选图例可隐藏或显示系列，点选数据查看数值。</p>`;
     document.body.append(chartDialog);
     chartDialog.querySelector("button").addEventListener("click", () => chartDialog.close());
     chartDialog.addEventListener("close", () => { chartDialogInstance?.dispose(); chartDialogInstance = null; chartDialogTrigger?.focus(); });
@@ -776,7 +778,7 @@ function addChartActions(el, id) {
   const button = document.createElement("button");
   button.type = "button";
   button.dataset.linkPurpose = "drill";
-  button.textContent = "放大 →";
+  button.innerHTML = `放大 ${icon('arrow-right')}`;
   button.setAttribute("aria-label", `放大${head.querySelector("h3")?.textContent || "图表"}`);
   button.addEventListener("click", () => showChartDialog(id, button));
   actions.append(button);
@@ -785,7 +787,7 @@ function addChartActions(el, id) {
 
 function renderChart(id, option) {
   const el = document.getElementById(id);
-  if (!el) return null;
+  if (!el || (el.closest(".analysis-shell") && el.closest("details:not([open]), [hidden]"))) return null;
   addChartContext(el, id, option);
   el.classList.remove("is-rendered");
   if (!window.echarts) {
@@ -1085,7 +1087,7 @@ function metricCard(label, value, sub = "", href = "") {
       <span>${escapeHtml(label)}</span>
       <strong>${escapeHtml(value)}</strong>
       ${sub ? `<small>${escapeHtml(sub)}</small>` : ""}
-      ${href ? `<i aria-hidden="true">${/^https?:/.test(href) ? "↗" : "→"}</i>` : ""}
+      ${href ? `<i aria-hidden="true">${icon(/^https?:/.test(href) ? 'external' : 'arrow-right')}</i>` : ""}
     </${tag}>
   `;
 }
@@ -1305,7 +1307,34 @@ function closeFilters({ restoreFocus = true } = {}) {
   if (wasOpen && restoreFocus) els.filterOpen.focus();
 }
 
+const returnButton = document.createElement('button');
+returnButton.type = 'button';
+returnButton.className = 'return-view';
+returnButton.innerHTML = icon('arrow-left') + '返回刚才的视图';
+document.querySelector('.workspace-title').after(returnButton);
+function syncReturnButton() {
+  returnButton.hidden = !(state.view === 'progeny' && history.state?.explorationOrigin);
+}
+syncReturnButton();
+function savePosition() {
+  return { url: location.pathname + location.search + location.hash, scroll: window.scrollY, drawerScroll: els.drawerPanel.scrollTop };
+}
+function restorePosition(position) {
+  if (!position || position.url !== location.pathname + location.search + location.hash) return;
+  window.scrollTo(0, position.scroll);
+  if (state.horse) els.drawerPanel.scrollTop = position.drawerScroll;
+}
+returnButton.addEventListener('click', async () => {
+  const origin = history.state?.explorationOrigin;
+  if (!origin || new URL(origin.url, location.href).origin !== location.origin) return;
+  history.pushState({ duramente: true, position: origin }, '', origin.url);
+  await restoreFromUrl();
+});
 function navigateToProgeny(filters = {}) {
+  const origin = state.view !== 'progeny' || state.horse ? savePosition() : history.state?.explorationOrigin;
+  if (origin) history.replaceState({ ...history.state, position: savePosition() }, '');
+  if (state.horse) closeDrawer({ updateHistory: false, restoreFocus: false });
+  cancelPendingSearchTimer();
   for (const key of FILTER_KEYS) state[key] = "";
   for (const [key, value] of Object.entries(filters)) {
     if (FILTER_META[key] && value !== null && value !== undefined) state[key] = String(value);
@@ -1316,8 +1345,10 @@ function navigateToProgeny(filters = {}) {
   syncControlsFromState();
   closeFilters();
   writeUrlState("push");
+  if (origin) history.replaceState({ ...history.state, explorationOrigin: origin }, '');
   showView("progeny", { updateHistory: false });
   loadHorses();
+  window.scrollTo(0, 0);
 }
 
 window.navigateToProgeny = navigateToProgeny;
@@ -1567,7 +1598,7 @@ function renderGradedWinsTimelineList(rows, mode = "year", targetId = "gradedWin
               <article class="graded-event">
                 <span class="grade-pill ${gradedClass(row.grade || row.grade_group)}">${escapeHtml(row.grade || row.grade_group || "G")}</span>
                 <span class="event-date">${escapeHtml(row.race_date)}</span>
-                <span class="event-race">${row.race_url ? `<a data-link-purpose="source" href="${escapeHtml(row.race_url)}" target="_blank" rel="noreferrer">${escapeHtml(row.race_name)} ↗</a>` : escapeHtml(row.race_name)}</span>
+                <span class="event-race">${row.race_url ? `<a data-link-purpose="source" href="${escapeHtml(row.race_url)}" target="_blank" rel="noreferrer">${escapeHtml(row.race_name)} ${icon('external')}</a>` : escapeHtml(row.race_name)}</span>
                 <button type="button" class="link-button event-horse" data-horse-name="${escapeHtml(row.horse)}">${escapeHtml(row.horse)}</button>
                 <span class="event-meeting">${escapeHtml(row.distance_m ? `${row.meeting || "—"} ${row.distance_m}m` : row.meeting || "—")}</span>
               </article>
@@ -1629,7 +1660,7 @@ function renderMilestoneTimeline(targetId, inputPoints) {
       <span>${escapeHtml(row.race_date || "")} · ${escapeHtml(row.meeting || row.raw_meeting || "")} · ${escapeHtml(row.jurisdiction || "")}</span>
       <span>${escapeHtml(row.race_name || "")}</span>
       <span>胜马：${horse}</span>
-      ${row.race_url ? `<a data-link-purpose="source" href="${escapeHtml(row.race_url)}" target="_blank" rel="noreferrer">赛事链接 ↗</a>` : ""}
+      ${row.race_url ? `<a data-link-purpose="source" href="${escapeHtml(row.race_url)}" target="_blank" rel="noreferrer">赛事链接 ${icon('external')}</a>` : ""}
     `;
   };
   renderDetail(points[selectedIndex]);
@@ -2212,6 +2243,7 @@ function activateSireSection(section, { updateHistory = true } = {}) {
     button.tabIndex = active ? 0 : -1;
   }
   for (const panel of els.sireContent.querySelectorAll("[data-sire-panel]")) panel.hidden = panel.dataset.sirePanel !== next;
+  updateWorkspaceTitle();
   if (updateHistory) writeUrlState("push");
   if (sireRuntime) requestAnimationFrame(() => renderSireCharts(...sireRuntime));
 }
@@ -2237,24 +2269,23 @@ async function renderSireAnalysis() {
   const firstChampion=leadingTop10.rows.find(r=>r.category==='first_crop_all'&&r.rank===1);
   els.sireContent.innerHTML = `
     <div class="analysis-title">
-      <p class="kicker">SIRE CAREER</p>
       <h1>种牡马生涯</h1>
-      <p>从年度成绩、出生世代、配种规模和重赏胜利，观察ドゥラメンテ作为种牡马的整体表现。</p>
     </div>
     <div class="pedigree-section-nav section-card-nav" role="tablist" aria-label="种牡马生涯分类">
-      <button type="button" role="tab" data-sire-section="annual"><span>01</span><strong>年度表现与排名</strong><small>胜场与 Leading Sire</small></button>
-      <button type="button" role="tab" data-sire-section="crop"><span>02</span><strong>出生世代</strong><small>表现、成长与 AWD</small></button>
-      <button type="button" role="tab" data-sire-section="graded"><span>03</span><strong>重赏里程碑</strong><small>G1・G2・G3 累计</small></button>
-      <button type="button" role="tab" data-sire-section="market"><span>04</span><strong>配种市场</strong><small>配种费与配种数量</small></button>
+      <button type="button" role="tab" data-sire-section="annual">年度排名</button>
+      <button type="button" role="tab" data-sire-section="crop">出生世代</button>
+      <button type="button" role="tab" data-sire-section="graded">重赏里程碑</button>
+      <button type="button" role="tab" data-sire-section="market">配种市场</button>
     </div>
     <div class="analysis-subpanel" data-sire-panel="annual">
+      <p class="analysis-finding">${profile.foals} 匹产驹中，已有 ${profile.winners} 匹取得胜利，${profile.graded_winners} 匹赢过重赏。</p>
     <div class="career-honours" aria-label="种牡马冠军记录">${[
       ['初年度种牡马冠军','first_crop_all',2020],
       ['两岁马种牡马冠军','two_year_all',2022],
       ['年度种牡马冠军','jra_nar_overall',2023],
     ].map(([label,category,year])=>{
       const row=leadingHistory.history.find(r=>r.category===category&&r.year===year&&r.rank===1);
-      return row?`<article class="career-honour"><p>${year} · ${label}</p><strong>第 1 名</strong><span>JRA + NAR · ${row.winners} 匹胜马 · ${row.wins} 胜</span><small>奖金 ${formatNumber(row.earnings,1)} 万日元</small><a data-link-purpose="source" href="${escapeHtml(row.source_url)}" target="_blank" rel="noreferrer">JBIS 排名来源 ↗</a></article>`:'';
+      return row?`<article class="career-honour"><p>${year} · ${label}</p><strong>第 1 名</strong><span>JRA + NAR · ${row.winners} 匹胜马 · ${row.wins} 胜</span><small>奖金 ${formatNumber(row.earnings,1)} 万日元</small><a data-link-purpose="source" href="${escapeHtml(row.source_url)}" target="_blank" rel="noreferrer">JBIS 排名来源 ${icon('external')}</a></article>`:'';
     }).join('')}</div>
     ${sectionBlock("AEI / CPI 指数", "", `${conceptIntro('indices',{heading:false})}
       <div class="awd-summary-band sire-index-summary-band" aria-label="AEI CPI 指数概览">
@@ -2266,7 +2297,7 @@ async function renderSireAnalysis() {
       <div class="chart-grid single-chart">
         ${chartBlock("年度 AEI 走势", "AEI 与重赏 AEI；虚线 1.00 表示同期平均。", "sireAnnualIndexChart")}
       </div>
-      <p class="source-note">中央平地赛统计，截至 ${escapeHtml(sireIndices.source?.updated_at || "—")}。<a data-link-purpose="source" href="${escapeHtml(sireIndices.source?.url || "https://www.jbis.or.jp/")}" target="_blank" rel="noopener noreferrer">来源：JBIS-Search ↗</a></p>
+      <p class="source-note">中央平地赛统计，截至 ${escapeHtml(sireIndices.source?.updated_at || "—")}。<a data-link-purpose="source" href="${escapeHtml(sireIndices.source?.url || "https://www.jbis.or.jp/")}" target="_blank" rel="noopener noreferrer">来源：JBIS-Search ${icon('external')}</a></p>
     `, "EARNINGS INDEX")}
     ${sectionBlock("年度表现", "按比赛年份查看胜场、出赛马、重赏胜利和奖金变化。",
       `<div class="mini-chart-grid annual-mini-grid">
@@ -2327,7 +2358,8 @@ async function renderSireAnalysis() {
       </article>`
     , "LEADING SIRE")}
     </div>
-    <div class="analysis-subpanel" data-sire-panel="crop">${renderResearchSection('cohort')}
+    <div class="analysis-subpanel" data-sire-panel="crop">
+      <p class="analysis-finding">${sireProfile.crops.length} 个出生世代，共有 ${profile.graded_winners} 匹重赏胜马。</p>${renderResearchSection('cohort')}
     ${sectionBlock("出生世代表现", "比较不同出生世代的奖金、胜马和重赏表现。",
       `<div class="chart-color-key" aria-label="五世代固定代表色">${Object.entries(CROP_COLORS).map(([year,color]) => `<span><i style="background:${color}"></i>${year}年</span>`).join("")}<small>世代代表色 · 深浅表示组内比例</small></div><div class="chart-grid cohort-grid">
         ${chartBlock("各世代奖金分布", "箱体显示中间一半的奖金范围与中位数；仅标出超出上须的高奖金产驹，可点选查看。横轴采用对数刻度。", "sireCropEarningsChart")}
@@ -2362,6 +2394,7 @@ async function renderSireAnalysis() {
     `, "AVERAGE WINNING DISTANCE")}
     </div>
     <div class="analysis-subpanel" data-sire-panel="market">
+      <p class="analysis-finding">配种最繁忙的一季有 ${market.summary.max_mares_covered} 匹母马到访。</p>
     ${sectionBlock("配种规模与市场评价", "比较ドゥラメンテ与当年社台其他种牡马的配种数量和公开配种费平均值。",
       `<div class="chart-grid">
         ${chartBlock("配种规模变化", "比较每年配种母马数。", "sireMaresCoveredChart")}
@@ -2371,6 +2404,7 @@ async function renderSireAnalysis() {
     , "BREEDING MARKET")}
     </div>
     <div class="analysis-subpanel" data-sire-panel="graded">
+      <p class="analysis-finding">按赛事逐场计，产驹已留下 ${sireProfile.graded_wins_timeline.length} 场重赏胜利。</p>
     ${sectionBlock("重赏胜利", "按年份和胜马查看重赏胜利，保留各项赛事的原有等级标注。",
       `
       <article class="chart-card graded-timeline-card">
@@ -2417,9 +2451,9 @@ async function renderSireAnalysis() {
   }
   for (const button of els.sireContent.querySelectorAll("[data-sire-section]")) button.addEventListener("click", () => activateSireSection(button.dataset.sireSection));
   for (const button of els.sireContent.querySelectorAll("[data-open-horse]")) button.addEventListener("click", () => openHorse(button.dataset.openHorse));
-  activateSireSection(state.sire, { updateHistory: false });
   mountResearchWorkbench(els.sireContent, { kind: 'sire', horses: await getStaticHorses(), profile: sireProfile, asOf: (await getAnalytics('methodology')).last_updated, renderChart, navigate: navigateToProgeny, onEvidence: () => renderSireCharts(...sireRuntime) });
   organizeAnalysis(els.sireContent, rerender);
+  activateSireSection(state.sire, { updateHistory: false });
   els.sireContent.dataset.loaded = "true";
 }
 
@@ -3021,7 +3055,7 @@ function renderAncestorGroupedTable(charts) {
                   ${segments.map((segment) => `${escapeHtml(segment.label)} ${percentText(segment.share)}`).join(" · ")}
                 </span>
               </span>
-              <span class="ancestor-toggle-label">${isOpen ? "收起" : "展开"}⌄</span>
+              <span class="ancestor-toggle-label">${isOpen ? "收起" : "展开"}${icon('chevron-down')}</span>
             </button>
             <div class="ancestor-detail" ${isOpen ? "" : "hidden"}>
               ${detailRows.length ? `
@@ -3290,21 +3324,17 @@ function familySexRateCell(row, sex, metric = "winner_foal_rate") {
 function activatePedigreeSection(section, { updateHistory = true } = {}) {
   const next = VALID_PEDIGREE_SECTIONS.has(section) ? section : "bms";
   state.pedigree = next;
-  let activeButton = null;
   for (const button of els.pedigreeContent.querySelectorAll("[data-pedigree-section]")) {
     const active = button.dataset.pedigreeSection === next;
     button.classList.toggle("active", active);
     button.setAttribute("aria-selected", active ? "true" : "false");
     button.tabIndex = active ? 0 : -1;
-    if (active) activeButton = button;
   }
   for (const panel of els.pedigreeContent.querySelectorAll("[data-pedigree-panel]")) {
     panel.hidden = panel.dataset.pedigreePanel !== next;
   }
+  updateWorkspaceTitle();
   if (updateHistory) writeUrlState("push");
-  if (activeButton && window.matchMedia("(max-width: 640px)").matches) {
-    requestAnimationFrame(() => activeButton.scrollIntoView({ block: "nearest", inline: "center" }));
-  }
   if (pedigreeRuntime) {
     requestAnimationFrame(() => renderPedigreeCharts(
       pedigreeRuntime.pedigree,
@@ -3333,6 +3363,7 @@ async function renderPedigreeAnalysis() {
     .sort((a, b) => a.localeCompare(b, "ja"));
   const bmsRows = lineagePerformanceRows(horses, "bms_line");
   const primaryBmsRows = BMS_PRIMARY_LINES.map((line) => bmsRows.find((row) => row.label === line)).filter(Boolean);
+  const largestBms = [...primaryBmsRows].sort((a, b) => b.foals - a.foals)[0];
   const broodmareSireRepresentativeRows = new Map(
     lineagePerformanceRows(horses, "broodmare_sire").map((row) => [row.label, row.familiar_representatives]),
   );
@@ -3364,18 +3395,17 @@ async function renderPedigreeAnalysis() {
 
   els.pedigreeContent.innerHTML = `
     <div class="analysis-title pedigree-title">
-      <p class="kicker">PEDIGREE</p>
       <h1>血统分析</h1>
-      <p>从母父、牝系、五代血统表内近交和剂量理论参数，观察ドゥラメンテ产驹的血统结构与成绩表现。</p>
     </div>
     <div class="pedigree-section-nav" role="tablist" aria-label="血统分析分类">
-      <button type="button" role="tab" data-pedigree-section="bms" aria-controls="pedigree-bms"><span>01</span><strong>母父</strong><small>六大母父系与具体母父</small></button>
-      <button type="button" role="tab" data-pedigree-section="family" aria-controls="pedigree-family"><span>02</span><strong>牝系</strong><small>整体及性别表现</small></button>
-      <button type="button" role="tab" data-pedigree-section="inbreeding" aria-controls="pedigree-inbreeding"><span>03</span><strong>近交</strong><small>五代血统表内 Cross</small></button>
-      <button type="button" role="tab" data-pedigree-section="dosage" aria-controls="pedigree-dosage"><span>04</span><strong>DP・DI・CD</strong><small>剂量理论血统参数</small></button>
+      <button type="button" role="tab" data-pedigree-section="bms" aria-controls="pedigree-bms">母父</button>
+      <button type="button" role="tab" data-pedigree-section="family" aria-controls="pedigree-family">牝系</button>
+      <button type="button" role="tab" data-pedigree-section="inbreeding" aria-controls="pedigree-inbreeding">近交</button>
+      <button type="button" role="tab" data-pedigree-section="dosage" aria-controls="pedigree-dosage">DP・DI・CD</button>
     </div>
 
     <div id="pedigree-bms" class="pedigree-panel" role="tabpanel" data-pedigree-panel="bms">
+      <p class="analysis-finding">六大母父系覆盖 ${formatNumber(primaryBmsRows.reduce((sum, row) => sum + row.foals, 0))} 匹产驹，其中 ${escapeHtml(largestBms?.label)} 一系有 ${formatNumber(largestBms?.foals)} 匹。</p>
       <div class="pedigree-panel-intro">
         <p class="kicker">BROODMARE SIRE</p>
         <h2>母父分析</h2>
@@ -3389,7 +3419,7 @@ async function renderPedigreeAnalysis() {
             <strong>${escapeHtml(row.label)}</strong>
             <em>${formatNumber(row.foals)}匹</em>
             <small>胜马 ${rateWithCount(row.winner_foal_rate, row.winners, row.foals)} · 重赏 ${rateWithCount(row.graded_foal_rate, row.graded_winners, row.foals)}</small>
-            <span class="card-action">查看产驹 →</span>
+            <span class="card-action">查看产驹 ${icon('arrow-right')}</span>
           </button>
         `).join("")}
       </div>
@@ -3423,6 +3453,7 @@ async function renderPedigreeAnalysis() {
     </div>
 
     <div id="pedigree-family" class="pedigree-panel" role="tabpanel" data-pedigree-panel="family" hidden>
+      <p class="analysis-finding">产驹来自 ${familyRows.length} 支已知牝系，其中 ${escapeHtml(familyRows[0]?.label)} 有 ${formatNumber(familyRows[0]?.foals)} 匹。</p>
       <div class="pedigree-panel-intro">
         <p class="kicker">FEMALE FAMILY</p>
         <h2>牝系分析</h2>
@@ -3443,7 +3474,7 @@ async function renderPedigreeAnalysis() {
             const sex = row.winningSexes[0];
             const stats = row.sexes[sex];
             const winners = horses.filter((horse) => horse.female_family === row.label && horse.sex === sex && horseWins(horse) > 0);
-            return `<article class="family-signal-card"><button type="button" class="family-signal-title" data-progeny-filter-key="female_family" data-progeny-filter-value="${escapeHtml(row.label)}"><strong>${escapeHtml(row.label)}</strong><em>查看产驹 →</em></button><span>目前胜马仅见于${uiValue(sex, "sex")}</span><small>${formatNumber(stats.winners)}匹胜马 / ${formatNumber(stats.foals)}匹该性别产驹 · 全系 ${formatNumber(row.foals)}匹</small><div class="family-signal-horses"><b>胜马</b>${renderRepresentativeHorses(sortedRepresentativesForHorses(winners), { limit: 6 })}</div></article>`;
+            return `<article class="family-signal-card"><button type="button" class="family-signal-title" data-progeny-filter-key="female_family" data-progeny-filter-value="${escapeHtml(row.label)}"><strong>${escapeHtml(row.label)}</strong><em>查看产驹 ${icon('arrow-right')}</em></button><span>目前胜马仅见于${uiValue(sex, "sex")}</span><small>${formatNumber(stats.winners)}匹胜马 / ${formatNumber(stats.foals)}匹该性别产驹 · 全系 ${formatNumber(row.foals)}匹</small><div class="family-signal-horses"><b>胜马</b>${renderRepresentativeHorses(sortedRepresentativesForHorses(winners), { limit: 6 })}</div></article>`;
           }).join("") : "<p>当前样本门槛下没有符合条件的牝系。</p>"}
         </div>
       `)}
@@ -3463,6 +3494,7 @@ async function renderPedigreeAnalysis() {
     </div>
 
     <div id="pedigree-inbreeding" class="pedigree-panel" role="tabpanel" data-pedigree-panel="inbreeding" hidden>
+      <p class="analysis-finding">${cross.summary.horses} 匹产驹的五代血统表中，${cross.summary.horses_with_cross} 匹可以找到重复祖先。</p>
       <div class="pedigree-panel-intro">
         <p class="kicker">INBREEDING</p>
         <h2>近交与 Cross</h2>
@@ -3494,7 +3526,7 @@ async function renderPedigreeAnalysis() {
         `)}
       </div>
       <details class="analysis-block pedigree-explorer">
-        <summary><span><strong>打开 Cross 探索器</strong><small>搜索祖先、切换排序，并逐项展开具体 Cross 形式</small></span><em>展开 →</em></summary>
+        <summary><span><strong>打开 Cross 探索器</strong><small>搜索祖先、切换排序，并逐项展开具体 Cross 形式</small></span><em>展开 ${icon('arrow-right')}</em></summary>
         <div class="analysis-controls pedigree-explorer-controls">
           <label><span>搜索祖先</span><input id="ancestorGroupSearch" type="search" list="ancestorOptions" placeholder="Northern Dancer"></label>
           <datalist id="ancestorOptions">${ancestorOptions.map((name) => `<option value="${escapeHtml(name)}"></option>`).join("")}</datalist>
@@ -3536,6 +3568,7 @@ async function renderPedigreeAnalysis() {
     </div>
 
     <div id="pedigree-dosage" class="pedigree-panel" role="tabpanel" data-pedigree-panel="dosage" hidden>
+      <p class="analysis-finding">收录样本的剂量指数（DI）中位数是 ${formatNumber(dosage.summary?.di_median, 2)}，重心值（CD）中位数是 ${formatNumber(dosage.summary?.cd_median, 2)}。</p>
       <div class="pedigree-panel-intro dosage-intro">
         <p class="kicker">DOSAGE THEORY</p>
         <h2>剂量理论血统参数｜DP・DI・CD</h2>
@@ -3568,7 +3601,7 @@ async function renderPedigreeAnalysis() {
 
   wireAnalysisFilters(els.pedigreeContent);
   wireExpandableTables(els.pedigreeContent);
-  const rerender = () => activatePedigreeSection(state.pedigree, { updateHistory: false });
+  const rerender = () => renderPedigreeCharts(pedigree, bmsLines, broodmareSires, dosage, horses, overview);
   for (const id of ["crossPerformanceMetric", "crossMinFoals", "bmsMinSample", "bmsSexMetric", "familyMetric", "familyMinFoals", "familySexMetric", "dosageScatterGroup"]) {
     els.pedigreeContent.querySelector(`#${id}`)?.addEventListener("change", rerender);
   }
@@ -3791,6 +3824,7 @@ function activateProductionSection(section, { updateHistory = true } = {}) {
     button.tabIndex = active ? 0 : -1;
   }
   for (const panel of els.productionContent.querySelectorAll("[data-production-panel]")) panel.hidden = panel.dataset.productionPanel !== next;
+  updateWorkspaceTitle();
   if (updateHistory) writeUrlState("push");
   requestAnimationFrame(renderProductionCharts);
 }
@@ -3811,18 +3845,19 @@ async function renderProductionAnalysis() {
   const defaultClubB = matchedOwners[1] || matchedOwners[0] || "";
   const clubOptions = (selected) => matchedOwners.map((owner) => `<option value="${escapeHtml(owner)}" ${owner === selected ? "selected" : ""}>${escapeHtml(owner)}（${formatNumber(clubOwnerRows(clubHorses, owner).length)}匹）</option>`).join("");
   const damAgeBucketRows = (damAge.buckets || []).filter((row) => row.label !== "unknown" && Number(row.foals || 0) > 0);
+  const topFarm = [...breeders.table].sort((a, b) => b.foals - a.foals)[0];
+  const largestAgeGroup = [...damAgeBucketRows].sort((a, b) => b.foals - a.foals)[0];
   els.productionContent.innerHTML = `
     <div class="analysis-title">
-      <p class="kicker">BREEDING &amp; PRODUCTION</p>
       <h1>生产与繁殖</h1>
-      <p>从生产牧场、繁殖母马与俱乐部马，观察ドゥラメンテ产驹的生产结构与成绩表现。</p>
     </div>
     <div class="pedigree-section-nav production-section-nav" role="tablist" aria-label="生产与繁殖分类">
-      <button type="button" role="tab" data-production-section="farm"><span>01</span><strong>生产牧场</strong><small>牧场规模与成绩</small></button>
-      <button type="button" role="tab" data-production-section="broodmare"><span>02</span><strong>繁殖母马</strong><small>母龄、胎次与生产记录</small></button>
-      <button type="button" role="tab" data-production-section="club"><span>03</span><strong>俱乐部马</strong><small>俱乐部比较与生产牧场</small></button>
+      <button type="button" role="tab" data-production-section="farm">生产牧场</button>
+      <button type="button" role="tab" data-production-section="broodmare">繁殖母马</button>
+      <button type="button" role="tab" data-production-section="club">俱乐部马</button>
     </div>
     <section class="analysis-block production-section analysis-subpanel" data-production-panel="farm" id="farm-analysis">
+      <p class="analysis-finding">${escapeHtml(topFarm?.label)} 出产了 ${formatNumber(topFarm?.foals)} 匹，其中 ${formatNumber(topFarm?.graded_winners)} 匹赢过重赏。</p>
       <div class="section-heading">
         <p class="kicker">BREEDING FARM</p>
         <h2>生产牧场</h2>
@@ -3849,6 +3884,7 @@ async function renderProductionAnalysis() {
       , "FARM TABLE")}
     </section>
     <section class="analysis-block production-section analysis-subpanel" data-production-panel="broodmare" id="broodmare-analysis">
+      <p class="analysis-finding">产驹最集中的母龄段是 ${escapeHtml(largestAgeGroup?.label)} 岁，共 ${formatNumber(largestAgeGroup?.foals)} 匹。</p>
       <div class="section-heading">
         <p class="kicker">BROODMARE</p>
         <h2>繁殖母马</h2>
@@ -3900,6 +3936,7 @@ async function renderProductionAnalysis() {
       , "BROODMARE TABLE")}
     </section>
     <section class="analysis-block production-section analysis-subpanel" data-production-panel="club" id="club-analysis">
+      <p class="analysis-finding">按最后确认的马主归类，${horses.length} 匹产驹中有 ${clubHorses.length} 匹俱乐部马。</p>
       <div class="section-heading">
         <p class="kicker">CLUB OWNERSHIP</p>
         <h2>俱乐部马</h2>
@@ -3937,7 +3974,7 @@ async function renderProductionAnalysis() {
           <div class="club-sankey-legend" id="clubSankeyLegend" aria-label="桑基图颜色说明"></div>
         </div>
       `, "SANKEY")}
-      <p class="source-note">俱乐部范围参考 <a data-link-purpose="source" href="https://ja.wikipedia.org/wiki/%E4%B8%80%E5%8F%A3%E9%A6%AC%E4%B8%BB" target="_blank" rel="noopener noreferrer">Wikipedia：一口马主俱乐部列表 ↗</a>，按中央与地方现存俱乐部法人的马主登记名匹配。</p>
+      <p class="source-note">俱乐部范围参考 <a data-link-purpose="source" href="https://ja.wikipedia.org/wiki/%E4%B8%80%E5%8F%A3%E9%A6%AC%E4%B8%BB" target="_blank" rel="noopener noreferrer">Wikipedia：一口马主俱乐部列表 ${icon('external')}</a>，按中央与地方现存俱乐部法人的马主登记名匹配。</p>
     </section>
   `;
   wireAnalysisFilters(els.productionContent);
@@ -3948,9 +3985,9 @@ async function renderProductionAnalysis() {
   for (const id of ["clubCompareA", "clubCompareB", "clubSankeyOwner", "breederMainMetric"]) {
     els.productionContent.querySelector(`#${id}`)?.addEventListener("change", renderProductionCharts);
   }
-  activateProductionSection(state.production, { updateHistory: false });
   mountResearchWorkbench(els.productionContent, { kind: 'production', horses: await getStaticHorses(), asOf: (await getAnalytics('methodology')).last_updated, renderChart, navigate: navigateToProgeny, onEvidence: renderProductionCharts });
   organizeAnalysis(els.productionContent, renderProductionCharts);
+  activateProductionSection(state.production, { updateHistory: false });
   els.productionContent.dataset.loaded = "true";
 }
 
@@ -3959,32 +3996,35 @@ async function renderRacecourseAnalysis() {
   const data = await getAnalytics("racecourses");
   els.racecourseContent.innerHTML = `
     <div class="analysis-title">
-      <p class="kicker">RACECOURSE</p>
       <h1>赛马场表现</h1>
-      <p>比较ドゥラメンテ产驹在不同赛马场的出赛、胜场、胜率、前三率和距离适性。</p>
     </div>
+    <div class="pedigree-section-nav" id="racecourseScope" role="group" aria-label="赛事体系">
+      <button type="button" data-scope="All">全部</button>
+      <button type="button" data-scope="JRA">中央</button>
+      <button type="button" data-scope="NAR">地方</button>
+      <button type="button" data-scope="Overseas">海外</button>
+    </div>
+    <p class="analysis-finding" id="racecourseFinding"></p>
     <section class="analysis-block race-map-block" id="racecourse-map">
       <div id="racecourseExplorer"></div>
     </section>
-    <div class="segment-control" id="racecourseScope">
-      <button class="active" type="button" data-scope="JRA">JRA</button>
-      <button type="button" data-scope="NAR">NAR</button>
-      <button type="button" data-scope="Overseas">海外</button>
-      <button type="button" data-scope="All">全部</button>
-    </div>
     <span id="racecourse-results" class="anchor-target" aria-hidden="true"></span>
     <div id="racecourseDynamic"></div>
   `;
   let mapInstance;
   const courseAnalysis=mountCourseAnalysis(document.getElementById('racecourseDynamic'),{data,renderChart,openHorse,onScope(scope){
-    els.racecourseContent.querySelectorAll('#racecourseScope button').forEach(b=>b.classList.toggle('active',b.dataset.scope===scope));
-    const mapBlock=els.racecourseContent.querySelector('.race-map-block');
-    mapBlock.hidden=scope==='Overseas';
-    (scope==='All'?document.getElementById('racecourseScope'):mapBlock).after(document.getElementById('racecourseDynamic'));
+    for (const tab of els.racecourseContent.querySelectorAll('#racecourseScope button')) {
+      tab.classList.toggle('active', tab.dataset.scope === scope);
+      tab.setAttribute('aria-pressed', String(tab.dataset.scope === scope));
+    }
+    const scopeRows = data.table.filter(row => scope === 'All' || row.jurisdiction === scope);
+    const starts = scopeRows.reduce((total, row) => total + row.starts, 0);
+    const wins = scopeRows.reduce((total, row) => total + row.wins_starts, 0);
+    document.getElementById('racecourseFinding').textContent = `在这 ${scopeRows.length} 个赛马场，产驹出赛 ${formatNumber(starts)} 场，赢下 ${formatNumber(wins)} 场。`;
+    els.racecourseContent.querySelector('.race-map-block').hidden = scope === 'Overseas';
     mapInstance?.setScope(scope==='All'?'All':scope);
   }});
   const renderRacecourseScope=scope=>courseAnalysis.render(scope);
-  els.racecourseContent.querySelector('.analysis-title').after(document.getElementById('racecourseScope'));
   for (const button of els.racecourseContent.querySelectorAll("#racecourseScope button")) {
     button.addEventListener("click", () => {
       for (const peer of els.racecourseContent.querySelectorAll("#racecourseScope button")) peer.classList.toggle("active", peer === button);
@@ -3995,6 +4035,7 @@ async function renderRacecourseAnalysis() {
   mapInstance=await mountRacecourseMap(document.getElementById('racecourseExplorer'), {
     rows: data.table, coordinates: RACECOURSE_COORDINATES, canonicalName: canonicalRacecourseName,
     geoJson: racingMapGeoJson(await getJapanGeoJson()), renderChart, openHorse,
+    openPopulation: course => navigateToProgeny({ course }),
     async getPopulation(course) {
       const [index, horses] = await Promise.all([getAnalytics('racecourse_population'), getStaticHorses()]);
       const ids = new Set(index.courses[course]?.horse_ids || []);
@@ -4288,6 +4329,7 @@ async function showView(name, { updateHistory = true } = {}) {
   commitPendingSearch({ load: false, replace: true });
   if (!VALID_VIEWS.has(name)) name = "progeny";
   state.view = name;
+  updateWorkspaceTitle();
   closeFilters({ restoreFocus: false });
   document.body.classList.remove('nav-open');
   syncSidebarButton();
@@ -4303,6 +4345,7 @@ async function showView(name, { updateHistory = true } = {}) {
     button.setAttribute("aria-current", button.dataset.view === name ? "page" : "false");
   }
   if (updateHistory) writeUrlState("push");
+  syncReturnButton();
   const content = document.getElementById(`${name}Content`);
   if (content && !content.dataset.loaded) content.innerHTML = '<p class="analysis-loading" role="status">正在加载图表与数据…</p>';
   if (name !== 'progeny') {
@@ -4327,6 +4370,7 @@ async function showView(name, { updateHistory = true } = {}) {
 
 function horseQuery() {
   const params = new URLSearchParams({
+    course: state.course,
     q: state.q,
     sex: state.sex,
     year: state.year,
@@ -4410,8 +4454,9 @@ function horseSequenceKey() {
 async function ensureHorseSequence() {
   const key = horseSequenceKey();
   if (horseSequenceCache.key === key) return horseSequenceCache.ids;
-  const horses = await getStaticHorses();
-  const ids = filterAndSortHorses(horses, new URLSearchParams(key)).map(horse => String(horse.id));
+  const params = new URLSearchParams(key);
+  const horses = await listPopulation(params);
+  const ids = filterAndSortHorses(horses, params).map(horse => String(horse.id));
   if (key !== horseSequenceKey()) return [];
   horseSequenceCache = { key, ids };
   currentHorseIds = ids;
@@ -4447,7 +4492,8 @@ async function loadHorses() {
     if (state.offset > lastOffset) {
       state.offset = lastOffset; writeUrlState('replace'); return loadHorses();
     }
-    els.resultCount.textContent = `${Number(data.total).toLocaleString('zh-CN')} / ${Number(state.allTotal || data.total).toLocaleString('zh-CN')} 匹产驹`;
+    els.resultCount.textContent = `${Number(data.total).toLocaleString('zh-CN')} 匹`;
+    updateWorkspaceTitle();
     renderActiveFilters();
     const empty = '<div class="empty-state"><strong>没有符合条件的产驹</strong><p>试试其他名称，或移除部分筛选条件。</p><button type="button" data-clear-filters>清除全部筛选</button></div>';
     els.horseRows.innerHTML = renderProgenyRows(items, { regionBadge, lineageBadge, ownerCell }) || `<tr><td colspan="12">${empty}</td></tr>`;
@@ -4456,7 +4502,7 @@ async function loadHorses() {
     horseSequenceCache = { key: '', ids: [] };
     bindHorseOpeners(els.horseRows); bindHorseOpeners(els.horseCards);
     await ensureHorseSequence();
-    mountDiscovery(document.querySelector("#discoveryOverview"), await getStaticHorses(), fetchStaticData);
+    mountDiscovery(document.querySelector("#discoveryOverview"), await getStaticHorses());
     if (request !== listRequest) return;
     updatePager();
   } catch (error) {
@@ -4480,6 +4526,72 @@ function updatePager() {
   els.next.disabled = state.offset + state.limit >= state.total;
 }
 
+function updateWorkspaceTitle() {
+  const section = document.querySelector(`[data-${state.view}-section][aria-selected="true"]`);
+  const label = [...els.navButtons].find(button => button.dataset.view === state.view)?.title || '产驹列表';
+  const title = document.querySelector('#viewTitle');
+  if (state.view === 'progeny') {
+    title.setAttribute('role', 'heading');
+    title.setAttribute('aria-level', '1');
+  } else {
+    title.removeAttribute('role');
+    title.removeAttribute('aria-level');
+  }
+  title.textContent = section ? `${label} / ${(section.querySelector('strong') || section).textContent.trim()}` : label;
+  els.resultCount.hidden = state.view !== 'progeny';
+  document.querySelector('.context-separator').hidden = els.resultCount.hidden;
+}
+
+function bindListToolbar() {
+  const view = document.querySelector('#progenyView');
+  const mobile = matchMedia('(max-width: 640px)');
+  let preferredLayout = readPreference('duramente-list-layout', '');
+  const applyLayout = () => {
+    const layout = ['list', 'cards'].includes(preferredLayout) ? preferredLayout : mobile.matches ? 'cards' : 'list';
+    view.dataset.layout = layout;
+    for (const button of view.querySelectorAll('[data-list-layout]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.listLayout === layout));
+    }
+  };
+  applyLayout();
+  mobile.addEventListener('change', applyLayout);
+  for (const button of view.querySelectorAll('[data-list-layout]')) {
+    button.addEventListener('click', () => {
+      preferredLayout = button.dataset.listLayout;
+      savePreference('duramente-list-layout', preferredLayout);
+      applyLayout();
+    });
+  }
+
+  const quick = document.querySelector('.primary-shortcuts');
+  const inspector = document.querySelector('#filterShortcuts');
+  const modes = document.querySelector('.display-modes');
+  const activeQuick = quick.querySelector('[data-quick="active"]');
+  const mobileShortcut = document.querySelector('.mobile-shortcut');
+  const narrow = matchMedia('(max-width: 835px), (min-width: 1001px) and (max-width: 1199px)');
+  const placeShortcuts = () => {
+    if (narrow.matches) {
+      inspector.append(quick);
+      mobileShortcut.append(activeQuick);
+    } else {
+      quick.querySelector('[data-quick="g1"]').before(activeQuick);
+      modes.before(quick);
+    }
+  };
+  placeShortcuts();
+  narrow.addEventListener('change', placeShortcuts);
+  const options = document.querySelector('#listOptions');
+  const trigger = document.querySelector('.list-options-button');
+  const positionOptions = () => {
+    const rect = trigger.getBoundingClientRect();
+    options.style.top = `${rect.bottom + 6}px`;
+    options.style.right = `${Math.max(8, innerWidth - rect.right)}px`;
+  };
+  options.addEventListener('beforetoggle', event => { if (event.newState === 'open') positionOptions(); });
+  window.addEventListener('resize', () => { if (options.matches(':popover-open')) positionOptions(); });
+  window.addEventListener('scroll', () => { if (options.matches(':popover-open')) positionOptions(); }, { passive: true });
+}
+
 function syncSidebarButton() {
   const small = matchMedia('(max-width: 1000px)').matches;
   const expanded = small ? document.body.classList.contains('nav-open') : !document.body.classList.contains('sidebar-collapsed');
@@ -4495,6 +4607,18 @@ function setDisplayMode(mode) {
   savePreference('duramente-display', state.display);
 }
 function bindControls() {
+  bindListToolbar();
+  const openCommand = mountCommandPalette({
+    getHorses: getStaticHorses,
+    select(command) {
+      if (command.url) { location.assign(command.url); return; }
+      if (command.filters) { navigateToProgeny(command.filters); return; }
+      if (command.horse) { openHorse(command.horse); return; }
+      showView(command.view);
+      if (command.view === 'progeny') loadHorses();
+    },
+  });
+  document.querySelector('#commandOpen')?.addEventListener('click', openCommand);
   setDisplayMode(readPreference('duramente-display', 'compact'));
   if (readPreference('duramente-sidebar', '') === 'collapsed') document.body.classList.add('sidebar-collapsed');
   syncSidebarButton();
@@ -4504,10 +4628,13 @@ function bindControls() {
     else { document.body.classList.toggle('sidebar-collapsed'); savePreference('duramente-sidebar', document.body.classList.contains('sidebar-collapsed') ? 'collapsed' : 'expanded'); }
     syncSidebarButton(); requestAnimationFrame(refreshChartTheme);
   });
-  for (const button of document.querySelectorAll('[data-display-mode]')) button.addEventListener('click', () => setDisplayMode(button.dataset.displayMode));
+  for (const button of document.querySelectorAll('[data-display-mode]')) button.addEventListener('click', () => {
+    setDisplayMode(button.dataset.displayMode);
+    document.querySelector('#listOptions').hidePopover();
+  });
   for (const button of document.querySelectorAll('[data-quick]')) button.addEventListener('click', () => {
-    state.quick = button.dataset.quick;
-    if (!state.quick) clearAllFilters();
+    if (!button.dataset.quick) clearAllFilters();
+    else state.quick = state.quick === button.dataset.quick ? '' : button.dataset.quick;
     refresh();
   });
   els.pageSize.addEventListener('change', () => { state.limit = Number(els.pageSize.value); refresh(); });
@@ -4524,7 +4651,7 @@ function bindControls() {
     els.exportCsv.disabled = true;
     const params = new URL(horseQuery(), window.location.href).searchParams;
     try {
-      const rows = filterAndSortHorses(await getStaticHorses(), params);
+      const rows = filterAndSortHorses(await listPopulation(params), params);
       exportHorsesCsv(rows); els.actionStatus.textContent = `已导出 ${rows.length} 匹产驹，使用完整固定字段。`;
     } catch { els.actionStatus.textContent = '导出失败，请重试。'; }
     finally { els.exportCsv.disabled = false; }
@@ -4696,8 +4823,7 @@ function bindControls() {
     }
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && !els.drawer.classList.contains('open') && els.filtersPanel.hidden) {
       event.preventDefault();
-      if (state.view !== 'progeny') { showView('progeny'); loadHorses(); }
-      els.mobileSearch.focus(); els.mobileSearch.select(); return;
+      openCommand(); return;
     }
     if (!els.filtersPanel.hidden) trapFocus(event, els.filtersPanel);
     if (event.key === 'Escape' && document.body.classList.contains('nav-open')) { document.body.classList.remove('nav-open'); syncSidebarButton(); document.querySelector('#sidebarToggle').focus(); return; }
@@ -4724,6 +4850,7 @@ async function restoreFromUrl() {
   if (state.view === "progeny") await loadHorses();
   if (state.horse) await openHorse(state.horse, { updateHistory: false });
   else closeDrawer({ updateHistory: false, restoreFocus: false });
+  restorePosition(history.state?.position);
 }
 
 async function init() {

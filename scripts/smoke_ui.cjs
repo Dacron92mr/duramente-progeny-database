@@ -76,11 +76,11 @@ async function check(name, run) {
     await page.click('[data-quick=""]');await page.waitForFunction(()=>document.querySelectorAll('#horseRows [data-id]').length===50);
   });
   await check('display preference, page sizes, sorting and URL restoration',async()=>{
-    await page.click('[data-display-mode="detailed"]');await page.reload();await page.locator('#horseRows [data-id]').first().waitFor();assert.equal(await page.locator('#progenyView').getAttribute('data-display'),'detailed');
-    await page.click('[data-display-mode="compact"]');
+    await page.getByRole('button',{name:'更多列表选项'}).click();await page.click('[data-display-mode="detailed"]');await page.reload();await page.locator('#horseRows [data-id]').first().waitFor();assert.equal(await page.locator('#progenyView').getAttribute('data-display'),'detailed');
+    await page.getByRole('button',{name:'更多列表选项'}).click();await page.click('[data-display-mode="compact"]');
     for(const n of [20,100,50]) {await page.selectOption('#pageSize',String(n));await page.waitForFunction(n=>document.querySelectorAll('#horseRows [data-id]').length===n,n);}
     await page.selectOption('#pageSize','20');await page.click('#next');await page.waitForFunction(()=>new URL(location.href).searchParams.get('offset')==='20');const before=await ids();await page.reload();await waitIds(before);assert.equal(await page.inputValue('#pageSize'),'20');
-    await page.selectOption('#sort','name');const sorted=horses.toSorted((a,b)=>a.name.localeCompare(b.name,'ja')).slice(0,20).map(h=>String(h.id));await waitIds(sorted);
+    await page.getByRole('button',{name:'更多列表选项'}).click();await page.selectOption('#sort','name');const sorted=horses.toSorted((a,b)=>a.name.localeCompare(b.name,'ja')).slice(0,20).map(h=>String(h.id));await waitIds(sorted);
   });
   await check('detail, adjacent navigation, focus trap and history',async()=>{
     await list();const opener=page.locator('#horseRows [data-id]').first();await opener.click();await page.waitForFunction(()=>document.querySelector('#drawerTitle')?.textContent==='タイトルホルダー');
@@ -92,13 +92,13 @@ async function check(name, run) {
     await page.goBack();await page.waitForFunction(()=>document.querySelector('#drawer').classList.contains('open'));await page.goForward();await page.waitForFunction(()=>!document.querySelector('#drawer').classList.contains('open'));
   });
   await check('CSV exports all filtered rows, including beyond current page',async()=>{
-    await list('?sex=牝&limit=20');const downloadPromise=page.waitForEvent('download');await page.click('#exportCsv');const download=await downloadPromise;const file=await download.path();const csv=fs.readFileSync(file,'utf8');assert(csv.startsWith('\uFEFF'));assert.equal(csv.trimEnd().split('\r\n').length,1+horses.filter(h=>h.sex==='牝').length);
+    await list('?sex=牝&limit=20');const downloadPromise=page.waitForEvent('download');await page.getByRole('button',{name:'更多列表选项'}).click();await page.click('#exportCsv');const download=await downloadPromise;const file=await download.path();const csv=fs.readFileSync(file,'utf8');assert(csv.startsWith('\uFEFF'));assert.equal(csv.trimEnd().split('\r\n').length,1+horses.filter(h=>h.sex==='牝').length);
   });
   await check('empty results and recovery',async()=>{
     await page.fill('#mobileSearch','NONEXISTENT-HORSE-XYZ');await page.locator('.progeny-table .empty-state').waitFor();await page.locator('.progeny-table [data-clear-filters]').click();await page.waitForFunction(()=>document.querySelectorAll('#horseRows [data-id]').length===20);
   });
   await check('detailed table scroll keeps name and header fixed; filter inspector',async()=>{
-    await list();await page.click('[data-display-mode="detailed"]');
+    await list();await page.getByRole('button',{name:'更多列表选项'}).click();await page.click('[data-display-mode="detailed"]');
     const wrap=page.locator('.progeny-table-wrap');const first=page.locator('#horseRows .horse-column').first();
     const before=await first.boundingBox();await wrap.evaluate(el=>{el.scrollLeft=500;el.scrollTop=200;});
     const after=await first.boundingBox();assert(Math.abs(before.x-after.x)<2);
@@ -106,11 +106,11 @@ async function check(name, run) {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.screenshot({path:path.join(output,'detailed-1440-light.png')});
     await page.click('#filterOpen');await page.screenshot({path:path.join(output,'filters-1440-light.png')});await page.keyboard.press('Escape');
-    await page.click('[data-display-mode="compact"]');
+    await page.getByRole('button',{name:'更多列表选项'}).click();await page.click('[data-display-mode="compact"]');
   });
   await check('blocked external photo shows source fallback',async()=>{
     await page.route('https://db.netkeiba.com/show_photo.php?**',route=>route.abort());
-    await page.locator('#horseRows [data-id]').first().click();await page.locator('#horsePhoto .photo-empty').waitFor({timeout:15000});
+    await page.goto(base+'?horse=2');await page.locator('#horsePhoto .photo-empty').waitFor({timeout:15000});
     assert((await page.locator('#horsePhoto a').getAttribute('href')).startsWith('https://db.netkeiba.com/photo/'));
     await page.screenshot({path:path.join(output,'detail-1440-light.png')});await page.keyboard.press('Escape');
     await page.unroute('https://db.netkeiba.com/show_photo.php?**');

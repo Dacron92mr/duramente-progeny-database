@@ -4,19 +4,20 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
  const page=await browser.newPage(),errors=[],out=process.env.TEST_OUTPUT_DIR||'test-results';fs.mkdirSync(out,{recursive:true});
  const base=process.env.TEST_BASE_URL||'http://127.0.0.1:8765/';page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/show_photo.php?**',r=>r.abort());
+ const overseas = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/analytics/racecourses.json'))).overseas_history;
  const snap=async name=>page.screenshot({path:path.join(out,name+'.png')});
  for(const view of ['sire','pedigree','production']){
   await page.setViewportSize({width:1440,height:900});await page.goto(base+'?view='+view);await page.locator('#'+view+'Content[data-loaded]').waitFor();
-  assert.equal(await page.locator('.research-evidence').count(),0);assert.equal(await page.locator('.comparison-tool').getAttribute('open'),null);
+  assert.equal(await page.locator('.research-evidence').count(),0);assert.equal(await page.locator('.comparison-tool').getAttribute('aria-expanded'),'false');
   const buttons=page.locator(`[data-${view}-section]`);assert.equal(await buttons.count(),view==='production'?3:4);
   for(const b of await buttons.all()){assert(await b.isVisible());await b.click();await page.locator('#'+view+'Content canvas:visible, #'+view+'Content .graded-timeline-list:visible').first().waitFor();}
-  await buttons.first().click();if(view==='sire')assert.match(await page.locator('.career-honours').innerText(),/2022.*两岁马种牡马冠军/);
+  await buttons.first().click();if(view==='sire'){const depth=page.locator('.analysis-depth:visible > summary');await depth.click();assert.match(await page.locator('.career-honours').innerText(),/2022.*两岁马种牡马冠军/);await depth.click();}
   await page.evaluate(()=>scrollTo(0,0));await snap('hierarchy-'+view);
  }
  await page.goto(base);await page.locator('#horseRows tr').first().waitFor();
- await page.locator('.discovery-overview > summary').click();
+ assert.equal(await page.locator('.discovery-overview').getAttribute('open'),null);
  const density=await page.locator('#horseRows tr').evaluateAll(rows=>rows.map(r=>r.getBoundingClientRect()).filter(r=>r.top>=0&&r.bottom<=Math.min(innerHeight,document.querySelector('.progeny-table-wrap').getBoundingClientRect().bottom)).map(r=>r.height));
- assert(density.length>=7);assert(density.every(h=>h>=64&&h<=76));console.log('Compact 1440×900:',density.length,'fully visible rows;',density[0],'px');await snap('compact');
+ assert(density.length>=10);assert(density.every(h=>h>=48&&h<=60));console.log('Compact 1440×900:',density.length,'fully visible rows;',density[0],'px');await snap('compact');
  for(const width of [390,430,768,1440])for(const theme of ['light','dark']){
   await page.setViewportSize({width,height:900});await page.goto(base+'?view=racecourse');await page.locator('#racecourseContent[data-loaded]').waitFor();await page.selectOption('#themeMode',theme);
   assert.equal(await page.locator('.jurisdiction-cards article').count(),3);
@@ -30,8 +31,8 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
     await page.selectOption('#courseMinStarts','1');await page.selectOption('#courseMinStarts','30');
     if(scope==='NAR')assert(await page.locator('.morioka-turf').isVisible());
    }else if(scope==='Overseas'){
-    assert.equal(await page.locator('.overseas-horse li').count(),32);assert.equal(await page.locator('#racecourseSurfaceChart').count(),0);
-    assert(!(await page.locator('.race-map-block').isVisible()));assert.match(await page.locator('.overseas-history').innerText(),/合成跑道/);
+    assert.equal(await page.locator('.overseas-horse li').count(),overseas.length);assert.equal(await page.locator('#racecourseSurfaceChart').count(),0);
+    assert(!(await page.locator('.race-map-block').isVisible()));await page.locator('.overseas-history .study-method > summary').click();assert.match(await page.locator('.overseas-history').innerText(),/合成跑道/);
    }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }

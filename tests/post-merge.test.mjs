@@ -5,7 +5,7 @@ import {createDetailContent} from '../src/detail-content.mjs';
 import {classifiedRace} from '../src/race-surfaces.mjs';
 import {createProfileModel} from '../src/profile-model.mjs';
 import {scopeRows,surfaceSample} from '../src/racecourse-analysis.mjs';
-import {renderPostRacing,renderBlackType,renderMaternalPedigree} from '../src/horse-profile.mjs';
+import {renderPostRacing,renderBlackType,renderMaternalPedigree,latestProfileEvent,profileStatus} from '../src/horse-profile.mjs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../data/'+p,import.meta.url)));
 test('four synthetic starts and one win are corrected without changing source records',()=>{
  const detail=read('horses/2371.json'),before=JSON.stringify(detail),vm=createProfileModel(detail);
@@ -57,7 +57,7 @@ test('black type includes a verified placed sibling and retains event-level evid
 
 test('profile omits the redundant legacy sibling block',()=>{
  const html=renderMaternalPedigree({pedigree:{dam:{}},sourceHorse:{},blackType:[],notableSiblings:[]},{horseDamCell:()=>'',damAgeText:()=>''});
- assert.match(html,/同母黑体马/);assert.doesNotMatch(html,/原有同母重赏资料|暂无同母重赏冠军资料/);
+ assert.doesNotMatch(html,/同母黑体马|原有同母重赏资料|暂无同母重赏冠军资料/);
 });
 test('new HKJC name matches list and detail and is searchable',()=>{
  const horse=read('horses.json').find(h=>h.id===45),detail=read('horses/45.json').horse;
@@ -70,4 +70,20 @@ test('Dark Eclipse retirement and planned teaser role remain separate facts',()=
  assert.equal(career.events[0].status,'announced');assert.equal(career.events[0].role,'planned_teaser');
  assert.match(renderPostRacing(career.events),/试情马/);
  assert.equal(read('career_history_verified.json').horses['67'].registration[0].status,'confirmed');
+});
+
+test('profile lead uses the event date and keeps deregistration separate from confirmed retirement',()=>{
+ const vm={sourceHorse:{status:'抹消'},breeding:{records:[]},racing:{records:[{race_date:'2026/03/01',race_name:'Recent start',finish:2}]},
+   news:[{date:'2026-02-28',verified_at:'2026-12-01',title:'Earlier report'}],
+   postRacing:[]};
+ assert.equal(profileStatus(vm),'竞赛登记注销');
+ assert.equal(latestProfileEvent(vm).kind,'最近出赛');
+ vm.news.push({date:'2026-04-01',title:'Return to training'});
+ assert.equal(latestProfileEvent(vm).title,'Return to training');
+ vm.postRacing.push({date:'2026-05-01',status:'confirmed',source_url:'https://example.org/career',summary:'已退役'});
+ assert.equal(profileStatus(vm),'已退役');
+ assert.equal(latestProfileEvent(vm).kind,'退役后去向');
+ vm.postRacing=[];vm.sourceHorse.status='牝5歳';
+ assert.equal(profileStatus(vm),'');
+ vm.sourceHorse.status='現役';assert.equal(profileStatus(vm),'现役');
 });

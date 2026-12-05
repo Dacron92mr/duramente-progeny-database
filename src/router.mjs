@@ -23,7 +23,10 @@ export function createRouter(state, location = window.location, history = window
   function writeUrlState(mode = "push") {
     const url = urlForState();
     if (`${location.pathname}${location.search}${location.hash}` === url) return;
-    history[mode === "replace" ? "replaceState" : "pushState"]({ duramente: true }, "", url);
+    const entry = { duramente: true };
+    const origin = history.state?.explorationOrigin;
+    if (state.view === 'progeny' && origin) entry.explorationOrigin = origin;
+    history[mode === "replace" ? "replaceState" : "pushState"](entry, "", url);
   }
 
   function readUrlState() {
@@ -38,7 +41,7 @@ export function createRouter(state, location = window.location, history = window
     state.limit = [20, 50, 100].includes(Number(params.get('limit'))) ? Number(params.get('limit')) : 50;
     const offset = Number(params.get('offset') || 0);
     state.offset = Number.isSafeInteger(offset) ? Math.max(0, Math.floor(offset / state.limit) * state.limit) : 0;
-    if (!['g1', 'graded', 'hkjc', 'breeding'].includes(state.quick)) state.quick = '';
+    if (!['active', 'g1', 'graded', 'hkjc', 'breeding'].includes(state.quick)) state.quick = '';
     state.horse = params.get("horse") || "";
     state.profile = state.horse && params.get("profile") === "full" ? "full" : "quick";
   }

@@ -1,3 +1,4 @@
+import { icon } from './icons.mjs';
 import { studyTitle, metricLabel, comparisonText } from './ux-copy.mjs';
 import { escapeHtml as html, horseDamAgeBucket } from './format.mjs';
 export function populationGroups(horses,field,{year='',sex=''}={}) {
@@ -32,12 +33,29 @@ const config={
  production:{title:'比较不同牧场与母龄的产驹表现',fields:[['breeder','生产牧场'],['dam_age_bucket','母龄组']],evidence:'补充证据：牧场、母龄胎次、月份与俱乐部'},
 };
 export function mountResearchWorkbench(container,{kind,horses,profile,asOf,renderChart,navigate,onEvidence}) {
-  const cfg=config[kind];const title=container.querySelector('.analysis-title');
-  const tool=document.createElement('details');tool.className='comparison-tool';
-  tool.innerHTML='<summary>比较两组 <span>按世代、血统或生产背景进一步比较</span></summary>';
-  const host=document.createElement('section');host.className='research-workbench';host.dataset.workbench=kind;
-  tool.append(host);title.after(tool);
-  tool.addEventListener('toggle',()=>{if(tool.open)requestAnimationFrame(update);});
+  const cfg = config[kind];
+  const nav = container.querySelector('[role="tablist"]');
+  const toolbar = document.createElement('div');
+  toolbar.className = 'analysis-toolbar';
+  nav.before(toolbar);
+  const button = document.createElement('button');
+  button.className = 'comparison-tool';
+  button.type = 'button';
+  button.textContent = '比较两组';
+  const host = document.createElement('section');
+  host.className = 'research-workbench';
+  host.dataset.workbench = kind;
+  host.id = `${kind}-comparison`;
+  host.hidden = true;
+  button.setAttribute('aria-controls', host.id);
+  button.setAttribute('aria-expanded', 'false');
+  toolbar.append(nav, button);
+  toolbar.after(host);
+  button.addEventListener('click', () => {
+    host.hidden = !host.hidden;
+    button.setAttribute('aria-expanded', String(!host.hidden));
+    if (!host.hidden) update();
+  });
   const chartId=`${kind}InvestigationChart`;
   const palette=window.DuramenteColors.comparison;
   host.style.setProperty('--compare-a',palette.a);host.style.setProperty('--compare-b',palette.b);
@@ -54,7 +72,7 @@ export function mountResearchWorkbench(container,{kind,horses,profile,asOf,rende
     const a=rows.find(r=>r.key===query('[data-compare="a"]').value),b=rows.find(r=>r.key===query('[data-compare="b"]').value);
     if(!a||!b){query('[data-selection-key]').innerHTML='';syncScatterSelection();query('[data-study-result]').innerHTML='<p>当前条件下没有可比较的产驹，请调整筛选。</p>';return;}
     query('[data-selection-key]').innerHTML=kind==='sire'?'':[a,b].map((r,i)=>`<span class="selection-key selection-${i?'b':'a'}"><b>${i?'B':'A'}</b> · ${html(r.key)}</span>`).join('');
-    query('[data-study-result]').innerHTML=`<div class="comparison-values">${[a,b].map((r,i)=>`<section class="comparison-${i?'b':'a'}"><h4><span class="compare-token">${i?'B':'A'}</span> · ${html(r.key)}</h4><strong>${value(r)==null?'—':value(r).toFixed(1)}${kind==='sire'?' 胜/100匹':'%'}</strong><p>${kind==='sire'?`${ageRows.find(a=>a.key===r.key)?.wins} 累计胜场 / ${r.n} 产驹`:`${r[metric]} 匹${metric==='winners'?(incomplete?'已确认胜马':'胜马'):'重赏马'} / ${r.n} 匹产驹`}</p><button type="button" data-link-purpose="drill" data-open-population="${html(r.key)}">查看 ${r.n} 匹产驹 →</button></section>`).join('')}</div><p class="comparison-difference">${html(comparisonText({...a,value:value(a)},{...b,value:value(b)},{metric:kind==='sire'?'wins':metric,incomplete:!!(a.unknown||b.unknown)}))}</p>`;
+    query('[data-study-result]').innerHTML=`<div class="comparison-values">${[a,b].map((r,i)=>`<section class="comparison-${i?'b':'a'}"><h4><span class="compare-token">${i?'B':'A'}</span> · ${html(r.key)}</h4><strong>${value(r)==null?'—':value(r).toFixed(1)}${kind==='sire'?' 胜/100匹':'%'}</strong><p>${kind==='sire'?`${ageRows.find(a=>a.key===r.key)?.wins} 累计胜场 / ${r.n} 产驹`:`${r[metric]} 匹${metric==='winners'?(incomplete?'已确认胜马':'胜马'):'重赏马'} / ${r.n} 匹产驹`}</p><button type="button" data-link-purpose="drill" data-open-population="${html(r.key)}">查看 ${r.n} 匹产驹 ${icon('arrow-right')}</button></section>`).join('')}</div><p class="comparison-difference">${html(comparisonText({...a,value:value(a)},{...b,value:value(b)},{metric:kind==='sire'?'wins':metric,incomplete:!!(a.unknown||b.unknown)}))}</p>`;
     syncScatterSelection();
     host.querySelectorAll('[data-open-population]').forEach(b=>b.onclick=()=>navigate(filters(b.dataset.openPopulation)));
   }
@@ -76,5 +94,5 @@ export function mountResearchWorkbench(container,{kind,horses,profile,asOf,rende
     syncScatterSelection();
     chart?.on('click',p=>{if(p.data?.key){query('[data-compare="a"]').value=p.data.key;comparison();}});
   }
-  host.querySelectorAll('.study-controls select').forEach(s=>s.onchange=update);update();
+  host.querySelectorAll('.study-controls select').forEach(s=>s.onchange=update);
 }

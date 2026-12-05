@@ -1,3 +1,4 @@
+import {icon} from './icons.mjs';
 import { renderBreedingYears, breedingOutcome } from './life-records.mjs';
 import { renderRaceHistory } from './race-history.mjs';
 import {effectiveSurface} from './race-surfaces.mjs';
@@ -49,7 +50,7 @@ export function createDetailContent({ finishBadge }) {
   function detailSources(sources = []) {
     const available = sources.filter(source => /^https?:\/\//.test(source.url || ''));
     if (!available.length) return '';
-    return `<details class="source-section"><summary>资料来源与采集时间</summary><ul>${available.map(source => `<li><a data-link-purpose="source" href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.source || '原始资料')} ↗</a>${source.fetched_at ? `<span> · ${escapeHtml(String(source.fetched_at).slice(0, 10))}</span>` : ''}</li>`).join('')}</ul></details>`;
+    return `<details class="source-section"><summary>资料来源与采集时间</summary><ul>${available.map(source => `<li><a data-link-purpose="source" href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.source || '原始资料')} ${icon('external')}</a>${source.fetched_at ? `<span> · ${escapeHtml(String(source.fetched_at).slice(0, 10))}</span>` : ''}</li>`).join('')}</ul></details>`;
   }
 
   function studTitle(studProfiles) {
@@ -118,17 +119,17 @@ export function createDetailContent({ finishBadge }) {
           <div class="stud-profile">
             <div class="stud-head">
               <div class="stud-links">
-                <a class="stud-chip" data-link-purpose="source" href="${escapeHtml(studbookHref(profile))}" target="_blank" rel="noreferrer">Studbook 血统书 ↗</a>
+                <a class="stud-chip" data-link-purpose="source" href="${escapeHtml(studbookHref(profile))}" target="_blank" rel="noreferrer">Studbook 血统书 ${icon('external')}</a>
                 ${profileExternalLinks(profile).map((link) => `
-                  <a class="stud-chip aus-chip" data-link-purpose="source" href="${escapeHtml(link.url)}" target="_blank" rel="noreferrer">${escapeHtml(link.label || "Australia")} ↗</a>
+                  <a class="stud-chip aus-chip" data-link-purpose="source" href="${escapeHtml(link.url)}" target="_blank" rel="noreferrer">${escapeHtml(link.label || "Australia")} ${icon('external')}</a>
                 `).join("")}
-                ${profile.own_netkeiba_url ? `<a class="stud-chip" data-link-purpose="source" href="${escapeHtml(profile.own_netkeiba_url)}" target="_blank" rel="noreferrer">Netkeiba Owners ↗</a>` : ""}
+                ${profile.own_netkeiba_url ? `<a class="stud-chip" data-link-purpose="source" href="${escapeHtml(profile.own_netkeiba_url)}" target="_blank" rel="noreferrer">Netkeiba Owners ${icon('external')}</a>` : ""}
               </div>
             </div>
             ${profile.note ? `<p class="muted stud-note">${escapeHtml(localizedRecordText(profile.note))}</p>` : ""}
             ${renderBreedingYears(profile)}<details class="breeding-original"><summary>原始繁殖资料与完整明细</summary>${profile.fees.length ? `
               <h3>配种费变化</h3>
-              <div class="stud-table-wrap">
+              <div class="stud-table-wrap" tabindex="0" role="region" aria-label="配种费变化，可横向滚动">
                 <table class="stud-table">
                   <thead>
                     <tr><th>年份</th><th>服役年</th><th>配种费</th><th>配种数</th><th>登记产驹</th><th>出赛马</th><th>胜马</th><th>代表产驹</th></tr>
@@ -152,7 +153,7 @@ export function createDetailContent({ finishBadge }) {
             ` : ""}
             ${profile.stallion_stats.length ? `
               <h3>配种与生产</h3>
-              <div class="stud-table-wrap">
+              <div class="stud-table-wrap" tabindex="0" role="region" aria-label="配种与生产，可横向滚动">
                 <table class="stud-table">
                   <thead>
                     <tr><th>年份</th><th>配种总数</th><th>纯血马</th><th>出生</th><th>国内登记</th><th>无产驹等</th><th>改配</th></tr>
@@ -175,7 +176,7 @@ export function createDetailContent({ finishBadge }) {
             ` : ""}
             ${profile.coverings.length ? `
               <h3>配种记录</h3>
-              <div class="stud-table-wrap">
+              <div class="stud-table-wrap" tabindex="0" role="region" aria-label="配种记录，可横向滚动">
                 <table class="stud-table">
                   <thead><tr><th>年份</th><th>配种日期</th><th>预产日期</th><th>种牡马</th><th>结果</th><th>饲养者</th></tr></thead>
                   <tbody>
@@ -195,7 +196,7 @@ export function createDetailContent({ finishBadge }) {
             ` : ""}
             ${profile.foals.length ? `
               <h3>繁殖记录</h3>
-              <div class="stud-table-wrap">
+              <div class="stud-table-wrap" tabindex="0" role="region" aria-label="繁殖记录，可横向滚动">
                 <table class="stud-table">
                   <thead><tr><th>年份</th><th>出生日期</th><th>毛色</th><th>性别</th><th>马名</th><th>父系</th><th>备注</th></tr></thead>
                   <tbody>
