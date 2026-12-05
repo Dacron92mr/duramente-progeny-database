@@ -157,7 +157,7 @@ def publish_stage(stage,root):
     """Replace validated JSON files and update the cache-busting data version."""
     for path in (stage/'data').rglob('*.json'):
         target=root/path.relative_to(stage)
-        if path.read_bytes()!=target.read_bytes():
+        if not target.exists() or path.read_bytes()!=target.read_bytes():
             temporary=target.with_suffix('.json.tmp');shutil.copyfile(path,temporary);temporary.replace(target)
     index=root/'index.html';html=index.read_text();stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')
     updated=re.sub(r'window\.STATIC_DATA_VERSION = "[^"]+"',f'window.STATIC_DATA_VERSION = "{stamp}"',html)
@@ -293,6 +293,9 @@ def run(args):
                     transient_jbis_failures.add(horse_id)
                 report['errors'].append({'source':'jbis','horse_id':horse['id'],'reason':str(exc)})
 
+        checked_ids = {str(record['horse_id']) for record in report['horse_checks']}
+        checked_ids.update(str(hid) for hid in attempted_jbis)
+        report['checked_horses'] = len(checked_ids)
         total=len(candidates)+len(attempted_jbis)
         success=report['netkeiba_ok']+report['jbis_ok']
         acceptable=jbis_batch_acceptable(success,total,strict_batch=bool(candidates))

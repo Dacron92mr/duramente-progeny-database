@@ -22,9 +22,9 @@ test('mixed race history stays chronological and classification is per race',()=
  assert.deepEqual(races.map(raceJurisdiction),['NAR','海外','JRA']);const before=JSON.stringify(races);
  const html=renderRaceHistory(races,{finishBadge:v=>String(v),raceDistanceText:()=>'',overseasPrize:()=>''});assert(html.indexOf('2024/12/01')<html.indexOf('2024/03/30'));assert.equal(JSON.stringify(races),before);assert.match(html,/负磅/);assert.match(html,/马体重/);assert.match(html,/race-mobile-row/);
 });
-test('updates filter collection date independently of historical event date',()=>{
+test('updates filter by event date and explicitly include historical additions',()=>{
  const events=[{id:'a',horse_id:9,horse_name:'Dura',recorded_at:'2026-10-20',event_date:'2025-12-11',historical:true,type:'registration',title:'注销',source_url:'https://jra.jp/'}];
- assert.equal(filterUpdates(events,{date:'2026-10-20',horse:9,type:'registration'}).length,1);assert.equal(filterUpdates(events,{date:'2025-12-11'}).length,0);assert.match(updateRows(events),/新增历史资料/);assert.match(updateRows(events),/2025/);
+ assert.equal(filterUpdates(events,{date:'2025-12-11',horse:9,type:'registration',history:true}).length,1);assert.equal(filterUpdates(events,{date:'2025-12-11'}).length,0);assert.equal(filterUpdates(events,{date:'2026-10-20',history:true}).length,0);assert.match(updateRows(events),/新增历史资料/);assert.match(updateRows(events),/2025/);
 });
 test('Dura Erede history separates deregistration, later racing and trainer attribution',()=>{
  const history=JSON.parse(fs.readFileSync(new URL('../data/career_history.json',import.meta.url))).horses['9'];assert(history.affiliations.some(e=>e.trainer==='池添学'));assert(history.affiliations.some(e=>e.trainer==='藤田輝信'));assert.equal(history.registration.length,3);assert.equal(history.race_attributions.find(e=>e.date==='2023-12-29').trainer,'池添学');

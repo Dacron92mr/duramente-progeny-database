@@ -60,6 +60,11 @@
 .profile-siblings small, .post-racing small, .horse-news small { display: block; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .post-racing strong, .horse-news strong { display: block; margin-bottom: 4px; }
 .post-racing p, .horse-news p { margin: 5px 0; font-size: 14px; line-height: 1.65; }
+.horse-news .news-credit { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.news-credit svg { width: 14px; height: 14px; }
+.news-references { margin-top: 5px; font-size: 12px; color: var(--muted); }
+.news-references summary { cursor: pointer; }
+.news-references a { margin-right: 8px; overflow-wrap: anywhere; }
 .post-racing a, .horse-news a, .profile-siblings small a { color: var(--muted); font-size: 12px; }
 .profile-method { margin: 10px 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
 .profile-method summary { cursor: pointer; padding: 5px 0; font-size: 12px; }

@@ -66,8 +66,8 @@
     "dosage_status": "calculated",
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
-    "has_breeding": 0,
-    "breeding_role": "なし"
+    "has_breeding": 1,
+    "breeding_role": "Progeny Record"
   },
   "sources": [
     {
@@ -160,5 +160,29 @@
     }
   ],
   "races": [],
-  "stud": []
+  "stud": [
+    {
+      "id": 227,
+      "role": "broodmare",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A2%E3%82%BF%E3%82%AB%E3%82%B5%E3%82%AF%E3%83%A9%E3%83%A1%E3%83%B3%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+      "own_netkeiba_url": null,
+      "external_links_json": null,
+      "source_name": "Japan Stud Book",
+      "note": "父ドゥラメンテの繁殖登録馬。",
+      "fees": [],
+      "stallion_stats": [],
+      "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 3. 1",
+          "due_date": "2027. 2. 1",
+          "stallion_name": "ジャスティンパレス(JPN)",
+          "keeper_location": "北海道新冠郡新冠町",
+          "keeper_name": "高瀬牧場"
+        }
+      ],
+      "foals": [],
+      "news": []
+    }
+  ]
 }

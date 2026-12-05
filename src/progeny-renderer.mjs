@@ -1,13 +1,15 @@
 import { affiliationBadge, majorWinLabel } from './racing-ui.mjs';
 import { escapeHtml as html, uiValue, careerSummaryText, formatNumber, prize } from './format.mjs';
 
-export function horseName(horse) {
+export function horseName(horse, showAffiliation = false) {
   const secondary = [horse.name_en, horse.hkjc_name_zh].filter(Boolean);
-  return `<span class="horse-name" lang="ja">${html(horse.name)}</span>${secondary.length ? `<span class="horse-name-secondary">${secondary.map(html).join(' · ')}</span>` : ''}`;
+  const name = `<span class="horse-name" lang="ja">${html(horse.name)}</span>`;
+  const heading = showAffiliation ? `<span class="horse-heading">${name}<span class="compact-affiliation">${affiliationBadge(horse.trainer_region)}</span></span>` : name;
+  return `${heading}${secondary.length ? `<span class="horse-name-secondary">${secondary.map(html).join(' · ')}</span>` : ''}`;
 }
 export function renderProgenyRows(items, { regionBadge, lineageBadge, ownerCell }) {
   return items.map(horse => `<tr data-horse-row="${html(horse.id)}">
-    <td class="horse-column"><div class="horse-identity-row"><button class="horse-open" type="button" data-id="${html(horse.id)}" aria-label="查看${html(horse.name)}的详情">${horseName(horse)}</button><span class="compact-affiliation">${affiliationBadge(horse.trainer_region)}</span></div></td>
+    <td class="horse-column"><button class="horse-open" type="button" data-id="${html(horse.id)}" aria-label="查看${html(horse.name)}的详情">${horseName(horse, true)}</button></td>
     <td class="year-cell">${html(horse.birth_year)}</td>
     <td class="sex-cell">${html(uiValue(horse.sex, 'sex'))}</td>
     <td class="detail-only color-name">${html(horse.color)}</td>

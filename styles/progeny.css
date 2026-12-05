@@ -63,7 +63,7 @@
 .major-win, .horse-card-summary { display: grid; grid-template-columns: 43px minmax(0, 1fr); align-items: baseline; column-gap: 7px; }
 .win-grade .grade-pill { justify-content: center; width: 100%; padding: 2px; border-radius: 5px; font-size: 10px; line-height: 1.4; }
 .win-name { font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
-.horse-identity-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.horse-heading { display: flex; align-items: center; gap: 8px; }
 .compact-affiliation { flex: none; }
 #progenyView[data-display="detailed"] .compact-affiliation { display: none; }
 #progenyView[data-display="compact"] .progeny-table td { height: 56px; padding-block: 6px; }

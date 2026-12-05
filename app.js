@@ -1,7 +1,8 @@
+import { bindSidebar, renderLibraryShell, syncSidebarButton } from './src/library-shell.mjs';
 import { icon } from './src/icons.mjs';
 import { mountCommandPalette } from './src/command-palette.mjs';
 import {renderResearchSection} from './src/research-rendering.mjs';
-import {mountRecentUpdates} from './src/updates.mjs';
+import {mountRecentUpdates, mountSyncFootnote} from './src/updates.mjs';
 import {historyNames} from './src/life-records.mjs';
 import { mountDiscovery, organizeAnalysis } from './src/discovery.mjs';
 import {mountCourseAnalysis} from './src/racecourse-analysis.mjs';
@@ -23,6 +24,8 @@ import { renderProgenyRows, renderHorseCards } from "./src/progeny-renderer.mjs"
 import { exportHorsesCsv } from "./src/csv.mjs";
 import { loadChartLibrary } from "./src/chart-loader.mjs";
 import { setBackgroundInert, trapFocus } from "./src/dialog.mjs";
+
+renderLibraryShell('progeny');
 
 const { listPopulation, staticData, isStaticMode, fetchStaticData, getStaticHorses, getJson, getAnalytics } = createDataClient();
 const { writeUrlState, readUrlState } = createRouter(state);
@@ -462,9 +465,9 @@ function updateDirectionButton() {
 
 async function loadSummary() {
   mountRecentUpdates(document.querySelector('#sidebarUpdates'), fetchStaticData);
+  mountSyncFootnote(document.querySelector('#syncFootnote'), fetchStaticData);
   const summary = await getJson("/api/summary");
   state.allTotal = Number(summary.horses || 0);
-  document.querySelector("#collectionCount").textContent = `${state.allTotal.toLocaleString("zh-CN")} 匹产驹`;
 
   for (const year of summary.facets.years) {
     const option = document.createElement("option");
@@ -4592,14 +4595,6 @@ function bindListToolbar() {
   window.addEventListener('scroll', () => { if (options.matches(':popover-open')) positionOptions(); }, { passive: true });
 }
 
-function syncSidebarButton() {
-  const small = matchMedia('(max-width: 1000px)').matches;
-  const expanded = small ? document.body.classList.contains('nav-open') : !document.body.classList.contains('sidebar-collapsed');
-  const button = document.querySelector('#sidebarToggle');
-  button.setAttribute('aria-expanded', String(expanded));
-  button.setAttribute('aria-label', expanded ? '折叠导航侧栏' : '展开导航侧栏');
-  document.querySelector('#appSidebar').inert = small && !expanded;
-}
 function setDisplayMode(mode) {
   state.display = mode === 'detailed' ? 'detailed' : 'compact';
   document.querySelector('#progenyView').dataset.display = state.display;
@@ -4620,14 +4615,7 @@ function bindControls() {
   });
   document.querySelector('#commandOpen')?.addEventListener('click', openCommand);
   setDisplayMode(readPreference('duramente-display', 'compact'));
-  if (readPreference('duramente-sidebar', '') === 'collapsed') document.body.classList.add('sidebar-collapsed');
-  syncSidebarButton();
-  matchMedia('(max-width: 1000px)').addEventListener('change', syncSidebarButton);
-  document.querySelector('#sidebarToggle').addEventListener('click', () => {
-    if (matchMedia('(max-width: 1000px)').matches) document.body.classList.toggle('nav-open');
-    else { document.body.classList.toggle('sidebar-collapsed'); savePreference('duramente-sidebar', document.body.classList.contains('sidebar-collapsed') ? 'collapsed' : 'expanded'); }
-    syncSidebarButton(); requestAnimationFrame(refreshChartTheme);
-  });
+  bindSidebar(refreshChartTheme);
   for (const button of document.querySelectorAll('[data-display-mode]')) button.addEventListener('click', () => {
     setDisplayMode(button.dataset.displayMode);
     document.querySelector('#listOptions').hidePopover();
@@ -4826,7 +4814,7 @@ function bindControls() {
       openCommand(); return;
     }
     if (!els.filtersPanel.hidden) trapFocus(event, els.filtersPanel);
-    if (event.key === 'Escape' && document.body.classList.contains('nav-open')) { document.body.classList.remove('nav-open'); syncSidebarButton(); document.querySelector('#sidebarToggle').focus(); return; }
+    if (event.key === 'Escape' && document.body.classList.contains('nav-open') && !document.querySelector(':popover-open')) { document.body.classList.remove('nav-open'); syncSidebarButton(); document.querySelector('#sidebarToggle').focus(); return; }
 
     if (event.key === "Escape") {
       if (els.filtersPanel.classList.contains("open")) closeFilters();

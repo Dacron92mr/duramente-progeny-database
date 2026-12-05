@@ -1010,7 +1010,7 @@
     {
       "id": 143,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344220199899",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%95%E3%82%A9%E3%83%AC%E3%82%AF%E3%83%A9%E3%83%95%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -1018,6 +1018,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 4. 6",
+          "due_date": "2027. 3. 6",
+          "stallion_name": "シャフリヤール(JPN)",
+          "keeper_location": "北海道沙流郡日高町",
+          "keeper_name": "藤本ファーム"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 3.26",
@@ -1038,19 +1046,19 @@
       "foals": [
         {
           "result_year": 2026,
-          "birth_date": "2026. 報告なし",
-          "color": "",
-          "sex": "",
+          "birth_date": "2026. 3.13",
+          "color": "栗",
+          "sex": "♂",
           "foal_name": "",
-          "sire_name": "",
-          "note": null
+          "sire_name": "エフフォーリア(JPN)",
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         },
         {
           "result_year": 2025,
           "birth_date": "2025. 2. 9",
           "color": "青鹿",
           "sex": "♀",
-          "foal_name": "馬名未登録",
+          "foal_name": "エルステ(JPN)",
           "sire_name": "パレスマリス（ＵＳＡ）",
           "note": null
         }

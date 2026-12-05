@@ -1,11 +1,6 @@
-import { savePreference } from "./preferences.mjs";
+import { applyShellTheme } from './library-shell.mjs';
 
 export function createThemeController({ els, state, chartRegistry, chartThemeColors, renderRacecourseAnalysis, getDialogChart }) {
-  function resolvedTheme(preference) {
-    if (preference === "dark" || preference === "light") return preference;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-
   function applyChartTheme(chart) {
     if (!chart || chart.isDisposed()) return;
     const { text, muted, line, surface } = chartThemeColors();
@@ -70,11 +65,7 @@ export function createThemeController({ els, state, chartRegistry, chartThemeCol
   }
 
   function applyTheme(preference, { persist = true } = {}) {
-    const next = ["system", "light", "dark"].includes(preference) ? preference : "system";
-    document.documentElement.dataset.themePreference = next;
-    document.documentElement.dataset.theme = resolvedTheme(next);
-    if (persist) savePreference("duramente-theme", next);
-    if (els.themeMode) els.themeMode.value = next;
+    applyShellTheme(preference, persist);
     requestAnimationFrame(() => requestAnimationFrame(refreshChartTheme));
 
   }

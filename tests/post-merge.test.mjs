@@ -87,3 +87,36 @@ test('profile lead uses the event date and keeps deregistration separate from co
  assert.equal(profileStatus(vm),'');
  vm.sourceHorse.status='現役';assert.equal(profileStatus(vm),'现役');
 });
+
+test('a stud fee has a season and a separate announcement date',()=>{
+ const fee={year:2027,fee_text:'80万円'};
+ const vm={news:[{date:'2026-12-01',title:'较早的消息'}],racing:{records:[]},breeding:{records:[{fees:[fee]}]}};
+ assert.equal(latestProfileEvent(vm).date,'2026-12-01');
+ fee.date='2026-12-03';
+ assert.equal(latestProfileEvent(vm).date,'2026-12-03');
+ assert.match(latestProfileEvent(vm).title,/2027 年配种费/);
+});
+
+test('the mare’s own registration records take precedence over earlier coverings',()=>{
+ const record={role:'broodmare',coverings:[{}],cessation:{date:'2026-06-10',source_url:'https://example.org/register',reason:'死亡'}};
+ const vm={sourceHorse:{},breeding:{records:[record]}};
+ assert.equal(profileStatus(vm),'已故');
+ record.cessation.reason='輸出';
+ assert.equal(profileStatus(vm),'日本繁殖登记已结束');
+});
+
+test('aftercare dates and later starts determine the retirement label',()=>{
+ const event = {event_kind:'therapy_horse_update', date:'2024-06-15', source_url:'https://example.org/farm'};
+ const vm = {sourceHorse:{status:'現役'}, racing:{records:[]}, breeding:{records:[]}, news:[event]};
+ assert.equal(profileStatus(vm),'已退役');
+ vm.racing.records.push({race_date:'2025/02/01'});
+ assert.equal(profileStatus(vm),'现役');
+ vm.racing.records = [];
+ event.event_kind='regional_deregistration';
+ assert.equal(profileStatus(vm),'现役');
+ event.event_kind='riding_club_arrival';
+ event.date='2025-12';
+ assert.equal(profileStatus(vm),'乘用马记录');
+ vm.breeding.records=[{role:'broodmare',coverings:[{}]}];
+ assert.equal(profileStatus(vm),'繁殖母马');
+});

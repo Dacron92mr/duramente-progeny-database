@@ -360,7 +360,7 @@
     {
       "id": 11,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344215211279",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A2%E3%82%AB%E3%83%87%E3%83%9F%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -368,6 +368,30 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 3.16",
+          "due_date": "2027. 2.16",
+          "stallion_name": "ドレフォン(USA)",
+          "keeper_location": "北海道沙流郡日高町",
+          "keeper_name": "天羽牧場"
+        },
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 2.23",
+          "due_date": null,
+          "stallion_name": "イクイノックス(JPN)",
+          "keeper_location": "北海道沙流郡日高町",
+          "keeper_name": "天羽牧場"
+        },
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 2.12",
+          "due_date": null,
+          "stallion_name": "アメリカンファラオ(USA)",
+          "keeper_location": "北海道沙流郡日高町",
+          "keeper_name": "(有)天羽牧場"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 2.16",
@@ -401,7 +425,7 @@
           "sex": "♀",
           "foal_name": "",
           "sire_name": "ナダル（ＵＳＡ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         },
         {
           "result_year": 2025,
@@ -417,7 +441,7 @@
           "birth_date": "2024. 1.11",
           "color": "黒鹿",
           "sex": "♀",
-          "foal_name": "馬名未登録",
+          "foal_name": "アナムネーシス(JPN)",
           "sire_name": "ブリックスアンドモルタル（ＵＳＡ）",
           "note": null
         }

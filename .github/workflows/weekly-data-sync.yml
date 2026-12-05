@@ -40,6 +40,7 @@ jobs:
       - name: Test parsers and safeguards
         run: python -m unittest discover -s scripts/tests -v
       - name: Fetch, stage and validate
+        id: fetch
         env:
           SYNC_LIMIT: ${{ inputs.limit || '0' }}
           SYNC_HORSE_ID: ${{ inputs.horse_id }}
@@ -58,12 +59,24 @@ jobs:
           path: ${{ runner.temp }}/sync-report.json
           retention-days: 30
           if-no-files-found: warn
-      - name: Commit validated data only
-        if: github.event_name == 'schedule' || inputs.apply
+      - name: Write public sync status
+        id: status
+        if: "${{ !cancelled() && (github.event_name == 'schedule' || inputs.apply) && (steps.fetch.outcome == 'success' || steps.fetch.outcome == 'failure') }}"
+        shell: bash
+        run: |
+          if [[ ! -f "$RUNNER_TEMP/sync-report.json" ]]; then exit 0; fi
+          python scripts/sync_meta.py --report "$RUNNER_TEMP/sync-report.json" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Commit validated data or attempt status
+        if: "${{ !cancelled() && steps.status.outputs.ready == 'true' }}"
         id: commit
         shell: bash
         run: |
-          git add data index.html .github/sync/state.json
+          if [[ "${{ steps.fetch.outcome }}" == "success" ]]; then
+            git add data index.html .github/sync/state.json
+          else
+            git add data/sync_meta.json
+          fi
           if git diff --cached --quiet; then exit 0; fi
           site_changed=false
           if ! git diff --cached --quiet -- data index.html; then site_changed=true; fi
@@ -74,7 +87,7 @@ jobs:
           git push origin HEAD:main
           echo "changed=$site_changed" >> "$GITHUB_OUTPUT"
       - name: Request existing GitHub Pages build
-        if: steps.commit.outputs.changed == 'true'
+        if: "${{ !cancelled() && steps.commit.outputs.changed == 'true' }}"
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

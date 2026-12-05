@@ -1140,7 +1140,7 @@
     {
       "id": 121,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344222395440",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%8B%E3%82%B8%E3%82%A4%E3%83%AD%E3%83%8E%E3%82%B3%E3%83%9E&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -1148,6 +1148,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 6.14",
+          "due_date": "2027. 5.14",
+          "stallion_name": "ニューイヤーズデイ(USA)",
+          "keeper_location": "北海道新冠郡新冠町",
+          "keeper_name": "豊栄牧場"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 5.25",
@@ -1177,18 +1185,18 @@
         {
           "result_year": 2026,
           "birth_date": "2026. 5. 7",
-          "color": "鹿",
+          "color": "黒鹿",
           "sex": "♂",
           "foal_name": "",
           "sire_name": "ミッキーアイル（ＪＰＮ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         },
         {
           "result_year": 2025,
           "birth_date": "2025. 4. 9",
           "color": "栗",
           "sex": "♂",
-          "foal_name": "馬名未登録",
+          "foal_name": "トワリングブルー(JPN)",
           "sire_name": "マテラスカイ（ＵＳＡ）",
           "note": null
         }

@@ -9,7 +9,6 @@ export function createHorseDrawer({ state, els, writeUrlState, getHorseIds, ensu
   damAgeText, crossItems, ownerCell, navigateToProgeny }) {
   let lastFocusedElement = null;
   let notableCatalog;
-  let newsCatalog;
   function updateHorseNavigation() {
     const index = getHorseIds().indexOf(String(state.horse));
     els.previousHorse.disabled = index <= 0;
@@ -48,10 +47,10 @@ export function createHorseDrawer({ state, els, writeUrlState, getHorseIds, ensu
     blackTypeCatalog ||= fetchStaticData('black_type_siblings.json').catch(()=>{blackTypeCatalog=null;return {dams:{}};});
     notableCatalog ||= fetchStaticData('notable_siblings.json').catch(()=>{notableCatalog=null;return {dams:{}};});
     historyCatalog ||= fetchStaticData('career_history.json').catch(()=>{historyCatalog=null;return {horses:{}};});
-    newsCatalog ||= fetchStaticData('horse_news.json').catch(()=>{newsCatalog=null;return {events:[]};});
+    const newsBucket = fetchStaticData(`horse_news/${Number(id) % 32}.json`).catch(() => ({}));
     let result;
     try { result = await Promise.all([
-      getJson(`/api/horse?id=${encodeURIComponent(id)}`), gradedSiblingCatalog, getStaticHorses(), careerCatalog, blackTypeCatalog, notableCatalog, historyCatalog, newsCatalog,
+      getJson(`/api/horse?id=${encodeURIComponent(id)}`), gradedSiblingCatalog, getStaticHorses(), careerCatalog, blackTypeCatalog, notableCatalog, historyCatalog, newsBucket,
     ]); } catch (error) {
       if (state.horse !== requestedId) return;
       els.detail.innerHTML = '<h2 id="drawerTitle">马匹详情</h2><div class="load-error" role="alert">详情暂时无法载入。<button type="button" id="retryDetail">重试</button></div>';
@@ -68,7 +67,11 @@ export function createHorseDrawer({ state, els, writeUrlState, getHorseIds, ensu
     vm.affiliations=history?.netkeiba_id===horse.netkeiba_id?history.affiliations:[];
     vm.raceAttributions=history?.netkeiba_id===horse.netkeiba_id?history.race_attributions:[];
     vm.registration=history?.netkeiba_id===horse.netkeiba_id?history.registration:[];
-    vm.news=news.events.filter(e=>String(e.horse_id)===String(id)&&e.netkeiba_id===horse.netkeiba_id);
+    vm.news = (news[requestedId] || []).filter(event => {
+      if (horse.netkeiba_id) return String(event.netkeiba_id) === String(horse.netkeiba_id);
+      return !event.netkeiba_id && ['name', 'dam', 'foal_birth_date'].every(key =>
+        horse[key] && event.catalog_identity?.[key] === horse[key]);
+    });
     vm.postRacing=career?.netkeiba_id===horse.netkeiba_id?career.events:[];
     vm.siblingAudit=blackTypes.coverage?.[String(horse.id)];
     vm.blackType=(blackTypes.dams[horse.dam_netkeiba_id]||[]).filter(s=>s.netkeiba_id!==horse.netkeiba_id);

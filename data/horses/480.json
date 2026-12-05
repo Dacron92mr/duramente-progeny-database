@@ -1920,7 +1920,7 @@
     {
       "id": 146,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344223864616",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%95%E3%83%A9%E3%83%B3%E3%82%BB%E3%82%B9&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -1941,11 +1941,11 @@
         {
           "result_year": 2026,
           "birth_date": "2026. 1.31",
-          "color": "黒鹿",
+          "color": "鹿",
           "sex": "♀",
           "foal_name": "",
           "sire_name": "ウィルテイクチャージ（ＵＳＡ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         }
       ],
       "news": []

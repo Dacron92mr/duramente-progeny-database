@@ -1335,7 +1335,7 @@
     {
       "id": 151,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344223102618",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%98%E3%83%83%E3%82%BA%E3%82%AA%E3%82%A2%E3%83%86%E3%83%BC%E3%83%AB%E3%82%BA&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -1343,6 +1343,22 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 4. 5",
+          "due_date": "2027. 3. 5",
+          "stallion_name": "スワーヴリチャード(JPN)",
+          "keeper_location": "北海道千歳市",
+          "keeper_name": "社台ファーム"
+        },
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 3.18",
+          "due_date": null,
+          "stallion_name": "シスキン(USA)",
+          "keeper_location": "北海道千歳市",
+          "keeper_name": "社台ファーム"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 4. 3",
@@ -1374,9 +1390,9 @@
           "birth_date": "2026. 2.27",
           "color": "鹿",
           "sex": "♀",
-          "foal_name": "",
+          "foal_name": "馬名未登録",
           "sire_name": "エフフォーリア（ＪＰＮ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": null
         }
       ],
       "news": []

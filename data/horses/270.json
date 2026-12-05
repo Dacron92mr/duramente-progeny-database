@@ -788,7 +788,7 @@
     {
       "id": 102,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344222373512",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%80%E3%83%83%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -796,6 +796,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 2.23",
+          "due_date": "2027. 1.23",
+          "stallion_name": "クリソベリル(JPN)",
+          "keeper_location": "北海道沙流郡日高町",
+          "keeper_name": "奥山ファーム"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 2.15",
@@ -817,11 +825,11 @@
         {
           "result_year": 2026,
           "birth_date": "2026. 1.30",
-          "color": "",
+          "color": "鹿",
           "sex": "♀",
           "foal_name": "",
           "sire_name": "レモンポップ（ＵＳＡ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         },
         {
           "result_year": 2025,

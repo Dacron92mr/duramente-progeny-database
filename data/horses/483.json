@@ -490,7 +490,7 @@
     {
       "id": 156,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344220493186",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%9B%E3%82%A6%E3%82%B7%E3%83%A7%E3%82%A6%E3%83%AB%E3%82%AD%E3%83%8A&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -498,6 +498,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 3. 2",
+          "due_date": "2027. 2. 2",
+          "stallion_name": "サンダースノー(IRE)",
+          "keeper_location": "北海道沙流郡平取町",
+          "keeper_name": "高橋 啓"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 3. 7",
@@ -529,9 +537,9 @@
           "birth_date": "2026. 2. 5",
           "color": "鹿",
           "sex": "♀",
-          "foal_name": "",
+          "foal_name": "馬名未登録",
           "sire_name": "ミッキーアイル（ＪＰＮ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": null
         },
         {
           "result_year": 2025,

@@ -360,7 +360,7 @@
     {
       "id": 96,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344212955436",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%BD%E3%82%A2%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%AE%E3%83%95%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -368,6 +368,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 5. 2",
+          "due_date": "2027. 4. 2",
+          "stallion_name": "シルバーステート(JPN)",
+          "keeper_location": "北海道浦河郡浦河町",
+          "keeper_name": "辻󠄀 牧場"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 4.12",
@@ -415,9 +423,9 @@
           "birth_date": "2026. 3.27",
           "color": "栗",
           "sex": "♂",
-          "foal_name": "",
+          "foal_name": "馬名未登録",
           "sire_name": "サリオス（ＪＰＮ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": null
         },
         {
           "result_year": 2025,

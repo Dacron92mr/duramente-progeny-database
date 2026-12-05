@@ -750,7 +750,7 @@
     {
       "id": 5,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344221049609",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A2%E3%83%BC%E3%83%88%E3%82%AA%E3%83%96%E3%82%B5%E3%82%A6%E3%83%B3%E3%83%89&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -758,6 +758,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 4.12",
+          "due_date": "2027. 3.12",
+          "stallion_name": "ベンバトル(GB)",
+          "keeper_location": "北海道浦河郡浦河町",
+          "keeper_name": "中村 雅明"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 4.22",
@@ -776,6 +784,15 @@
         }
       ],
       "foals": [
+        {
+          "result_year": 2026,
+          "birth_date": "2026. 4. 3",
+          "color": "黒鹿",
+          "sex": "♀",
+          "foal_name": "馬名未登録",
+          "sire_name": "マスタリー(USA)",
+          "note": null
+        },
         {
           "result_year": 2025,
           "birth_date": "2025. 3.20",

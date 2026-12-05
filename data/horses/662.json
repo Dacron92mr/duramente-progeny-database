@@ -230,7 +230,7 @@
     {
       "id": 189,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344221425126",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%AB%E3%83%BC%E3%82%B8%E3%83%A5%E3%82%AF%E3%82%AA%E3%83%BC%E3%83%AC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -238,6 +238,22 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 5.16",
+          "due_date": "2027. 4.16",
+          "stallion_name": "カラヴァッジオ(USA)",
+          "keeper_location": "北海道新冠郡新冠町",
+          "keeper_name": "(有)大狩部牧場"
+        },
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 4.25",
+          "due_date": null,
+          "stallion_name": "パールシークレット(GB)",
+          "keeper_location": "北海道新冠郡新冠町",
+          "keeper_name": "大狩部牧場"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 4. 6",
@@ -258,19 +274,19 @@
       "foals": [
         {
           "result_year": 2026,
-          "birth_date": "2026. 報告なし",
-          "color": "",
-          "sex": "",
+          "birth_date": "2026. 3. 7",
+          "color": "黒鹿",
+          "sex": "♀",
           "foal_name": "",
-          "sire_name": "",
-          "note": null
+          "sire_name": "レッドベルオーブ(JPN)",
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         },
         {
           "result_year": 2025,
           "birth_date": "2025. 2.11",
           "color": "青鹿",
           "sex": "♀",
-          "foal_name": "馬名未登録",
+          "foal_name": "アウレッタ(JPN)",
           "sire_name": "サリオス（ＪＰＮ）",
           "note": null
         }

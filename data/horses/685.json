@@ -230,7 +230,7 @@
     {
       "id": 23,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344225136440",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A4%E3%83%BC%E3%82%B9%E3%83%88%E3%83%96%E3%83%AB%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -238,6 +238,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 4.29",
+          "due_date": "2027. 3.29",
+          "stallion_name": "エフフォーリア(JPN)",
+          "keeper_location": "北海道様似郡様似町",
+          "keeper_name": "猿倉牧場"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 3.18",
@@ -253,9 +261,9 @@
           "birth_date": "2026. 3. 4",
           "color": "鹿",
           "sex": "♂",
-          "foal_name": "",
+          "foal_name": "馬名未登録",
           "sire_name": "リアルスティール（ＪＰＮ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": null
         }
       ],
       "news": []

@@ -27,13 +27,14 @@ export function createDataClient() {
 
   async function fetchUncached(path) {
     const version = String(window.STATIC_DATA_VERSION || "");
+    const liveDigest = path === 'updates_recent.json' || path === 'sync_meta.json' || path.startsWith('horse_news/');
     let lastError;
 
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const query = version ? `?v=${encodeURIComponent(version)}${attempt ? `-${attempt}` : ""}` : "";
       try {
         const response = await fetch(`${staticBase()}/${path}${query}`, {
-          cache: attempt === 0 ? "default" : "reload",
+          cache: attempt ? "reload" : liveDigest ? "no-cache" : "default",
         });
         if (!response.ok) throw new Error(`Request failed: ${response.status}`);
         return await response.json();

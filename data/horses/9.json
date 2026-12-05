@@ -66,8 +66,8 @@
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/dura+erede",
     "dosage_chef_version": "international-2026-04",
-    "has_breeding": 0,
-    "breeding_role": "なし"
+    "has_breeding": 1,
+    "breeding_role": "Stud Record"
   },
   "sources": [
     {
@@ -1992,5 +1992,34 @@
       "finish_note": null
     }
   ],
-  "stud": []
+  "stud": [
+    {
+      "id": 228,
+      "role": "stallion",
+      "studbook_url": "https://umaichi-news.hatenablog.com/entry/2026/12/02/172425",
+      "own_netkeiba_url": null,
+      "external_links_json": null,
+      "source_name": "馬市ドットコム · East Stud 公告报道",
+      "note": null,
+      "fees": [
+        {
+          "year": 2027,
+          "fee_text": "50万円（受胎条件）",
+          "service_year": "1年目",
+          "bred_count": null,
+          "registered_count": null,
+          "runners_count": null,
+          "winners_count": null,
+          "representative": null,
+          "source_url": "https://umaichi-news.hatenablog.com/entry/2026/12/02/172425",
+          "source_name": "馬市ドットコム · East Stud 公告报道",
+          "date": "2026-12-02"
+        }
+      ],
+      "stallion_stats": [],
+      "coverings": [],
+      "foals": [],
+      "news": []
+    }
+  ]
 }

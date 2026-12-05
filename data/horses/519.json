@@ -555,7 +555,7 @@
     {
       "id": 172,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344223480876",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%A2%E3%83%BC%E3%83%93%E3%83%AB%E3%83%86%E3%82%BD%E3%83%BC%E3%83%AD&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -563,6 +563,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 5. 3",
+          "due_date": "2027. 4. 3",
+          "stallion_name": "モズアスコット(USA)",
+          "keeper_location": "北海道沙流郡日高町",
+          "keeper_name": "リョーケンファーム株式会社"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 3.23",
@@ -580,7 +588,7 @@
           "sex": "♀",
           "foal_name": "",
           "sire_name": "ハラモシュテソーロ（ＪＰＮ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         }
       ],
       "news": []

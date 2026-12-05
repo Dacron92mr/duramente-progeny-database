@@ -1725,7 +1725,7 @@
     {
       "id": 152,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344226553537",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%99%E3%83%83%E3%83%A9%E3%82%A2%E3%83%AB%E3%83%90&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -1733,6 +1733,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 3.28",
+          "due_date": "2027. 2.28",
+          "stallion_name": "イスラボニータ(JPN)",
+          "keeper_location": "北海道千歳市",
+          "keeper_name": "社台ファーム"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 3.17",
@@ -1750,7 +1758,7 @@
           "sex": "♀",
           "foal_name": "",
           "sire_name": "ニューイヤーズデイ（ＵＳＡ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         }
       ],
       "news": []

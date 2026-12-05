@@ -1400,7 +1400,7 @@
     {
       "id": 200,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344223590516",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%AC%E3%83%87%E3%82%A3%E3%82%BA%E3%83%93%E3%83%BC%E3%82%AF&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -1408,6 +1408,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 4.28",
+          "due_date": "2027. 3.28",
+          "stallion_name": "キタサンブラック(JPN)",
+          "keeper_location": "北海道浦河郡浦河町",
+          "keeper_name": "辻󠄀牧場"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 4.26",
@@ -1429,11 +1437,11 @@
         {
           "result_year": 2026,
           "birth_date": "2026. 4. 6",
-          "color": "鹿",
+          "color": "黒鹿",
           "sex": "♂",
-          "foal_name": "",
+          "foal_name": "馬名未登録",
           "sire_name": "キタサンブラック（ＪＰＮ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": null
         },
         {
           "result_year": 2025,

@@ -555,7 +555,7 @@
     {
       "id": 123,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344221468982",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%8B%E3%82%B7%E3%83%8E%E3%83%AC%E3%83%BC%E3%83%AB%E3%82%AC%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -563,6 +563,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 4.30",
+          "due_date": "2027. 3.30",
+          "stallion_name": "アダイヤー(IRE)",
+          "keeper_location": "北海道新冠郡新冠町",
+          "keeper_name": "中本牧場"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 3.15",
@@ -588,7 +596,7 @@
           "sex": "♂",
           "foal_name": "",
           "sire_name": "ステラヴェローチェ（ＪＰＮ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         },
         {
           "result_year": 2025,

@@ -1270,7 +1270,7 @@
     {
       "id": 144,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344214569885",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%97%E3%83%A9%E3%82%A4%E3%83%89%E3%83%9E%E3%82%A4%E3%82%BB%E3%83%AB%E3%83%95&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -1278,6 +1278,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 5.12",
+          "due_date": "2027. 4.12",
+          "stallion_name": "ミスターメロディ(USA)",
+          "keeper_location": "北海道日高郡新ひだか町",
+          "keeper_name": "福岡 駿弥"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 5.18",
@@ -1288,19 +1296,19 @@
         },
         {
           "cover_year": 2024,
-          "cover_date": "2024. テプンビョル（ＪＰＮ）",
-          "due_date": "2026. 3.10",
-          "stallion_name": "韓国へ輸出",
-          "keeper_location": null,
-          "keeper_name": null
-        },
-        {
-          "cover_year": 2024,
           "cover_date": "2024. 6. 2",
           "due_date": "2025. 5. 2",
           "stallion_name": "ヴェラアズール（ＪＰＮ）",
           "keeper_location": "北海道日高郡新ひだか町",
           "keeper_name": "福岡 駿弥"
+        },
+        {
+          "cover_year": 2024,
+          "cover_date": "2024. テプンビョル（ＪＰＮ）",
+          "due_date": "2026. 3.10",
+          "stallion_name": "韓国へ輸出",
+          "keeper_location": null,
+          "keeper_name": null
         },
         {
           "cover_year": 2023,
@@ -1327,7 +1335,7 @@
           "sex": "♂",
           "foal_name": "",
           "sire_name": "タリスマニック（ＧＢ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         },
         {
           "result_year": 2025,
@@ -1337,6 +1345,15 @@
           "foal_name": "馬名未登録",
           "sire_name": "ヴェラアズール（ＪＰＮ）",
           "note": null
+        },
+        {
+          "result_year": 2024,
+          "birth_date": "2024. 3.20",
+          "color": "栗",
+          "sex": "♂",
+          "foal_name": "テプンビョル(JPN)",
+          "sire_name": "ベストウォーリア(USA)",
+          "note": "下記に輸出帰国記事があります"
         },
         {
           "result_year": 2023,

@@ -1,0 +1,26 @@
+{
+  "last_attempt_at": "2026-12-01T16:27:32.801732+00:00",
+  "run_url": "https://github.com/Dacron92mr/duramente-progeny-database/actions/runs/46689064725",
+  "sources": [
+    {
+      "name": "netkeiba",
+      "status": "failed",
+      "detail": "5 匹中核对成功 0 匹"
+    },
+    {
+      "name": "JBIS",
+      "status": "skipped",
+      "detail": "本轮未查询"
+    },
+    {
+      "name": "JRA",
+      "status": "skipped",
+      "detail": "本轮未核对官方赛果"
+    }
+  ],
+  "last_attempt_status": "failed",
+  "last_success_at": "2026-11-30T11:01:25.780460+00:00",
+  "checked_horses": 725,
+  "updated_horses": 15,
+  "last_success_url": "https://github.com/Dacron92mr/duramente-progeny-database/actions/runs/46384451085"
+}
