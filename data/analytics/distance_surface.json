@@ -2,14 +2,14 @@
   "by_surface": [
     {
       "label": "ダ",
-      "starts": 7211,
+      "starts": 7213,
       "wins": 892,
       "win_rate": 0.1237,
       "awd": 1459.6
     },
     {
       "label": "芝",
-      "starts": 3801,
+      "starts": 3802,
       "wins": 384,
       "win_rate": 0.101,
       "awd": 1884.9
@@ -32,16 +32,16 @@
   "by_sex": [
     {
       "label": "牝",
-      "starts": 4981,
+      "starts": 4982,
       "wins": 508,
       "win_rate": 0.102,
       "awd": 1524.1
     },
     {
       "label": "牡",
-      "starts": 4909,
+      "starts": 4911,
       "wins": 640,
-      "win_rate": 0.1304,
+      "win_rate": 0.1303,
       "awd": 1654.7
     },
     {
@@ -55,7 +55,7 @@
   "by_distance": [
     {
       "label": "短距離",
-      "starts": 5439,
+      "starts": 5441,
       "wins": 655,
       "win_rate": 0.1204
     },
@@ -67,9 +67,9 @@
     },
     {
       "label": "中距離",
-      "starts": 1508,
+      "starts": 1509,
       "wins": 142,
-      "win_rate": 0.0942
+      "win_rate": 0.0941
     },
     {
       "label": "長距離",

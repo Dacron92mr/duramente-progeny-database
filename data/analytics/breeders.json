@@ -8,7 +8,7 @@
       "graded_winners": 14,
       "stakes_winners": 18,
       "g1_winners": 5,
-      "total_earnings": 643860.7,
+      "total_earnings": 643866.7,
       "representatives": [
         {
           "name": "リバティアイランド",
@@ -52,34 +52,34 @@
       "graded_foal_rate": 0.0761,
       "graded_runner_rate": 0.087,
       "g1_foal_rate": 0.0272,
-      "avg_earnings_per_foal": 3499.2,
-      "avg_earnings_per_runner": 3999.1,
+      "avg_earnings_per_foal": 3499.3,
+      "avg_earnings_per_runner": 3999.2,
       "median_earnings_per_runner": 1548.6,
       "earnings_q25": 32.8,
       "earnings_q75": 4112.4,
       "max_earnings": 74444.0,
-      "starts": 2112,
+      "starts": 2115,
       "wins_starts": 314,
       "seconds": 241,
       "thirds": 202,
       "top3": 757,
-      "win_start_rate": 0.1487,
-      "quinella_rate": 0.2628,
-      "top3_rate": 0.3584,
+      "win_start_rate": 0.1485,
+      "quinella_rate": 0.2624,
+      "top3_rate": 0.3579,
       "surface": {
         "芝": {
-          "starts": 1235,
+          "starts": 1236,
           "wins": 182,
           "top3": 457,
-          "win_rate": 0.1474,
-          "top3_rate": 0.37
+          "win_rate": 0.1472,
+          "top3_rate": 0.3697
         },
         "ダ": {
-          "starts": 871,
+          "starts": 873,
           "wins": 130,
           "top3": 298,
-          "win_rate": 0.1493,
-          "top3_rate": 0.3421
+          "win_rate": 0.1489,
+          "top3_rate": 0.3414
         },
         "障": {
           "starts": 6,
@@ -91,11 +91,11 @@
       },
       "distance": {
         "1800-2000": {
-          "starts": 942,
+          "starts": 943,
           "wins": 144,
           "top3": 374,
-          "win_rate": 0.1529,
-          "top3_rate": 0.397
+          "win_rate": 0.1527,
+          "top3_rate": 0.3966
         },
         "2500以上": {
           "starts": 79,
@@ -112,11 +112,11 @@
           "top3_rate": 0.3736
         },
         "1400-1600": {
-          "starts": 778,
+          "starts": 780,
           "wins": 114,
           "top3": 249,
-          "win_rate": 0.1465,
-          "top3_rate": 0.3201
+          "win_rate": 0.1462,
+          "top3_rate": 0.3192
         },
         "1200以下": {
           "starts": 139,
@@ -4723,7 +4723,7 @@
       "graded_winners": 14,
       "stakes_winners": 18,
       "g1_winners": 5,
-      "total_earnings": 643860.7,
+      "total_earnings": 643866.7,
       "representatives": [
         {
           "name": "リバティアイランド",
@@ -4767,34 +4767,34 @@
       "graded_foal_rate": 0.0761,
       "graded_runner_rate": 0.087,
       "g1_foal_rate": 0.0272,
-      "avg_earnings_per_foal": 3499.2,
-      "avg_earnings_per_runner": 3999.1,
+      "avg_earnings_per_foal": 3499.3,
+      "avg_earnings_per_runner": 3999.2,
       "median_earnings_per_runner": 1548.6,
       "earnings_q25": 32.8,
       "earnings_q75": 4112.4,
       "max_earnings": 74444.0,
-      "starts": 2112,
+      "starts": 2115,
       "wins_starts": 314,
       "seconds": 241,
       "thirds": 202,
       "top3": 757,
-      "win_start_rate": 0.1487,
-      "quinella_rate": 0.2628,
-      "top3_rate": 0.3584,
+      "win_start_rate": 0.1485,
+      "quinella_rate": 0.2624,
+      "top3_rate": 0.3579,
       "surface": {
         "芝": {
-          "starts": 1235,
+          "starts": 1236,
           "wins": 182,
           "top3": 457,
-          "win_rate": 0.1474,
-          "top3_rate": 0.37
+          "win_rate": 0.1472,
+          "top3_rate": 0.3697
         },
         "ダ": {
-          "starts": 871,
+          "starts": 873,
           "wins": 130,
           "top3": 298,
-          "win_rate": 0.1493,
-          "top3_rate": 0.3421
+          "win_rate": 0.1489,
+          "top3_rate": 0.3414
         },
         "障": {
           "starts": 6,
@@ -4806,11 +4806,11 @@
       },
       "distance": {
         "1800-2000": {
-          "starts": 942,
+          "starts": 943,
           "wins": 144,
           "top3": 374,
-          "win_rate": 0.1529,
-          "top3_rate": 0.397
+          "win_rate": 0.1527,
+          "top3_rate": 0.3966
         },
         "2500以上": {
           "starts": 79,
@@ -4827,11 +4827,11 @@
           "top3_rate": 0.3736
         },
         "1400-1600": {
-          "starts": 778,
+          "starts": 780,
           "wins": 114,
           "top3": 249,
-          "win_rate": 0.1465,
-          "top3_rate": 0.3201
+          "win_rate": 0.1462,
+          "top3_rate": 0.3192
         },
         "1200以下": {
           "starts": 139,
@@ -5784,7 +5784,7 @@
       "graded_winners": 14,
       "stakes_winners": 18,
       "g1_winners": 5,
-      "total_earnings": 643860.7,
+      "total_earnings": 643866.7,
       "representatives": [
         {
           "name": "リバティアイランド",
@@ -5828,34 +5828,34 @@
       "graded_foal_rate": 0.0761,
       "graded_runner_rate": 0.087,
       "g1_foal_rate": 0.0272,
-      "avg_earnings_per_foal": 3499.2,
-      "avg_earnings_per_runner": 3999.1,
+      "avg_earnings_per_foal": 3499.3,
+      "avg_earnings_per_runner": 3999.2,
       "median_earnings_per_runner": 1548.6,
       "earnings_q25": 32.8,
       "earnings_q75": 4112.4,
       "max_earnings": 74444.0,
-      "starts": 2112,
+      "starts": 2115,
       "wins_starts": 314,
       "seconds": 241,
       "thirds": 202,
       "top3": 757,
-      "win_start_rate": 0.1487,
-      "quinella_rate": 0.2628,
-      "top3_rate": 0.3584,
+      "win_start_rate": 0.1485,
+      "quinella_rate": 0.2624,
+      "top3_rate": 0.3579,
       "surface": {
         "芝": {
-          "starts": 1235,
+          "starts": 1236,
           "wins": 182,
           "top3": 457,
-          "win_rate": 0.1474,
-          "top3_rate": 0.37
+          "win_rate": 0.1472,
+          "top3_rate": 0.3697
         },
         "ダ": {
-          "starts": 871,
+          "starts": 873,
           "wins": 130,
           "top3": 298,
-          "win_rate": 0.1493,
-          "top3_rate": 0.3421
+          "win_rate": 0.1489,
+          "top3_rate": 0.3414
         },
         "障": {
           "starts": 6,
@@ -5867,11 +5867,11 @@
       },
       "distance": {
         "1800-2000": {
-          "starts": 942,
+          "starts": 943,
           "wins": 144,
           "top3": 374,
-          "win_rate": 0.1529,
-          "top3_rate": 0.397
+          "win_rate": 0.1527,
+          "top3_rate": 0.3966
         },
         "2500以上": {
           "starts": 79,
@@ -5888,11 +5888,11 @@
           "top3_rate": 0.3736
         },
         "1400-1600": {
-          "starts": 778,
+          "starts": 780,
           "wins": 114,
           "top3": 249,
-          "win_rate": 0.1465,
-          "top3_rate": 0.3201
+          "win_rate": 0.1462,
+          "top3_rate": 0.3192
         },
         "1200以下": {
           "starts": 139,
@@ -7185,7 +7185,7 @@
       "graded_winners": 14,
       "stakes_winners": 18,
       "g1_winners": 5,
-      "total_earnings": 643860.7,
+      "total_earnings": 643866.7,
       "representatives": [
         {
           "name": "リバティアイランド",
@@ -7229,34 +7229,34 @@
       "graded_foal_rate": 0.0761,
       "graded_runner_rate": 0.087,
       "g1_foal_rate": 0.0272,
-      "avg_earnings_per_foal": 3499.2,
-      "avg_earnings_per_runner": 3999.1,
+      "avg_earnings_per_foal": 3499.3,
+      "avg_earnings_per_runner": 3999.2,
       "median_earnings_per_runner": 1548.6,
       "earnings_q25": 32.8,
       "earnings_q75": 4112.4,
       "max_earnings": 74444.0,
-      "starts": 2112,
+      "starts": 2115,
       "wins_starts": 314,
       "seconds": 241,
       "thirds": 202,
       "top3": 757,
-      "win_start_rate": 0.1487,
-      "quinella_rate": 0.2628,
-      "top3_rate": 0.3584,
+      "win_start_rate": 0.1485,
+      "quinella_rate": 0.2624,
+      "top3_rate": 0.3579,
       "surface": {
         "芝": {
-          "starts": 1235,
+          "starts": 1236,
           "wins": 182,
           "top3": 457,
-          "win_rate": 0.1474,
-          "top3_rate": 0.37
+          "win_rate": 0.1472,
+          "top3_rate": 0.3697
         },
         "ダ": {
-          "starts": 871,
+          "starts": 873,
           "wins": 130,
           "top3": 298,
-          "win_rate": 0.1493,
-          "top3_rate": 0.3421
+          "win_rate": 0.1489,
+          "top3_rate": 0.3414
         },
         "障": {
           "starts": 6,
@@ -7268,11 +7268,11 @@
       },
       "distance": {
         "1800-2000": {
-          "starts": 942,
+          "starts": 943,
           "wins": 144,
           "top3": 374,
-          "win_rate": 0.1529,
-          "top3_rate": 0.397
+          "win_rate": 0.1527,
+          "top3_rate": 0.3966
         },
         "2500以上": {
           "starts": 79,
@@ -7289,11 +7289,11 @@
           "top3_rate": 0.3736
         },
         "1400-1600": {
-          "starts": 778,
+          "starts": 780,
           "wins": 114,
           "top3": 249,
-          "win_rate": 0.1465,
-          "top3_rate": 0.3201
+          "win_rate": 0.1462,
+          "top3_rate": 0.3192
         },
         "1200以下": {
           "starts": 139,
@@ -9976,7 +9976,7 @@
       "graded_winners": 14,
       "stakes_winners": 18,
       "g1_winners": 5,
-      "total_earnings": 643860.7,
+      "total_earnings": 643866.7,
       "representatives": [
         {
           "name": "リバティアイランド",
@@ -10020,34 +10020,34 @@
       "graded_foal_rate": 0.0761,
       "graded_runner_rate": 0.087,
       "g1_foal_rate": 0.0272,
-      "avg_earnings_per_foal": 3499.2,
-      "avg_earnings_per_runner": 3999.1,
+      "avg_earnings_per_foal": 3499.3,
+      "avg_earnings_per_runner": 3999.2,
       "median_earnings_per_runner": 1548.6,
       "earnings_q25": 32.8,
       "earnings_q75": 4112.4,
       "max_earnings": 74444.0,
-      "starts": 2112,
+      "starts": 2115,
       "wins_starts": 314,
       "seconds": 241,
       "thirds": 202,
       "top3": 757,
-      "win_start_rate": 0.1487,
-      "quinella_rate": 0.2628,
-      "top3_rate": 0.3584,
+      "win_start_rate": 0.1485,
+      "quinella_rate": 0.2624,
+      "top3_rate": 0.3579,
       "surface": {
         "芝": {
-          "starts": 1235,
+          "starts": 1236,
           "wins": 182,
           "top3": 457,
-          "win_rate": 0.1474,
-          "top3_rate": 0.37
+          "win_rate": 0.1472,
+          "top3_rate": 0.3697
         },
         "ダ": {
-          "starts": 871,
+          "starts": 873,
           "wins": 130,
           "top3": 298,
-          "win_rate": 0.1493,
-          "top3_rate": 0.3421
+          "win_rate": 0.1489,
+          "top3_rate": 0.3414
         },
         "障": {
           "starts": 6,
@@ -10059,11 +10059,11 @@
       },
       "distance": {
         "1800-2000": {
-          "starts": 942,
+          "starts": 943,
           "wins": 144,
           "top3": 374,
-          "win_rate": 0.1529,
-          "top3_rate": 0.397
+          "win_rate": 0.1527,
+          "top3_rate": 0.3966
         },
         "2500以上": {
           "starts": 79,
@@ -10080,11 +10080,11 @@
           "top3_rate": 0.3736
         },
         "1400-1600": {
-          "starts": 778,
+          "starts": 780,
           "wins": 114,
           "top3": 249,
-          "win_rate": 0.1465,
-          "top3_rate": 0.3201
+          "win_rate": 0.1462,
+          "top3_rate": 0.3192
         },
         "1200以下": {
           "starts": 139,
@@ -22966,7 +22966,7 @@
       "graded_winners": 14,
       "stakes_winners": 18,
       "g1_winners": 5,
-      "total_earnings": 643860.7,
+      "total_earnings": 643866.7,
       "representatives": [
         {
           "name": "リバティアイランド",
@@ -23010,34 +23010,34 @@
       "graded_foal_rate": 0.0761,
       "graded_runner_rate": 0.087,
       "g1_foal_rate": 0.0272,
-      "avg_earnings_per_foal": 3499.2,
-      "avg_earnings_per_runner": 3999.1,
+      "avg_earnings_per_foal": 3499.3,
+      "avg_earnings_per_runner": 3999.2,
       "median_earnings_per_runner": 1548.6,
       "earnings_q25": 32.8,
       "earnings_q75": 4112.4,
       "max_earnings": 74444.0,
-      "starts": 2112,
+      "starts": 2115,
       "wins_starts": 314,
       "seconds": 241,
       "thirds": 202,
       "top3": 757,
-      "win_start_rate": 0.1487,
-      "quinella_rate": 0.2628,
-      "top3_rate": 0.3584,
+      "win_start_rate": 0.1485,
+      "quinella_rate": 0.2624,
+      "top3_rate": 0.3579,
       "surface": {
         "芝": {
-          "starts": 1235,
+          "starts": 1236,
           "wins": 182,
           "top3": 457,
-          "win_rate": 0.1474,
-          "top3_rate": 0.37
+          "win_rate": 0.1472,
+          "top3_rate": 0.3697
         },
         "ダ": {
-          "starts": 871,
+          "starts": 873,
           "wins": 130,
           "top3": 298,
-          "win_rate": 0.1493,
-          "top3_rate": 0.3421
+          "win_rate": 0.1489,
+          "top3_rate": 0.3414
         },
         "障": {
           "starts": 6,
@@ -23049,11 +23049,11 @@
       },
       "distance": {
         "1800-2000": {
-          "starts": 942,
+          "starts": 943,
           "wins": 144,
           "top3": 374,
-          "win_rate": 0.1529,
-          "top3_rate": 0.397
+          "win_rate": 0.1527,
+          "top3_rate": 0.3966
         },
         "2500以上": {
           "starts": 79,
@@ -23070,11 +23070,11 @@
           "top3_rate": 0.3736
         },
         "1400-1600": {
-          "starts": 778,
+          "starts": 780,
           "wins": 114,
           "top3": 249,
-          "win_rate": 0.1465,
-          "top3_rate": 0.3201
+          "win_rate": 0.1462,
+          "top3_rate": 0.3192
         },
         "1200以下": {
           "starts": 139,

@@ -81,7 +81,7 @@
       "graded_winners": 10,
       "stakes_winners": 12,
       "g1_winners": 4,
-      "total_earnings": 669029.8,
+      "total_earnings": 669035.8,
       "representatives": [
         {
           "name": "タイトルホルダー",
@@ -126,7 +126,7 @@
       "graded_runner_rate": 0.0376,
       "g1_foal_rate": 0.0133,
       "avg_earnings_per_foal": 2222.7,
-      "avg_earnings_per_runner": 2515.1,
+      "avg_earnings_per_runner": 2515.2,
       "median_earnings_per_runner": 605.2,
       "earnings_q25": 46.4,
       "earnings_q75": 1973.0,
@@ -4019,7 +4019,7 @@
       "graded_winners": 4,
       "winner_rate": 0.6585,
       "graded_rate": 0.0488,
-      "total_earnings": 261572.2,
+      "total_earnings": 261578.2,
       "horses": [
         {
           "id": 1,
@@ -8619,7 +8619,7 @@
           "graded_winners": 4,
           "winner_rate": 0.6585,
           "graded_rate": 0.0488,
-          "total_earnings": 261572.2,
+          "total_earnings": 261578.2,
           "horses": [
             {
               "id": 1,
@@ -13247,7 +13247,7 @@
           "graded_winners": 3,
           "winner_rate": 0.6222,
           "graded_rate": 0.0333,
-          "total_earnings": 156168.3,
+          "total_earnings": 156174.3,
           "horses": [
             {
               "id": 8,
