@@ -115,7 +115,8 @@
           "official_sex": "牡"
         }
       ],
-      "attempted": "2026-12-06"
+      "attempted": "2026-12-06",
+      "failed_at": "2026-12-06"
     },
     "23": {
       "pending": [
@@ -129,7 +130,8 @@
           "official_sex": "セン"
         }
       ],
-      "attempted": "2026-12-06"
+      "attempted": "2026-12-06",
+      "failed_at": "2026-12-06"
     },
     "284": {
       "pending": [
@@ -143,7 +145,8 @@
           "official_sex": "牝"
         }
       ],
-      "attempted": "2026-12-06"
+      "attempted": "2026-12-06",
+      "failed_at": "2026-12-06"
     },
     "25": {
       "pending": [
@@ -157,7 +160,8 @@
           "official_sex": "牡"
         }
       ],
-      "attempted": "2026-12-06"
+      "attempted": "2026-12-06",
+      "failed_at": "2026-12-06"
     },
     "3": {
       "attempted": "2026-12-06",
@@ -327,6 +331,46 @@
       "checked": "2026-12-06",
       "result_date": "2024-11-09",
       "cold_checked": "2026-12-06"
+    },
+    "11": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-11-07"
+    },
+    "12": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-06-03"
+    },
+    "13": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-11-28"
+    },
+    "28": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2025-08-16"
+    },
+    "16": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-11-03"
+    },
+    "22": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-11-29"
+    },
+    "24": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-11-15"
+    },
+    "27": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2025-02-22"
     }
   }
 }

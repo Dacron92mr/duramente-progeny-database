@@ -9,9 +9,9 @@
     },
     {
       "label": "芝",
-      "starts": 3799,
+      "starts": 3801,
       "wins": 384,
-      "win_rate": 0.1011,
+      "win_rate": 0.101,
       "awd": 1884.9
     },
     {
@@ -39,7 +39,7 @@
     },
     {
       "label": "牡",
-      "starts": 4907,
+      "starts": 4909,
       "wins": 640,
       "win_rate": 0.1304,
       "awd": 1654.7
@@ -61,9 +61,9 @@
     },
     {
       "label": "マイル",
-      "starts": 3648,
+      "starts": 3649,
       "wins": 427,
-      "win_rate": 0.1171
+      "win_rate": 0.117
     },
     {
       "label": "中距離",
@@ -73,9 +73,9 @@
     },
     {
       "label": "長距離",
-      "starts": 488,
+      "starts": 489,
       "wins": 63,
-      "win_rate": 0.1291
+      "win_rate": 0.1288
     }
   ]
 }

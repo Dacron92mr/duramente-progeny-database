@@ -11,7 +11,7 @@
     "g2_horses": 7,
     "g3_horses": 12,
     "total_earnings": 1698010.9,
-    "starts": 11083,
+    "starts": 11085,
     "wins_starts": 1287,
     "representatives": [
       {
@@ -257,7 +257,7 @@
       "g2_horses": 1,
       "g3_horses": 2,
       "total_earnings": 415111.1,
-      "starts": 1745,
+      "starts": 1746,
       "wins_starts": 208,
       "representatives": [
         {
@@ -302,7 +302,7 @@
       "graded_foal_rate": 0.0656,
       "two_win_rate": 0.4918,
       "three_win_rate": 0.3197,
-      "start_win_rate": 0.1192,
+      "start_win_rate": 0.1191,
       "avg_starts_per_runner": 15.3,
       "turf_awd": 1908.9,
       "dirt_awd": 1513.2,
@@ -387,7 +387,7 @@
       "g2_horses": 3,
       "g3_horses": 1,
       "total_earnings": 267925.4,
-      "starts": 860,
+      "starts": 861,
       "wins_starts": 113,
       "representatives": [
         {
@@ -432,7 +432,7 @@
       "graded_foal_rate": 0.0632,
       "two_win_rate": 0.3684,
       "three_win_rate": 0.1684,
-      "start_win_rate": 0.1314,
+      "start_win_rate": 0.1312,
       "avg_starts_per_runner": 10.2,
       "turf_awd": 1929.8,
       "dirt_awd": 1555.4,
@@ -599,13 +599,13 @@
     {
       "crop": 2020,
       "age": "6+",
-      "starts": 198,
+      "starts": 199,
       "wins": 8,
-      "cumulative_starts": 1745,
+      "cumulative_starts": 1746,
       "cumulative_wins": 208,
       "cumulative_wins_per_100_foals": 170.5,
       "cumulative_wins_per_100_runners": 182.5,
-      "cumulative_win_rate": 0.1192
+      "cumulative_win_rate": 0.1191
     },
     {
       "crop": 2021,
@@ -687,13 +687,13 @@
     {
       "crop": 2022,
       "age": 4,
-      "starts": 340,
+      "starts": 341,
       "wins": 47,
-      "cumulative_starts": 860,
+      "cumulative_starts": 861,
       "cumulative_wins": 113,
       "cumulative_wins_per_100_foals": 118.9,
       "cumulative_wins_per_100_runners": 134.5,
-      "cumulative_win_rate": 0.1314
+      "cumulative_win_rate": 0.1312
     },
     {
       "crop": 2022,
@@ -1076,11 +1076,11 @@
     {
       "surface": "芝",
       "distance": "2200-2400",
-      "starts": 426,
+      "starts": 427,
       "wins": 50,
       "top3": 138,
-      "win_rate": 0.1174,
-      "top3_rate": 0.3239,
+      "win_rate": 0.1171,
+      "top3_rate": 0.3232,
       "small_sample": false
     },
     {
@@ -1096,11 +1096,11 @@
     {
       "surface": "芝",
       "distance": "1400-1600",
-      "starts": 970,
+      "starts": 971,
       "wins": 85,
       "top3": 225,
-      "win_rate": 0.0876,
-      "top3_rate": 0.232,
+      "win_rate": 0.0875,
+      "top3_rate": 0.2317,
       "small_sample": false
     },
     {
@@ -1210,11 +1210,11 @@
     },
     {
       "label": "牡",
-      "starts": 4907,
+      "starts": 4909,
       "wins": 640,
       "top3": 1593,
       "win_rate": 0.1304,
-      "top3_rate": 0.3246
+      "top3_rate": 0.3245
     },
     {
       "label": "セン",

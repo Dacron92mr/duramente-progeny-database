@@ -1,6 +1,6 @@
 {
   "summary": {
-    "valid_starts": 11083,
+    "valid_starts": 11085,
     "courses": 41,
     "main_chart_min_starts": 30
   },
@@ -14,23 +14,23 @@
         "1東京6",
         "2東京4",
         "5東京2",
-        "2東京10"
+        "5東京8"
       ],
-      "starts": 1089,
+      "starts": 1091,
       "wins_starts": 120,
       "seconds": 111,
       "thirds": 87,
       "top3": 318,
-      "win_start_rate": 0.1102,
-      "quinella_rate": 0.2121,
-      "top3_rate": 0.292,
+      "win_start_rate": 0.11,
+      "quinella_rate": 0.2117,
+      "top3_rate": 0.2915,
       "surface": {
         "芝": {
-          "starts": 701,
+          "starts": 703,
           "wins": 81,
           "top3": 219,
-          "win_rate": 0.1155,
-          "top3_rate": 0.3124
+          "win_rate": 0.1152,
+          "top3_rate": 0.3115
         },
         "ダ": {
           "starts": 383,
@@ -49,11 +49,11 @@
       },
       "distance": {
         "2200-2400": {
-          "starts": 171,
+          "starts": 172,
           "wins": 23,
           "top3": 64,
-          "win_rate": 0.1345,
-          "top3_rate": 0.3743
+          "win_rate": 0.1337,
+          "top3_rate": 0.3721
         },
         "1800-2000": {
           "starts": 337,
@@ -63,11 +63,11 @@
           "top3_rate": 0.2967
         },
         "1400-1600": {
-          "starts": 566,
+          "starts": 567,
           "wins": 58,
           "top3": 148,
-          "win_rate": 0.1025,
-          "top3_rate": 0.2615
+          "win_rate": 0.1023,
+          "top3_rate": 0.261
         },
         "2500以上": {
           "starts": 15,
@@ -2641,23 +2641,23 @@
         "1東京6",
         "2東京4",
         "5東京2",
-        "2東京10"
+        "5東京8"
       ],
-      "starts": 1089,
+      "starts": 1091,
       "wins_starts": 120,
       "seconds": 111,
       "thirds": 87,
       "top3": 318,
-      "win_start_rate": 0.1102,
-      "quinella_rate": 0.2121,
-      "top3_rate": 0.292,
+      "win_start_rate": 0.11,
+      "quinella_rate": 0.2117,
+      "top3_rate": 0.2915,
       "surface": {
         "芝": {
-          "starts": 701,
+          "starts": 703,
           "wins": 81,
           "top3": 219,
-          "win_rate": 0.1155,
-          "top3_rate": 0.3124
+          "win_rate": 0.1152,
+          "top3_rate": 0.3115
         },
         "ダ": {
           "starts": 383,
@@ -2676,11 +2676,11 @@
       },
       "distance": {
         "2200-2400": {
-          "starts": 171,
+          "starts": 172,
           "wins": 23,
           "top3": 64,
-          "win_rate": 0.1345,
-          "top3_rate": 0.3743
+          "win_rate": 0.1337,
+          "top3_rate": 0.3721
         },
         "1800-2000": {
           "starts": 337,
@@ -2690,11 +2690,11 @@
           "top3_rate": 0.2967
         },
         "1400-1600": {
-          "starts": 566,
+          "starts": 567,
           "wins": 58,
           "top3": 148,
-          "win_rate": 0.1025,
-          "top3_rate": 0.2615
+          "win_rate": 0.1023,
+          "top3_rate": 0.261
         },
         "2500以上": {
           "starts": 15,
@@ -3589,23 +3589,23 @@
         "1東京6",
         "2東京4",
         "5東京2",
-        "2東京10"
+        "5東京8"
       ],
-      "starts": 1089,
+      "starts": 1091,
       "wins_starts": 120,
       "seconds": 111,
       "thirds": 87,
       "top3": 318,
-      "win_start_rate": 0.1102,
-      "quinella_rate": 0.2121,
-      "top3_rate": 0.292,
+      "win_start_rate": 0.11,
+      "quinella_rate": 0.2117,
+      "top3_rate": 0.2915,
       "surface": {
         "芝": {
-          "starts": 701,
+          "starts": 703,
           "wins": 81,
           "top3": 219,
-          "win_rate": 0.1155,
-          "top3_rate": 0.3124
+          "win_rate": 0.1152,
+          "top3_rate": 0.3115
         },
         "ダ": {
           "starts": 383,
@@ -3624,11 +3624,11 @@
       },
       "distance": {
         "2200-2400": {
-          "starts": 171,
+          "starts": 172,
           "wins": 23,
           "top3": 64,
-          "win_rate": 0.1345,
-          "top3_rate": 0.3743
+          "win_rate": 0.1337,
+          "top3_rate": 0.3721
         },
         "1800-2000": {
           "starts": 337,
@@ -3638,11 +3638,11 @@
           "top3_rate": 0.2967
         },
         "1400-1600": {
-          "starts": 566,
+          "starts": 567,
           "wins": 58,
           "top3": 148,
-          "win_rate": 0.1025,
-          "top3_rate": 0.2615
+          "win_rate": 0.1023,
+          "top3_rate": 0.261
         },
         "2500以上": {
           "starts": 15,
@@ -5063,23 +5063,23 @@
         "1東京6",
         "2東京4",
         "5東京2",
-        "2東京10"
+        "5東京8"
       ],
-      "starts": 1089,
+      "starts": 1091,
       "wins_starts": 120,
       "seconds": 111,
       "thirds": 87,
       "top3": 318,
-      "win_start_rate": 0.1102,
-      "quinella_rate": 0.2121,
-      "top3_rate": 0.292,
+      "win_start_rate": 0.11,
+      "quinella_rate": 0.2117,
+      "top3_rate": 0.2915,
       "surface": {
         "芝": {
-          "starts": 701,
+          "starts": 703,
           "wins": 81,
           "top3": 219,
-          "win_rate": 0.1155,
-          "top3_rate": 0.3124
+          "win_rate": 0.1152,
+          "top3_rate": 0.3115
         },
         "ダ": {
           "starts": 383,
@@ -5098,11 +5098,11 @@
       },
       "distance": {
         "2200-2400": {
-          "starts": 171,
+          "starts": 172,
           "wins": 23,
           "top3": 64,
-          "win_rate": 0.1345,
-          "top3_rate": 0.3743
+          "win_rate": 0.1337,
+          "top3_rate": 0.3721
         },
         "1800-2000": {
           "starts": 337,
@@ -5112,11 +5112,11 @@
           "top3_rate": 0.2967
         },
         "1400-1600": {
-          "starts": 566,
+          "starts": 567,
           "wins": 58,
           "top3": 148,
-          "win_rate": 0.1025,
-          "top3_rate": 0.2615
+          "win_rate": 0.1023,
+          "top3_rate": 0.261
         },
         "2500以上": {
           "starts": 15,
