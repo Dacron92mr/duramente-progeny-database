@@ -119,7 +119,10 @@
       "source_url": "https://x.com/JS_CompanyJP/status/2128380497256751293",
       "verified_at": "2026-12-06",
       "published_at": "2026-12-03",
-      "service_year": 2027
+      "service_year": 2027,
+      "supporting_sources": [
+        "https://www.jscompany.jp/info/2026/12031636113476.html"
+      ]
     },
     {
       "id": "jra-20260107-sing-that-song",
@@ -26771,6 +26774,44 @@
       "category": "news",
       "event_kind": "training_report",
       "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-2005111598365761627-horse-36",
+      "horse_id": 36,
+      "date": "2025-12-28",
+      "published_at": "2025-12-28",
+      "published_at_jst": "2025-12-28T12:00:32.879+09:00",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/shiraoifarm/status/2005111598365761627",
+      "source_name": "白老ファーム · @shiraoifarm",
+      "source_handle": "@shiraoifarm",
+      "category": "x",
+      "title": "白老牧场拍下サーマルソアリング和同龄的ラッジオ。两匹马在同一时期回到牧场，过去没有一起放过牧，如今已相处得很自在。",
+      "verified_at": "2026-12-06",
+      "netkeiba_id": "2020102688",
+      "date_kind": "publication",
+      "historical": true,
+      "ingest_origin": "manual",
+      "source_review": "known_publisher"
+    },
+    {
+      "id": "media-b57b8443937bdb6243d3dde3-141",
+      "horse_id": 141,
+      "netkeiba_id": "2022103232",
+      "title": "在中山鹿岛特别跑获第二。李慕华赛后说，它跟在头马身后跑得很好，但一吃沙就会减速，外档或许更适合它。",
+      "category": "news",
+      "event_kind": "reported_update",
+      "date": "2026-12-05",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39215.html",
+      "source_name": "ラジオNIKKEI",
+      "verified_at": "2026-12-06",
+      "published_at": "2026-12-05",
+      "historical": false,
+      "discovery_id": "media-b57b8443937bdb6243d3dde3",
+      "discovery_url": "https://www.radionikkei.jp/keiba_article/news/post_39215.html",
+      "date_kind": "event",
+      "date_basis": "按来源披露的实际发生日期。",
+      "event_date": "2026-12-05"
     }
   ]
 }

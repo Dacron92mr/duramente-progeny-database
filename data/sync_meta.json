@@ -1,11 +1,11 @@
 {
-  "last_attempt_at": "2026-12-01T16:27:32.801732+00:00",
-  "run_url": "https://github.com/Dacron92mr/duramente-progeny-database/actions/runs/46689064725",
+  "last_attempt_at": "2026-12-06T06:14:53.249002+00:00",
+  "run_url": "",
   "sources": [
     {
       "name": "netkeiba",
-      "status": "failed",
-      "detail": "5 匹中核对成功 0 匹"
+      "status": "ok",
+      "detail": "24 匹中核对成功 24 匹"
     },
     {
       "name": "JBIS",
@@ -14,13 +14,55 @@
     },
     {
       "name": "JRA",
-      "status": "skipped",
-      "detail": "本轮未核对官方赛果"
+      "status": "ok",
+      "detail": "核对了 4 条官方胜鞍"
     }
   ],
-  "last_attempt_status": "failed",
-  "last_success_at": "2026-11-30T11:01:25.780460+00:00",
-  "checked_horses": 725,
-  "updated_horses": 15,
-  "last_success_url": "https://github.com/Dacron92mr/duramente-progeny-database/actions/runs/46384451085"
+  "last_attempt_status": "success",
+  "last_success_at": "2026-12-06T06:14:53.249002+00:00",
+  "checked_horses": 24,
+  "updated_horses": 10,
+  "last_success_url": "",
+  "race_review": {
+    "mode": "monthly",
+    "hot": 476,
+    "cold": 249,
+    "selected": 24,
+    "deferred": 0,
+    "unlinked": 1
+  },
+  "race_reviews": {
+    "incremental": {
+      "mode": "incremental",
+      "hot": 480,
+      "cold": 245,
+      "selected": 14,
+      "deferred": 4,
+      "unlinked": 1,
+      "at": "2026-12-06T06:10:04.202584+00:00",
+      "status": "partial",
+      "checked": 14,
+      "updated": 9
+    },
+    "monthly": {
+      "mode": "monthly",
+      "hot": 476,
+      "cold": 249,
+      "selected": 24,
+      "deferred": 0,
+      "unlinked": 1,
+      "at": "2026-12-06T06:14:53.249002+00:00",
+      "status": "success",
+      "checked": 24,
+      "updated": 10
+    }
+  },
+  "race_scope": {
+    "as_of": "2026-12-06",
+    "hot": 475,
+    "cold": 250,
+    "unlinked": 1,
+    "monthly_completed": 25,
+    "monthly_remaining": 225
+  }
 }

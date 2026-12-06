@@ -564,7 +564,14 @@
       "stallion_stats": [],
       "coverings": [],
       "foals": [],
-      "news": []
+      "news": [],
+      "registration": {
+        "status": "registered",
+        "role": "broodmare",
+        "observed_at": "2026-12-06",
+        "source_name": "JBIS",
+        "source_url": "https://www.jbis.or.jp/horse/0001360402/"
+      }
     }
   ]
 }

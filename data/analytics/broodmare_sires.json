@@ -30,14 +30,14 @@
     "graded_winners": 2,
     "stakes_winners": 3,
     "g1_winners": 1,
-    "total_earnings": 119488.1,
+    "total_earnings": 126358.1,
     "representatives": [
       {
         "name": "マスカレードボール",
         "hkjc_name_zh": "蒙面舞會",
         "achievement_class": "G1",
         "major_win": "25'天皇賞(秋)(G1)",
-        "earnings": 75799.0
+        "earnings": 82669.0
       },
       {
         "name": "ケリフレッドアスク",
@@ -60,12 +60,12 @@
     "graded_foal_rate": 0.069,
     "graded_runner_rate": 0.0769,
     "g1_foal_rate": 0.0345,
-    "avg_earnings_per_foal": 4120.3,
-    "avg_earnings_per_runner": 4595.7,
+    "avg_earnings_per_foal": 4357.2,
+    "avg_earnings_per_runner": 4859.9,
     "median_earnings_per_runner": 497.8,
     "earnings_q25": 73.5,
     "earnings_q75": 1287.0,
-    "max_earnings": 75799.0
+    "max_earnings": 82669.0
   },
   {
     "label": "フレンチデピュティ",

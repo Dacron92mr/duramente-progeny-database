@@ -7,14 +7,14 @@
     "graded_winners": 6,
     "stakes_winners": 7,
     "g1_winners": 2,
-    "total_earnings": 261055.4,
+    "total_earnings": 267925.4,
     "representatives": [
       {
         "name": "マスカレードボール",
         "hkjc_name_zh": "蒙面舞會",
         "achievement_class": "G1",
         "major_win": "25'天皇賞(秋)(G1)",
-        "earnings": 75799.0
+        "earnings": 82669.0
       },
       {
         "name": "エネルジコ",
@@ -51,12 +51,12 @@
     "graded_foal_rate": 0.0632,
     "graded_runner_rate": 0.0714,
     "g1_foal_rate": 0.0211,
-    "avg_earnings_per_foal": 2748.0,
-    "avg_earnings_per_runner": 3107.8,
+    "avg_earnings_per_foal": 2820.3,
+    "avg_earnings_per_runner": 3189.6,
     "median_earnings_per_runner": 459.9,
     "earnings_q25": 0.0,
     "earnings_q75": 2386.5,
-    "max_earnings": 75799.0
+    "max_earnings": 82669.0
   },
   {
     "label": "2021",

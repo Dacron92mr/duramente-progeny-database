@@ -11,7 +11,7 @@
     "registered_foal_order_confirmed": 726,
     "biological_parity_rate": 1.0,
     "registered_foal_order_rate": 1.0,
-    "updated_at": "2026-11-30"
+    "updated_at": "2026-12-06"
   },
   "buckets": [
     {
@@ -140,14 +140,14 @@
       "graded_winners": 7,
       "stakes_winners": 8,
       "g1_winners": 1,
-      "total_earnings": 435750.7,
+      "total_earnings": 442620.7,
       "representatives": [
         {
           "name": "マスカレードボール",
           "hkjc_name_zh": "蒙面舞會",
           "achievement_class": "G1",
           "major_win": "25'天皇賞(秋)(G1)",
-          "earnings": 75799.0
+          "earnings": 82669.0
         },
         {
           "name": "キングストンボーイ",
@@ -184,12 +184,12 @@
       "graded_foal_rate": 0.0311,
       "graded_runner_rate": 0.034,
       "g1_foal_rate": 0.0044,
-      "avg_earnings_per_foal": 1936.7,
-      "avg_earnings_per_runner": 2115.3,
+      "avg_earnings_per_foal": 1967.2,
+      "avg_earnings_per_runner": 2148.6,
       "median_earnings_per_runner": 464.9,
       "earnings_q25": 6.5,
       "earnings_q75": 1810.4,
-      "max_earnings": 75799.0
+      "max_earnings": 82669.0
     },
     {
       "label": "15-18",
@@ -1685,7 +1685,7 @@
       "graded_winners": 2,
       "winner_rate": 0.6667,
       "graded_rate": 0.0741,
-      "total_earnings": 110084.1,
+      "total_earnings": 116954.1,
       "horses": [
         {
           "id": 3,
@@ -6285,7 +6285,7 @@
           "graded_winners": 2,
           "winner_rate": 0.6667,
           "graded_rate": 0.0741,
-          "total_earnings": 110084.1,
+          "total_earnings": 116954.1,
           "horses": [
             {
               "id": 3,
@@ -10656,7 +10656,7 @@
           "graded_winners": 1,
           "winner_rate": 0.6667,
           "graded_rate": 0.0238,
-          "total_earnings": 128634.6,
+          "total_earnings": 135504.6,
           "horses": [
             {
               "id": 3,
