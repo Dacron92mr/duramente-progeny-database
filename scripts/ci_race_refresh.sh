@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Publish only a snapshot freshly validated against the current main commit.
+set -euo pipefail
+working_tree="$PWD"
+report="$RUNNER_TEMP/sync-report.json"
+args=(--mode "$SYNC_MODE" --source netkeiba --limit "$SYNC_LIMIT" --report "$report")
+if [[ -n "$SYNC_HORSE_ID" ]]; then args+=(--horse-id "$SYNC_HORSE_ID"); fi
+if [[ "$APPLY_UPDATES" == true ]]; then args+=(--apply); fi
+for attempt in 1 2 3; do
+  cd "$working_tree"
+  status=0
+  python scripts/weekly_sync.py "${args[@]}" || status=$?
+  [[ -f "$report" ]] || exit 1
+  cp "$report" "$RUNNER_TEMP/sync-attempt-$attempt.json"
+  if [[ "$APPLY_UPDATES" != true ]]; then exit "$status"; fi
+  python scripts/sync_meta.py --report "$report" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+  git add data/sync_meta.json
+  if [[ -f .github/sync/race_refresh.json ]]; then git add .github/sync/race_refresh.json; fi
+  if [[ "$status" == 0 ]]; then git add data index.html; fi
+  if git diff --cached --quiet; then exit "$status"; fi
+  changed=false
+  if ! git diff --cached --quiet -- data index.html; then changed=true; fi
+  git config user.name 'github-actions[bot]'
+  git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+  base=$(git rev-parse HEAD)
+  git commit -m 'Refresh checked race records and review progress'
+  if git push origin HEAD:main; then
+    echo "changed=$changed" >> "$GITHUB_OUTPUT"
+    exit "$status"
+  fi
+  git fetch origin main
+  if [[ "$(git rev-parse origin/main)" == "$base" || "$attempt" == 3 ]]; then exit 1; fi
+  # A concurrent merge may have changed news, profiles and every derived index.
+  # Re-run the complete plan and its validation on the newer tree before publishing.
+  working_tree="$RUNNER_TEMP/race-sync-$attempt"
+  git worktree add --detach "$working_tree" origin/main
+  mv "$report" "$RUNNER_TEMP/stale-report-$attempt.json"
+done

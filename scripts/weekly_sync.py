@@ -3,13 +3,18 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import hashlib
 import os
+import sqlite3
+from contextlib import contextmanager
 from pathlib import Path
 import re
 import shutil
 import tempfile
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from race_signals import discover
+from sync_plan import cold_evidence, load_ledger, pending_results, record_check, select, targeted_plan, write_ledger
 from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -34,6 +39,8 @@ ROOT=Path(__file__).resolve().parents[1]
 AGENT='DuramenteDatabaseSync/1.0 (+https://github.com/Dacron92mr/duramente-progeny-database)'
 class SourceUnavailable(RuntimeError): pass
 class TransientSourceUnavailable(SourceUnavailable): pass
+class PendingOfficialResult(ValueError):
+    """Official starter/result is available before its matching horse history."""
 
 def is_domestic_race(race):
     """netkeiba uses 12-digit IDs for Japanese JRA/NAR races."""
@@ -53,7 +60,10 @@ def jbis_cycle(day):
 
 class Client:
     def __init__(self, min_interval=4): self.rules={};self.next_request={};self.blocked=set();self.min_interval=max(1,min_interval)
-    def get(self,url):
+    def get_bytes(self,url):
+        return self.get(url, binary=True)
+
+    def get(self,url,binary=False):
         host=urlsplit(url).netloc
         if host in self.blocked: raise SourceUnavailable('source stopped after access restriction')
         if host not in self.rules:
@@ -78,8 +88,10 @@ class Client:
         try:
             response=urlopen(Request(url,headers={'User-Agent':AGENT,'Accept':'text/html,application/json','Cache-Control':'no-cache'}),timeout=35)
             if urlsplit(response.url).netloc != host: raise SourceUnavailable('unexpected redirect')
-            body=response.read(3_000_001)
-            if len(body)>3_000_000: raise SourceUnavailable('response too large')
+            ceiling = 6_000_000 if binary else 3_000_000
+            body=response.read(ceiling+1)
+            if len(body)>ceiling: raise SourceUnavailable('response too large')
+            if binary: return body
             declared=re.search(br'charset\s*=\s*[\"\']?([a-zA-Z0-9_-]+)',body[:4096],re.I)
             encoding=response.headers.get_content_charset() or (declared[1].decode('ascii') if declared else ('euc-jp' if host=='db.netkeiba.com' else 'utf-8'))
             return body.decode(encoding,errors='strict')
@@ -153,16 +165,21 @@ def validate(stage,original):
     assert after['domestic_races']>=before['domestic_races'],'domestic race history decreased'
     assert after['domestic_prize_rows']>=before['domestic_prize_rows'],'domestic prize coverage decreased'
 
+def catalogue_snapshot(root):
+    files = [root/'index.html', *(root/'data').rglob('*.json')]
+    return {p.relative_to(root):hashlib.sha256(p.read_bytes()).digest() for p in files if p.exists()}
+
+
 def publish_stage(stage,root):
     """Replace validated JSON files and update the cache-busting data version."""
+    index=root/'index.html';html=index.read_text();stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')
+    updated=re.sub(r'window\.STATIC_DATA_VERSION = "[^"]+"',f'window.STATIC_DATA_VERSION = "{stamp}"',html)
+    if not re.search(r'window\.STATIC_DATA_VERSION = "[^"]+"', html):
+        raise ValueError('STATIC_DATA_VERSION marker missing')
     for path in (stage/'data').rglob('*.json'):
         target=root/path.relative_to(stage)
         if not target.exists() or path.read_bytes()!=target.read_bytes():
             temporary=target.with_suffix('.json.tmp');shutil.copyfile(path,temporary);temporary.replace(target)
-    index=root/'index.html';html=index.read_text();stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')
-    updated=re.sub(r'window\.STATIC_DATA_VERSION = "[^"]+"',f'window.STATIC_DATA_VERSION = "{stamp}"',html)
-    if updated==html:
-        raise ValueError('STATIC_DATA_VERSION marker missing')
     temporary=index.with_suffix('.html.tmp');temporary.write_text(updated);temporary.replace(index)
 
 def select_netkeiba_candidates(horses, source, limit=0, horse_id=None):
@@ -193,18 +210,62 @@ def can_quarantine_career_lag(static, dynamic, prior):
                for rows in (left, right))
 
 
+@contextmanager
+def catalogue_writer(root):
+    # Cross-process lease for this checkout, including no-diff runs that only advance the ledger.
+    key = hashlib.sha256(os.fsencode(root.resolve())).hexdigest()
+    db = sqlite3.connect(Path(tempfile.gettempdir())/f'duramente-race-writer-{key}.sqlite', timeout=1)
+    try:
+        try:
+            db.execute('BEGIN IMMEDIATE')
+        except sqlite3.OperationalError as exc:
+            raise RuntimeError('another race sync is writing this checkout; retry later') from exc
+        yield
+    finally:
+        db.close()
+
+
 def run(args):
+    if not args.apply:
+        return refresh(args)
+    with catalogue_writer(args.root):
+        return refresh(args)
+
+
+def refresh(args):
     root=args.root.resolve();state_path=root/'.github/sync/state.json'
+    original_snapshot = catalogue_snapshot(root) if args.apply else None
     raw_state,state_issues=load_state_safely(state_path)
     horses=read(root/'data/horses.json')
     report={'started_at':datetime.now(timezone.utc).isoformat(),'netkeiba_ok':0,'netkeiba_retries':0,'jbis_ok':0,'errors':[],'changed_horses':[],'applied':False,
             'prize_coverage_before':prize_coverage(root),'horse_checks':[],'quarantined_horses':[],'state_issues':state_issues}
     horse_id=getattr(args,'horse_id',None)
-    selected=select_netkeiba_candidates(horses,args.source,args.limit,horse_id)
+    mode = getattr(args, 'mode', 'manual')
+    today = datetime.now(timezone(timedelta(hours=9))).date()
     client=Client()
+    ledger_path = root/'.github/sync/race_refresh.json'
+    signals = []
+    if mode == 'manual' and horse_id is not None and args.source == 'netkeiba': mode = 'targeted'
+    if mode in ('incremental', 'monthly', 'targeted'):
+        if args.source != 'netkeiba' or (horse_id is not None and mode != 'targeted'):
+            raise ValueError('Planned race refresh requires --source netkeiba and no --horse-id')
+        ledger = load_ledger(ledger_path)
+        evidence = cold_evidence(root, horses)
+        if mode == 'incremental':
+            signals, report['discovery_sources'] = discover(client, horses, today)
+        pending = pending_results(ledger, signals)
+        if mode == 'targeted':
+            selected = select_netkeiba_candidates(horses,args.source,args.limit,horse_id)
+            report['plan'] = targeted_plan(horses,evidence,ledger,pending,today,selected[0])
+        else:
+            selected, report['plan'] = select(horses,evidence,ledger,pending,today,mode,args.limit)
+    else:
+        selected=select_netkeiba_candidates(horses,args.source,args.limit,horse_id)
+    validated_results = {}
     with tempfile.TemporaryDirectory(prefix='duramente-sync-') as temp:
         stage=Path(temp);shutil.copytree(root/'data',stage/'data')
         candidates=selected
+        pending_source_lag = set()
         consecutive_failures=0
         for i,horse in enumerate(candidates):
             if 'db.netkeiba.com' in client.blocked: break
@@ -224,7 +285,16 @@ def run(args):
                         check['dynamic']=snapshot_summary(dynamic)
                         races=reconcile_race_sources(races,dynamic,patch.get('career_summary',''))
                     path=stage/'data/horses'/f"{horse['id']}.json";detail=read(path)
+                    if mode != 'manual':
+                        for signal in ledger.get(str(horse['id']), {}).get('pending', []):
+                            matches = [r for r in races if (r.get('race_date') or '').replace('/','-') == signal['date']]
+                            if signal.get('course'):
+                                matches = [r for r in matches if signal['course'] in (r.get('meeting') or '')]
+                            if signal.get('finish', '').isdigit():
+                                matches = [r for r in matches if r.get('finish') == int(signal['finish'])]
+                            if not matches: raise PendingOfficialResult('official result missing from reconciled history; retry later')
                     updated,new_detail=merge(horse,detail,patch,races)
+                    validated_results[horse['id']] = max(((r.get('race_date') or '').replace('/', '-') for r in races), default='')
                     if updated!=horse or new_detail!=detail:
                         horse.update(updated);write(path,new_detail);report['changed_horses'].append(horse['id'])
                     check['validated']=True
@@ -238,6 +308,8 @@ def run(args):
                     if 'challenge or access limit' in str(exc):client.blocked.add('db.netkeiba.com')
                     if ('snapshots disagree' in str(exc) or 'count mismatch' in str(exc)) and attempt<2:
                         report['netkeiba_retries']+=1;time.sleep(8*(attempt+1));continue
+                    if isinstance(exc, PendingOfficialResult):
+                        pending_source_lag.add(horse['id'])
                     if isinstance(exc, CareerCountMismatch) and 'db.netkeiba.com' not in client.blocked:
                         prior=read(stage/'data/horses'/f"{horse['id']}.json").get('races',[])
                         quarantine=can_quarantine_career_lag(races,dynamic,prior)
@@ -267,7 +339,9 @@ def run(args):
         jbis_successes=[];jbis_failures={};attempted_jbis=[];transient_jbis_failures=set()
 
         if not candidates and not candidates_for_jbis:
-            report.update(batch_acceptable=True,skipped='monthly JBIS cycle complete')
+            report.update(batch_acceptable=True,skipped='no race profiles due' if mode != 'manual' else 'monthly JBIS cycle complete')
+            if mode != 'manual' and args.apply:
+                write_ledger(ledger_path,ledger)
             report['jbis']=jbis_status(jbis_state,jbis)
             report['finished_at']=datetime.now(timezone.utc).isoformat()
             args.report.parent.mkdir(parents=True,exist_ok=True);write(args.report,report)
@@ -299,11 +373,18 @@ def run(args):
         total=len(candidates)+len(attempted_jbis)
         success=report['netkeiba_ok']+report['jbis_ok']
         acceptable=jbis_batch_acceptable(success,total,strict_batch=bool(candidates))
-        full_netkeiba = bool(candidates) and args.source == 'netkeiba' and not args.limit and horse_id is None
+        full_netkeiba = bool(candidates) and mode == 'manual' and args.source == 'netkeiba' and not args.limit and horse_id is None
         if (full_netkeiba and not client.blocked and len(report['quarantined_horses']) == 1
                 and report['netkeiba_ok'] == len(candidates) - 1
                 and len(report['errors']) == 1):
             acceptable=True
+        if mode == 'incremental' and pending_source_lag:
+            report['deferred_official_results'] = sorted(pending_source_lag)
+            # Preserve every unavailable horse. A dated official result explicitly accounts for
+            # this specific source lag; identity, incomplete histories and schema errors stay fatal.
+            if (report['netkeiba_ok'] and report['netkeiba_ok'] + len(pending_source_lag) == len(candidates)
+                    and len(report['errors']) == len(pending_source_lag) and not client.blocked):
+                acceptable = True
         # Validated individual profiles can progress during a temporary outage.
         # Schema, identity and access failures retain the existing batch gate.
         if (not candidates and jbis_successes and jbis_failures
@@ -340,7 +421,7 @@ def run(args):
         if acceptable and report['changed_horses']:
             try:
                 write(stage/'data/horses.json',horses);rebuild(stage);validate(stage,root)
-                if candidates and report['netkeiba_ok']==len(candidates) and not args.limit and horse_id is None:
+                if full_netkeiba and report['netkeiba_ok']==len(candidates):
                     path=stage/'data/analytics/methodology.json';method=read(path);method['last_updated']=datetime.now(timezone.utc).date().isoformat();write(path,method)
                 publication_ready=True
             except (AssertionError, ValueError, OSError, RuntimeError) as exc:
@@ -348,7 +429,10 @@ def run(args):
                 report['errors'].append({'source':'dataset validation','reason':str(exc)})
         if acceptable and args.apply:
             def publish():
-                if publication_ready: publish_stage(stage,root)
+                if publication_ready:
+                    if catalogue_snapshot(root) != original_snapshot:
+                        raise ValueError('catalogue changed since staging; retry from the latest snapshot')
+                    publish_stage(stage,root)
             try:
                 if args.source == 'netkeiba':
                     publish()
@@ -360,6 +444,11 @@ def run(args):
             except Exception as exc:
                 acceptable=False
                 report['errors'].append({'source':'publication','reason':str(exc)})
+        if mode != 'manual' and args.apply:
+            for hid in {c['horse_id'] for c in report['horse_checks']}:
+                record_check(ledger, hid, today, validated_results.get(hid) if acceptable else None, mode,
+                             failed=hid not in validated_results)
+            write_ledger(ledger_path, ledger)
         report['finished_at']=datetime.now(timezone.utc).isoformat();report['batch_acceptable']=acceptable
         report['prize_coverage_after']=prize_coverage(root if report['applied'] else stage)
         report['domestic_prize_rows_filled']=report['prize_coverage_after']['domestic_prize_rows']-report['prize_coverage_before']['domestic_prize_rows']
@@ -374,6 +463,14 @@ def run(args):
         if not acceptable: raise SystemExit('Sync batch failed validation; existing dataset preserved.')
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--root',type=Path,default=ROOT);parser.add_argument('--horse-id',type=int,help='Retry one local horse ID (requires --source netkeiba)');parser.add_argument('--limit',type=int,default=0);parser.add_argument('--jbis-limit',type=int,default=12);parser.add_argument('--source',choices=['both','netkeiba','jbis'],default='both');parser.add_argument('--apply',action='store_true');parser.add_argument('--report',type=Path,default=Path('sync-report.json'));args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--root',type=Path,default=ROOT);parser.add_argument('--horse-id',type=int,help='Retry one local horse ID (requires --source netkeiba)');parser.add_argument('--limit',type=int,default=0);parser.add_argument('--jbis-limit',type=int,default=12);parser.add_argument('--source',choices=['both','netkeiba','jbis'],default='netkeiba');parser.add_argument('--mode',choices=['incremental','monthly','manual'],help='Default is incremental. manual supports explicit ID/source audits.');parser.add_argument('--apply',action='store_true');parser.add_argument('--report',type=Path,default=Path('sync-report.json'));args=parser.parse_args()
     if args.limit<0 or not 0<=args.jbis_limit<=32: parser.error('invalid batch limits')
-    run(args)
+    if not args.mode: args.mode = 'manual' if args.horse_id is not None or args.source != 'netkeiba' else 'incremental'
+    try:
+        run(args)
+    except (ValueError, OSError, RuntimeError) as exc:
+        finished = datetime.now(timezone.utc).isoformat()
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        write(args.report, {'finished_at':finished, 'batch_acceptable':False, 'applied':False,
+             'checked_horses':0, 'changed_horses':[], 'errors':[{'source':'race refresh','reason':str(exc)}]})
+        parser.exit(1, f'Race refresh stopped: {exc}\n')
