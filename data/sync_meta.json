@@ -1,11 +1,11 @@
 {
-  "last_attempt_at": "2026-12-06T06:44:17.625320+00:00",
-  "run_url": "https://github.com/Dacron92mr/duramente-progeny-database/actions/runs/47618914556",
+  "last_attempt_at": "2026-12-06T16:03:07.979836+00:00",
+  "run_url": "https://github.com/Dacron92mr/duramente-progeny-database/actions/runs/47670100306",
   "sources": [
     {
       "name": "netkeiba",
-      "status": "partial",
-      "detail": "12 匹中核对成功 8 匹"
+      "status": "ok",
+      "detail": "24 匹中核对成功 24 匹"
     },
     {
       "name": "JBIS",
@@ -16,29 +16,19 @@
       "name": "JRA",
       "status": "ok",
       "detail": "核对了 4 条官方胜鞍"
-    },
-    {
-      "name": "JRA results",
-      "status": "ok",
-      "detail": "官方成绩目录匹配 4 条出赛记录"
-    },
-    {
-      "name": "NAR results",
-      "status": "ok",
-      "detail": "官方成绩目录匹配 6 条出赛记录"
     }
   ],
-  "last_attempt_status": "partial",
-  "last_success_at": "2026-12-06T06:44:17.625320+00:00",
-  "checked_horses": 12,
+  "last_attempt_status": "success",
+  "last_success_at": "2026-12-06T16:03:07.979836+00:00",
+  "checked_horses": 24,
   "updated_horses": 4,
-  "last_success_url": "https://github.com/Dacron92mr/duramente-progeny-database/actions/runs/47618914556",
+  "last_success_url": "https://github.com/Dacron92mr/duramente-progeny-database/actions/runs/47670100306",
   "race_review": {
-    "mode": "incremental",
+    "mode": "monthly",
     "hot": 475,
     "cold": 250,
-    "selected": 12,
-    "deferred": 4,
+    "selected": 24,
+    "deferred": 0,
     "unlinked": 1
   },
   "race_reviews": {
@@ -56,23 +46,23 @@
     },
     "monthly": {
       "mode": "monthly",
-      "hot": 476,
-      "cold": 249,
+      "hot": 475,
+      "cold": 250,
       "selected": 24,
       "deferred": 0,
       "unlinked": 1,
-      "at": "2026-12-06T06:14:53.249002+00:00",
+      "at": "2026-12-06T16:03:07.979836+00:00",
       "status": "success",
       "checked": 24,
-      "updated": 10
+      "updated": 4
     }
   },
   "race_scope": {
-    "as_of": "2026-12-06",
+    "as_of": "2026-12-07",
     "hot": 475,
     "cold": 250,
     "unlinked": 1,
-    "monthly_completed": 25,
-    "monthly_remaining": 225
+    "monthly_completed": 49,
+    "monthly_remaining": 201
   }
 }
