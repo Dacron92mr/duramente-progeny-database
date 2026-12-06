@@ -15,11 +15,16 @@
       "horse_id": 9,
       "netkeiba_id": "2020103626",
       "date": "2026-10-31",
-      "title": "谷川牧场发布了它抵达 East Stud 的消息。",
+      "title": "上午约 8 点 15 分，ドゥラエレーデ抵达浦河的 East Stud，准备从下一年开始种牡马生涯。",
       "source_name": "谷川牧場 · @tanikawastud",
       "source_url": "https://x.com/tanikawastud/status/2116326600904196551",
       "verified_at": "2026-12-06",
-      "published_at": "2026-10-31"
+      "published_at": "2026-10-31",
+      "category": "x",
+      "supporting_sources": [
+        "https://uma-furusato.com/news/entry-69404.html",
+        "https://umaichi-news.hatenablog.com/entry/2026/10/31/181611"
+      ]
     },
     {
       "id": "x-2110266681725694021",
@@ -6168,7 +6173,11 @@
       "source_registry": "JAIRS",
       "sire_name": "エピファネイア(JPN)",
       "foal_sex": "♂",
-      "foal_name": ""
+      "foal_name": "",
+      "supporting_sources": [
+        "https://www.instagram.com/p/DV9r3Wgkolt/",
+        "https://www.nikkansports.com/keiba/news/202603170000504.html"
+      ]
     },
     {
       "id": "archive-jairs-209-covering-2025-03-05",
@@ -11094,7 +11103,10 @@
       "verified_at": "2026-12-06",
       "historical": true,
       "source_registry": "JAIRS",
-      "sire_name": "クリソベリル(JPN)"
+      "sire_name": "クリソベリル(JPN)",
+      "supporting_sources": [
+        "https://js-live.online/2025autumn/PDF/hpbt.pdf#page=135"
+      ]
     },
     {
       "id": "archive-jairs-489-foaling-2026-03-03",
@@ -11397,7 +11409,10 @@
       "source_registry": "JAIRS",
       "sire_name": "ワンチャンプ(USA)",
       "foal_sex": "♀",
-      "foal_name": ""
+      "foal_name": "",
+      "supporting_sources": [
+        "https://www.sunshine-farm.co.jp/broodmare_category/active/"
+      ]
     },
     {
       "id": "archive-jairs-498-covering-2025-03-26",
@@ -15212,17 +15227,21 @@
       "horse_id": 593,
       "netkeiba_id": "2018105142",
       "date": "2026-03-03",
-      "title": "生下了一匹小母驹，父亲是シスキン。",
-      "category": "career",
+      "title": "前野牧场在当年产驹季结束后公布，ヒシエレノア和シスキン的小母驹于 3 月 3 日出生。",
+      "category": "x",
       "event_kind": "foaling",
-      "source_name": "日本血统书 · JAIRS",
-      "source_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%92%E3%82%B7%E3%82%A8%E3%83%AC%E3%83%8E%E3%82%A2&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+      "source_name": "前野牧場 · @lQGVlzbdBMGYSCo",
+      "source_url": "https://x.com/lQGVlzbdBMGYSCo/status/2048943834642723327",
       "verified_at": "2026-12-06",
       "historical": true,
       "source_registry": "JAIRS",
       "sire_name": "シスキン(USA)",
       "foal_sex": "♀",
-      "foal_name": ""
+      "foal_name": "",
+      "published_at": "2026-04-28",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%92%E3%82%B7%E3%82%A8%E3%83%AC%E3%83%8E%E3%82%A2&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ]
     },
     {
       "id": "archive-jairs-595-covering-2022-02-11",
@@ -18294,17 +18313,20 @@
       "netkeiba_id": "2019105214",
       "date": "2026-10-20",
       "event_date": "2026-10-20",
-      "title": "在北方牧场的繁殖母马拍卖会上，久米田 正明以 6,200 万日元拍得了它（未税）。",
-      "source_name": "北方牧场／JBIS · 繁殖母马成交记录",
-      "source_url": "https://www.jbis.or.jp/seri/2026/H9N1/sale/",
-      "category": "career",
+      "title": "在北方牧场的拍卖会上，久米田正明以 6,200 万日元（未税）拍得ダノンティアラ。《产经体育》报道，它当时怀着キタサンブラック的孩子。",
+      "source_name": "サンスポZBAT!競馬 · @sanspoyosouou",
+      "source_url": "https://x.com/sanspoyosouou/status/2112379697309097991",
+      "category": "x",
       "event_kind": "broodmare_sale",
       "verified_at": "2026-12-06",
       "historical": true,
       "supporting_sources": [
+        "https://www.jbis.or.jp/seri/2026/H9N1/sale/",
         "https://www.northernfarm.jp/sale/mix/",
-        "https://www.northernfarm-mixed-sale.jp/topicsdetail/?id=823"
-      ]
+        "https://www.northernfarm-mixed-sale.jp/topicsdetail/?id=823",
+        "https://www.jbis.or.jp/seri/2026/H9N1/"
+      ],
+      "published_at": "2026-10-20"
     },
     {
       "id": "northern-broodmare-2026-311",
@@ -25593,6 +25615,1162 @@
         "https://www.jbis.or.jp/horse/0001336172/"
       ],
       "foal_nickname": "らんぼ"
+    },
+    {
+      "id": "archive-251-taw-retraining-2024-11-23",
+      "horse_id": 251,
+      "netkeiba_id": "2020103420",
+      "date": "2024-11-23",
+      "date_precision": "day",
+      "published_at": "2024-11-23",
+      "historical": true,
+      "category": "career",
+      "event_kind": "retraining_arrival_report",
+      "title": "离开赛场后，セレンディピティ去了宇都宫。Thanks Horse 公布，它已经进了 TAW 的临时接收马房，将先调养身体，再做初步的转用训练。",
+      "organization": "一般財団法人 Thoroughbred Aftercare and Welfare 宇都宮事業所",
+      "source_name": "Thanks Horse Platform · 原站存档",
+      "source_url": "https://web.archive.org/web/20250113102608/https://thankshorseplatform.com/news/",
+      "supporting_sources": [
+        "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102020103420%2F56",
+        "https://taw.or.jp/business/"
+      ],
+      "date_basis": "11 月 23 日为发文日，当时已入厩，未载入厩的具体日期及日后安置。",
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "archive-jra-145-withdrawal-2026-10-16",
+      "horse_id": 145,
+      "netkeiba_id": "2022105390",
+      "date": "2026-10-16",
+      "date_precision": "day",
+      "historical": true,
+      "category": "career",
+      "event_kind": "jra_deregistration",
+      "title": "パッションリッチ的中央竞马登记于这天注销。它最后一次代表美浦的久保田马房出赛，是八月在新潟的阿贺野川特别赛。",
+      "source_name": "JRA · 競走馬情報",
+      "source_url": "https://jra.jp/JRADB/accessU.html?CNAME=pw01dud102022105390%2F8B",
+      "supporting_sources": [
+        "https://www.jra.go.jp/news/202608/081503.html"
+      ],
+      "date_basis": "JRA 注销日；并未列明离开中央后的去向或存殁。",
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-1440914518566060037",
+      "horse_id": 115,
+      "netkeiba_id": "2018100039",
+      "date": "2021-09-18",
+      "date_precision": "day",
+      "date_basis": "JRA 记载实际赛日为 9 月 18 日，牧场 9 月 23 日发文回顾。",
+      "published_at": "2021-09-23",
+      "historical": true,
+      "category": "career",
+      "event_kind": "breeder_race_recollection",
+      "title": "イディオム在中山赢下泥地 1200 米赛事。同一周还有两匹牧场出身的马告捷，天羽礼治牧场特地向马主、厩舍和育成团队道了谢。",
+      "source_url": "https://x.com/AmabaReijiFarm/status/1440914518566060037",
+      "source_name": "天羽禮治牧場 · @AmabaReijiFarm",
+      "source_handle": "@AmabaReijiFarm",
+      "verified_at": "2026-12-06",
+      "supporting_sources": [
+        "https://sp.jra.jp/JRADB/accessS.html?CNAME=sw01sde1006202104030620210918%2F47"
+      ]
+    },
+    {
+      "id": "x-1621764507113766912",
+      "horse_id": 67,
+      "netkeiba_id": "2019106739",
+      "date": "2023-02-04",
+      "date_precision": "day",
+      "date_basis": "此日为发布者公开消息的日期。",
+      "published_at": "2023-02-04",
+      "historical": true,
+      "category": "career",
+      "event_kind": "owner_race_recollection",
+      "title": "ダークエクリプス在小仓拿下别府特别赛，生产并拥有它的矢野牧场高兴地向一路为它加油的人致谢。",
+      "source_url": "https://x.com/yanofarm1/status/1621764507113766912",
+      "source_name": "矢野牧場 · @yanofarm1",
+      "source_handle": "@yanofarm1",
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-1637372550492856323",
+      "horse_id": 67,
+      "netkeiba_id": "2019106739",
+      "date": "2023-03-19",
+      "date_precision": "day",
+      "date_basis": "马主当天发文回顾赛况，对末段失速的描述是牧场自身观察。",
+      "published_at": "2023-03-19",
+      "historical": true,
+      "category": "career",
+      "event_kind": "owner_race_recollection",
+      "title": "在中山的スピカ锦标赛，它只差一个鼻位就能入前三。矢野牧场说，它出闸时绊了一下，催策追赶后有些抢口，末段的脚步也慢了下来。",
+      "source_url": "https://x.com/yanofarm1/status/1637372550492856323",
+      "source_name": "矢野牧場 · @yanofarm1",
+      "source_handle": "@yanofarm1",
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-2000762809018359980",
+      "horse_id": 36,
+      "netkeiba_id": "2020102688",
+      "date": "2025-12-16",
+      "date_precision": "day",
+      "date_basis": "牧场在发布日以已退役的口吻道别，并谈及之后的繁殖准备。",
+      "published_at": "2025-12-16",
+      "historical": true,
+      "category": "career",
+      "event_kind": "retirement_broodmare_plan",
+      "title": "白老牧场向结束竞赛生涯的サーマルソアリング道了声辛苦。接下来先让它歇一歇，再准备成为繁殖母马。",
+      "source_url": "https://x.com/shiraoifarm/status/2000762809018359980",
+      "source_name": "白老ファーム · @shiraoifarm",
+      "source_handle": "@shiraoifarm",
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-2035841449422671986",
+      "horse_id": 141,
+      "netkeiba_id": "2022103232",
+      "date": "2026-03-22",
+      "date_precision": "day",
+      "date_basis": "牧场 3 月 23 日发帖，明确写比赛在 3 月 22 日、来场休养是在去年夏天，未给到场日。",
+      "published_at": "2026-03-23",
+      "historical": true,
+      "category": "career",
+      "event_kind": "farm_race_recollection",
+      "title": "它在中山泥地 1800 米拿到生涯第二胜。木村牧场在赛后发文祝贺，还提到它前一个夏天曾来场休养。",
+      "source_url": "https://x.com/kimurabokujo/status/2035841449422671986",
+      "source_name": "木村牧場 · @kimurabokujo",
+      "source_handle": "@kimurabokujo",
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-2043874404065804388",
+      "horse_id": 24,
+      "netkeiba_id": "2021100244",
+      "date": "2026-04-14",
+      "date_precision": "day",
+      "date_basis": "牧场当天告别，维多利亚一哩赛为帖中写明的参赛计划。",
+      "published_at": "2026-04-14",
+      "historical": true,
+      "category": "career",
+      "event_kind": "training_center_departure",
+      "title": "西山牧场阿见送它回训练中心，为预定参加的维多利亚一哩赛作准备。送它出门时，牧场还叮嘱它要平平安安地回来。",
+      "source_url": "https://x.com/ami_nsym/status/2043874404065804388",
+      "source_name": "西山牧場阿見 · @ami_nsym",
+      "source_handle": "@ami_nsym",
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-2055928809686233447",
+      "horse_id": 36,
+      "netkeiba_id": "2020102688",
+      "date": "2026-05-17",
+      "date_precision": "day",
+      "date_basis": "白老牧场发帖确认已经返乡，未公开具体抵达日期。",
+      "published_at": "2026-05-17",
+      "historical": true,
+      "category": "career",
+      "event_kind": "broodmare_return_report",
+      "title": "它回到了自己出生的地方。白老牧场分享了归来的サーマルソアリング，说已经开始期待它当妈妈的那一天。",
+      "source_url": "https://x.com/shiraoifarm/status/2055928809686233447",
+      "source_name": "白老ファーム · @shiraoifarm",
+      "source_handle": "@shiraoifarm",
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-2093232167346426087",
+      "horse_id": 617,
+      "netkeiba_id": "2019102501",
+      "date": "2026-08-28",
+      "date_precision": "day",
+      "date_basis": "8 月 28 日公布新马主已定，未给出实际转让日、价格或新马主姓名。场前和后续两帖均明确是2025年产、563号；当日速报误写2024。",
+      "published_at": "2026-08-28",
+      "historical": true,
+      "category": "career",
+      "event_kind": "offspring_owner_announcement",
+      "title": "上山牧场告诉关注「マイちゃん」的人，它有新马主了。这匹シュネルマイスター的周岁女儿在夏季拍卖会上未成交，后来才定下归属。",
+      "source_url": "https://x.com/kmym_bokujo/status/2093232167346426087",
+      "source_name": "上山牧場 · @kmym_bokujo",
+      "source_handle": "@kmym_bokujo",
+      "verified_at": "2026-12-06",
+      "supporting_sources": [
+        "https://x.com/kmym_bokujo/status/2087385269683323242",
+        "https://x.com/kmym_bokujo/status/2090024716849561800"
+      ],
+      "sire_name": "シュネルマイスター",
+      "foal_nickname": "マイちゃん"
+    },
+    {
+      "id": "x-2094248467808084352",
+      "horse_id": 24,
+      "netkeiba_id": "2021100244",
+      "date": "2026-08-31",
+      "date_precision": "day",
+      "date_basis": "牧场在 8 月 31 日确认已从北海道回来，实际抵达日没有单列。",
+      "published_at": "2026-08-31",
+      "historical": true,
+      "category": "career",
+      "event_kind": "return_from_farm",
+      "title": "为备战秋季赛事，它从北海道回到了西山牧场阿见。照料它的人看着熟悉的脸，觉得它比之前圆润了些。",
+      "source_url": "https://x.com/ami_nsym/status/2094248467808084352",
+      "source_name": "西山牧場阿見 · @ami_nsym",
+      "source_handle": "@ami_nsym",
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-2099052968498860142",
+      "horse_id": 36,
+      "netkeiba_id": "2020102688",
+      "date": "2026-09-13",
+      "date_precision": "day",
+      "date_basis": "9 月 13 日是照片消息的发布日期，未载拍摄日或具体预产日。",
+      "published_at": "2026-09-13",
+      "historical": true,
+      "category": "career",
+      "event_kind": "broodmare_update",
+      "title": "白老牧场的两匹同父姊妹总爱挨在一起。照片左边是サーマルソアリング，右边是シングザットソング，牧场期待它们在来年春天第一次当妈妈。",
+      "source_url": "https://x.com/shiraoifarm/status/2099052968498860142",
+      "source_name": "白老ファーム · @shiraoifarm",
+      "source_handle": "@shiraoifarm",
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-2099052968498860142-horse-20",
+      "horse_id": 20,
+      "netkeiba_id": "2020102660",
+      "date": "2026-09-13",
+      "date_precision": "day",
+      "date_basis": "9 月 13 日为牧场公布两匹马近况的日期，未载拍摄日或具体预产日。",
+      "published_at": "2026-09-13",
+      "historical": true,
+      "category": "career",
+      "event_kind": "broodmare_update",
+      "title": "照片里靠右的是シングザットソング。它常和同父姊妹サーマルソアリング挨在一起，白老牧场期待两匹母马来年春天各自迎来头胎。",
+      "source_url": "https://x.com/shiraoifarm/status/2099052968498860142",
+      "source_name": "白老ファーム · @shiraoifarm",
+      "source_handle": "@shiraoifarm",
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-2113837355660701726",
+      "horse_id": 617,
+      "netkeiba_id": "2019102501",
+      "date": "2026-10-24",
+      "date_precision": "day",
+      "date_basis": "原帖谈到收下鲜草和分享计划，未载配送日，也未说母子已经吃到。",
+      "published_at": "2026-10-24",
+      "historical": true,
+      "category": "career",
+      "event_kind": "broodmare_update",
+      "title": "北海道开始飘雪时，上山牧场收到了从东京寄来的两箱鲜草。牧场说，要分给ジェルメ母子和其他马一起吃。",
+      "source_url": "https://x.com/kmym_bokujo/status/2113837355660701726",
+      "source_name": "上山牧場 · @kmym_bokujo",
+      "source_handle": "@kmym_bokujo",
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "jrha-produce-2023-313",
+      "horse_id": 593,
+      "netkeiba_id": "2018105142",
+      "date": "2023-07-11",
+      "event_date": "2023-07-11",
+      "title": "它的儿子「ヒリュウ」出生当年以「ヒシエレノアの2023」登上精选拍卖会。迫田三果子以 3,000 万日元拍得（未税）。",
+      "source_name": "日本竞走马协会 · 精选拍卖成交表",
+      "source_url": "https://www.jrha.or.jp/selectsale/2023_list1.html",
+      "supporting_sources": [
+        "https://www.jrha.or.jp/select/2023/313",
+        "https://www.jrha.or.jp/selectsale/2023_list4.html",
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%92%E3%82%B7%E3%82%A8%E3%83%AC%E3%83%8E%E3%82%A2&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "category": "career",
+      "event_kind": "offspring_sale",
+      "verified_at": "2026-12-06",
+      "historical": true
+    },
+    {
+      "id": "jrha-produce-2024-37",
+      "horse_id": 592,
+      "netkeiba_id": "2018105124",
+      "date": "2024-07-08",
+      "event_date": "2024-07-08",
+      "title": "它的儿子「ジュンドラドラ」一岁时以「アンセランの2023」登上精选拍卖会。ムサシレーシング以 6,000 万日元拍得（未税）。",
+      "source_name": "日本竞走马协会 · 精选拍卖成交表",
+      "source_url": "https://www.jrha.or.jp/selectsale/2024_list1.html",
+      "supporting_sources": [
+        "https://www.jrha.or.jp/select/2024/037",
+        "https://www.jrha.or.jp/selectsale/2024_list4.html",
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A2%E3%83%B3%E3%82%BB%E3%83%A9%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "category": "career",
+      "event_kind": "offspring_sale",
+      "verified_at": "2026-12-06",
+      "historical": true
+    },
+    {
+      "id": "jrha-produce-2025-13",
+      "horse_id": 592,
+      "netkeiba_id": "2018105124",
+      "date": "2025-07-14",
+      "event_date": "2025-07-14",
+      "title": "它的女儿「サントシャペル」一岁时以「アンセランの2024」登上精选拍卖会。Till the end レーシング以 6,400 万日元拍得（未税）。",
+      "source_name": "日本竞走马协会 · 精选拍卖成交表",
+      "source_url": "https://www.jrha.or.jp/selectsale/2025_list1.html",
+      "supporting_sources": [
+        "https://www.jrha.or.jp/select/2025/013",
+        "https://www.jrha.or.jp/selectsale/2025_list4.html",
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A2%E3%83%B3%E3%82%BB%E3%83%A9%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "category": "career",
+      "event_kind": "offspring_sale",
+      "verified_at": "2026-12-06",
+      "historical": true
+    },
+    {
+      "id": "jrha-produce-2025-513",
+      "horse_id": 593,
+      "netkeiba_id": "2018105142",
+      "date": "2025-07-15",
+      "event_date": "2025-07-15",
+      "title": "前野牧场把它的儿子「リュウゴスチール」以「ヒシエレノアの2025」带到精选拍卖会。这匹小马当时尚未满一岁，当日流拍。",
+      "source_name": "日本竞走马协会 · 精选拍卖成交表",
+      "source_url": "https://www.jrha.or.jp/selectsale/2025_list1.html",
+      "supporting_sources": [
+        "https://www.jrha.or.jp/select/2025/513",
+        "https://www.jrha.or.jp/selectsale/2025_list4.html",
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%92%E3%82%B7%E3%82%A8%E3%83%AC%E3%83%8E%E3%82%A2&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "category": "career",
+      "event_kind": "offspring_auction",
+      "verified_at": "2026-12-06",
+      "historical": true
+    },
+    {
+      "id": "hba-selection-produce-2025-17",
+      "horse_id": 593,
+      "netkeiba_id": "2018105142",
+      "date": "2025-07-21",
+      "event_date": "2025-07-21",
+      "title": "它的一岁儿子「ショーツヨシ」由前野牧场带到北海道市场，吉冨学以 1,000 万日元拍得（未税）。",
+      "source_name": "北海道市场／JBIS · 精选拍卖成交表",
+      "source_url": "https://www.jbis.or.jp/seri/2025/11B2/sale/",
+      "supporting_sources": [
+        "https://wmp512t973.user-space.cdn.idcfcloud.net/sale_result.php?sale_info_id=371918533778603c6b3ffcebd3e73192&ymd=20250721",
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%92%E3%82%B7%E3%82%A8%E3%83%AC%E3%83%8E%E3%82%A2&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "category": "career",
+      "event_kind": "offspring_sale",
+      "verified_at": "2026-12-06",
+      "historical": true
+    },
+    {
+      "id": "hba-selection-produce-2026-162",
+      "horse_id": 593,
+      "netkeiba_id": "2018105142",
+      "date": "2026-07-21",
+      "event_date": "2026-07-21",
+      "title": "它的一岁儿子「リュウゴスチール」由前野牧场带到北海道市场，野村一雄以 2,500 万日元拍得（未税）。",
+      "source_name": "北海道市场／JBIS · 精选拍卖成交表",
+      "source_url": "https://www.jbis.or.jp/seri/2026/11B2/sale/",
+      "supporting_sources": [
+        "https://wmp512t973.user-space.cdn.idcfcloud.net/sale_result.php?sale_info_id=b6d31262e149fc6ac9b82a82afdb97a1&ymd=20260721",
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%92%E3%82%B7%E3%82%A8%E3%83%AC%E3%83%8E%E3%82%A2&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "category": "career",
+      "event_kind": "offspring_sale",
+      "verified_at": "2026-12-06",
+      "historical": true
+    },
+    {
+      "id": "hirootc-name-vote-607",
+      "horse_id": 607,
+      "netkeiba_id": "2018106540",
+      "date": "2020-02-28",
+      "event_date": "2020-02-28",
+      "title": "还是「マルヴァーンスプリング18」时，会员为它投选马名。マーテル获得 242 票，广尾俱乐部将这个名字列为第一顺位提交申请。",
+      "source_name": "广尾 Thoroughbred Club · 马名申请公示",
+      "source_url": "https://www.hirootc.jp/news/view/11758?sp=true",
+      "supporting_sources": [
+        "https://www.hirootc.jp/clubhorses/view/10081"
+      ],
+      "category": "career",
+      "event_kind": "naming",
+      "verified_at": "2026-12-06",
+      "historical": true
+    },
+    {
+      "id": "jra-deregistration-607-2021",
+      "horse_id": 607,
+      "netkeiba_id": "2018106540",
+      "date": "2021-05-05",
+      "event_date": "2021-05-05",
+      "title": "它结束了在中央的三场比赛后，JRA 注销了它的赛籍。广尾俱乐部也把它列入引退马名册。",
+      "source_name": "JRA／广尾 Thoroughbred Club",
+      "source_url": "https://jra.jp/JRADB/accessU.html?CNAME=pw01dud102018106540%2F69",
+      "supporting_sources": [
+        "https://www.hirootc.jp/clubhorses/view/10081"
+      ],
+      "category": "career",
+      "event_kind": "central_deregistration",
+      "verified_at": "2026-12-06",
+      "historical": true
+    },
+    {
+      "id": "jra-deregistration-617-2022",
+      "horse_id": 617,
+      "netkeiba_id": "2019102501",
+      "date": "2022-05-19",
+      "event_date": "2022-05-19",
+      "title": "在石坂公一马房跑过三场比赛后，它的中央赛籍于这天注销。它的出资人曾以「Crest 19」这个募集编号认识它。",
+      "source_name": "JRA／ターファイトクラブ",
+      "source_url": "https://app.jra.jp/JRADB/accessU.html?CNAME=sj01ude102019102501/E1",
+      "supporting_sources": [
+        "https://turfight.co.jp/sell/detail/?c=19&g=Crest"
+      ],
+      "category": "career",
+      "event_kind": "central_deregistration",
+      "verified_at": "2026-12-06",
+      "historical": true
+    },
+    {
+      "id": "x-1738847643898642809",
+      "horse_id": 1,
+      "netkeiba_id": "2018103559",
+      "date": "2023-12-24",
+      "published_at": "2023-12-24",
+      "category": "x",
+      "event_kind": "retirement_ceremony",
+      "title": "在中山跑完最后一场有马纪念后，它回到草地参加退役仪式。两位曾陪它夺得一级赛冠军的骑手横山武史、横山和生，一起为它送行。",
+      "source_name": "日刊ゲンダイ競馬 · @gendai_keiba",
+      "source_url": "https://x.com/gendai_keiba/status/1738847643898642809",
+      "supporting_sources": [
+        "https://www.youtube.com/watch?v=CSy_doSDwTI",
+        "https://x.com/kaito_0131_blue/status/1738846012113035441"
+      ],
+      "historical": true,
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "archive-lex-1-stud-arrival",
+      "horse_id": 1,
+      "netkeiba_id": "2018103559",
+      "date": "2024-01-06",
+      "published_at": "2024-01-08",
+      "category": "career",
+      "event_kind": "stud_arrival",
+      "title": "早上九点过后，它来到新日高町的 LEX Stud，准备第一个配种季。放牧地里的种牡马一声嘶鸣，它也回了一声。冈田牧场的工作人员赶来迎接了它。",
+      "source_name": "JBIS 競馬女子部 · 糸井いくみ现场记录",
+      "source_url": "https://girls.jbis.or.jp/2024/01/post-b0f2.html",
+      "supporting_sources": [
+        "https://uma-furusato.com/news/entry-63237.html"
+      ],
+      "historical": true,
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "archive-okada-1-2025-first-foal",
+      "horse_id": 1,
+      "netkeiba_id": "2018103559",
+      "date": "2025-01-22",
+      "published_at": "2025-01-23",
+      "category": "x",
+      "event_kind": "first_crop_foal",
+      "title": "在它出生的冈田牧场，ラチェーヴェ生下了那年场里第一匹タイトルホルダー产驹，是一匹鹿毛小母马。守在产房的冈田壮史说，小家伙出生还不到一小时，就自己站起来了。",
+      "source_name": "週刊Gallop · @gallop_keiba",
+      "source_url": "https://x.com/gallop_keiba/status/1882356312618697185",
+      "supporting_sources": [
+        "https://uma-furusato.com/news/entry-65781.html",
+        "https://www.youtube.com/watch?v=lkw39UFyLpM",
+        "https://www.jbis.or.jp/horse/0001349509/broodmare/info/"
+      ],
+      "historical": true,
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "archive-lex-88-first-parade",
+      "horse_id": 88,
+      "netkeiba_id": "2020103664",
+      "date": "2026-02-05",
+      "published_at": "2026-02-06",
+      "category": "career",
+      "event_kind": "stallion_parade",
+      "title": "在 LEX Stud 的年度展示会上，它作为新加入的种牡马亮相。以前训练它的矢作芳人在寄来的致辞中，特意提起了它的爆发力。",
+      "source_name": "競走馬のふるさと案内所 · 种牡马展示会",
+      "source_url": "https://uma-furusato.com/news/entry-67575.html",
+      "supporting_sources": [
+        "https://sports.yahoo.co.jp/official/detail/2026020900116-spnaviow",
+        "https://stud.lex-inc.com/stallions/1702/"
+      ],
+      "historical": true,
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-2102530882972111191-horse-1",
+      "horse_id": 1,
+      "netkeiba_id": "2018103559",
+      "date": "2026-09-23",
+      "published_at": "2026-09-23",
+      "date_basis": "按日本时间取媒体公布数据的日期。配种头数为整个 2026 供用季的合计。",
+      "category": "x",
+      "event_kind": "stallion_covering_season",
+      "title": "LEX Stud 本季的配种统计公布了。タイトルホルダー在这里度过第三个配种季，共配种 138 匹母马。",
+      "source_url": "https://x.com/thoroughbred_ma/status/2102530882972111191",
+      "source_name": "サラブレッドマーケット · @thoroughbred_ma",
+      "supporting_sources": [
+        "https://thoroughbred-market.com/news/2026-lex-stud-result",
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E3%83%9B%E3%83%AB%E3%83%80%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "historical": true,
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-2102530882972111191-horse-88",
+      "horse_id": 88,
+      "netkeiba_id": "2020103664",
+      "date": "2026-09-23",
+      "published_at": "2026-09-23",
+      "date_basis": "按日本时间取媒体公布数据的日期。配种头数为整个 2026 供用季的合计。",
+      "category": "x",
+      "event_kind": "stallion_covering_season",
+      "title": "バトルハーデン在 LEX Stud 的第一个配种季结束了，这一季共配种 9 匹母马。",
+      "source_url": "https://x.com/thoroughbred_ma/status/2102530882972111191",
+      "source_name": "サラブレッドマーケット · @thoroughbred_ma",
+      "supporting_sources": [
+        "https://thoroughbred-market.com/news/2026-lex-stud-result",
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%90%E3%83%88%E3%83%AB%E3%83%8F%E3%83%BC%E3%83%87%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "historical": true,
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-2129399965978161507",
+      "horse_id": 5,
+      "netkeiba_id": "2020103650",
+      "category": "x",
+      "event_kind": "international_arrival",
+      "date": "2026-12-06",
+      "event_date": "2026-12-06",
+      "published_at": "2026-12-06",
+      "verified_at": "2026-12-06",
+      "title": "它与同属美浦的レッドモンレーヴ于12月6日上午平安抵达香港，准备参加香港国际赛事。",
+      "source_name": "日刊スポーツ 極ウマ · @goku_uma",
+      "source_url": "https://x.com/goku_uma/status/2129399965978161507"
+    },
+    {
+      "id": "js-broodmare-2025-autumn-135",
+      "horse_id": 489,
+      "netkeiba_id": "2021104869",
+      "date": "2025-10-22",
+      "event_date": "2025-10-22",
+      "title": "社台白老牧场带它参加秋季繁殖母马拍卖。它已经怀上クリソベリル的孩子，森永聡以 506 万日元拍下了它（含税）。",
+      "source_name": "日本轻种马协会／JS · 秋季繁殖马拍卖",
+      "source_url": "https://www.jbis.or.jp/seri/2025/H9J2/sale/",
+      "supporting_sources": [
+        "https://js-live.online/2025autumn/PDF/hpbt.pdf#page=135",
+        "https://www.jbis.or.jp/seri/2025/H9J2/"
+      ],
+      "category": "career",
+      "event_kind": "broodmare_sale",
+      "verified_at": "2026-12-06",
+      "historical": true
+    },
+    {
+      "horse_id": 278,
+      "netkeiba_id": "2021105351",
+      "historical": true,
+      "category": "career",
+      "event_kind": "equestrian_result",
+      "verified_at": "2026-12-06",
+      "source_name": "北海道馬術連盟 · 大会成绩表",
+      "supporting_sources": [
+        "https://jouba.nrca.or.jp/rrc/2026/assets/result/J11_r8_hokkaido_result.pdf"
+      ],
+      "date_basis": "采用北海道马术联盟成绩表上的比赛日。",
+      "id": "archive-doubaren-278-2025-shinryoku",
+      "date": "2025-05-24",
+      "source_url": "https://www.doubaren.com/data/2025/39th_shinryoku_kiroku.pdf#page=31",
+      "title": "在北海道新绿马术大会上，它与モモセライディングファーム的百瀬利宏搭档。两人在第十四项比赛中用时 76.64 秒，零罚分，获得第八名。"
+    },
+    {
+      "horse_id": 278,
+      "netkeiba_id": "2021105351",
+      "historical": true,
+      "category": "career",
+      "event_kind": "equestrian_result",
+      "verified_at": "2026-12-06",
+      "source_name": "北海道馬術連盟 · 大会成绩表",
+      "supporting_sources": [
+        "https://jouba.nrca.or.jp/rrc/2026/assets/result/J11_r8_hokkaido_result.pdf"
+      ],
+      "date_basis": "采用北海道马术联盟成绩表上的比赛日。",
+      "id": "archive-doubaren-278-2025-spring",
+      "date": "2025-06-22",
+      "source_url": "https://www.doubaren.com/data/2025/60th_spring_kiroku.pdf#page=48",
+      "title": "一个月后，它与同一马场的百瀬航参加了北海道春季马术大会，完成了小障碍 C 组第二场比赛。"
+    },
+    {
+      "id": "x-2128797536416887137",
+      "horse_id": 170,
+      "netkeiba_id": "2021105561",
+      "date": "2026-12-04",
+      "published_at": "2026-12-04",
+      "date_precision": "day",
+      "date_basis": "12 月 4 日为马术部发帖日，视频拍摄日期未注明。",
+      "category": "career",
+      "event_kind": "riding_club_update",
+      "historical": false,
+      "title": "关西大学马术部分享了ミッキーラッキー的一段短片，配了一句「软乎乎的呢」。",
+      "source_url": "https://x.com/kandai_uma/status/2128797536416887137",
+      "source_name": "関西大学体育会馬術部 · @kandai_uma",
+      "source_handle": "@kandai_uma",
+      "supporting_sources": [
+        "https://x.com/kandai_uma/status/2064604804606009483"
+      ],
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-1942854415347560735",
+      "horse_id": 593,
+      "netkeiba_id": "2018105142",
+      "date": "2025-07-09",
+      "date_precision": "day",
+      "date_basis": "牧场7月9日分享拍卖预演，称前一天也去过；编号17、479公斤指2024年生的公驹。",
+      "published_at": "2025-07-09",
+      "historical": true,
+      "category": "career",
+      "event_kind": "offspring_sale_schooling",
+      "title": "前野牧场带它的周岁儿子去做拍卖预演。这个后来取名「ショーツヨシ」的年轻马已经有 479 公斤，牧场当时还在让它日夜放牧。",
+      "source_url": "https://x.com/lQGVlzbdBMGYSCo/status/1942854415347560735",
+      "source_name": "前野牧場 · @lQGVlzbdBMGYSCo",
+      "source_handle": "@lQGVlzbdBMGYSCo",
+      "verified_at": "2026-12-06",
+      "foal_name": "ショーツヨシ",
+      "sire_name": "ブリックスアンドモルタル"
+    },
+    {
+      "id": "x-1960276749977296956",
+      "horse_id": 14,
+      "netkeiba_id": "2018104919",
+      "date": "2025-08-26",
+      "date_precision": "day",
+      "date_basis": "主办赛马场当日发帖时，第3、4场诱导均已完成。其后重赏的诱导任务当时尚属计划。",
+      "published_at": "2025-08-26",
+      "historical": true,
+      "category": "career",
+      "event_kind": "lead_horse_debut",
+      "title": "フォーヴィスム第一次在川崎领马，第三场独自上阵，第四场则与ワットロンクン搭档。它还见到了曾经训练它的内田调教师，以及去年的老搭档吉原骑手。",
+      "source_url": "https://x.com/Keiba_Kawasaki/status/1960276749977296956",
+      "source_name": "川崎競馬 · @Keiba_Kawasaki",
+      "source_handle": "@Keiba_Kawasaki",
+      "verified_at": "2026-12-06",
+      "supporting_sources": [
+        "https://www.keiba.go.jp/furlong/2025/20250919_01/"
+      ],
+      "organization": "川崎競馬場",
+      "corroborates_event_id": "14:career:a5608ed7acb46affb7961395"
+    },
+    {
+      "id": "x-2070644260383428965",
+      "horse_id": 593,
+      "netkeiba_id": "2018105142",
+      "date": "2026-06-27",
+      "date_precision": "day",
+      "date_basis": "6 月 27 日是牧场发布展示片及保留价的日期。",
+      "published_at": "2026-06-27",
+      "historical": true,
+      "category": "career",
+      "event_kind": "offspring_sale_preview",
+      "title": "前野牧场公布了它另一匹周岁公驹的展示片。这位由 Team Unity 照料的年轻马上了北海道精选拍卖目录，编号 162，保留价为 800 万日元。",
+      "source_url": "https://x.com/lQGVlzbdBMGYSCo/status/2070644260383428965",
+      "source_name": "前野牧場 · @lQGVlzbdBMGYSCo",
+      "source_handle": "@lQGVlzbdBMGYSCo",
+      "verified_at": "2026-12-06",
+      "supporting_sources": [
+        "https://www.hba.or.jp/pdf/2026/2026_SS_list.pdf#page=5",
+        "https://x.com/lQGVlzbdBMGYSCo/status/2064538892716687730"
+      ],
+      "foal_name": "リュウゴスチール",
+      "sire_name": "リアルスティール"
+    },
+    {
+      "id": "x-2099333618904789261",
+      "horse_id": 392,
+      "netkeiba_id": "2019101421",
+      "date": "2026-09-14",
+      "date_precision": "day",
+      "date_basis": "9 月 14 日公布马名与来由，未给出登记机关的受理日期。",
+      "published_at": "2026-09-14",
+      "historical": true,
+      "category": "career",
+      "event_kind": "offspring_naming",
+      "title": "它和マテラスカイ的儿子定名为「トワリングブルー」。共有马主俱乐部代表说，名字里的「トワリング」取自花式转棒，他的二女儿正为参加全国比赛而训练。",
+      "source_url": "https://x.com/naoyauma/status/2099333618904789261",
+      "source_name": "共有马主俱乐部代表 小山田明人 · @naoyauma",
+      "source_handle": "@naoyauma",
+      "verified_at": "2026-12-06",
+      "sire_name": "マテラスカイ",
+      "foal_name": "トワリングブルー"
+    },
+    {
+      "id": "x-2105496508586144062",
+      "horse_id": 392,
+      "netkeiba_id": "2019101421",
+      "date": "2026-10-01",
+      "date_precision": "day",
+      "date_basis": "10 月 1 日发布介绍与视频。所说的「第一匹」属于计划，与母马生育次序不同。",
+      "published_at": "2026-10-01",
+      "historical": true,
+      "category": "career",
+      "event_kind": "offspring_update",
+      "title": "这一年的弟弟在育种共有计划里有个小名，叫「コマ次郎」。负责人点名它的父亲是ミッキーアイル，说它是这项计划迎来的第一匹小驹，跑动的样子让人期待。",
+      "source_url": "https://x.com/naoyauma/status/2105496508586144062",
+      "source_name": "共有马主俱乐部代表 小山田明人 · @naoyauma",
+      "source_handle": "@naoyauma",
+      "verified_at": "2026-12-06",
+      "sire_name": "ミッキーアイル",
+      "foal_nickname": "コマ次郎"
+    },
+    {
+      "id": "x-2115640209446760515",
+      "horse_id": 392,
+      "netkeiba_id": "2019101421",
+      "date": "2026-10-29",
+      "date_precision": "day",
+      "date_basis": "10 月 29 日是共有方公布当时训练情况的日期。",
+      "published_at": "2026-10-29",
+      "historical": true,
+      "category": "career",
+      "event_kind": "offspring_training",
+      "title": "周岁的トワリングブルー逐渐适应了新环境。共有马主俱乐部代表说，它在运输后掉下的体况已经恢复了不少，练习走的路程也拉长了。",
+      "source_url": "https://x.com/naoyauma/status/2115640209446760515",
+      "source_name": "共有马主俱乐部代表 小山田明人 · @naoyauma",
+      "source_handle": "@naoyauma",
+      "verified_at": "2026-12-06",
+      "supporting_sources": [
+        "https://x.com/naoyauma/status/2128416306944991731"
+      ],
+      "sire_name": "マテラスカイ",
+      "foal_name": "トワリングブルー"
+    },
+    {
+      "id": "jra-deregistration-705-2025",
+      "horse_id": 705,
+      "netkeiba_id": "2022104681",
+      "date": "2025-05-07",
+      "event_date": "2025-05-07",
+      "title": "它一直没有等来自己的出道战。这天，JRA 注销了它在中内田充正马房的中央赛籍。",
+      "source_name": "JRA · 竞走马登记",
+      "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud002022104681%2FAB",
+      "supporting_sources": [
+        "https://www.jra.go.jp/keiba/5dai/pdf/2025-02.pdf#page=68"
+      ],
+      "category": "career",
+      "event_kind": "central_deregistration",
+      "verified_at": "2026-12-06",
+      "historical": true
+    },
+    {
+      "id": "dmm-transfer-announced-151-2026",
+      "horse_id": 151,
+      "netkeiba_id": "2020104913",
+      "date": "2026-10-16",
+      "event_date": "2026-10-16",
+      "title": "DMM 宣布它接下来将转至栗东的牧浦充徳马房。告别时，佐藤悠太说，一年半里共同走过的 17 场比赛，是自己会一直珍惜的回忆。",
+      "source_name": "DMM バヌーシー · 马主会报",
+      "source_url": "https://banusy.dmm.com/service/benefit/newsletter/2026/20261016/",
+      "supporting_sources": [
+        "https://banusy.dmm.com/belong_horse/11254270/"
+      ],
+      "category": "career",
+      "event_kind": "stable_transfer_announced",
+      "verified_at": "2026-12-06",
+      "historical": true,
+      "published_at": "2026-10-16"
+    },
+    {
+      "id": "x-2108173369879511069",
+      "horse_id": 592,
+      "netkeiba_id": "2018105124",
+      "date": "2026-10-01",
+      "event_date": "2026-10-01",
+      "published_at": "2026-10-08",
+      "verified_at": "2026-12-06",
+      "historical": true,
+      "category": "x",
+      "event_kind": "offspring_update",
+      "date_precision": "day",
+      "date_basis": "原帖标注照片拍摄于10月1日，报道发布于10月8日。",
+      "source_name": "週刊Gallop · @gallop_keiba",
+      "source_url": "https://x.com/gallop_keiba/status/2108173369879511069",
+      "title": "《週刊Gallop》拍下了它两岁的女儿サントシャペル。报道写道，这匹小母马当时正准备在东京草地1600米的新马赛中亮相。"
+    },
+    {
+      "id": "x-2118253858921054295",
+      "horse_id": 24,
+      "netkeiba_id": "2021100244",
+      "date": "2026-11-05",
+      "event_date": "2026-11-05",
+      "date_precision": "day",
+      "published_at": "2026-11-05",
+      "verified_at": "2026-12-06",
+      "historical": true,
+      "category": "x",
+      "event_kind": "training",
+      "title": "备战伊丽莎白女王杯时，它在美浦完成了赛前一周的快操。练马师上原佑纪当时告诉《体育报知》，打算下周给它试戴眼罩。",
+      "source_url": "https://x.com/hochi_keiba/status/2118253858921054295",
+      "source_name": "スポーツ報知 競馬取材班 · @hochi_keiba"
+    },
+    {
+      "id": "x-2118605530151411881",
+      "horse_id": 3,
+      "netkeiba_id": "2022105519",
+      "date": "2026-11-01",
+      "event_date": "2026-11-01",
+      "published_at": "2026-11-06",
+      "title": "天皇赏（秋）开赛前，マスカレードボール走进东京竞马场的亮相圈。观赛者澪花几天后分享了当日的照片，也开始倒数下一场日本杯。",
+      "category": "x",
+      "event_kind": "paddock_photo",
+      "source_name": "澪花 · 个人观赛记录",
+      "source_url": "https://x.com/Dulast9/status/2118605530151411881",
+      "supporting_sources": [
+        "https://jra.jp/datafile/seiseki/g1/akiten/result/akiten2026.html"
+      ],
+      "verified_at": "2026-12-06",
+      "historical": true
+    },
+    {
+      "id": "x-2118984301899624828",
+      "horse_id": 11,
+      "netkeiba_id": "2019101507",
+      "date": "2026-11-07",
+      "event_date": "2026-11-07",
+      "published_at": "2026-11-07",
+      "title": "高田润在京都赛后说，这次复出是为中山大障碍做准备。它从没隔这么久才再上阵，又在外档一路绕行，没能占到理想的位置。",
+      "category": "x",
+      "event_kind": "jockey_postrace_interview",
+      "source_name": "netkeiba · 骑手高田润赛后采访",
+      "source_url": "https://x.com/netkeiba/status/2118984301899624828",
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/post_38990.html",
+        "https://news.netkeiba.com/?no=348053&pid=news_view"
+      ],
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "archive-tc-lion-conforza-suzuka-20261029",
+      "horse_id": 109,
+      "netkeiba_id": "2022105421",
+      "date": "2026-10-29",
+      "event_date": "2026-10-29",
+      "published_at": "2026-10-29",
+      "date_precision": "day",
+      "date_basis": "俱乐部同日公布，明确写明 10 月 29 日转往社台ファーム鈴鹿。",
+      "title": "新潟赛后，コンフォルツァ前往社台农场铃鹿短期休养。松永干夫调教师说，它的身体和步态都正常，团队会趁这段时间敲定下一场比赛和骑手。",
+      "source_url": "https://sites.google.com/view/tc-lion-temporary/%E5%9C%A8%E5%8E%A9%E9%A6%AC%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88/%E6%AD%B3%E4%BB%A5%E4%B8%8A",
+      "source_name": "Thoroughbred Club Lion · 松永干夫马房报告",
+      "supporting_sources": [
+        "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud002022105421%2FD8"
+      ],
+      "event_kind": "spell_at_farm",
+      "category": "news",
+      "historical": true,
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-2118485034000904314",
+      "horse_id": 47,
+      "netkeiba_id": "2022105064",
+      "date": "2026-11-05",
+      "event_date": "2026-11-05",
+      "published_at": "2026-11-06",
+      "verified_at": "2026-12-06",
+      "historical": true,
+      "category": "x",
+      "event_kind": "training",
+      "title": "《优马》记录了田中博康厩舍11月5日的训练。分批进场时，它和シックスペンス、ナルカミ等马排在同一个队列里。",
+      "source_name": "競馬専門紙「優馬」 · @umakeiba_com",
+      "source_url": "https://x.com/umakeiba_com/status/2118485034000904314",
+      "date_precision": "day",
+      "date_basis": "报社注明现场观察和拍摄为11月5日，日文另外说明本马属于另一时段的队列；发布为日本时间11月6日。"
+    },
+    {
+      "id": "x-2113796964852875458",
+      "horse_id": 34,
+      "netkeiba_id": "2021105801",
+      "date": "2026-10-24",
+      "event_date": "2026-10-24",
+      "published_at": "2026-10-24",
+      "title": "一位俱乐部出资人晒出了抽中的爱尔兰锦标赛号码布。对这位马迷来说，ミアネーロ很特别。自己出资的马里，唯独它让自己在现场看到过胜利，还一起拍过凯旋照。",
+      "category": "x",
+      "event_kind": "member_recollection",
+      "source_name": "いしがみ · 俱乐部出资人自述",
+      "source_url": "https://x.com/shibuei458877/status/2113796964852875458",
+      "supporting_sources": [
+        "https://www.silkhorseclub.jp/horse_info/race_result/detail/76930/2021019",
+        "https://www.jra.go.jp/datafile/seiseki/replay/2026/093.html"
+      ],
+      "verified_at": "2026-12-06",
+      "historical": true
+    },
+    {
+      "id": "x-2093171674665627906",
+      "horse_id": 64,
+      "netkeiba_id": "2020103947",
+      "date": "2026-08-22",
+      "event_date": "2026-08-22",
+      "published_at": "2026-08-28",
+      "title": "在新潟的长冈锦标赛，酒井学骑上了ホウオウムサシ。观赛者ぷま后来整理了当天的照片，特意点出自己最喜欢其中的第三、第四张。",
+      "category": "x",
+      "event_kind": "racecourse_photos",
+      "source_name": "ぷま · 个人赛场影像",
+      "source_url": "https://x.com/prm_uma/status/2093171674665627906",
+      "supporting_sources": [
+        "https://x.com/prm_uma/status/2091039887252414737",
+        "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde0104202603010620260822%2FC4"
+      ],
+      "verified_at": "2026-12-06",
+      "historical": true
+    },
+    {
+      "id": "x-2094016252218114257",
+      "horse_id": 66,
+      "netkeiba_id": "2020103486",
+      "date": "2026-08-30",
+      "event_date": "2026-08-30",
+      "published_at": "2026-08-30",
+      "title": "六月的障碍首秀中途停赛。到了八月，它在新潟又与坂口智康搭档，顺利跑完了全程，名列第五。观赛者ユーキ留下了这对搭档当天的照片。",
+      "category": "x",
+      "event_kind": "first_completed_jump_race",
+      "source_name": "ユーキ · 个人赛场影像",
+      "source_url": "https://x.com/brillar___03/status/2094016252218114257",
+      "supporting_sources": [
+        "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102020103486%2F68",
+        "https://www.jbis.or.jp/race/20260830/104/01/"
+      ],
+      "verified_at": "2026-12-06",
+      "historical": true
+    },
+    {
+      "id": "tc-lion-conforza-suzuka-20261201",
+      "horse_id": 109,
+      "netkeiba_id": "2022105421",
+      "date": "2026-12-01",
+      "event_date": "2026-12-01",
+      "published_at": "2026-12-03",
+      "verified_at": "2026-12-06",
+      "event_kind": "spell_at_farm",
+      "title": "东京一战后，コンフォルツァ的身体和四肢都平安。它已回到社台牧场铃鹿休整。松永干夫说，等它缓过来，再优先从左转赛道里挑下一站。",
+      "source_name": "Thoroughbred Club Lion · 松永干夫马房报告",
+      "source_url": "https://sites.google.com/view/tc-lion-temporary/%E5%9C%A8%E5%8E%A9%E9%A6%AC%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88/%E6%AD%B3%E4%BB%A5%E4%B8%8A",
+      "supporting_sources": [
+        "https://sites.google.com/view/tc-lion-temporary"
+      ],
+      "discovery_url": "https://x.com/shibamoshibamo8/status/2115721497449013248"
+    },
+    {
+      "id": "x-2080011168354312588",
+      "horse_id": 182,
+      "netkeiba_id": "2019106854",
+      "date": "2026-07-13",
+      "date_precision": "day",
+      "date_basis": "7 月 13 日为赛日。马房于 7 月 14 日凌晨（日本时间）公布名次，7 月 23 日凌晨另文解释出闸失误，未说明当次休养的起止或原因。",
+      "published_at": "2026-07-23",
+      "historical": true,
+      "category": "career",
+      "event_kind": "stable_race_recollection",
+      "title": "休养归来后，ジャスパージェット还在找比赛的感觉。水野贵史马房回顾 7 月 13 日浦和的相月特别赛时说，它起步慢了一拍，最终跑了第九。",
+      "source_url": "https://x.com/nIBCVlZ3mQp7oLT/status/2080011168354312588",
+      "source_name": "浦和・水野貴史厩舎 · @nIBCVlZ3mQp7oLT",
+      "source_handle": "@nIBCVlZ3mQp7oLT",
+      "verified_at": "2026-12-06",
+      "supporting_sources": [
+        "https://x.com/nIBCVlZ3mQp7oLT/status/2076741638043709647",
+        "https://sp.keiba.go.jp/KeibaWebSP/TodayRaceInfo/S_RaceMarkTable?k_babaCode=18&k_raceDate=2026%2F07%2F13&k_raceNo=11",
+        "https://www.keiba.go.jp/KeibaWeb/DataRoom/HorseMarkInfo?k_lineageLoginCode=30028409766"
+      ]
+    },
+    {
+      "id": "jra-alohi-alii-france-return-2025",
+      "horse_id": 162,
+      "netkeiba_id": "2022104682",
+      "date": "2025-10-09",
+      "event_date": "2025-10-09",
+      "title": "结束法国远征后，它与クロワデュノール、ビザンチンドリーム同机回到成田，当晚一起前往 JRA 竞马学校接受检疫。",
+      "source_name": "JRA · 远征归国公告",
+      "source_url": "https://www.jra.go.jp/news/202510/101003.html",
+      "supporting_sources": [
+        "https://jra.jp/JRADB/accessU.html?CNAME=pw01dud102022104682%2F05"
+      ],
+      "category": "news",
+      "event_kind": "return_from_overseas",
+      "verified_at": "2026-12-06",
+      "historical": true,
+      "published_at": "2025-10-10"
+    },
+    {
+      "id": "alohi-alii-hakodate-withdrawal-2026",
+      "horse_id": 162,
+      "netkeiba_id": "2022104682",
+      "date": "2026-07-09",
+      "event_date": "2026-07-09",
+      "title": "原定在函馆五棱郭锦标赛回归的计划推迟了。田中博康说，最后一次快跑训练后，它的脚部出了状况，马房决定放弃这场比赛。",
+      "source_name": "东スポ競馬 · 练马师采访",
+      "source_url": "https://tospo-keiba.jp/breaking_news/73509",
+      "supporting_sources": [
+        "https://news.netkeiba.com/?pid=news_view&no=336477",
+        "https://keiba.sponichi.co.jp/news/20260708s00004048006000c"
+      ],
+      "category": "news",
+      "event_kind": "withdrawal",
+      "verified_at": "2026-12-06",
+      "historical": true,
+      "published_at": "2026-07-09"
+    },
+    {
+      "id": "oumasangem-wildbrise-farewell-2025",
+      "horse_id": 137,
+      "netkeiba_id": "2019105369",
+      "date": "2025-03-20",
+      "event_date": "2025-03-20",
+      "published_at": "2025-03-25",
+      "title": "JRA 注销了它的中央赛籍。收到退役通知的俱乐部出资人记下了美浦马房的送别。按当时的安排，它会和妹妹ヴァーナリー一起去天荣稍作休息，再动身去北海道。",
+      "source_name": "お馬さんジェム · 俱乐部出资人手记／JRA",
+      "source_url": "https://ameblo.jp/oumasan-jem/entry-12753535412.html",
+      "supporting_sources": [
+        "https://app.jra.jp/JRADB/accessU.html?CNAME=sj01ude102019105369%2F44",
+        "https://oumasan-gem.com/main/horses/wildbrise/"
+      ],
+      "category": "career",
+      "event_kind": "retirement_farewell",
+      "historical": true,
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-2103860663995203807",
+      "horse_id": 184,
+      "netkeiba_id": "2021105838",
+      "date": "2026-09-19",
+      "event_date": "2026-09-19",
+      "published_at": "2026-09-26",
+      "title": "中山赛场上，练马师伸手时，モルトマエストーソ把脸扭向了一边。轮到平日照料它的人伸手，它倒乖乖待着。观赛者ちくわ把这一幕留在了照片里。",
+      "source_name": "ちくわ · 个人赛场影像",
+      "source_url": "https://x.com/2m_20_06s/status/2103860663995203807",
+      "supporting_sources": [
+        "https://jra.jp/JRADB/accessS.html?CNAME=pw01sde1006202604051020260919%2F94"
+      ],
+      "category": "x",
+      "event_kind": "paddock_photo",
+      "historical": true,
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "nar-mikki-strike-oi-debut-20261130",
+      "horse_id": 179,
+      "netkeiba_id": "2021105729",
+      "date": "2026-11-30",
+      "event_date": "2026-11-30",
+      "title": "离开高知的田中守马房后，它首次代表大井的福田真广马房出赛。时隔近半年重返赛道，这次由矢野贵之策骑，在天狼星赏跑得第六。",
+      "source_name": "地方竞马全国协会／南关东四竞马场",
+      "source_url": "https://sp.keiba.go.jp/KeibaWeb/DataRoom/HorseMarkInfo?k_lineageLoginCode=30007404686",
+      "supporting_sources": [
+        "https://sp.keiba.go.jp/KeibaWebSP/TodayRaceInfo/S_DebaTable?k_babaCode=20&k_raceDate=2026%2F11%2F30&k_raceNo=12",
+        "https://www.nankankeiba.com/cho_info/011237.do",
+        "https://kochikeiba-memo.site/archives/35983"
+      ],
+      "category": "news",
+      "event_kind": "stable_transfer_first_start",
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "x-1899640532491698369",
+      "horse_id": 308,
+      "netkeiba_id": "2019103237",
+      "date": "2025-03-08",
+      "date_precision": "day",
+      "date_basis": "NAR成绩与现场采访确认 3 月 8 日佐贺的伙伴和结果。3 月 12 日岩手竞马为园田站应援时，把 NAR 提供的第二张照片标为本马，未注明拍摄日。",
+      "published_at": "2025-03-12",
+      "historical": true,
+      "category": "career",
+      "event_kind": "rider_race_recollection",
+      "title": "在女子骑师系列赛佐贺站第二战，バイコーン和关本玲花从内栏一点点追上，以一颈位取胜。关本告诉地方竞马协会，它加速算不上快，自己一直悬着心，最后靠的是马的力量。",
+      "source_url": "https://x.com/iwatekeiba/status/1899640532491698369",
+      "source_name": "岩手競馬 · @iwatekeiba",
+      "source_handle": "@iwatekeiba",
+      "verified_at": "2026-12-06",
+      "supporting_sources": [
+        "https://www.keiba.go.jp/furlong/2025/20250308_01/",
+        "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_babaCode=32&k_raceDate=2025%2F03%2F08&k_raceNo=5"
+      ]
+    },
+    {
+      "id": "jra-campidoglio-riding-shiga-2026",
+      "horse_id": 288,
+      "netkeiba_id": "2022105129",
+      "date": "2026-05-08",
+      "event_date": "2026-05-08",
+      "title": "四场中央比赛之后，カンピドリオ在这一天注销了赛籍。栗东随后公布的名单写明，它接下来将到滋贺做乘用马。",
+      "source_name": "JRA／日刊スポーツ · 栗东注销名单",
+      "source_url": "https://www.nikkansports.com/keiba/news/202605110001242.html",
+      "supporting_sources": [
+        "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud002022105129%2FDD"
+      ],
+      "category": "career",
+      "event_kind": "retirement_destination",
+      "verified_at": "2026-12-06",
+      "historical": true,
+      "published_at": "2026-05-11"
+    },
+    {
+      "id": "nar-persona-kanazawa-debut-2026",
+      "horse_id": 313,
+      "netkeiba_id": "2020106685",
+      "date": "2026-04-10",
+      "event_date": "2026-04-10",
+      "title": "离开名古屋角田辉也马房后，ペルソナ首次为金泽的川添明弘出赛。冲静男与它搭档，在 1500 米泥地上跑得第四。",
+      "source_name": "地方竞马全国协会 · 出赛及马籍记录",
+      "source_url": "https://www.keiba.go.jp/KeibaWeb/DataRoom/HorseMarkInfo?k_lineageLoginCode=30068400576",
+      "supporting_sources": [
+        "https://www.keiba.go.jp/KeibaWeb/DataRoom/RaceHorseInfo?k_activeCode=1&k_lineageLoginCode=30068400576"
+      ],
+      "category": "news",
+      "event_kind": "stable_transfer_first_start",
+      "verified_at": "2026-12-06",
+      "historical": true
+    },
+    {
+      "id": "x-2102340379983176127",
+      "horse_id": 284,
+      "netkeiba_id": "2022105858",
+      "date": "2026-09-22",
+      "event_date": "2026-09-22",
+      "published_at": "2026-09-22",
+      "title": "在社台山元训练中心，ラミアメンテ正交替进行环形跑道和坡道训练。去探望它的とっちゃん分享了现场照片，记下训练以外的一面。面对来访的人，它一直安静地站着。",
+      "source_name": "とっちゃん · 个人探马记录",
+      "source_url": "https://x.com/girXpTLf1R3a4av/status/2102340379983176127",
+      "supporting_sources": [
+        "https://ameblo.jp/goldhistory/entry-12979475347.html",
+        "https://jra.jp/JRADB/accessU.html?CNAME=pw01dud102022105858%2FD8"
+      ],
+      "category": "x",
+      "event_kind": "training_farm_visit",
+      "historical": true,
+      "verified_at": "2026-12-06"
+    },
+    {
+      "id": "itachiyashiki-largamente-training-20261127",
+      "horse_id": 227,
+      "netkeiba_id": "2022105982",
+      "date": "2026-11-27",
+      "published_at": "2026-11-27",
+      "title": "出资人鼬在这天的手记中说，ラルガメンテ已经在北方牧场天荣重新跑起坡道，训练安排完成得顺利。照料团队仍在留心它的膝部。",
+      "source_name": "鼬 · Silk 俱乐部出资人手记",
+      "source_url": "https://ameblo.jp/itachiyashiki/entry-12985341034.html",
+      "supporting_sources": [
+        "https://www.silkhorseclub.jp/horse_info/shozoku/detail/2022014/view",
+        "https://ameblo.jp/itachiyashiki/entry-12984511818.html"
+      ],
+      "category": "news",
+      "event_kind": "training_report",
+      "verified_at": "2026-12-06"
     }
   ]
 }

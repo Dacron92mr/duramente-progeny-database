@@ -31,7 +31,7 @@ test('jurisdiction counts reconcile and each surface has its own minimum sample'
 });
 test('dated careers match horse identity, distinguish plans and need no breeding record',()=>{
  const careers=read('post_racing_careers.json').horses;
- assert.deepEqual(Object.keys(careers),['9','14','17','57','67','591','677','689']);
+ assert.deepEqual(Object.keys(careers),['9','14','17','57','67','288','591','677','689']);
  for(const [id,row] of Object.entries(careers)){
   const horse=read('horses/'+id+'.json').horse;
   assert.equal(row.netkeiba_id,horse.netkeiba_id);assert.equal(row.name,horse.name);
@@ -40,6 +40,10 @@ test('dated careers match horse identity, distinguish plans and need no breeding
  }
  assert.match(renderPostRacing(careers[17].events),/已公布计划/);
  assert.match(renderPostRacing(careers[17].events),/已确认/);
+ const shiga=careers[288].events[0];
+ assert.equal(shiga.role,'planned_riding');assert.equal(shiga.status,'announced');
+ assert.equal(shiga.date,'2026-05-11');assert.equal(shiga.location,'滋賀県');assert.equal(shiga.organization,null);
+ assert.match(renderPostRacing([shiga]),/已公布计划/);
  assert.equal(renderPostRacing([]),'');
 });
 test('black type includes a verified placed sibling and retains event-level evidence',()=>{

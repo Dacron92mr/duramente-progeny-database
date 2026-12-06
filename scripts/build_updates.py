@@ -136,8 +136,11 @@ def reported_events(horse, news, careers, registrations):
             if kind == 'registration':
                 title = ' · '.join(filter(None, (row.get('title'), title)))
             url = row.get('source_url')
-            yield event(horse, kind, report_key(row), row.get('date'), title, url,
-                        category='career', source=row.get('source_name'), status=row.get('status'), featured=True), False
+            item = event(horse, kind, report_key(row), row.get('date'), title, url,
+                         category='career', source=row.get('source_name'), status=row.get('status'), featured=True)
+            if item and row.get('news_id'):
+                item['_news_id'] = row['news_id']
+            yield item, False
 
 
 def breeding_events(horse, profiles):
@@ -365,6 +368,8 @@ def build(root, today=None):
         reports = []
         social_posts = {}
         horse_news = news.get(hid, [])
+        news_keys = {r['id']:f'{hid}:news:{news_key(r)}' for r in horse_news}
+        published_news = {}
         cited_records = {
             (r['corroborates_event_id'], url, day(r.get('event_date') or r.get('date'))): news_key(r)
             for r in horse_news if r.get('corroborates_event_id')
@@ -373,12 +378,19 @@ def build(root, today=None):
         explicit_backfills = set()
         for item, historical in reported_events(horse, horse_news, trusted_rows(careers,'events'), trusted_rows(registrations,'registration')):
             if item:
+                if item['type'] == 'news':
+                    published_news[item['id']] = item
                 # The same original post may also be cited in registration and retirement records.
                 if item['category'] == 'x':
                     social_posts[news_key(item)] = item
                 elif item['type'] in ('career','registration'):
+                    linked = published_news.get(news_keys.get(item.pop('_news_id', None)))
                     claim = (item['id'], item['source_url'], item['event_date'])
                     preferred = social_posts.get(cited_records.get(claim, news_key(item)))
+                    if linked and linked['source_url'] == item['source_url'] and item['event_date'] and (
+                        item['event_date'] in (linked['event_date'], linked.get('published_at'))
+                    ):
+                        preferred = linked
                     if preferred:
                         merge_evidence(item['id'], preferred, preferred['id'] in explicit_backfills)
                         continue

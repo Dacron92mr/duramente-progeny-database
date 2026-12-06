@@ -79,6 +79,19 @@ class EditorialUpdatesTests(unittest.TestCase):
         self.assertEqual(index['1:news:x-123']['recorded_at'],'2025-08-27')
         self.assertEqual(build(self.root,'2026-12-06')['events'],list(index.values()))
 
+    def test_destination_announcement_points_to_news_with_its_own_publication_date(self):
+        report = dict(id='shiga', horse_id=1, netkeiba_id='123', date='2026-05-08',
+                      published_at='2026-05-11', title='注销后拟到滋贺做乘用马', source_url='https://example.org/notice')
+        plan = dict(id='riding',date='2026-05-11',status='announced',source_url=report['source_url'],
+                    news_id='shiga',summary='乘用马安排')
+        self.write('post_racing_careers.json',{'horses':{'1':{'events':[plan]}}})
+        self.assertEqual(build(self.root,'2026-05-12')['events'][0]['id'],'1:career:riding')
+        self.write('horse_news.json',{'events':[report]})
+        row, = build(self.root,'2026-12-06')['events']
+        self.assertEqual((row['event_date'],row['published_at'],row['recorded_at']),('2026-05-08','2026-05-11','2026-05-12'))
+        self.write('horse_news.json',{'events':[dict(report,source_url='https://example.org/other')]})
+        self.assertEqual(len(build(self.root,'2026-12-06')['events']),2)
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)

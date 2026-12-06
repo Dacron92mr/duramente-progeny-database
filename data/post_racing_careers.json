@@ -171,6 +171,27 @@
           "verification_basis": "User-supplied original post screenshot, verified 2026-10-26"
         }
       ]
+    },
+    "288": {
+      "netkeiba_id": "2022105129",
+      "name": "カンピドリオ",
+      "sire": "ドゥラメンテ",
+      "dam": "リカビトス",
+      "events": [
+        {
+          "role": "planned_riding",
+          "status": "announced",
+          "date": "2026-05-11",
+          "summary": "栗东公布的注销名单把它列在乘用马一栏，预定前往滋贺县。",
+          "organization": null,
+          "location": "滋賀県",
+          "competition_name": null,
+          "source_url": "https://www.nikkansports.com/keiba/news/202605110001242.html",
+          "source_name": "日刊スポーツ · 栗东训练中心注销名单（2026-05-11）",
+          "verified_at": "2026-12-06",
+          "news_id": "jra-campidoglio-riding-shiga-2026"
+        }
+      ]
     }
   }
 }
