@@ -14,7 +14,7 @@ function dateKey(value) {
   const match = String(value || '').match(/^(\d{4})[./-]\s*(\d{1,2})[./-]\s*(\d{1,2})$/);
   return match ? [match[1], match[2].padStart(2,'0'), match[3].padStart(2,'0')].join('-') : '';
 }
-const retiredEvidence = new Set(['retirement', 'retirement_decision', 'aftercare_arrival', 'retraining_admission',
+const retiredEvidence = new Set(['retirement', 'retirement_decision', 'aftercare_arrival', 'retraining_admission', 'retraining_arrival_report',
   'equestrian_career', 'equestrian_result', 'post_racing_appearance', 'therapy_horse_update']);
 const ridingEvidence = new Set(['riding_club_arrival', 'riding_club_arrival_report', 'riding_roster_observation', 'riding_club_update']);
 
@@ -26,7 +26,9 @@ export function profileStatus(vm) {
   if (cessation) return '日本繁殖登记已结束';
   if (vm.breeding.records.some(p => p.role === 'stallion' && (p.fees?.length || p.stallion_stats?.length))) return '退役 · 种牡马';
   const starts = vm.racing?.records || [];
-  if (vm.breeding.records.some(p => p.role === 'broodmare' && (p.coverings?.length || p.foals?.length))) return starts.length ? '退役 · 繁殖母马' : '繁殖母马';
+  const confirmedBroodmare = vm.breeding.records.some(p => p.role === 'broodmare' && (p.coverings?.length || p.foals?.length ||
+    p.news?.some(item => item.event_kind === 'broodmare_expectation' && item.url)));
+  if (confirmedBroodmare) return starts.length ? '退役 · 繁殖母马' : '繁殖母马';
   const lastRace = starts.reduce((latest,r) => dateKey(r.race_date) > latest ? dateKey(r.race_date) : latest, '');
   if (vm.postRacing?.some(e => e.source_url && dateKey(e.date) >= lastRace && (e.status === 'confirmed' || /已退役|退役后已/.test(e.summary)))) return '已退役';
   const laterNews = (vm.news || []).filter(e => {
@@ -62,7 +64,7 @@ export function latestProfileEvent(vm) {
       if (dateKey(foal.birth_date)) add(foal.birth_date, '繁殖近况', '产下' + (foal.sex ? uiValue(foal.sex,'sex').replace(/马$/, '') + '驹' : '一匹幼驹') + (foal.sire_name ? '，父马为 ' + foal.sire_name : ''), p.studbook_url, '血统书');
     }
     for (const covering of p.coverings || []) {
-      if (covering.stallion_name) add(covering.cover_date,'繁殖近况','与 ' + covering.stallion_name + ' 配种',p.studbook_url,'血统书');
+      if (covering.stallion_name) add(covering.cover_date,'繁殖近况','与 ' + covering.stallion_name + ' 配种',covering.source_url || p.studbook_url,covering.source_name || '血统书');
     }
   }
   for (const r of vm.racing.records) {
@@ -109,7 +111,8 @@ export function renderHorseNews(events=[]) {
       const host = url.hostname.replace(/^www\./, '');
       return [`<a data-link-purpose="source" href="${html(url.href)}" target="_blank" rel="noreferrer">${html(host)} ${icon('external')}</a>`];
     });
-    const evidence = references.length ? `<details class="news-references"><summary>佐证资料</summary>${references.join(' ')}</details>` : '';
+    const dateNote = e.date_basis ? `<p>${html(e.date_basis)}</p>` : '';
+    const evidence = dateNote || references.length ? `<details class="news-references"><summary>${dateNote ? '日期与出处' : '佐证资料'}</summary>${dateNote}${references.join(' ')}</details>` : '';
     return `<article><small class="news-credit">${icon(social ? 'social-x' : 'book')}${social ? source + ' · ' : ''}<time datetime="${html(e.date)}">${html(e.date)}</time>${published}</small>
       <p>${html(e.title)}</p><a data-link-purpose="source" href="${html(e.source_url)}" target="_blank" rel="noreferrer">${social ? '查看原帖' : source} ${icon('external')}</a>${evidence}</article>`;
   }

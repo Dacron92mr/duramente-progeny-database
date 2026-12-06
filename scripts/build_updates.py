@@ -177,7 +177,7 @@ def breeding_events(horse, profiles):
             key = digest([row.get('cover_year'), when, normalized_name(sire)])
             facts = [sire, row.get('result')]
             item = event(horse, 'breeding', 'cover-' + key, when, f"{row['cover_year']} 年配种记录 · " + ' / '.join(filter(None, facts)),
-                        row.get('source_url') or url, category='career', featured=True, source=source)
+                        row.get('source_url') or url, category='career', featured=True, source=row.get('source_name') or source)
             if item:
                 yield dict(item,event_kind='covering',sire_name=sire)
 
@@ -313,7 +313,7 @@ def save_profile_news(data, news):
     folder = data / 'horse_news'
     folder.mkdir(exist_ok=True)
     buckets = [{} for _ in range(32)]
-    fields = ('title', 'source_url', 'source_name', 'published_at', 'historical', 'event_kind',
+    fields = ('title', 'source_url', 'source_name', 'published_at', 'date_basis', 'historical', 'event_kind',
               'netkeiba_id', 'catalog_identity', 'supporting_sources')
     for horse_id, rows in news.items():
         buckets[int(horse_id) % len(buckets)][horse_id] = [
@@ -364,16 +364,24 @@ def build(root, today=None):
             return record.get(field, []) if not linked or str(linked) == str(horse.get('netkeiba_id')) else []
         reports = []
         social_posts = {}
+        horse_news = news.get(hid, [])
+        cited_records = {
+            (r['corroborates_event_id'], url, day(r.get('event_date') or r.get('date'))): news_key(r)
+            for r in horse_news if r.get('corroborates_event_id')
+            for url in r.get('supporting_sources', [])
+        }
         explicit_backfills = set()
-        for item, historical in reported_events(horse, news.get(hid,[]), trusted_rows(careers,'events'), trusted_rows(registrations,'registration')):
+        for item, historical in reported_events(horse, horse_news, trusted_rows(careers,'events'), trusted_rows(registrations,'registration')):
             if item:
                 # The same original post may also be cited in registration and retirement records.
                 if item['category'] == 'x':
                     social_posts[news_key(item)] = item
-                elif item['type'] in ('career','registration') and news_key(item) in social_posts:
-                    preferred = social_posts[news_key(item)]
-                    merge_evidence(item['id'], preferred, preferred['id'] in explicit_backfills)
-                    continue
+                elif item['type'] in ('career','registration'):
+                    claim = (item['id'], item['source_url'], item['event_date'])
+                    preferred = social_posts.get(cited_records.get(claim, news_key(item)))
+                    if preferred:
+                        merge_evidence(item['id'], preferred, preferred['id'] in explicit_backfills)
+                        continue
                 publish(item, historical)
                 withdrawn_news.discard(item['id'])
                 reports.append(item)

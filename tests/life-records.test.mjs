@@ -6,6 +6,7 @@ import {filterUpdates,updateRows} from '../src/updates.mjs';
 test('breeding results never infer infertility or birth from missing forecasts',()=>{
  const c={cover_year:2025,stallion_name:'A'};
  assert.equal(breedingOutcome(c,[]).label,'尚无结果报告');
+ assert.equal(breedingOutcome({...c,result:'报名时已确认受胎'},[]).label,'报名时已确认受胎');
  for(const [text,label] of [['不受胎','未受孕'],['流産','流产'],['死産','死产'],['生後直死','出生后死亡'],['報告なし','尚无报告']])assert.equal(breedingOutcome(c,[{result_year:2026,sire_name:'A',birth_date:text}]).label,label);
  assert.equal(breedingOutcome(c,[{result_year:2026,sire_name:'A',birth_date:'2026. 3.14'}]).label,'已确认生产');
  assert.equal(breedingOutcome({...c,due_date:'2026.3.14'},[]).label,'有预产记录 · 结果待报告');

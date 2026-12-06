@@ -119,4 +119,10 @@ test('aftercare dates and later starts determine the retirement label',()=>{
  assert.equal(profileStatus(vm),'乘用马记录');
  vm.breeding.records=[{role:'broodmare',coverings:[{}]}];
  assert.equal(profileStatus(vm),'繁殖母马');
+ vm.breeding.records=[{role:'broodmare',news:[{event_kind:'broodmare_expectation',url:'https://example.org/farm'}]}];
+ assert.equal(profileStatus(vm),'繁殖母马');
+ vm.breeding.records=[];
+ vm.news=[];
+ vm.sourceHorse.status='中央抹消';
+ assert.equal(profileStatus(vm),'中央竞马登记已注销');
 });

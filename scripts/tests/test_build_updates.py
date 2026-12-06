@@ -33,7 +33,7 @@ class EditorialUpdatesTests(unittest.TestCase):
     def test_profile_bucket_keeps_date_and_source_and_clears_withdrawn_news(self):
         posts = [dict(id=str(n), horse_id=n, netkeiba_id=str(n), date='2024-01-05', event_date='2024-01-02',
                       title='公告', published_at='2024-01-05', source_url='https://example.org/a',
-                      supporting_sources=['https://example.org/register'])
+                      date_basis='按机构公布的到场日期', supporting_sources=['https://example.org/register'])
                  for n in (1, 2, 33)]
         self.write('horse_news.json', {'events':posts})
         build(self.root, '2026-12-06')
@@ -41,6 +41,7 @@ class EditorialUpdatesTests(unittest.TestCase):
         self.assertEqual(set(read_bucket(1)), {'1', '33'})
         self.assertEqual(read_bucket(2)['2'][0]['published_at'], '2024-01-05')
         self.assertEqual(read_bucket(2)['2'][0]['date'], '2024-01-02')
+        self.assertEqual(read_bucket(2)['2'][0]['date_basis'], '按机构公布的到场日期')
         self.assertEqual(read_bucket(2)['2'][0]['supporting_sources'], ['https://example.org/register'])
         self.write('horse_news.json', {'events':[]})
         build(self.root, '2026-12-06')
@@ -62,6 +63,21 @@ class EditorialUpdatesTests(unittest.TestCase):
         rows.append(dict(base, horse_id=4, category='x', event_date='2026-12-03'))
         self.assertEqual([e['horse_id'] for e in recent_edition(rows,'2026-12-06')['events']], [1,2,4])
         self.assertEqual([e['horse_id'] for e in recent_edition(rows,'2026-12-18')['events']], [1,2,3])
+
+    def test_primary_post_corroborates_only_the_named_career_event(self):
+        article = 'https://example.org/club'
+        career = dict(id='debut', date='2025-08-26', summary='首次担任诱导马', source_url=article)
+        unrelated = dict(career,id='transfer',summary='马主变更')
+        self.write('post_racing_careers.json', {'horses':{'1':{'events':[career,unrelated]}}})
+        build(self.root,'2025-08-27')
+        post = dict(id='kawasaki',horse_id=1,netkeiba_id='123',date=career['date'],title=career['summary'],
+                    source_url='https://x.com/racecourse/status/123',supporting_sources=[article],
+                    corroborates_event_id='1:career:debut',historical=True)
+        self.write('horse_news.json',{'events':[post]})
+        index = {e['id']:e for e in build(self.root,'2026-12-06')['events']}
+        self.assertEqual(set(index),{'1:news:x-123','1:career:transfer'})
+        self.assertEqual(index['1:news:x-123']['recorded_at'],'2025-08-27')
+        self.assertEqual(build(self.root,'2026-12-06')['events'],list(index.values()))
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

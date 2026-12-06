@@ -127,7 +127,7 @@ export function createDetailContent({ finishBadge }) {
               </div>
             </div>
             ${profile.note ? `<p class="muted stud-note">${escapeHtml(localizedRecordText(profile.note))}</p>` : ""}
-            ${renderBreedingYears(profile)}<details class="breeding-original"><summary>原始繁殖资料与完整明细</summary>${profile.fees.length ? `
+            ${renderBreedingYears(profile)}${[profile.fees, profile.stallion_stats, profile.coverings, profile.foals].some(rows => rows?.length) ? `<details class="breeding-original"><summary>原始繁殖资料与完整明细</summary>${profile.fees.length ? `
               <h3>配种费变化</h3>
               <div class="stud-table-wrap" tabindex="0" role="region" aria-label="配种费变化，可横向滚动">
                 <table class="stud-table">
@@ -215,7 +215,7 @@ export function createDetailContent({ finishBadge }) {
                 </table>
               </div>
             ` : ""}
-          </details></div>
+          </details>` : ""}</div>
         `).join("")}
       </section>
     `;

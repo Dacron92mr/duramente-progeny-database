@@ -10,6 +10,7 @@ export function breedingOutcome(covering,foals=[]) {
  const statuses=[[/生後直死|deceased after birth|出生后死亡/i,'出生后死亡'],[/死産|死产|stillborn/i,'死产'],[/流産|流产|aborted/i,'流产'],[/不受胎|未受孕|\bmissed\b/i,'未受孕'],[/種付せず|未配种/,'未配种'],[/報告なし|暂无报告/,'尚无报告']];
  for(const [pattern,label] of statuses)if(pattern.test(text))return {label,foal};
  if(foal && /^\d{4}[.\/-]\s*\d{1,2}[.\/-]\s*\d{1,2}/.test(foal.birth_date||''))return {label:'已确认生产',foal};
+ if(covering.result==='报名时已确认受胎')return {label:'报名时已确认受胎',foal};
  if(/生産予定|预计生产/.test(text))return {label:'预计生产',foal};
  // A due date is a forecast, never proof of pregnancy loss or of birth.
  return {label:covering.due_date?'有预产记录 · 结果待报告':'尚无结果报告',foal};
