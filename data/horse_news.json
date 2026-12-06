@@ -57,7 +57,10 @@
       "source_name": "netkeiba · @netkeiba",
       "source_url": "https://x.com/netkeiba/status/2128640434696327405",
       "verified_at": "2026-12-06",
-      "published_at": "2026-12-04"
+      "published_at": "2026-12-04",
+      "supporting_sources": [
+        "https://www.daily.co.jp/umaya/news/2026/12/04/0021101057.shtml"
+      ]
     },
     {
       "id": "x-2125810899147776230",
@@ -4209,19 +4212,29 @@
       "source_url": "https://www.jra.go.jp/news/202611/113005.html",
       "verified_at": "2026-12-06",
       "published_at": "2026-11-30",
-      "category": "career"
+      "category": "career",
+      "supporting_sources": [
+        "https://www.sanspo.com/race/article/general/20261130-I5OYO6CE7JJE7A5YJOQIPUNX6U/",
+        "https://www.chunichi.co.jp/article/1346785",
+        "https://hochi.news/articles/20261130-OHT1T51071.html"
+      ]
     },
     {
       "id": "sanspo-20261204-champagne-color",
       "horse_id": 13,
       "netkeiba_id": "2020103075",
       "date": "2026-12-04",
-      "event_date": "2026-12-04",
       "title": "跑完首都锦标后，团队计划让它短期放牧，再备战 1 月 4 日中山金杯。",
       "source_name": "产经体育（UMANITY 刊载）",
       "source_url": "https://umanity.jp/racedata/race_newsdet.php?nid=11883568",
       "verified_at": "2026-12-06",
-      "published_at": "2026-12-04"
+      "published_at": "2026-12-04",
+      "supporting_sources": [
+        "https://www.sanspo.com/race/article/general/20261204-HFG5YB3QWBLA7J7CUIYL2GTG44/"
+      ],
+      "date_kind": "publication",
+      "scheduled_for": "2027-01-04",
+      "date_basis": "按次走报道的发布日期排列。短期放牧的启程日未披露，1 月 4 日是计划比赛日。"
     },
     {
       "id": "daily-20261122-maria-iridata",
@@ -4560,7 +4573,9 @@
       "source_url": "https://x.com/JS_CompanyJP/status/2127224260884316491",
       "event_kind": "stud_placement_announced",
       "supporting_sources": [
-        "https://www.jscompany.jp/info/2026/11301126193463.html"
+        "https://www.jscompany.jp/info/2026/11301126193463.html",
+        "https://www.sanspo.com/race/article/general/20261130-TR7ALSJUPZOQ7OW4VGCIGUXPSM/",
+        "https://www.nikkansports.com/keiba/news/202611300000512.html"
       ],
       "status": "announced",
       "category": "career"
@@ -4794,7 +4809,10 @@
       "source_url": "https://x.com/hochi_keiba/status/2128097526989438979",
       "supporting_sources": [
         "https://umatoku.hochi.co.jp/articles/20261202-OHT1T51235.html",
-        "https://www.jra.go.jp/news/202612/120404.html"
+        "https://www.jra.go.jp/news/202612/120404.html",
+        "https://www.sanspo.com/race/article/general/20261202-TQAZ53P2LJNOZL3L2O6FMEMCXA/",
+        "https://keiba.sponichi.co.jp/news/20261203s00004048042000c",
+        "https://tospo-keiba.jp/breaking_news/78454"
       ],
       "discovery_url": "https://x.com/motoaki19811/status/2129238015818301476"
     },
@@ -26835,6 +26853,48 @@
       ],
       "netkeiba_id": "2021105561",
       "historical": true
+    },
+    {
+      "id": "media-5ee63d7bde3323b2a3462c6d-3",
+      "horse_id": 3,
+      "netkeiba_id": "2022105519",
+      "title": "日本杯跑获第四后，李慕华说它跑出了接近去年亚军时的表现。手塚贵久觉得这次对马体重的估计有些出入，状态还有提升空间。",
+      "category": "news",
+      "event_kind": "reported_update",
+      "date": "2026-11-29",
+      "source_url": "https://keiba.sponichi.co.jp/news/20261130s00004000014000c",
+      "source_name": "スポーツニッポン",
+      "verified_at": "2026-12-06",
+      "published_at": "2026-11-30",
+      "historical": false,
+      "discovery_id": "media-371accfe7ea74e4d98e3274e",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9vRmctYXVhdEEwQTA3U2NBLTNwWXYxcFpzQmxLTUhnUkNkM1lyNGNfNTR5eVdTUmc4VGsyV0hXSzlhRkZGNXhTbEEtMzBuQU1xM1pKUm0yT3QxdjVHb1ZWQ0VmQlN0dGM0V2c?oc=5",
+      "date_kind": "event",
+      "date_basis": "按来源披露的实际发生日期。",
+      "event_date": "2026-11-29"
+    },
+    {
+      "id": "media-16d174733cc681d2f4fb074e-5",
+      "horse_id": 5,
+      "netkeiba_id": "2020103650",
+      "title": "团队接受了香港杯的邀请。尾关知人练马师此前在日本杯与香港杯之间考虑，最终选择了 12 月 13 日的沙田。",
+      "category": "news",
+      "event_kind": "reported_update",
+      "date": "2026-11-12",
+      "source_url": "https://www.nikkansports.com/keiba/news/202611120001202.html",
+      "source_name": "日刊スポーツ",
+      "verified_at": "2026-12-06",
+      "published_at": "2026-11-12",
+      "historical": false,
+      "discovery_id": "media-7b3a23dc55f9de47a16e36bc",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9mNUxYNnBiY2ZTblh6Sm5iM1FlMm1UYjVfaldoQ2NVSnZ2cmJ3LVh5WjYtMGhYa2x0ay1hVHBOeTJzNTBhVENR?oc=5",
+      "date_kind": "event",
+      "date_basis": "按来源披露的实际发生日期。",
+      "event_date": "2026-11-12",
+      "scheduled_for": "2026-12-13",
+      "supporting_sources": [
+        "https://www.jra.go.jp/news/202611/112607.html"
+      ]
     }
   ]
 }
