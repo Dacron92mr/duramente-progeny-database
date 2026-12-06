@@ -12,8 +12,11 @@
 | `awd.json`, `chart_insights.json` | 专用 builder 重建；与生涯、比赛及场地统计核对 |
 | `sire_market,leading_sire_history,leading_sire_top10,sire_category_rankings,pedigree,dosage.json` | 人工整理或专用流程维护；同步校验要求保持不变 |
 | `sire_indices.json` | 独立 JBIS 种牡马汇总页同步；不是本站重新估算的 AEI/CPI |
-| `methodology.json` | 口径及数据更新日；仅成功全量周更更新日期 |
-| `broodmare_produce_records.json`, `broodmare_parity_*`, `analytics/parity.json` | 繁殖与胎次研究资料/审计快照；不属于普通赛果周更输出 |
+| `methodology.json` | 口径及数据更新日；完整复核全库后更新日期，增量复核另记在 sync_meta.json |
+| `broodmare_produce_records.json`, `broodmare_parity_*`, `analytics/parity.json` | 繁殖与胎次研究资料/审计快照；不属于普通赛果同步输出 |
+| `data/horse_news.json`，`data/horse_news/<分片>.json` | 前者收录已核消息，后者由更新履历构建器按马匹生成。来源发布日期与已确认的事项发生日分别保存，预定事项另存 `scheduled_for` |
+| `.github/sync/race_refresh.json` | 保存逐马复核进度、已查与待核的官方出赛线索、当月成功复核日 |
+| `data/sync_meta.json`，`data/news_sync_meta.json` | 分别记录赛绩与近况采集的最近尝试、成功时间、范围及各来源状态 |
 | `graded_siblings.json`, `horse_photos.json`, `analytics/covering_months.json` | 对应专用 `build_*` 脚本，运行前先查看脚本输入与 `--help` |
 
 `rebuild_synced_analytics.py` 不会重建整个 `data/`。不得删掉“未被 builder 输出”的文件。原始赛果和人工核验资料保留不变；有来源的分类修正在派生层应用。
@@ -56,7 +59,7 @@
 
 ## 原有同步安全机制
 
-`weekly_sync.py` 在临时目录抓取、合并、重建、校验，只有指定 `--apply` 且校验成功才覆盖数据。保护马匹集合、已知奖金、完整历史及人工统计。`rebase_sync.py` 只专门处理 `STATIC_DATA_VERSION`，遇到真正数据冲突会中止。前端编辑必须保留 `index.html` 的版本赋值格式。
+`weekly_sync.py` 在临时目录抓取、合并、重建、校验，只有指定 `--apply` 且校验成功才覆盖数据。保护马匹集合、已知奖金、完整历史及人工统计。赛绩工作流推送时若主线已前移，会从新主线重新规划、核验并重建派生索引。近况工作流也会把本轮线索或已审投稿在新主线上重放。前端编辑必须保留 `index.html` 的版本赋值格式。
 
 ### JBIS queue state
 

@@ -1,3 +1,5 @@
+import { sourceCredit, syncTime, xPost } from './news-source.mjs';
+import { submissionButton } from './news-submission.mjs';
 import {icon} from './icons.mjs';
 import {renderAffiliations,renderRegistration} from './life-records.mjs';
 import { labels, conceptIntro } from './ux-copy.mjs';
@@ -46,11 +48,14 @@ export function profileStatus(vm) {
 
 export function latestProfileEvent(vm) {
   const candidates = [];
-  const add = (date,kind,title,url,source) => {
+  const add = (date,kind,title,url,source,news) => {
     const day = dateKey(date) || (/^\d{4}(?:-(?:0[1-9]|1[012]))?$/.test(String(date)) ? String(date) : '');
-    if (day && title) candidates.push({date:day,kind,title,url,source});
+    if (day && title) candidates.push({date:day,kind,title,url,source,news});
   };
-  for (const e of vm.news || []) add(e.date, e.historical ? '最近一条档案' : '近况', e.title, e.source_url, e.source_name);
+  for (const news of vm.news || []) {
+    const date = news.date_kind === 'publication' ? syncTime(news.published_at)?.day : news.date || syncTime(news.published_at)?.day;
+    add(date, news.historical ? '最近一条档案' : '近况', news.title, news.source_url, news.source_name, news);
+  }
   for (const e of vm.postRacing || []) add(e.date, e.status === 'announced' ? '去向计划' : '退役后去向', e.summary, e.source_url, e.source_name);
   for (const e of vm.registration || []) add(e.date, '登记动态', e.title, e.source_url, e.source_name);
   for (const p of vm.breeding.records) {
@@ -79,8 +84,14 @@ export function renderHorseIdentity(vm, recent = latestProfileEvent(vm)) {
   const i = vm.identity;
   const status = profileStatus(vm);
   const basics = [i.born, i.sex && uiValue(i.sex,'sex'), i.color && uiValue(i.color,'color')].filter(Boolean);
+  const post = xPost(recent?.url);
+  const credit = sourceCredit(recent?.source, post);
+  const published = syncTime(recent?.news?.published_at)?.day;
+  const labelDate = recent?.news?.date_kind === 'event' ? '事项日期 · ' : published && published === recent?.date ? (post ? '原帖发布于 ' : '发布于 ') : '';
+  const dateNote = published && published !== recent?.date ? `<span>发布于 <time datetime="${html(published)}">${html(published)}</time></span>` : '';
+  const schedule = syncTime(recent?.news?.scheduled_for)?.day;
   const source = recent?.url && /^https:\/\//.test(recent.url)
-    ? `<a class="profile-event-source" data-link-purpose="source" href="${html(recent.url)}" target="_blank" rel="noreferrer">${html(recent.source || '查看来源')} ${icon('external')}</a>` : '';
+    ? `<footer>${post ? `<span class="news-credit">${icon('social-x')}${html(credit)}</span>` : ''}<a class="profile-event-source" data-link-purpose="source" href="${html(recent.url)}" target="_blank" rel="noreferrer">${html(post ? '查看原帖' : credit || '查看来源')} ${icon('external')}</a>${dateNote}${schedule ? `<span>预定 · <time datetime="${html(schedule)}">${html(schedule)}</time></span>` : ''}</footer>` : '';
   return `<header class="detail-head profile-lead">
     <div class="profile-title">
       <div class="profile-bio">${status ? `<span class="profile-status">${html(status)}</span>` : ''}${i.region ? affiliationBadge(i.region) : ''}</div>
@@ -90,7 +101,7 @@ export function renderHorseIdentity(vm, recent = latestProfileEvent(vm)) {
       ${vm.racing.majorWin ? `<div class="profile-highlight"><span>代表胜鞍</span><strong>${majorWinLabel(vm.racing.majorWin,vm.sourceHorse)}</strong></div>` : ''}
     </div>
     ${i.netkeibaId ? '<figure class="horse-photo" id="horsePhoto" hidden aria-label="产驹照片"></figure>' : ''}
-    ${recent ? `<aside class="profile-latest" aria-label="最近动态"><p><strong>${html(recent.kind)}</strong><time>${html(recent.date)}</time></p><div>${html(recent.title)} ${source}</div></aside>` : ''}
+    ${recent ? `<aside class="profile-latest" aria-label="最近动态"><p><strong>${html(recent.kind)}</strong><time datetime="${html(recent.date)}">${labelDate}${html(recent.date)}</time>${submissionButton(i.name)}</p><div>${html(recent.title)}</div>${source}</aside>` : submissionButton(i.name)}
   </header>`;
 }
 export function renderSiblings(siblings) {
@@ -99,11 +110,16 @@ export function renderSiblings(siblings) {
 }
 export function renderHorseNews(events=[]) {
   if (!events.length) return '';
-  const ordered = [...events].sort((a,b) => b.date.localeCompare(a.date));
+  const eventDay = e => e.date_kind === 'publication' ? syncTime(e.published_at)?.day || e.date : e.date || syncTime(e.published_at)?.day;
+  const ordered = [...events].sort((a,b) => String(eventDay(b) || '').localeCompare(String(eventDay(a) || '')));
   function article(e) {
-    const social = /^https:\/\/(?:www\.)?(?:x|twitter)\.com\/\w+\/status\/\d+/.test(e.source_url);
-    const source = html(e.source_name);
-    const published = e.published_at && e.published_at !== e.date ? ` · 发布于 ${html(e.published_at)}` : '';
+    const social = xPost(e.source_url);
+    const source = html(sourceCredit(e.source_name, social));
+    const day = syncTime(e.published_at)?.day;
+    const shown = eventDay(e);
+    const labelDate = e.date_kind === 'event' ? '事项日期 · ' : day && day === shown ? (social ? '原帖发布于 ' : '发布于 ') : '';
+    const published = day && day !== shown ? ` · 发布于 ${html(day)}` : '';
+    const schedule = syncTime(e.scheduled_for)?.day;
     const references = (e.supporting_sources || []).flatMap(link => {
       let url;
       try { url = new URL(link); } catch { return []; }
@@ -113,7 +129,7 @@ export function renderHorseNews(events=[]) {
     });
     const dateNote = e.date_basis ? `<p>${html(e.date_basis)}</p>` : '';
     const evidence = dateNote || references.length ? `<details class="news-references"><summary>${dateNote ? '日期与出处' : '佐证资料'}</summary>${dateNote}${references.join(' ')}</details>` : '';
-    return `<article><small class="news-credit">${icon(social ? 'social-x' : 'book')}${social ? source + ' · ' : ''}<time datetime="${html(e.date)}">${html(e.date)}</time>${published}</small>
+    return `<article><small class="news-credit">${icon(social ? 'social-x' : 'book')}${social ? source + ' · ' : ''}<time datetime="${html(shown)}">${labelDate}${html(shown)}</time>${published}${schedule ? ` · 预定 · ${html(schedule)}` : ''}</small>
       <p>${html(e.title)}</p><a data-link-purpose="source" href="${html(e.source_url)}" target="_blank" rel="noreferrer">${social ? '查看原帖' : source} ${icon('external')}</a>${evidence}</article>`;
   }
   const current = ordered.filter(e => !e.historical);

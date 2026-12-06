@@ -67,6 +67,19 @@ test('concurrent requests share one fetch and failed requests can retry', async 
     assert.deepEqual(await client.fetchStaticData('retry.json'),{ok:true});assert.equal(calls,6);
   } finally {globalThis.window=oldWindow;globalThis.fetch=oldFetch;}
 });
+test('live news data revalidates without a new HTML release and shares concurrent reads', async () => {
+  const oldWindow=globalThis.window,oldFetch=globalThis.fetch;
+  globalThis.window={STATIC_DATA_BASE:'data',STATIC_DATA_VERSION:'unchanged'};
+  const calls=[];
+  globalThis.fetch=async(url,init)=>{calls.push(init.cache);return {ok:true,json:async()=>url};};
+  try {
+    const client=createDataClient();
+    await Promise.all([client.fetchStaticData('horse_news/4.json'),client.fetchStaticData('horse_news/4.json')]);
+    await client.fetchStaticData('horse_news/4.json');
+    await client.fetchStaticData('news_sync_meta.json');
+    assert.deepEqual(calls,['no-cache','no-cache','no-cache']);
+  } finally {globalThis.window=oldWindow;globalThis.fetch=oldFetch;}
+});
 test('real list/detail inventory and verified names remain consistent without a frozen count', () => {
   const horses=JSON.parse(fs.readFileSync(new URL('../data/horses.json',import.meta.url)));
   assert(horses.length>0);assert.equal(new Set(horses.map(h=>h.id)).size,horses.length);

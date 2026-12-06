@@ -1,17 +1,16 @@
+import { dateText, syncTime, xPost, sourceCredit } from './news-source.mjs';
+import { submissionButton } from './news-submission.mjs';
 import { icon } from './icons.mjs';
 import { escapeHtml as h } from './format.mjs';
 import { raceLabel } from './racing-ui.mjs';
 
+export { syncTime } from './news-source.mjs';
+
 const categories = { race: '赛果', news: '现况', career: '退役与繁殖', x: '推特动态' };
 const legacyCategory = { race: 'race', news: 'news', career: 'career', breeding: 'career', registration: 'career', affiliation: 'news' };
 const categoryOf = e => e.category || legacyCategory[e.type] || 'news';
-const dayOf = e => String(e.event_date || e.event_period || '').slice(0,10);
-const dateText = day => {
-  if (!day) return '日期待考';
-  const [year, month, date] = day.split('-');
-  return year + '年' + (month ? Number(month) + '月' : '') + (date ? Number(date) + '日' : '');
-};
-
+const publicationOnly = e => e.date_kind === 'publication' || (!e.event_date && !e.event_period && Boolean(e.published_at));
+const dayOf = e => publicationOnly(e) ? (syncTime(e.published_at)?.day || '') : String(e.event_date || e.event_period || '').slice(0,10);
 function evidenceUrl(e) {
   try {
     const url = new URL(e.source_url);
@@ -21,9 +20,7 @@ function evidenceUrl(e) {
 
 function sourceLabel(e, url) {
   const host = url?.hostname || '';
-  const handle = /^(?:www\.|mobile\.)?(?:x|twitter)\.com$/i.test(host) && url.pathname.match(/^\/([\w]+)\/status(?:es)?\//)?.[1];
-  const credit = String(e.source_name || e.author_handle || e.handle || '');
-  if (handle && !credit.toLowerCase().includes('@' + handle.toLowerCase())) return [credit, '@' + handle].filter(Boolean).join(' · ');
+  const credit = sourceCredit(e.source_name || e.author_handle || e.handle, xPost(url));
   if (credit) return credit;
   for (const [pattern, label] of [[/netkeiba\.com$/, 'netkeiba'], [/jbis\.or\.jp$/, 'JBIS'], [/jra\.(jp|go\.jp)$/, 'JRA'], [/keiba\.go\.jp$/, 'NAR']]) {
     if (pattern.test(host)) return label;
@@ -67,15 +64,18 @@ export function updateRows(events) {
     const day = dayOf(e), category = categoryOf(e), url = evidenceUrl(e), credit = sourceLabel(e, url);
     const heading = day !== lastDay ? `<h2 class="update-day">${day ? `<time datetime="${h(day)}">${h(dateText(day))}</time>` : '日期待考'}</h2>` : '';
     lastDay = day;
-    const source = url ? `<a class="update-source" data-link-purpose="source" href="${h(url.href)}" target="_blank" rel="noopener noreferrer">${category === 'x' ? '查看原帖' : '来源'} ${icon('external')}</a>` : '';
-    const sourceMark = credit && (category === 'x' || category === 'news') ? `<span class="source-mark">${icon(category === 'x' ? 'social-x' : 'book')}</span>` : '';
-    const publication = e.published_at && e.published_at !== day ? `${category === 'x' ? '原帖' : '来源'}发布于 ${dateText(e.published_at)}` : '';
+    const social = xPost(url);
+    const source = url ? `<a class="update-source" data-link-purpose="source" href="${h(url.href)}" target="_blank" rel="noopener noreferrer">${social ? '查看原帖' : '来源'} ${icon('external')}</a>` : '';
+    const sourceMark = credit && (social || category === 'news') ? `<span class="source-mark">${icon(social ? 'social-x' : 'book')}</span>` : '';
+    const published = syncTime(e.published_at)?.day;
+    const publication = published ? (published === day && !publicationOnly(e) ? '当日发布' : `${social ? '原帖' : '来源'}发布于 ${dateText(published)}`) : '';
     const recorded = !day && e.recorded_at ? `收录于 ${dateText(e.recorded_at.slice(0,10))}` : '';
-    const provenance = [credit, publication, e.historical ? '新增历史资料' : '', e.status === 'announced' ? '已公布计划' : '', recorded].filter(Boolean).map(h).join(' · ');
+    const planned = syncTime(e.scheduled_for)?.day;
+    const provenance = [credit, publication, planned ? `预定 · ${dateText(planned)}` : '', e.historical ? '新增历史资料' : '', e.status === 'announced' ? '已公布计划' : '', recorded].filter(Boolean).map(h).join(' · ');
     return `${heading}<article class="update-row" data-category="${h(category)}">
       <div class="update-row-meta"><a class="update-horse" data-link-purpose="drill" href="./?horse=${encodeURIComponent(e.horse_id)}&amp;profile=full">${h(e.horse_name || '单马档案')} ${icon('arrow-right')}</a><span class="update-type">${h(categories[category] || '现况')}</span></div>
       <p>${raceLabel(e.title)}</p>
-      <footer>${sourceMark}${provenance ? `<span>${provenance}</span>` : ''}${source}</footer>
+      <footer>${provenance ? `<span class="update-provenance">${sourceMark}${provenance}</span>` : ''}${source}</footer>
     </article>`;
   }).join('');
 }
@@ -90,13 +90,14 @@ export function recentEvents(events) {
 
 function sidebarItem(e) {
   const category = categoryOf(e), source = evidenceUrl(e), day = dayOf(e);
-  const showCredit = category === 'x' || category === 'news';
+  const social = xPost(source);
+  const showCredit = social || category === 'news';
   const credit = sourceLabel(e, source);
-  const shortCredit = category === 'x' ? credit.match(/@[\w]+/)?.[0] || credit : credit;
-  const reference = showCredit && source ? `<a class="sidebar-source" href="${h(source.href)}" title="${h(credit)}" aria-label="${h(credit)} · 查看原帖" target="_blank" rel="noopener noreferrer">${h(shortCredit)} ${icon('external')}</a>` : h(categories[category] || '现况');
+  const shortCredit = social ? credit.match(/@[\w]+/)?.[0] || credit : credit;
+  const reference = showCredit && source ? `<a class="sidebar-source" href="${h(source.href)}" title="${h(credit)}" aria-label="${h(credit)} · ${social ? '查看原帖' : '查看报道'}" target="_blank" rel="noopener noreferrer">${h(shortCredit)} ${icon('external')}</a>` : h(categories[category] || '现况');
   return `<li>
     <a class="sidebar-story" data-link-purpose="drill" href="./?horse=${encodeURIComponent(e.horse_id)}&amp;profile=full"><span>${h(e.horse_name)}</span><small>${h(e.title)}</small></a>
-    <div class="sidebar-credit"><time datetime="${h(day)}">${h(day.slice(5))}</time>${reference}</div>
+    <div class="sidebar-credit"><time datetime="${h(day)}">${publicationOnly(e) ? '发布 · ' : ''}${h(day.slice(5))}</time>${reference}</div>
   </li>`;
 }
 
@@ -111,19 +112,39 @@ export async function mountRecentUpdates(host, fetchData) {
   } catch { delete host.dataset.loaded; host.innerHTML = link; }
 }
 
-const japanClock = new Intl.DateTimeFormat('en', {
-  timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
-  hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-});
+const syncLabels = {
+  ok: '正常', success: '正常', healthy: '正常', failed: '失败', error: '失败', partial: '部分完成',
+  skipped: '本次跳过', unchanged: '无变化', unavailable: '不可用', unknown: '未记录',
+  published: '已发布', not_configured: '未配置',
+};
 
-export function syncTime(value) {
-  if (!value) return null;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return { day: value, label: dateText(value) };
-  const instant = new Date(String(value).replace(/(\.\d{3})\d+/, '$1'));
-  if (Number.isNaN(instant.getTime())) return null;
-  const parts = Object.fromEntries(japanClock.formatToParts(instant).map(p => [p.type, p.value]));
-  const day = `${parts.year}-${parts.month}-${parts.day}`;
-  return { day, label: `${dateText(day)} ${parts.hour}:${parts.minute} JST` };
+function syncDates(meta, label = '最近成功') {
+  const success = syncTime(meta?.last_success_at), attempt = syncTime(meta?.last_attempt_at);
+  const latest = meta?.last_attempt_status;
+  if (success && meta.last_success_at === meta.last_attempt_at && latest === 'partial') return `<p>${label} · ${h(success.label)} · 部分完成</p>`;
+  return `<p>${success ? `${label} · ${h(success.label)}` : '尚无成功同步记录'}</p>` +
+    (attempt && (!success || !['success','ok','healthy'].includes(latest)) ? `<p>最近尝试 · ${h(attempt.label)} · ${h(syncLabels[latest] || '未记录')}</p>` : '');
+}
+
+function syncSourceList(sources) {
+  const names = { media:'公开赛马媒体', keywords:'马名关键词', x_rss:'X RSS' };
+  return Array.isArray(sources) && sources.length ? `<ul>${sources.map(s => {
+    const label = s.name || names[s.key] || '来源';
+    const name = s.key === 'x_rss' && !/X RSS/i.test(label) ? `X RSS · ${label}` : label;
+    const text = `${h(name)}<span class="sync-source-state" data-status="${h(s.status)}">${h(syncLabels[s.status] || '未记录')}</span>`;
+    return `<li>${s.detail ? `<details><summary>${text}${icon('chevron-right')}</summary><p>${h(s.detail)}</p></details>` : `<div>${text}</div>`}</li>`;
+  }).join('')}</ul>` : '';
+}
+
+export function newsSyncContent(meta) {
+  if (!meta) return '<p>尚无近况同步记录</p>';
+  const counts = [];
+  if (Number.isInteger(meta.scanned_horses)) {
+    const partial = Number.isInteger(meta.keyword_horses) && meta.keyword_horses < meta.scanned_horses;
+    counts.push(partial ? `马名检索 ${meta.keyword_horses}/${meta.scanned_horses} 匹` : `已查 ${meta.scanned_horses} 匹`);
+  }
+  if (Number.isInteger(meta.pending_count)) counts.push(`待审 ${meta.pending_count} 条`);
+  return syncDates(meta) + (counts.length ? `<p>${counts.join(' · ')}</p>` : '') + syncSourceList(meta.sources);
 }
 
 export async function mountSyncFootnote(host, fetchData) {
@@ -135,31 +156,57 @@ export async function mountSyncFootnote(host, fetchData) {
   const counts = [];
   if (Number.isInteger(meta?.checked_horses)) counts.push(`核对 ${meta.checked_horses} 匹`);
   if (Number.isInteger(meta?.updated_horses)) counts.push(`更新 ${meta.updated_horses} 匹`);
-  const labels = { ok: '正常', success: '正常', healthy: '正常', failed: '失败', error: '失败', partial: '部分完成', skipped: '跳过', unchanged: '无变化', unavailable: '不可用', unknown: '未记录', published: '已发布' };
-  const attempt = syncTime(meta?.last_attempt_at);
+  const review = meta?.race_review;
+  const mode = { incremental:'赛后增量', monthly:'退役马月度复核', manual:'逐马复核' }[review?.mode];
+  const scope = mode ? [mode, Number.isInteger(review.selected) ? `选入 ${review.selected} 匹` : '', review.deferred > 0 ? `${review.deferred} 匹等待复核` : ''].filter(Boolean).join(' · ') : '';
+  const groups = meta?.race_scope, previous = meta?.race_reviews?.incremental;
+  const month = Number.isInteger(groups?.monthly_completed) && Number.isInteger(groups?.cold) ? `退役马月度复核 ${groups.monthly_completed}/${groups.cold} 匹` : '';
+  const lastIncrement = previous?.deferred > 0 && mode && review.mode !== 'incremental' ? `最近一次赛后增量仍有 ${previous.deferred} 匹待复核` : '';
   const run = evidenceUrl({ source_url: meta?.run_url });
   host.innerHTML = `<button class="sync-footnote" type="button" popovertarget="syncStatus">数据同步 · ${h(success?.day || '查看记录')} ${icon('chevron-right')}</button>
     <section class="sync-status" id="syncStatus" popover aria-label="同步状态">
-      <h2>同步状态</h2><p>${success ? `最近成功 · ${h(success.label)}` : unavailable ? '暂时无法载入同步记录。' : '尚未记录成功同步时间。'}</p>
-      ${counts.length ? `<p>${counts.join(' · ')}</p>` : ''}
-      ${attempt && meta.last_attempt_status !== 'success' && meta.last_attempt_status !== 'ok' ? `<p>最近尝试 · ${h(attempt.label)} · ${h(labels[meta.last_attempt_status] || meta.last_attempt_status || '未记录')}</p>` : ''}
-      ${meta?.sources?.length ? `<ul>${meta.sources.map(s => `<li><strong>${h(s.name)}</strong><span>${h(labels[s.status] || s.status || '未记录')}</span>${s.detail ? `<small>${h(s.detail)}</small>` : ''}</li>`).join('')}</ul>` : ''}
-      ${run ? `<a class="source-link sync-run" href="${h(run.href)}" target="_blank" rel="noopener noreferrer">查看运行记录 ${icon('external')}</a>` : ''}
+      <h2>同步状态</h2>
+      <section class="sync-track"><h3>赛绩与登记</h3>${unavailable ? '<p>暂时无法读取赛绩同步记录。</p>' : syncDates(meta, '最近写入')}
+        ${counts.length ? `<p>${counts.join(' · ')}</p>` : ''}
+        ${month ? `<p>${h(month)}</p>` : ''}
+        ${meta?.sources?.length ? `<details class="race-sync-sources"><summary>赛绩来源与范围</summary>${scope ? `<p>${h(scope)}</p>` : ''}${lastIncrement ? `<p>${h(lastIncrement)}</p>` : ''}${syncSourceList(meta.sources)}</details>` : ''}
+        ${run ? `<a class="source-link sync-run" href="${h(run.href)}" target="_blank" rel="noopener noreferrer">运行记录 ${icon('external')}</a>` : ''}
+      </section>
+      <section class="sync-track"><h3>近况采集</h3><div data-news-sync aria-live="polite"><p>读取中…</p></div></section>
       <a class="source-link" href="https://github.com/Dacron92mr/duramente-progeny-database" target="_blank" rel="noopener noreferrer">资料来源与项目 ${icon('external')}</a>
     </section>`;
   const button = host.querySelector('button'), popover = host.querySelector('[popover]');
+  const news = popover.querySelector('[data-news-sync]');
+  let loading, loaded = false;
+  async function loadNews() {
+    if (loaded || loading) return;
+    loading = true;
+    news.setAttribute('aria-busy','true');
+    try {
+      news.innerHTML = newsSyncContent(await fetchData('news_sync_meta.json'));
+      loaded = true;
+    } catch {
+      news.innerHTML = '<p>暂时无法读取近况同步记录。 <button type="button" class="sync-retry">重新读取</button></p>';
+      news.querySelector('button').onclick = loadNews;
+    } finally { loading = false; news.setAttribute('aria-busy','false'); }
+  }
   popover.addEventListener('beforetoggle', event => {
     if (event.newState !== 'open') return;
     const rect = button.getBoundingClientRect();
-    popover.style.left = `${Math.min(rect.left, Math.max(8, innerWidth - 288))}px`;
-    popover.style.bottom = `${Math.max(12, innerHeight - rect.top + 6)}px`;
+    const above = rect.top > innerHeight - rect.bottom;
+    const available = above ? rect.top : innerHeight - rect.bottom;
+    popover.style.setProperty('--available-height', `${Math.max(80,available - 16)}px`);
+    popover.style.left = `${Math.max(8,Math.min(rect.left, innerWidth - 332))}px`;
+    popover.style.bottom = above ? `${innerHeight - rect.top + 6}px` : 'auto';
+    popover.style.top = above ? 'auto' : `${rect.bottom + 6}px`;
+    loadNews();
   });
 }
 
 export function mountUpdateHistory(host, data) {
   const events = [...(data.events || [])].sort((a, b) => dayOf(b).localeCompare(dayOf(a)) || String(b.recorded_at || '').localeCompare(String(a.recorded_at || '')) || String(a.id).localeCompare(String(b.id)));
   const horses = [...new Map(events.map(e => [String(e.horse_id), e.horse_name]))].sort((a, b) => String(a[1]).localeCompare(String(b[1]), 'ja'));
-  host.innerHTML = `<h1>马匹动态</h1>
+  host.innerHTML = `<header class="history-heading"><h1>马匹动态</h1>${submissionButton()}</header>
     <div class="update-tools"><div class="stream-switch" role="group" aria-label="动态范围">
       <button type="button" data-stream="all" aria-pressed="true">全部</button><button type="button" data-stream="featured" aria-pressed="false">精选</button><button type="button" data-stream="regular" aria-pressed="false">常规赛果</button>
     </div><button class="update-filter-button" type="button" aria-expanded="false" aria-controls="updateFilters">${icon('filter')} 筛选</button></div>

@@ -42,3 +42,45 @@ test('sync dates use the Japan racing calendar across midnight', () => {
   assert.equal(syncTime('invalid'), null);
   assert.equal(syncTime(null), null);
 });
+
+test('original X links keep their identity across URL variants and carry accurate credit', async () => {
+  const { xPost, sourceCredit } = await import('../src/news-source.mjs');
+  const link = 'https://x.com/kandai_uma/status/2128797536416887137';
+  assert.equal(xPost('https://mobile.twitter.com/kandai_uma/status/2128797536416887137/photo/1?s=20').href, link);
+  assert.equal(xPost('https://x.com/i/web/status/123').handle, '');
+  assert.equal(xPost('https://x.com/i/status/123').href, 'https://x.com/i/web/status/123');
+  for (const invalid of ['https://x.com/farm','https://notx.com/farm/status/23','https://source@x.com/farm/status/23','https://x.com:444/farm/status/23','http://x.com/farm/status/23']) assert.equal(xPost(invalid),null);
+  assert.equal(sourceCredit('関西大学 · @KANDAI_UMA',xPost(link)),'関西大学 · @KANDAI_UMA');
+  const row = updateRows([{category:'career',title:'入厩',horse_id:170,event_date:'2026-12-02',published_at:'2026-12-02T16:00:00Z',source_name:'関西大学',source_url:link}]);
+  assert.match(row,/退役与繁殖/);
+  assert.match(row,/関西大学 · @kandai_uma/);
+  assert.match(row,/原帖发布于 2026年12月3日/);
+  assert.match(row,/查看原帖/);
+});
+
+test('independent news tracks retain success, most recent failed attempt and unconfigured RSS', async () => {
+  const { newsSyncContent } = await import('../src/updates.mjs');
+  const html = newsSyncContent({last_success_at:'2026-11-30',last_attempt_at:'2026-12-01T16:00:00Z',last_attempt_status:'failed',scanned_horses:0,pending_count:0,sources:[{key:'x_rss',status:'not_configured'},{key:'media',status:'partial'}]});
+  assert.match(html,/最近成功 · 2026年11月30日/);
+  assert.match(html,/最近尝试 · 2026年12月2日 01:00 JST · 失败/);
+  assert.match(html,/X RSS.*未配置/);
+  assert.match(html,/公开赛马媒体.*部分完成/);
+  assert.match(html,/已查 0 匹 · 待审 0 条/);
+  assert.doesNotMatch(newsSyncContent(null),/0 匹|正常|失败/);
+  for (const completed of [600,0]) {
+    const incomplete = newsSyncContent({scanned_horses:726,keyword_horses:completed});
+    assert(incomplete.includes(`马名检索 ${completed}/726 匹`));
+    assert.doesNotMatch(incomplete,/已查 726 匹/);
+  }
+  assert.match(newsSyncContent({scanned_horses:726,keyword_horses:726}),/已查 726 匹/);
+});
+
+test('publication-only originals are dated by their release, while a future outing stays a plan', () => {
+  const post = {id:'b',title:'下周出赛予定',horse_id:36,category:'x',date_kind:'publication',event_date:null,published_at:'2026-12-03',scheduled_for:'2026-12-15',source_url:'https://x.com/shiraoifarm/status/123'};
+  assert.deepEqual(filterUpdates([post],{date:'2026-12-03'}),[post]);
+  assert.deepEqual(filterUpdates([post],{date:'2026-12-15'}),[]);
+  const markup = updateRows([post]);
+  assert.match(markup,/datetime="2026-12-03"/);
+  assert.match(markup,/原帖发布于 2026年12月3日/);
+  assert.match(markup,/预定 · 2026年12月15日/);
+});

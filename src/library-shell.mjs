@@ -1,3 +1,4 @@
+import { bindNewsSubmission } from './news-submission.mjs';
 import { icon } from './icons.mjs';
 import { readPreference, savePreference } from './preferences.mjs';
 
@@ -18,6 +19,7 @@ function navItem([view, title, symbol], page) {
 }
 
 export function renderLibraryShell(page) {
+  bindNewsSubmission();
   const title = page === 'updates' ? '<span id="viewTitle">更新履历</span>' :
     '<span id="viewTitle" role="heading" aria-level="1">产驹列表</span><span class="context-separator" aria-hidden="true">·</span><span id="resultCount" role="status" aria-live="polite">载入中</span>';
   document.querySelector('#libraryShell').outerHTML = `

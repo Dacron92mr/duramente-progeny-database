@@ -10,9 +10,13 @@ export function createDataClient() {
 
   const pending = new Map();
   let horsesRequest;
+  const isLiveDigest = path => ['updates_recent.json','sync_meta.json','news_sync_meta.json'].includes(path) || path.startsWith('horse_news/');
   function fetchStaticData(path) {
     if (!pending.has(path)) {
-      const request = fetchUncached(path).catch(error => { pending.delete(path); throw error; });
+      const request = fetchUncached(path).then(data => {
+        if (isLiveDigest(path)) pending.delete(path);
+        return data;
+      }, error => { pending.delete(path); throw error; });
       pending.set(path, request);
     }
     return pending.get(path);
@@ -27,14 +31,13 @@ export function createDataClient() {
 
   async function fetchUncached(path) {
     const version = String(window.STATIC_DATA_VERSION || "");
-    const liveDigest = path === 'updates_recent.json' || path === 'sync_meta.json' || path.startsWith('horse_news/');
     let lastError;
 
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const query = version ? `?v=${encodeURIComponent(version)}${attempt ? `-${attempt}` : ""}` : "";
       try {
         const response = await fetch(`${staticBase()}/${path}${query}`, {
-          cache: attempt ? "reload" : liveDigest ? "no-cache" : "default",
+          cache: attempt ? "reload" : isLiveDigest(path) ? "no-cache" : "default",
         });
         if (!response.ok) throw new Error(`Request failed: ${response.status}`);
         return await response.json();
