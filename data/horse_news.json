@@ -26812,6 +26812,29 @@
       "date_kind": "event",
       "date_basis": "按来源披露的实际发生日期。",
       "event_date": "2026-12-05"
+    },
+    {
+      "id": "x-2116489959867838555-horse-170",
+      "horse_id": 170,
+      "date": "2026-10-31",
+      "published_at": "2026-10-31",
+      "published_at_jst": "2026-10-31T20:18:23.571+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/kandai_uma/status/2116489959867838555",
+      "source_name": "関西大学体育会馬術部 · @kandai_uma",
+      "source_handle": "@kandai_uma",
+      "category": "x",
+      "title": "关西大学马术部分享了留在马房的四匹马。部员把第三个画面留给ミッキーラッキー，和它一同登场的还有エンデュミオン、カリエーレ和ジオフロント。",
+      "verified_at": "2026-12-06",
+      "event_kind": "reported_update",
+      "ingest_origin": "issue-14",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.kansai-u.ac.jp/sports/activity/group/detail.php?c=00083"
+      ],
+      "netkeiba_id": "2021105561",
+      "historical": true
     }
   ]
 }
