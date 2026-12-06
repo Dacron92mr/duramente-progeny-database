@@ -118,7 +118,8 @@ def reported_events(horse, news, careers, registrations):
             continue
         url = row.get('source_url') or ''
         category = 'x' if urlsplit(url).hostname in X_HOSTS else 'career' if row.get('category') == 'career' else 'news'
-        occurred = row.get('event_date') or row.get('date') or row.get('published_at')
+        date_kind = row.get('date_kind')
+        occurred = None if date_kind == 'publication' else row.get('event_date') or row.get('date') or row.get('published_at')
         item = event(horse, 'news', news_key(row), occurred, row['title'], url, category=category,
                      featured=True, source=row.get('source_name'), status=row.get('status'))
         if item and not item['event_date'] and historical_period(occurred, row.get('date_precision')):
@@ -126,7 +127,9 @@ def reported_events(horse, news, careers, registrations):
         if item and day(row.get('published_at')):
             item['published_at'] = day(row['published_at'])
         if item:
-            for field in ('event_kind', 'source_registry', 'sire_name', 'foal_name', 'foal_number', 'foal_sex', 'service_year'):
+            if date_kind in ('event', 'publication'):
+                item['date_kind'] = date_kind
+            for field in ('scheduled_for', 'event_kind', 'source_registry', 'sire_name', 'foal_name', 'foal_number', 'foal_sex', 'service_year'):
                 if row.get(field) is not None:
                     item[field] = row[field]
         yield item, row.get('historical',False)
@@ -277,15 +280,20 @@ def migrate(events):
     return archive
 
 
+def display_day(row):
+    return row.get('published_at') if row.get('date_kind') == 'publication' else row.get('event_date')
+
+
 def recent_edition(events, today):
     selected, horses = [], set()
     edition_day = date.fromisoformat(today)
     for row in events:
-        if not row['featured'] or row['historical'] or not row['event_date'] or row['event_date'] > today or row['horse_id'] in horses:
+        when = display_day(row)
+        if not row['featured'] or row['historical'] or not when or when > today or row['horse_id'] in horses:
             continue
         full = len(selected) == RECENT_LIMIT
         if full:
-            if any(e['category'] == 'x' for e in selected) or (edition_day - date.fromisoformat(row['event_date'])).days >= 7:
+            if any(e['category'] == 'x' for e in selected) or (edition_day - date.fromisoformat(when)).days >= 7:
                 break
             if row['category'] != 'x':
                 continue
@@ -316,7 +324,7 @@ def save_profile_news(data, news):
     folder = data / 'horse_news'
     folder.mkdir(exist_ok=True)
     buckets = [{} for _ in range(32)]
-    fields = ('title', 'source_url', 'source_name', 'published_at', 'date_basis', 'historical', 'event_kind',
+    fields = ('title', 'source_url', 'source_name', 'published_at', 'date_basis', 'date_kind', 'scheduled_for', 'historical', 'event_kind',
               'netkeiba_id', 'catalog_identity', 'supporting_sources')
     for horse_id, rows in news.items():
         buckets[int(horse_id) % len(buckets)][horse_id] = [
@@ -326,10 +334,10 @@ def save_profile_news(data, news):
         save(folder / f'{index}.json', compact(bucket))
 
 
-def build(root, today=None):
+def build(root, today=None, *, data_dir=None):
     today = today or datetime.now(timezone.utc).date().isoformat()
     date.fromisoformat(today)
-    data = root / 'data'
+    data = Path(data_dir) if data_dir is not None else root / 'data'
     state_path = data / 'updates_state.json'
     old = read(state_path, {})
     current = old.get('_schema') == SCHEMA
@@ -350,14 +358,14 @@ def build(root, today=None):
         previous = archive.get(item['id'])
         recorded = previous['recorded_at'] if previous else today
         item['recorded_at'] = recorded
-        item['historical'] = bool(historical or backfill(item['event_date'], recorded))
+        item['historical'] = bool(historical or backfill(display_day(item), recorded))
         archive[item['id']] = item
 
     def merge_evidence(key, preferred, explicit_backfill):
         earlier = archive.pop(key, None)
         if earlier and earlier['recorded_at'] < preferred['recorded_at']:
             preferred['recorded_at'] = earlier['recorded_at']
-            preferred['historical'] = explicit_backfill or backfill(preferred['event_date'], preferred['recorded_at'])
+            preferred['historical'] = explicit_backfill or backfill(display_day(preferred), preferred['recorded_at'])
 
     for horse in read(data / 'horses.json', []):
         hid = str(horse['id'])
@@ -433,7 +441,7 @@ def build(root, today=None):
 
     for key in withdrawn_news:
         del archive[key]
-    events = sorted(archive.values(), key=lambda e: (e['event_date'] or e.get('event_period') or '', e['recorded_at'], e['id']), reverse=True)
+    events = sorted(archive.values(), key=lambda e: (display_day(e) or e.get('event_period') or '', e['recorded_at'], e['id']), reverse=True)
     feed = {'events': events, 'date_note': '按事件发生或消息发布的日期排列。收录日期另存，日期不详的资料归入历史补录。'}
     # One event per line keeps a reviewable version history without shipping pretty-print overhead.
     entries = ',\n'.join('    ' + compact(row).rstrip('\n') for row in events)
