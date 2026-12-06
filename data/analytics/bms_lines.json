@@ -7,14 +7,14 @@
     "graded_winners": 7,
     "stakes_winners": 8,
     "g1_winners": 2,
-    "total_earnings": 239309.9,
+    "total_earnings": 246179.9,
     "representatives": [
       {
         "name": "マスカレードボール",
         "hkjc_name_zh": "蒙面舞會",
         "achievement_class": "G1",
         "major_win": "25'天皇賞(秋)(G1)",
-        "earnings": 75799.0
+        "earnings": 82669.0
       },
       {
         "name": "ドゥラエレーデ",
@@ -51,12 +51,12 @@
     "graded_foal_rate": 0.0609,
     "graded_runner_rate": 0.066,
     "g1_foal_rate": 0.0174,
-    "avg_earnings_per_foal": 2081.0,
-    "avg_earnings_per_runner": 2257.6,
+    "avg_earnings_per_foal": 2140.7,
+    "avg_earnings_per_runner": 2322.5,
     "median_earnings_per_runner": 444.6,
     "earnings_q25": 29.0,
     "earnings_q75": 1007.6,
-    "max_earnings": 75799.0
+    "max_earnings": 82669.0
   },
   {
     "label": "Turn-to",

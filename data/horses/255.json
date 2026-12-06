@@ -66,8 +66,8 @@
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/cumberland15",
     "dosage_chef_version": "international-2026-04",
-    "has_breeding": 0,
-    "breeding_role": "なし"
+    "has_breeding": 1,
+    "breeding_role": "Progeny Record"
   },
   "sources": [
     {
@@ -876,5 +876,29 @@
       "finish_note": null
     }
   ],
-  "stud": []
+  "stud": [
+    {
+      "id": 209,
+      "role": "broodmare",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%AB%E3%83%B3%E3%83%90%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+      "own_netkeiba_url": null,
+      "external_links_json": null,
+      "source_name": "Japan Stud Book",
+      "note": "父ドゥラメンテの繁殖登録馬。",
+      "fees": [],
+      "stallion_stats": [],
+      "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 2.23",
+          "due_date": "2027. 1.23",
+          "stallion_name": "ベンバトル(GB)",
+          "keeper_location": "北海道新冠郡新冠町",
+          "keeper_name": "ビッグレッドファーム"
+        }
+      ],
+      "foals": [],
+      "news": []
+    }
+  ]
 }

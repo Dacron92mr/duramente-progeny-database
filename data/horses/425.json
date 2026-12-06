@@ -2440,7 +2440,7 @@
     {
       "id": 119,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344216998411",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%8A%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E3%82%BA&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -2448,6 +2448,22 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 5.27",
+          "due_date": "2027. 4.27",
+          "stallion_name": "タワーオブロンドン(JPN)",
+          "keeper_location": "北海道沙流郡日高町",
+          "keeper_name": "山田 政宏"
+        },
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 4.27",
+          "due_date": null,
+          "stallion_name": "ウィルテイクチャージ(USA)",
+          "keeper_location": "北海道沙流郡日高町",
+          "keeper_name": "山田 政宏"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 6. 2",
@@ -2484,11 +2500,11 @@
       "foals": [
         {
           "result_year": 2026,
-          "birth_date": "2026. 報告なし",
+          "birth_date": "2026. 死産",
           "color": "",
           "sex": "",
           "foal_name": "",
-          "sire_name": "",
+          "sire_name": "タワーオブロンドン(JPN)",
           "note": null
         },
         {

@@ -1660,7 +1660,7 @@
     {
       "id": 116,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344220819365",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%89%E3%83%A9%E3%83%9E%E3%83%86%E3%82%A3%E3%82%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -1668,6 +1668,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 3.20",
+          "due_date": "2027. 2.20",
+          "stallion_name": "ピクシーナイト(JPN)",
+          "keeper_location": "北海道浦河郡浦河町",
+          "keeper_name": "三嶋牧場"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 3.10",
@@ -1689,11 +1697,11 @@
         {
           "result_year": 2026,
           "birth_date": "2026. 2.20",
-          "color": "黒鹿",
+          "color": "青鹿",
           "sex": "♂",
-          "foal_name": "",
+          "foal_name": "馬名未登録",
           "sire_name": "ダノンキングリー（ＪＰＮ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": null
         },
         {
           "result_year": 2025,

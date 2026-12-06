@@ -66,8 +66,8 @@
     "dosage_status": "calculated",
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
-    "has_breeding": 0,
-    "breeding_role": "なし"
+    "has_breeding": 1,
+    "breeding_role": "Progeny Record"
   },
   "sources": [
     {
@@ -1786,5 +1786,41 @@
       "finish_note": null
     }
   ],
-  "stud": []
+  "stud": [
+    {
+      "id": 232,
+      "role": "broodmare",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%9D%E3%83%AB%E3%83%86%E3%83%BC%E3%83%8B%E3%83%A3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+      "own_netkeiba_url": null,
+      "external_links_json": [
+        {
+          "label": "JS 拍卖目录",
+          "url": "https://js-live.online/2025autumn/PDF/hpbt.pdf#page=137"
+        },
+        {
+          "label": "拍卖结果",
+          "url": "https://www.jbis.or.jp/seri/2025/H9J2/sale/?order=D&sort=Hip"
+        }
+      ],
+      "source_name": "JS 繁殖马拍卖目录",
+      "note": "白老牧场在 2025 年秋季繁殖马拍卖报名时确认它已受胎，最后一次配种在 3 月 4 日，对方是イスラボニータ。它当天未上场。",
+      "fees": [],
+      "stallion_stats": [],
+      "coverings": [
+        {
+          "cover_year": 2025,
+          "cover_date": "2025. 3. 4",
+          "due_date": null,
+          "stallion_name": "イスラボニータ",
+          "keeper_location": "北海道白老郡白老町",
+          "keeper_name": "社台コーポレーション白老ファーム",
+          "result": "报名时已确认受胎",
+          "source_url": "https://js-live.online/2025autumn/PDF/hpbt.pdf#page=137",
+          "source_name": "JS 繁殖马拍卖目录"
+        }
+      ],
+      "foals": [],
+      "news": []
+    }
+  ]
 }

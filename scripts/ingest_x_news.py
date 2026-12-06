@@ -1,0 +1,523 @@
+"""Collect one public X status via its official oEmbed. Only reviewed records enter the public feed."""
+import argparse
+import fcntl
+import json
+import os
+import re
+import tempfile
+import unicodedata
+from contextlib import contextmanager
+from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
+from html.parser import HTMLParser
+from http.client import HTTPException
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+from news_kinds import EDITORIAL_KINDS
+from x_observations import name_matcher, pedigree_mention
+
+ROOT = Path(__file__).resolve().parents[1]
+JST = timezone(timedelta(hours=9))
+X_HOSTS = {'x.com', 'www.x.com', 'mobile.x.com', 'twitter.com', 'www.twitter.com', 'mobile.twitter.com'}
+HANDLE = r'[A-Za-z0-9_]{1,15}'
+STATUS_PATH = re.compile(rf'/(?:({HANDLE})/status|i/web/status)/([1-9][0-9]{{0,18}})(?:/(?:photo|video)/[1-4])?/?')
+BLOCKED_HANDLES = {'i', 'home', 'intent', 'search', 'explore', 'settings', 'messages'}
+OEMBED = 'https://publish.twitter.com/oembed?'
+REFERENCE = re.compile(r'(?:https?://(?:www\.)?(?:mobile\.)?(?:twitter|x)\.com/[^\s]+/status/|\bRT\s+@|引用(?:元|ポスト)|引用ツイート)', re.I)
+# Roles established from the catalogue's prior editorial review. New publishers can be
+# confirmed per submission with an independent identity/source reference and an editor's note.
+KNOWN_PUBLISHERS = {
+    'shiraoifarm', 'tanikawastud', 'dmm_banusy', 'tfc_koushiki', 'jra_special',
+    'jra_niigata', 'sogafarm', 'kimurabokujo', 'keiba_kawasaki', 'sponichikeiba',
+    'yanofarm1', 'fujisawa_eg', 'adachi_bokujo', 'shi_mo_ko_be', 'tohoku_bokujo',
+    'aiboku', 'nit_horse', 'kandai_uma', 'ous_vet_horse', 'ami_nsym',
+    'goku_uma', 'hochi_keiba', 'umakeiba_com', 'iwatekeiba', 'js_companyjp',
+}
+
+
+def clean(value, maximum):
+    if not isinstance(value, str):
+        raise ValueError('Expected plain text')
+    if len(value) > maximum or re.search(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', value):
+        raise ValueError('Text too long or contains control characters')
+    return ' '.join(value.split())
+
+
+def split_status(url):
+    value = clean(url, 1600)
+    if re.search(r'\s|\\', value):
+        raise ValueError('Invalid X status URL')
+    parts = urlsplit(value)
+    match = STATUS_PATH.fullmatch(parts.path)
+    if parts.scheme != 'https' or parts.netloc.lower() not in X_HOSTS or not match:
+        raise ValueError('Expected an https://x.com/handle/status/ID or twitter.com status link')
+    handle, identifier = match.groups()
+    # Pre-Snowflake IDs do not encode time. The entire progeny catalogue postdates this era.
+    if len(identifier) < 13:
+        raise ValueError('This legacy status ID does not reliably encode a publication date')
+    if handle and handle.lower() in BLOCKED_HANDLES:
+        raise ValueError('Invalid status author')
+    instant = disclosure_time(identifier)
+    if instant > datetime.now(JST) + timedelta(minutes=5):
+        raise ValueError('Status ID has a future publication time')
+    return handle or '', identifier
+
+
+def canonical_url(url):
+    handle, identifier = split_status(url)
+    prefix = handle or 'i/web'
+    return f'https://x.com/{prefix}/status/{identifier}'
+
+
+def post_id(url):
+    return split_status(url)[1]
+
+
+def disclosure_time(identifier):
+    millis = (int(identifier) >> 22) + 1288834974657
+    return datetime.fromtimestamp(millis / 1000, timezone.utc).astimezone(JST)
+
+
+class MetadataUnavailable(Exception):
+    """The linked post was unavailable or the official response could not identify it."""
+
+
+class OfficialRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        parsed = urlsplit(newurl)
+        if parsed.scheme == 'https' and parsed.netloc in ('publish.x.com', 'publish.twitter.com') and parsed.path == '/oembed':
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
+        return None
+
+
+class PostText(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.paragraph = False
+        self.done = False
+        self.chunks = []
+        self.links = []
+        self.anchor = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'p' and not self.done:
+            self.paragraph = True
+        elif self.paragraph and tag == 'br':
+            self.chunks.append(' ')
+        elif self.paragraph and tag == 'a':
+            self.anchor = (dict(attrs).get('href', ''), len(self.chunks))
+
+    def handle_endtag(self, tag):
+        if tag == 'a' and self.paragraph and self.anchor is not None:
+            href, start = self.anchor
+            self.links.append((href, ''.join(self.chunks[start:])))
+            self.anchor = None
+        if tag == 'p' and self.paragraph:
+            self.paragraph = False
+            self.done = True
+
+    def handle_data(self, data):
+        if self.paragraph:
+            self.chunks.append(data)
+
+
+def fetch_metadata(url):
+    link = canonical_url(url)
+    query = urlencode({'url': link, 'omit_script': 'true', 'dnt': 'true', 'hide_thread': 'true'})
+    request = Request(OEMBED + query, headers={'Accept': 'application/json', 'User-Agent': 'DuramenteLibrary/1.0'})
+    try:
+        with build_opener(OfficialRedirect()).open(request, timeout=8) as response:
+            payload = response.read(131073)
+        if len(payload) > 131072:
+            raise MetadataUnavailable('oembed_response_too_large')
+        record = json.loads(payload)
+        if not isinstance(record, dict):
+            raise ValueError()
+        source_handle, source_id = split_status(record['url'])
+        account_url = urlsplit(record['author_url'])
+        account = account_url.path.strip('/')
+        if (account_url.scheme != 'https' or account_url.netloc.lower() not in X_HOSTS
+                or not re.fullmatch(HANDLE, account) or account.lower() in BLOCKED_HANDLES
+                or source_id != post_id(link) or source_handle.lower() != account.lower()):
+            raise MetadataUnavailable('oembed_identity_mismatch')
+        parser = PostText()
+        parser.feed(record['html'])
+        body = ' '.join(''.join(parser.chunks).split())
+        if not body:
+            raise MetadataUnavailable('oembed_text_unavailable')
+        return {'handle': account, 'author_name': clean(record['author_name'], 160),
+                'text': body[:5000], 'url': f'https://x.com/{account}/status/{source_id}',
+                'reference': bool(REFERENCE.search(body) or any(
+                    REFERENCE.search(href) or (urlsplit(href).hostname == 't.co' and 'pic.twitter.com/' not in label
+                                               and 'pic.x.com/' not in label)
+                    for href, label in parser.links))}
+    except HTTPError as exc:
+        raise MetadataUnavailable(f'oembed_http_{exc.code}') from exc
+    except (TimeoutError, OSError, URLError, HTTPException) as exc:
+        raise MetadataUnavailable('oembed_unavailable') from exc
+    except (TypeError, KeyError, ValueError) as exc:
+        raise MetadataUnavailable('oembed_invalid_response') from exc
+
+
+def read_json(path, default):
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else default
+
+
+@contextmanager
+def data_lock(data_dir):
+    # The directory inode survives atomic file replacement. No lock files enter the archive.
+    fd = os.open(data_dir, os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)
+
+
+def save_json(path, value):
+    with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=path.parent, delete=False) as temp:
+        try:
+            json.dump(value, temp, indent=2, ensure_ascii=False, allow_nan=False)
+            temp.write('\n')
+            temp.flush()
+            os.fchmod(temp.fileno(), 0o644)
+        except BaseException:
+            os.unlink(temp.name)
+            raise
+    os.replace(temp.name, path)
+
+
+def x_identity(row):
+    try:
+        return (int(row['horse_id']), post_id(row['source_url']))
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _insert(data_dir, records):
+    path = data_dir / 'horse_news.json'
+    data = read_json(path, {'events': []})
+    ids = {row['id']: row for row in data['events']}
+    social = {key for row in data['events'] if (key := x_identity(row))}
+    count = 0
+    for row in records:
+        if any(not row.get(key) for key in ('id', 'horse_id', 'date', 'title', 'source_url', 'source_name')):
+            raise ValueError('Incomplete news record')
+        old = ids.get(row['id'])
+        if old and str(old['horse_id']) != str(row['horse_id']):
+            raise ValueError('News ID already belongs to another horse')
+        key = x_identity(row)
+        if old or key and key in social:
+            continue
+        row = dict(row)
+        if row.get('date_kind') in ('event', 'publication') and 'historical' not in row and row.get('verified_at'):
+            when = row['published_at'] if row['date_kind'] == 'publication' else row['event_date']
+            if (date.fromisoformat(row['verified_at']) - date.fromisoformat(when)).days > 30:
+                row['historical'] = True
+        data['events'].append(row)
+        ids[row['id']] = row
+        if key:
+            social.add(key)
+        count += 1
+    if count:
+        save_json(path, data)
+    return count
+
+
+def upsert_news(data_dir, records):
+    """Append reviewed media/X news idempotently without altering an editor's existing record."""
+    data_dir = Path(data_dir)
+    with data_lock(data_dir):
+        return _insert(data_dir, records)
+
+
+def normalized(value):
+    return ' '.join(unicodedata.normalize('NFKC', str(value or '')).casefold().split())
+
+
+@lru_cache(maxsize=8192)
+def word(name):
+    return name_matcher(name)
+
+
+def own_names(horse):
+    return {normalized(horse.get(key)) for key in ('name', 'name_en', 'hkjc_name_zh')} - {''}
+
+
+def riding_aliases(horses, records):
+    roster = {h['id']: h for h in horses}
+    aliases = {}
+    for row in records:
+        name = normalized(row.get('riding_name'))
+        horse = roster.get(row.get('horse_id'))
+        if not name or not horse or not row.get('verified_at'):
+            continue
+        if horse.get('netkeiba_id'):
+            same_horse = row.get('netkeiba_id') == horse['netkeiba_id']
+        else:
+            identity = row.get('catalog_identity') or {}
+            same_horse = all(horse.get(k) and identity.get(k) == horse[k] for k in ('name', 'dam', 'foal_birth_date'))
+        if same_horse:
+            aliases.setdefault(horse['id'], set()).add(name)
+    return aliases
+
+
+def refresh_pending_count(data_dir, x_items):
+    # Call while the shared data directory is locked, including when recovering an interrupted write.
+    from track_news import MEDIA_QUEUE
+    media = read_json(data_dir.parent / MEDIA_QUEUE, {'items': []})['items']
+    count = len(media) + len(x_items)
+    path = data_dir / 'news_sync_meta.json'
+    meta = read_json(path, {})
+    if meta.get('pending_count') != count:
+        meta['pending_count'] = count
+        save_json(path, meta)
+
+
+def identify(horses, text, hint, aliases=None):
+    text = normalized(text)
+    hint = normalized(hint)
+    matches, indirect, hinted = set(), set(), set()
+    for horse in horses:
+        hid = int(horse['id'])
+        names = own_names(horse) | (aliases or {}).get(hid, set())
+        if hint and (hint in names or hint in (str(hid), f'#{hid}')):
+            hinted.add(hid)
+        for name in names:
+            if word(name).search(text):
+                if pedigree_mention(text, name):
+                    indirect.add(hid)
+                else:
+                    matches.add(hid)
+        dam = normalized(horse.get('dam'))
+        year = str(horse.get('birth_year') or '')
+        if dam and word(dam).search(text):
+            # Dam alone is a family lead. Dam + year of birth is a foal identifier.
+            if year.isdigit() and re.search(re.escape(dam) + r'(?:の)?(?:' + year + '|' + year[-2:] + r')(?!\d)', text):
+                matches.add(hid)
+            else:
+                indirect.add(hid)
+    return matches, indirect - matches, hinted
+
+
+def snippet(text):
+    text = re.sub(r'(?:https?://|pic\.twitter\.com/)\S+', '', text).strip()
+    sentence = re.split(r'(?<=[。！？!?])\s*', text, maxsplit=1)[0]
+    return sentence if len(sentence) <= 96 else sentence[:95].rstrip() + '…'
+
+
+def evidence_url(value):
+    if not value:
+        return ''
+    value = clean(value, 800)
+    parsed = urlsplit(value)
+    if (parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password
+            or re.search(r'\s|\\', value)):
+        raise ValueError('Source reference must be an https URL')
+    return value
+
+
+def ingest_x_post(url, *, data_dir, note='', horse='', event_date='', reviewed=False,
+                  source_text='', origin='manual', source_evidence='', event_kind='reported_update',
+                  require_horse_match=False, rebuild=False, fetcher=None):
+    """RSS items are candidates. A reviewed first-hand source and unambiguous attribution can publish."""
+    data_dir = Path(data_dir)
+    link = canonical_url(url)
+    supplied_handle, identifier = split_status(link)
+    note = clean(note, 400)
+    hint = clean(str(horse or ''), 100)
+    source_text = clean(source_text, 1600)
+    origin = clean(origin, 100)
+    source_evidence = evidence_url(source_evidence)
+    event_kind = event_kind or 'reported_update'
+    if event_kind not in EDITORIAL_KINDS:
+        raise ValueError('Unknown editorial event kind')
+    published = disclosure_time(identifier)
+    if event_date:
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', event_date):
+            raise ValueError('Event date must be ISO YYYY-MM-DD')
+        date.fromisoformat(event_date)
+    horses = read_json(data_dir / 'horses.json', [])
+    if not horses:
+        raise ValueError('Horse catalogue unavailable')
+    metadata = None
+    failed = ''
+    try:
+        metadata = (fetcher or fetch_metadata)(link)
+    except MetadataUnavailable as exc:
+        failed = str(exc)
+    text = metadata['text'] if metadata else source_text
+    aliases = riding_aliases(horses, read_json(data_dir / 'horse_news.json', {'events': []})['events'])
+    direct, family, hinted = identify(horses, text, hint, aliases)
+    hints_in_note = set()
+    if note and not direct:
+        hints_in_note = identify(horses, note, '', aliases)[0]
+    author = metadata['handle'] if metadata else ''
+    chosen = next(iter(hinted)) if hint and len(hinted) == 1 else next(iter(direct)) if not hint and len(direct) == 1 else None
+    reasons = []
+    if failed:
+        reasons.append(failed)
+    if metadata and supplied_handle and supplied_handle.lower() != author.lower():
+        reasons.append('submitted_author_mismatch')
+    planning_language = re.search(r'予定|预定|預定|计划|計画|預計|planned|scheduled', note or text, re.I)
+    planned = bool(event_date and planning_language)
+    if event_date > published.date().isoformat() and not planned:
+        reasons.append('future_event_requires_planned_note')
+    if not reviewed:
+        reasons.append('editor_review_required')
+    if not hint and len(direct) > 1:
+        reasons.append('multiple_horses')
+    if hint and len(hinted) != 1:
+        reasons.append('ambiguous_or_unknown_hint')
+    corroborated_photo = bool(reviewed and hint and len(hinted) == 1 and not direct and note and source_evidence)
+    if chosen is None or (chosen not in direct and not corroborated_photo):
+        reasons.append('horse_attribution_unconfirmed')
+    if metadata and metadata.get('reference') and not (hint and note and source_evidence):
+        reasons.append('quoted_or_reposted_attribution_requires_evidence')
+    if metadata and author.casefold() not in KNOWN_PUBLISHERS and not (source_evidence and note):
+        reasons.append('publisher_role_unverified')
+    if source_evidence:
+        try:
+            same_post = post_id(source_evidence) == identifier
+        except ValueError:
+            same_post = False
+        if same_post:
+            reasons.append('independent_source_required')
+    title = note or snippet(text)
+    if not title:
+        reasons.append('missing_summary')
+    result = {'post_id': identifier, 'source_url': metadata['url'] if metadata else link,
+              'matched_horse_ids': sorted(direct), 'related_horse_ids': sorted(family),
+              'hinted_horse_ids': sorted(hinted | hints_in_note), 'metadata_status': failed or 'oembed_verified'}
+    if author:
+        result.update(source_handle='@' + author, published_at=published.date().isoformat(),
+                      published_at_jst=published.isoformat(timespec='milliseconds'))
+    else:
+        result['id_timestamp_jst'] = published.isoformat(timespec='milliseconds')
+    with data_lock(data_dir):
+        pending_path = data_dir / 'horse_news_pending.json'
+        pending = read_json(pending_path, {'items': []})
+        pending_id = f'x-{identifier}'
+        previous = next((row for row in pending['items'] if row['id'] == pending_id), None)
+        existing = {key[0] for row in read_json(data_dir / 'horse_news.json', {'events': []})['events']
+                    if (key := x_identity(row)) and key[1] == identifier}
+        duplicate = (chosen is not None and chosen in existing) or (not hint and bool(direct) and direct <= existing)
+        if require_horse_match and metadata and not direct and not family and not existing:
+            # Retire a failed automatic lookup once the actual original proves unrelated.
+            # An editor's photo attribution can still be reviewed with supporting material.
+            discard = bool(previous and set(previous.get('origins', [])) == {'rss'}
+                           and not previous.get('note') and not previous.get('horse_hint'))
+            if discard:
+                pending['items'].remove(previous)
+                save_json(pending_path, pending)
+            refresh_pending_count(data_dir, pending['items'])
+            return dict(result, status='ignored', changed=discard)
+        if duplicate or (require_horse_match and existing and not direct and not hint):
+            result.update(status='duplicate', horse_id=chosen)
+        elif reasons:
+            row = dict(previous or {}, id=pending_id, **result)
+            # Preserve a previously verified source and human notes when a bridge retries or fails.
+            if previous and previous.get('metadata_status') == 'oembed_verified' and failed:
+                for key in ('source_url', 'metadata_status', 'source_handle', 'published_at', 'published_at_jst',
+                            'matched_horse_ids', 'related_horse_ids'):
+                    if key in previous:
+                        row[key] = previous[key]
+            for key, value in (('note', note), ('horse_hint', hint), ('source_text', snippet(source_text)),
+                               ('event_date', event_date), ('source_evidence', source_evidence)):
+                if value:
+                    row[key] = value
+            if event_kind != 'reported_update':
+                row['requested_kind'] = event_kind
+            if metadata:
+                row['source_excerpt'] = snippet(metadata['text'])
+            if row.get('metadata_status') == 'oembed_verified':
+                row.pop('id_timestamp_jst', None)
+            else:
+                for field in ('source_handle', 'published_at', 'published_at_jst'):
+                    row.pop(field, None)
+            row['last_attempt_status'] = result['metadata_status']
+            row['origins'] = sorted(set((previous or {}).get('origins', [])) | {origin})
+            row['reasons'] = list(dict.fromkeys(reasons))
+            if row != previous:
+                pending['items'] = [i for i in pending['items'] if i['id'] != pending_id] + [row]
+                save_json(pending_path, pending)
+            refresh_pending_count(data_dir, pending['items'])
+            return dict(result, status='pending', reasons=row['reasons'], changed=row != previous)
+        else:
+            profile = next(h for h in horses if int(h['id']) == chosen)
+            occurred = event_date if not planned else ''
+            record = {'id': f'x-{identifier}-horse-{chosen}', 'horse_id': chosen, 'date': occurred or result['published_at'],
+                      'published_at': result['published_at'], 'published_at_jst': result['published_at_jst'],
+                      'date_kind': 'event' if occurred else 'publication',
+                      'date_basis': '日期取自原帖所述事项。' if occurred else '按原帖发布日期排列，具体发生日未注明。', 'source_url': metadata['url'],
+                      'source_name': f"{metadata['author_name']} · @{author}", 'source_handle': '@' + author,
+                      'category': 'x', 'title': title, 'verified_at': datetime.now(JST).date().isoformat(),
+                      'event_kind': 'reported_update' if planned or not occurred and planning_language else event_kind,
+                      'ingest_origin': origin, 'source_review': 'known_publisher' if author.casefold() in KNOWN_PUBLISHERS else 'corroborated'}
+            if occurred:
+                record['event_date'] = occurred
+            if planned:
+                record['scheduled_for'] = event_date
+                record['date_basis'] = '按原帖发布日期排列，预定日期由来源披露。'
+            if source_evidence:
+                record['supporting_sources'] = [source_evidence]
+            if profile.get('netkeiba_id'):
+                record['netkeiba_id'] = profile['netkeiba_id']
+            else:
+                record['catalog_identity'] = {key: profile.get(key) for key in ('name', 'dam', 'foal_birth_date')}
+                if not all(record['catalog_identity'].values()):
+                    raise ValueError('Incomplete catalogue identity')
+            _insert(data_dir, [record])
+            result.update(status='published', horse_id=chosen)
+        resolved = existing | ({chosen} if chosen else set())
+        remaining = direct - resolved
+        if previous:
+            remaining |= set(previous.get('unreviewed_horse_ids', [])) - resolved
+            remaining |= set(previous.get('hinted_horse_ids', [])) - resolved
+        covered = bool(chosen in existing or (direct and direct <= existing)
+                       or (require_horse_match and existing and not hint and previous and
+                           set(previous.get('origins', [])) == {'rss'} and not previous.get('note')))
+        if previous and (result['status'] == 'published' or covered):
+            if remaining:
+                previous.update(unreviewed_horse_ids=sorted(remaining), reasons=['other_horses_require_review'])
+            else:
+                pending['items'].remove(previous)
+            save_json(pending_path, pending)
+        refresh_pending_count(data_dir, pending['items'])
+        if rebuild:
+            from build_updates import build
+            build(data_dir.parent, data_dir=data_dir)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--url')
+    group.add_argument('--issue-event', type=Path, help='A maintainer-authorized GitHub event file')
+    parser.add_argument('--data-dir', type=Path, default=ROOT / 'data')
+    parser.add_argument('--horse', '--horse-id', default='')
+    parser.add_argument('--note', default='')
+    parser.add_argument('--event-date', default='')
+    parser.add_argument('--event-kind', choices=EDITORIAL_KINDS, default='reported_update')
+    parser.add_argument('--source-evidence', default='')
+    parser.add_argument('--reviewed', action='store_true', help='Confirm that a human has verified the source and claim')
+    parser.add_argument('--no-build', action='store_true')
+    args = parser.parse_args()
+    try:
+        if args.issue_event:
+            from x_news_issue import parse_issue
+            values = parse_issue(read_json(args.issue_event, {}))
+        else:
+            values = {key: getattr(args, key) for key in ('url', 'horse', 'note', 'event_date', 'source_evidence', 'event_kind')}
+        result = ingest_x_post(**values, data_dir=args.data_dir, reviewed=args.reviewed, rebuild=not args.no_build)
+    except ValueError as exc:
+        parser.exit(2, f'Invalid submission: {exc}\n')
+    print(json.dumps(result, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()

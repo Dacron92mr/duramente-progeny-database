@@ -360,7 +360,7 @@
     {
       "id": 136,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344220830329",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%94%E3%83%A5%E3%82%A2%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%92%E3%83%A1&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -368,6 +368,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 4.19",
+          "due_date": "2027. 3.19",
+          "stallion_name": "ファストフォース(JPN)",
+          "keeper_location": "北海道浦河郡浦河町",
+          "keeper_name": "三嶋牧場"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 4.16",
@@ -399,9 +407,9 @@
           "birth_date": "2026. 3.18",
           "color": "栗",
           "sex": "♂",
-          "foal_name": "",
+          "foal_name": "馬名未登録",
           "sire_name": "ディーマジェスティ（ＪＰＮ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": null
         },
         {
           "result_year": 2025,

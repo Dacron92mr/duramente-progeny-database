@@ -23,7 +23,7 @@
     "breeder": "ノーザンファーム",
     "birthplace": "安平町",
     "career_summary": "16戦4勝 [4-0-2-10]",
-    "major_win": "24'パールS()",
+    "major_win": "24'パールS(3勝クラス)",
     "earnings_netkeiba": 5763.7,
     "earnings_jbis": 5763.7,
     "last_race": "2024 京都 パールS ３勝クラス",
@@ -1205,7 +1205,7 @@
     {
       "id": 43,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344226797486",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A8%E3%83%B3%E3%83%91%E3%82%A4%E3%82%A2%E3%82%A6%E3%82%A8%E3%82%B9%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -1213,6 +1213,22 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 5. 2",
+          "due_date": "2027. 4. 2",
+          "stallion_name": "スワーヴリチャード(JPN)",
+          "keeper_location": "北海道勇払郡安平町",
+          "keeper_name": "ノーザンファーム"
+        },
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 4.14",
+          "due_date": null,
+          "stallion_name": "シルバーステート(JPN)",
+          "keeper_location": "北海道勇払郡安平町",
+          "keeper_name": "ノーザンファーム"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 4.30",
@@ -1250,11 +1266,11 @@
         {
           "result_year": 2026,
           "birth_date": "2026. 3.25",
-          "color": "鹿",
+          "color": "黒鹿",
           "sex": "♀",
           "foal_name": "",
           "sire_name": "エフフォーリア（ＪＰＮ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         }
       ],
       "news": []

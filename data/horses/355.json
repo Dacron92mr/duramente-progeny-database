@@ -66,8 +66,8 @@
     "dosage_status": "calculated",
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
-    "has_breeding": 0,
-    "breeding_role": "なし"
+    "has_breeding": 1,
+    "breeding_role": "Progeny Record"
   },
   "sources": [
     {
@@ -2539,5 +2539,29 @@
       "finish_note": null
     }
   ],
-  "stud": []
+  "stud": [
+    {
+      "id": 216,
+      "role": "broodmare",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%95%E3%82%A7%E3%83%83%E3%83%86&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+      "own_netkeiba_url": null,
+      "external_links_json": null,
+      "source_name": "Japan Stud Book",
+      "note": "父ドゥラメンテの繁殖登録馬。",
+      "fees": [],
+      "stallion_stats": [],
+      "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 3.12",
+          "due_date": "2027. 2.12",
+          "stallion_name": "パレスマリス(USA)",
+          "keeper_location": "北海道新冠郡新冠町",
+          "keeper_name": "有限会社 山岡牧場"
+        }
+      ],
+      "foals": [],
+      "news": []
+    }
+  ]
 }

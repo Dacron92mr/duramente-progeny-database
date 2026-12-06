@@ -66,8 +66,8 @@
     "dosage_status": "calculated",
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
-    "has_breeding": 0,
-    "breeding_role": "なし"
+    "has_breeding": 1,
+    "breeding_role": "Progeny Record"
   },
   "sources": [
     {
@@ -356,5 +356,29 @@
       "finish_note": null
     }
   ],
-  "stud": []
+  "stud": [
+    {
+      "id": 224,
+      "role": "broodmare",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%AD%E3%83%A9%E3%83%BC%E3%83%81%E3%83%A5%E3%83%BC%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+      "own_netkeiba_url": null,
+      "external_links_json": null,
+      "source_name": "Japan Stud Book",
+      "note": "父ドゥラメンテの繁殖登録馬。",
+      "fees": [],
+      "stallion_stats": [],
+      "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 2.12",
+          "due_date": "2027. 1.12",
+          "stallion_name": "ドレフォン(USA)",
+          "keeper_location": "北海道沙流郡日高町",
+          "keeper_name": "チャンピオンズファーム"
+        }
+      ],
+      "foals": [],
+      "news": []
+    }
+  ]
 }

@@ -153,7 +153,7 @@
     {
       "id": 16,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344225572259",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A2%E3%83%93%E3%83%AA%E3%83%86%E3%82%A3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -161,6 +161,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 4.30",
+          "due_date": "2027. 3.30",
+          "stallion_name": "マジェスティックウォリアー(USA)",
+          "keeper_location": "北海道浦河郡浦河町",
+          "keeper_name": "カケハムポニークラブ"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 4.18",
@@ -170,7 +178,17 @@
           "keeper_name": "カケハムポニークラブ"
         }
       ],
-      "foals": [],
+      "foals": [
+        {
+          "result_year": 2026,
+          "birth_date": "2026. 4.20",
+          "color": "鹿",
+          "sex": "♀",
+          "foal_name": "馬名未登録",
+          "sire_name": "サリオス(JPN)",
+          "note": null
+        }
+      ],
       "news": []
     }
   ]

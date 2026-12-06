@@ -1,0 +1,68 @@
+{
+  "last_attempt_at": "2026-12-06T06:14:53.249002+00:00",
+  "run_url": "",
+  "sources": [
+    {
+      "name": "netkeiba",
+      "status": "ok",
+      "detail": "24 匹中核对成功 24 匹"
+    },
+    {
+      "name": "JBIS",
+      "status": "skipped",
+      "detail": "本轮未查询"
+    },
+    {
+      "name": "JRA",
+      "status": "ok",
+      "detail": "核对了 4 条官方胜鞍"
+    }
+  ],
+  "last_attempt_status": "success",
+  "last_success_at": "2026-12-06T06:14:53.249002+00:00",
+  "checked_horses": 24,
+  "updated_horses": 10,
+  "last_success_url": "",
+  "race_review": {
+    "mode": "monthly",
+    "hot": 476,
+    "cold": 249,
+    "selected": 24,
+    "deferred": 0,
+    "unlinked": 1
+  },
+  "race_reviews": {
+    "incremental": {
+      "mode": "incremental",
+      "hot": 480,
+      "cold": 245,
+      "selected": 14,
+      "deferred": 4,
+      "unlinked": 1,
+      "at": "2026-12-06T06:10:04.202584+00:00",
+      "status": "partial",
+      "checked": 14,
+      "updated": 9
+    },
+    "monthly": {
+      "mode": "monthly",
+      "hot": 476,
+      "cold": 249,
+      "selected": 24,
+      "deferred": 0,
+      "unlinked": 1,
+      "at": "2026-12-06T06:14:53.249002+00:00",
+      "status": "success",
+      "checked": 24,
+      "updated": 10
+    }
+  },
+  "race_scope": {
+    "as_of": "2026-12-06",
+    "hot": 475,
+    "cold": 250,
+    "unlinked": 1,
+    "monthly_completed": 25,
+    "monthly_remaining": 225
+  }
+}

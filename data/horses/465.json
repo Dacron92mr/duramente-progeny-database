@@ -1920,7 +1920,7 @@
     {
       "id": 2,
       "role": "stallion",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3069927334916",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%BF%E3%82%AB%E3%82%A4%E3%83%81%E3%82%A4%E3%83%81%E3%83%AD%E3%82%A6&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": "https://own.netkeiba.com/db/db_sire_fee.html?id=2018106026",
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -1962,13 +1962,24 @@
       ],
       "stallion_stats": [
         {
+          "year": 2026,
+          "bred_total": 7,
+          "bred_thoroughbred": 7,
+          "births": null,
+          "registered_total": null,
+          "no_foal": null,
+          "changed_mating": null,
+          "source_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%BF%E3%82%AB%E3%82%A4%E3%83%81%E3%82%A4%E3%83%81%E3%83%AD%E3%82%A6&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+        },
+        {
           "year": 2025,
           "bred_total": 7,
           "bred_thoroughbred": 7,
           "births": 3,
-          "registered_total": 0,
+          "registered_total": 3,
           "no_foal": 4,
-          "changed_mating": 0
+          "changed_mating": 0,
+          "source_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%BF%E3%82%AB%E3%82%A4%E3%83%81%E3%82%A4%E3%83%81%E3%83%AD%E3%82%A6&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
         },
         {
           "year": 2024,

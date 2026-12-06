@@ -164,7 +164,7 @@
     {
       "id": 169,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344226136905",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%A0%E3%83%BC%E3%83%B3%E3%83%95%E3%82%A1%E3%82%A4%E3%83%A4%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -189,10 +189,15 @@
           "sex": "♂",
           "foal_name": "",
           "sire_name": "ドレフォン（ＵＳＡ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         }
       ],
-      "news": []
+      "news": [],
+      "cessation": {
+        "date": "2026-06-10",
+        "reason": "死亡",
+        "source_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%A0%E3%83%BC%E3%83%B3%E3%83%95%E3%82%A1%E3%82%A4%E3%83%A4%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      }
     }
   ]
 }

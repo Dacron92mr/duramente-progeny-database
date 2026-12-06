@@ -490,7 +490,7 @@
     {
       "id": 110,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344225281713",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%86%E3%82%A3%E3%83%95%E3%82%A1%E3%83%8B%E3%83%BC%E3%83%89%E3%83%B3%E3%83%8A&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -498,6 +498,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 3. 8",
+          "due_date": "2027. 2. 8",
+          "stallion_name": "シスキン(USA)",
+          "keeper_location": "北海道浦河郡浦河町",
+          "keeper_name": "三嶋牧場"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 5.14",

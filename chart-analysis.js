@@ -144,37 +144,9 @@
     };
     draw('starts');node.querySelector('select').onchange=e=>draw(e.target.value);
   }
-  let photoCatalog;
-  const previousPhoto=new Map();
   async function horsePhoto(horse, container) {
-    if(!container||!/^\d{10}$/.test(String(horse.netkeiba_id||'')))return;
-    const id=String(horse.netkeiba_id), source=`https://db.netkeiba.com/photo/list.html?id=${id}`;
-    container.innerHTML='<p class="muted">正在加载照片…</p>';
-    try {
-      photoCatalog ||= fetchStaticData('horse_photos.json').catch(e=>{photoCatalog=null;throw e;});
-      const catalog=await photoCatalog;
-      if(!container.isConnected)return;
-      const photos=(catalog.horses[id]||[]).filter(p=>/^\d+$/.test(p));
-      if(!photos.length){container.innerHTML=`<p class="photo-empty">暂无可展示照片 · <a href="${source}" target="_blank" rel="noreferrer">在 netkeiba 查看</a></p>`;return;}
-      container.innerHTML=`<a class="horse-photo-link" href="${source}" target="_blank" rel="noreferrer"><span class="photo-loading" role="status">正在加载照片…</span><img alt="${escapeHtml(horse.name)}的照片" referrerpolicy="no-referrer" decoding="async"></a><figcaption><a href="${source}" target="_blank" rel="noreferrer">在 netkeiba 查看全部照片 ↗</a><button type="button" ${photos.length<2?'hidden':''}>换一张 ↻</button></figcaption>`;
-      const img=container.querySelector('img');let remaining=[...photos];
-      let photoTimeout;
-      const unavailable=()=>{
-        clearTimeout(photoTimeout);img.onerror=null;img.removeAttribute('src');
-        if(container.isConnected)container.innerHTML=`<p class="photo-empty">照片暂时无法加载 · <a href="${source}" target="_blank" rel="noreferrer">在 netkeiba 查看</a></p>`;
-      };
-      img.onload=()=>{clearTimeout(photoTimeout);photoTimeout=null;container.querySelector('.photo-loading')?.remove();};
-      const show=()=>{
-        const candidates=remaining.filter(p=>p!==previousPhoto.get(id));
-        const pool=candidates.length?candidates:remaining;
-        if(!pool.length){unavailable();return;}
-        if(!photoTimeout)photoTimeout=setTimeout(unavailable,12000);
-        const no=pool[Math.floor(Math.random()*pool.length)];previousPhoto.set(id,no);
-        img.dataset.photo=no;img.src=`https://db.netkeiba.com/show_photo.php?horse_id=${id}&no=${no}&tn=no&tmp=no`;
-      };
-      img.onerror=()=>{remaining=remaining.filter(p=>p!==img.dataset.photo);show();};
-      container.querySelector('button').onclick=show;show();
-    } catch {if(container.isConnected)container.innerHTML=`<p class="photo-empty">照片暂时无法加载 · <a href="${source}" target="_blank" rel="noreferrer">在 netkeiba 查看</a></p>`;}
+    const {mountHorsePhoto} = await import('./src/horse-photo.mjs');
+    return mountHorsePhoto(horse, container, fetchStaticData);
   }
   function openDatum(id,p) {
     if(id==='sireCropEarningsChart'&&p.data?.raw?.id)openHorse(p.data.raw.id);

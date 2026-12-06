@@ -23,7 +23,7 @@
     "breeder": "ノーザンファーム",
     "birthplace": "安平町",
     "career_summary": "21戦4勝 [4-2-1-14]",
-    "major_win": "23'サンタクロースS()",
+    "major_win": "23'サンタクロースS(3勝クラス)",
     "earnings_netkeiba": 7811.6,
     "earnings_jbis": 7811.6,
     "last_race": "2024 京都 都大路S",
@@ -1530,7 +1530,7 @@
     {
       "id": 92,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344226844083",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%BB%E3%83%B3%E3%83%88%E3%82%AB%E3%83%A1%E3%83%AA%E3%82%A2&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -1538,6 +1538,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 4.27",
+          "due_date": "2027. 3.27",
+          "stallion_name": "コントレイル(JPN)",
+          "keeper_location": "北海道勇払郡安平町",
+          "keeper_name": "ノーザンファーム"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 4.25",
@@ -1555,7 +1563,7 @@
           "sex": "♂",
           "foal_name": "",
           "sire_name": "キタサンブラック（ＪＰＮ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         }
       ],
       "news": []

@@ -1,3 +1,5 @@
+import { readPreference, savePreference } from './preferences.mjs';
+import { icon } from './icons.mjs';
 import { matchesQuickFilter } from './filtering.mjs';
 
 export function discoveryStats(horses) {
@@ -5,62 +7,83 @@ export function discoveryStats(horses) {
   return { total: horses.length, years, graded: horses.filter(h => matchesQuickFilter(h, 'graded')).length };
 }
 
-export function mountDiscovery(host, horses, fetchData) {
+export function mountDiscovery(host, horses) {
   if (!host || host.childElementCount) return;
-  const { total, years, graded } = discoveryStats(horses);
-  host.innerHTML = `<details class="discovery-overview" ${window.matchMedia('(max-width:700px)').matches ? '' : 'open'}>
-    <summary><span>大鸣大放产驹数据库</span><span class="overview-toggle"><span class="when-open">收起总览</span><span class="when-closed">展开总览</span> ↕</span></summary>
+  const { years, graded } = discoveryStats(horses);
+  const open = readPreference('duramente-guide', 'closed') === 'open';
+  host.innerHTML = `<details class="discovery-overview" ${open ? 'open' : ''}>
+    <summary><span>${icon('book')} 典藏导览</span><span class="overview-toggle"><span class="when-open">收起</span><span class="when-closed">展开</span>${icon('chevron-down')}</span></summary>
     <div class="discovery-body">
-      <div class="discovery-intro"><div><p class="discovery-name" lang="ja">ドゥラメンテ</p><h1>从一匹马，探索五个世代。</h1><p>血统、竞赛成绩与繁殖生涯，沿着你感兴趣的线索继续阅读。</p></div>
-      <dl class="discovery-stats"><div><dt>收录产驹</dt><dd>${total}<small> 匹</small></dd></div><div><dt>出生世代</dt><dd>${years.length}<small> 代</small></dd><span>${years[0] ?? '—'}–${years.at(-1) ?? '—'}</span></div><div><dt>重赏冠军</dt><dd><a data-link-purpose="drill" href="?quick=graded">${graded}<small> 匹 →</small></a></dd></div></dl></div>
-      <nav class="discovery-paths" aria-label="探索数据库"><a href="?quick=g1"><strong>认识代表产驹 →</strong><span>从 G1 冠军开始</span></a><a href="?view=sire&sire=crop"><strong>比较五个世代 →</strong><span>同龄胜场与重赏表现</span></a><a href="?view=pedigree"><strong>探索血统与配合 →</strong><span>母父、牝系与近交</span></a></nav>
+      <div class="discovery-intro"><h2>一匹父马，五个世代</h2><p>${years[0]} 至 ${years.at(-1)} 年出生的子嗣中，有 <a href="?quick=graded">${graded} 匹重赏冠军</a>。</p></div>
+      <nav class="discovery-paths" aria-label="探索资料库"><a href="?quick=g1">认识 G1 冠军 ${icon('chevron-right')}</a><a href="?view=sire&sire=crop">比较出生世代 ${icon('chevron-right')}</a><a href="?view=pedigree">读懂母系血统 ${icon('chevron-right')}</a></nav>
     </div>
   </details>`;
+  const guide = host.querySelector('details');
+  guide.querySelector('summary').addEventListener('click', event => {
+    event.preventDefault();
+    guide.open = !guide.open;
+    savePreference('duramente-guide', guide.open ? 'open' : 'closed');
+  });
 }
 
-// Move existing cards with their controls and listeners; never replace their data.
-const SECONDARY_GROUPS = [
-  ['年度表现：出赛、重赏与奖金', ['annualPerformance-starts', 'annualPerformance-graded', 'annualPerformance-earnings']],
-  ['世代成绩：胜马、奖金与 AEI', ['sireCropWinnersChart', 'sireCropEarningsChart', 'sireCropIndexChart', 'sireConcentrationChart']],
-  ['距离适性与成长', ['sireDistanceDistributionChart', 'sireAchievementStepChart', 'sireAwdDumbbellChart', 'sireDevelopmentChart']],
-  ['母父系的性别与世代构成', ['bmsSexPerformanceChart', 'bmsCropShareChart']],
-  ['具体母父的奖金贡献', ['bmsSireContributionChart']],
-  ['牧场的出生世代构成', ['breederCropChart']],
-  ['母龄与胎次的进一步比较', ['damAgeGradedRateChart', 'damFoalOrderChart']],
-  ['俱乐部马的分性别胜马率', ['clubWinCompare-牡', 'clubWinCompare-牝', 'clubWinCompare-セン']],
-];
+// Each topic leads with a finding and its supporting figure. Move the original
+// cards so their controls, source links, IDs, and listeners keep working.
+const TOPIC_FIGURES = {
+  annual: ['#annualPerformance-wins', '#sireAnnualIndexChart'],
+  crop: ['#sireSameAgeChart', '#sireCropGradedChart'],
+  market: ['#sireMaresCoveredChart', '#sireStudFeeChart'],
+  graded: ['.graded-timeline-card'],
+  bms: ['#bmsCategoryScaleChart', '#bmsSireEfficiencyChart'],
+  family: ['#femaleFamilyOverallChart', '#femaleFamilySexChart'],
+  inbreeding: ['#crossAncestorCountChart', '#crossAncestorPerformanceChart'],
+  dosage: ['#dosageScatterChart', '#dosageProfileChart'],
+  farm: ['#breederMainChart', '#breederGradedChart'],
+  broodmare: ['#damAgeHistogramChart', '#damAgeWinRateChart'],
+  club: ['#clubSexShareChart', '#clubComparisonChart'],
+};
 
 export function organizeAnalysis(root, render) {
   if (root.dataset.organized) return;
   root.dataset.organized = 'true';
-  for (const [label, ids] of SECONDARY_GROUPS) {
-    const cards = ids.map(id => root.querySelector(`[id="${id}"]`)?.closest('.chart-card')).filter(Boolean);
-    if (!cards.length) continue;
-    const source = cards[0].parentElement;
+  const panels = root.querySelectorAll('[data-sire-panel], [data-pedigree-panel], [data-production-panel]');
+  const topicDetails = new Map();
+  for (const panel of panels) {
+    const topic = panel.dataset.sirePanel || panel.dataset.pedigreePanel || panel.dataset.productionPanel;
+    // The source template has a separate crop table panel for the same tab.
+    if (topicDetails.has(topic)) {
+      topicDetails.get(topic).append(...panel.children);
+      panel.remove();
+      continue;
+    }
+    const finding = panel.querySelector(':scope > .analysis-finding');
+    const figures = document.createElement('div');
+    figures.className = 'analysis-figures';
+    for (const selector of TOPIC_FIGURES[topic]) {
+      const card = panel.querySelector(selector)?.closest('.chart-card');
+      if (card) figures.append(card);
+    }
     const details = document.createElement('details');
-    details.className = 'further-exploration';
+    details.className = 'analysis-depth';
     const summary = document.createElement('summary');
-    summary.textContent = `进一步探索 · ${label}`;
-    const grid = document.createElement('div');
-    grid.className = 'chart-grid';
-    details.append(summary, grid);
-    source.after(details);
-    for (const card of cards) grid.append(card);
-    if (!source.children.length) source.remove();
-    details.addEventListener('toggle', () => {
-      if (details.open) requestAnimationFrame(() => { render(); window.dispatchEvent(new Event('resize')); });
-    });
+    summary.textContent = '明细与资料来源';
+    details.append(summary);
+    for (const child of [...panel.children]) {
+      if (child !== finding) details.append(child);
+    }
+    for (const grid of details.querySelectorAll('.chart-grid, .mini-chart-grid')) {
+      if (!grid.childElementCount) grid.remove();
+    }
+    for (const block of details.querySelectorAll('.analysis-block')) {
+      if (block.childElementCount === 1 && block.firstElementChild.matches('.analysis-block-head')) block.remove();
+    }
+    panel.append(figures);
+    if (details.children.length > 1) panel.append(details);
+    topicDetails.set(topic, details);
   }
-  const core = root.querySelector('#sireSameAgeChart')?.closest('.chart-card');
-  if (core) core.parentElement.prepend(core);
-  // Keep full source tables reachable without competing with the main charts.
-  for (const block of root.querySelectorAll('.analysis-block')) {
-    const heading = block.querySelector(':scope > .analysis-block-head > h2');
-    if (!heading || !/综合表|分组明细|出生世代明细/.test(heading.textContent)) continue;
-    const details = document.createElement('details');
-    details.className = 'analysis-data-details';
-    const summary = document.createElement('summary');
-    summary.textContent = `查看完整数据 · ${heading.textContent}`;
-    block.before(details); details.append(summary, block);
-  }
+  // Also render charts located inside a second, independently opened disclosure.
+  root.addEventListener('toggle', event => {
+    if (event.target instanceof HTMLDetailsElement && event.target.open && event.target.closest('.analysis-depth')) {
+      requestAnimationFrame(render);
+    }
+  }, true);
 }

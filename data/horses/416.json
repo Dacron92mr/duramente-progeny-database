@@ -1725,7 +1725,7 @@
     {
       "id": 120,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344225728496",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%8A%E3%82%B4%E3%83%9F%E3%83%81%E3%83%A3%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -1733,6 +1733,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 4. 6",
+          "due_date": "2027. 3. 6",
+          "stallion_name": "アダイヤー(IRE)",
+          "keeper_location": "北海道新冠郡新冠町",
+          "keeper_name": "中央牧場"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 3.28",
@@ -1750,7 +1758,7 @@
           "sex": "♀",
           "foal_name": "",
           "sire_name": "ウィルテイクチャージ（ＵＳＡ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         }
       ],
       "news": []

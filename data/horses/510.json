@@ -750,7 +750,7 @@
     {
       "id": 105,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344214328677",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%BF%E3%83%9E%E3%83%A2%E3%82%AD%E3%83%A9%E3%82%AD%E3%83%A9%E3%83%9C%E3%82%B7&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -758,6 +758,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 5. 4",
+          "due_date": "2027. 4. 4",
+          "stallion_name": "デクラレーションオブウォー(USA)",
+          "keeper_location": "北海道日高郡新ひだか町",
+          "keeper_name": "曾我 博"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 7. 9",

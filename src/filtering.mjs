@@ -25,9 +25,10 @@ export function staticSortValue(horse, sort) {
 }
 
 export const QUICK_FILTER_LABELS = {
-  g1: 'G1 冠军', graded: '重赏冠军（含 G1）', hkjc: '有香港官方译名', breeding: '有繁殖记录',
+  active: '现役', g1: 'G1 冠军', graded: '重赏冠军（含 G1）', hkjc: '有香港官方译名', breeding: '有繁殖记录',
 };
 export function matchesQuickFilter(horse, quick) {
+  if (quick === 'active') return horse.status === '現役';
   if (quick === 'g1') return horse.achievement_class === 'G1';
   if (quick === 'graded') return ['G1', 'G2', 'G3'].includes(horse.achievement_class);
   if (quick === 'hkjc') return Boolean(horse.hkjc_name_zh?.trim());

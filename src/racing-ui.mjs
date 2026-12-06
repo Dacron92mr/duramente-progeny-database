@@ -11,31 +11,40 @@ export function affiliationBadge(value) {
   const type = value === '美浦' ? 'miho' : value === '栗東' ? 'ritto' : value === '海外' ? 'overseas' : 'local';
   return `<span class="region ${type}" aria-label="所属：${html(value)}">${html(value)}</span>`;
 }
+// Share the same explicit annotations between inline results and the aligned win column.
+const levelPattern = /[（(]((?:Jpn|J[.]G|G)(?:III|II|I|[123ⅠⅡⅢ])|[123１２３]勝クラス|[123]勝級|OP|Listed|L|オープン|1600万下|1000万下|500万下)[）)]/gi;
+
+function gradePill(level) {
+  const raw = level.normalize('NFKC');
+  const normalized = { GI: 'G1', GII: 'G2', GIII: 'G3' }[raw.toUpperCase()] || raw;
+  const label = normalized.replace('勝クラス', '胜级').replace('勝級', '胜级').replace('オープン', '公开赛');
+  return `<span class="grade-pill ${gradeClass(level)}" title="赛事等级；不代表本马获胜">${html(label)}</span>`;
+}
+
 export function raceLabel(value) {
-  const text = String(value || '—');
-  // Display an explicitly supplied annotation, never infer the horse's achievement.
-  return html(text).replace(/[（(]((?:Jpn|J[.]G|G)(?:III|II|I|[123ⅠⅡⅢ])|[123１２３]勝クラス|[123]勝級|OP|L|オープン|1600万下|1000万下|500万下)[）)]/gi,
-    (_, level) => {
-      const raw = level.normalize('NFKC');
-      const normalized = {GI:'G1',GII:'G2',GIII:'G3'}[raw.toUpperCase()] || raw;
-      const label = normalized.replace('勝クラス', '胜级').replace('勝級', '胜级').replace('オープン', '公开赛');
-      return ` <span class="grade-pill ${gradeClass(level)}" title="赛事等级；不代表本马获胜">${html(label)}</span>`;
-    });
+  return html(String(value || '—')).replace(levelPattern, (_, level) => ' ' + gradePill(level));
 }
 
 export function achievementBadge(value, label = value) {
   return `<span class="achievement grade-pill ${gradeClass(value)}" title="最高成就：数据库原分类；具体赛事体系见比赛记录">${html(label || '—')}</span>`;
 }
 
-// Exact summary annotations reconciled with the winning race, not achievement_class.
-// 202355020909: data/horses/15.json; 202235110310: data/horses/18.json.
+// Exact summary annotations reconciled to their winning race records.
 const majorWinAnnotations = new Map([
-  ["23'佐賀記念(G3)", "23'佐賀記念(JpnIII)"],
-  ["22'JBCレディスクラシック(G1)", "22'JBCレディスクラシック(JpnI)"],
+  ["23'佐賀記念(G3)", "23'佐賀記念(JpnIII)"], // NAR 202355020909
+  ["22'JBCレディスクラシック(G1)", "22'JBCレディスクラシック(JpnI)"], // NAR 202235110310
 ]);
-export function majorWinLabel(value, horse = {}) {
-  // Icon Taylor's 2023 JBC Ladies Classic win: official NAR result 202311034409.
-  const annotated = String(horse.id) === '8' && value === 'JBCレディスクラシック'
-    ? 'JBCレディスクラシック(JpnI)' : majorWinAnnotations.get(value) || value;
-  return raceLabel(annotated);
+const horseWinAnnotations = new Map([
+  ["8:JBCレディスクラシック", "JBCレディスクラシック(JpnI)"], // NAR 202311034409
+  ["10:25'小倉日経賞()", "25'小倉日経賞(OP)"], // JRA 202510010611
+]);
+
+export function majorWinLabel(value, horse = {}, { leadingGrade = false } = {}) {
+  const annotated = horseWinAnnotations.get(`${horse.id}:${value}`) || majorWinAnnotations.get(value) || value;
+  if (!leadingGrade) return raceLabel(annotated);
+  const text = String(annotated || '—').replace(/[（(]\s*[）)]/g, '');
+  const [level] = text.matchAll(levelPattern);
+  const name = level ? text.replace(level[0], '').trim() : text;
+  return `<span class="win-grade">${level ? gradePill(level[1]) : ''}</span><span class="win-name">${html(name)}</span>`;
+
 }

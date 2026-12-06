@@ -1,0 +1,117 @@
+name: 马匹近况与牧场消息
+on:
+  schedule:
+    - cron: '45 8,22 * * *'
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: 留空即检索全库。核发媒体线索时填候选 ID
+        type: string
+      horse_id:
+        description: 候选内的马匹编号
+        type: string
+      summary:
+        description: 核实后的一句话摘要
+        type: string
+      event_date:
+        description: 实际发生日 YYYY-MM-DD
+        type: string
+      publication_only:
+        description: 仅有确切报道日，原文未披露事项发生日
+        type: boolean
+        default: false
+      existing_news_id:
+        description: 若此事已经入档，填原档案事件 ID，仅补原文佐证
+        type: string
+      event_kind:
+        description: 已经发生且原文确认的事项。预定或普通近况选 reported_update
+        type: choice
+        default: reported_update
+        options: [reported_update, retirement, stud_arrival, broodmare_arrival_report, covering, foaling, riding_club_arrival, leading_debut, equestrian_result]
+      source_url:
+        description: 原文链接（由聚合索引找到时必填）
+        type: string
+      source_name:
+        description: 刊登原文的媒体或机构
+        type: string
+      published_at:
+        description: 核实的原文发布日期（如需校正）
+        type: string
+permissions:
+  contents: write
+  pages: write
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BASE_BRANCH: ${{ github.event.repository.default_branch }}
+      CANDIDATE: ${{ inputs.candidate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 检索现役与退役马的公开近况
+        if: env.CANDIDATE == ''
+        env:
+          TWITTER_RSS_FEEDS: ${{ secrets.TWITTER_RSS_FEEDS || vars.TWITTER_RSS_FEEDS }}
+        run: python scripts/track_news.py collect --out "$RUNNER_TEMP/news-scan.json"
+      - name: 合并候选或核发原文
+        shell: bash
+        env:
+          HORSE_ID: ${{ inputs.horse_id }}
+          SUMMARY: ${{ inputs.summary }}
+          EVENT_DATE: ${{ inputs.event_date }}
+          PUBLICATION_ONLY: ${{ inputs.publication_only }}
+          PUBLISHED_AT: ${{ inputs.published_at }}
+          SOURCE_URL: ${{ inputs.source_url }}
+          EXISTING_ID: ${{ inputs.existing_news_id }}
+          EVENT_KIND: ${{ inputs.event_kind }}
+          SOURCE_NAME: ${{ inputs.source_name }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$CANDIDATE" ]]; then
+            args=(apply --input "$RUNNER_TEMP/news-scan.json")
+          elif [[ -n "$EXISTING_ID" ]]; then
+            args=(corroborate --candidate "$CANDIDATE" --horse-id "$HORSE_ID" --existing-id "$EXISTING_ID" --source-url "$SOURCE_URL")
+          else
+            args=(review --candidate "$CANDIDATE" --horse-id "$HORSE_ID" --summary "$SUMMARY"
+                  --source-url "$SOURCE_URL" --source-name "$SOURCE_NAME" --published-at "$PUBLISHED_AT" --event-kind "$EVENT_KIND")
+            if [[ "$PUBLICATION_ONLY" == true && -z "$EVENT_DATE" ]]; then
+              args+=(--publication-only)
+            elif [[ "$PUBLICATION_ONLY" != true && -n "$EVENT_DATE" ]]; then
+              args+=(--event-date "$EVENT_DATE")
+            else
+              echo '请指定实际发生日，或单独勾选仅知报道日。' >&2
+              exit 2
+            fi
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags origin "refs/heads/$BASE_BRANCH"
+            base=$(git rev-parse FETCH_HEAD)
+            git checkout --quiet --detach "$base"
+            python scripts/track_news.py "${args[@]}" > "$RUNNER_TEMP/news-result.json"
+            git add -- data .github/sync
+            if git diff --cached --quiet; then break; fi
+            python -m unittest discover -s scripts/tests -p test_track_news.py -q
+            git diff --cached --check
+            git commit -qm 'Update horse news and source status'
+            if git push origin "HEAD:refs/heads/$BASE_BRANCH"; then
+              echo "NEWS_CHANGED=true" >> "$GITHUB_ENV"
+              break
+            fi
+            remote=$(git ls-remote origin "refs/heads/$BASE_BRANCH" | cut -f1)
+            if [[ "$attempt" == 5 || -z "$remote" || "$remote" == "$base" ]]; then exit 1; fi
+            sleep "$((attempt * 2))"
+          done
+          cat "$RUNNER_TEMP/news-result.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: 更新 Pages
+        if: env.NEWS_CHANGED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

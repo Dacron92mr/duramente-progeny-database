@@ -1660,7 +1660,7 @@
     {
       "id": 179,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344217368446",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%A9%E3%83%B4%E3%82%A3%E3%82%A8%E3%83%B3%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -1668,6 +1668,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 5.11",
+          "due_date": "2027. 4.11",
+          "stallion_name": "カラヴァッジオ(USA)",
+          "keeper_location": "北海道浦河郡浦河町",
+          "keeper_name": "(有)絵笛牧場"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 5.29",
@@ -1725,7 +1733,7 @@
           "sex": "♂",
           "foal_name": "",
           "sire_name": "パレスマリス（ＵＳＡ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         },
         {
           "result_year": 2025,

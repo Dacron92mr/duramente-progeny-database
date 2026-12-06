@@ -15,7 +15,7 @@ const assert=require('node:assert/strict');
   await page.getByRole('button',{name:'换一张'}).tap();
   const next=await page.locator('#horsePhoto img').getAttribute('src');assert.notEqual(first,next);
   await page.getByRole('button',{name:'完整资料',exact:true}).tap();
-  assert.equal(await page.locator('#profile-identity #horsePhoto img').getAttribute('src'),next);
+  assert.equal(await page.locator('.profile-lead #horsePhoto img').getAttribute('src'),next);
   assert(await page.locator('#drawerPanel').evaluate(e=>e.scrollWidth<=e.clientWidth));
   assert.equal(await page.locator('#horsePhoto img').evaluate(e=>getComputedStyle(e).objectFit),'contain');
   await page.getByRole('button',{name:'快速查看',exact:true}).tap();assert.equal(await page.locator('#horsePhoto img').getAttribute('src'),next);

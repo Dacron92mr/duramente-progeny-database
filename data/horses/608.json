@@ -490,7 +490,7 @@
     {
       "id": 192,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344216230931",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%AB%E3%83%94%E3%83%8A%E3%82%B9%E3%82%A2%E3%82%A4&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -498,6 +498,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 6.10",
+          "due_date": "2027. 5.10",
+          "stallion_name": "ワールドプレミア(JPN)",
+          "keeper_location": "北海道新冠郡新冠町",
+          "keeper_name": "マリオステーブル"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 6.14",
@@ -542,12 +550,12 @@
       "foals": [
         {
           "result_year": 2026,
-          "birth_date": "2026. 報告なし",
-          "color": "",
-          "sex": "",
+          "birth_date": "2026. 5.20",
+          "color": "黒鹿",
+          "sex": "♀",
           "foal_name": "",
-          "sire_name": "",
-          "note": null
+          "sire_name": "シルバーステート(JPN)",
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         },
         {
           "result_year": 2025,

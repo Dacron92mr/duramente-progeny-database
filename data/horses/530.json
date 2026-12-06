@@ -425,7 +425,7 @@
     {
       "id": 186,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344212105726",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%AA%E3%83%90%E3%83%BC%E3%82%B9%E3%83%AC%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": "[{\"label\": \"Australian Stud Book\", \"url\": \"https://studbook.org.au/Horse.aspx?hid=1260475\"}]",
       "source_name": "Japan Stud Book",
@@ -462,6 +462,15 @@
           "note": "ASB mare produce: parentage verified."
         },
         {
+          "result_year": 2023,
+          "birth_date": "2023. 報告なし",
+          "color": "",
+          "sex": "",
+          "foal_name": "",
+          "sire_name": "",
+          "note": null
+        },
+        {
           "result_year": 2022,
           "birth_date": "2022. 8.24",
           "color": "",
@@ -482,7 +491,12 @@
           "article": "Kakkoii (AUS): Breednet public proof for Kizuna x Riversleigh.",
           "url": "https://www.breednet.com.au/horse/kakkoii"
         }
-      ]
+      ],
+      "cessation": {
+        "date": "2022-02-25",
+        "reason": "輸出",
+        "source_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%AA%E3%83%90%E3%83%BC%E3%82%B9%E3%83%AC%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      }
     }
   ]
 }

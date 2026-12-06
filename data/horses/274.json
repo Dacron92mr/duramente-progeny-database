@@ -1660,7 +1660,7 @@
     {
       "id": 54,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344217768632",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%AF%E3%83%A9%E3%83%BC%E3%83%AD%E3%82%A4%E3%83%A1%E3%83%AB&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -1668,6 +1668,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 4. 6",
+          "due_date": "2027. 3. 6",
+          "stallion_name": "ダノンレジェンド(USA)",
+          "keeper_location": "北海道日高郡新ひだか町",
+          "keeper_name": "静内山田牧場"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 4.27",
@@ -1725,7 +1733,7 @@
           "birth_date": "2024. 3.23",
           "color": "栗",
           "sex": "♀",
-          "foal_name": "馬名未登録",
+          "foal_name": "キナ(JPN)",
           "sire_name": "フォーウィールドライブ（ＵＳＡ）",
           "note": null
         }

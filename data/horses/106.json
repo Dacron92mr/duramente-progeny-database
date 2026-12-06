@@ -1855,7 +1855,7 @@
     {
       "id": 15,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344226391818",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A2%E3%83%88%E3%83%9F%E3%83%83%E3%82%AF%E3%83%95%E3%83%AC%E3%82%A2&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -1863,6 +1863,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 6. 1",
+          "due_date": "2027. 5. 1",
+          "stallion_name": "ジャスティンパレス(JPN)",
+          "keeper_location": "北海道沙流郡日高町",
+          "keeper_name": "ノースガーデン"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 6. 4",
@@ -1876,7 +1884,7 @@
         {
           "result_year": 2026,
           "birth_date": "2026. 5. 6",
-          "color": "",
+          "color": "栗",
           "sex": "♀",
           "foal_name": "",
           "sire_name": "タワーオブロンドン（ＪＰＮ）",

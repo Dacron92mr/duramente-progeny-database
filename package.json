@@ -3,6 +3,8 @@
   "private": true,
   "scripts": {
     "test": "node --test tests/*.test.mjs",
+    "test:updates": "node scripts/smoke_updates.cjs",
+    "test:exploration": "node scripts/smoke_exploration.cjs",
     "test:browser": "node scripts/smoke_ui.cjs",
     "test:profile": "node scripts/smoke_profile.cjs",
     "test:research": "node scripts/smoke_research.cjs",

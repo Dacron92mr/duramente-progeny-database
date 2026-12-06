@@ -23,7 +23,7 @@
     "breeder": "協和牧場",
     "birthplace": "新冠町",
     "career_summary": "24戦3勝 [3-1-6-14]",
-    "major_win": "22'丹波特別()",
+    "major_win": "22'丹波特別(2勝クラス)",
     "earnings_netkeiba": 5669.5,
     "earnings_jbis": 5669.5,
     "last_race": "2022 阪神 丹波特別 ２勝クラス",
@@ -1725,7 +1725,7 @@
     {
       "id": 73,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344225517439",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B7%E3%83%A3%E3%82%A4%E3%83%8B%E3%83%B3%E3%82%B0%E3%83%95%E3%82%B8&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",

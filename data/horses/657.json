@@ -295,7 +295,7 @@
     {
       "id": 130,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344222932676",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%91%E3%83%AB%E3%83%94%E3%82%BF%E3%83%BC%E3%83%AC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -303,6 +303,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 3.16",
+          "due_date": "2027. 2.16",
+          "stallion_name": "シャフリヤール(JPN)",
+          "keeper_location": "北海道勇払郡安平町",
+          "keeper_name": "ノーザンファーム"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 2.14",
@@ -344,7 +352,7 @@
           "sex": "♀",
           "foal_name": "",
           "sire_name": "サリオス（ＪＰＮ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         },
         {
           "result_year": 2025,

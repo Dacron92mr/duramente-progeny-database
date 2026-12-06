@@ -18,6 +18,11 @@ def main():
     path = Path('index.html')
     current = path.read_text()
     previous = git('show', 'HEAD^:index.html')
+    if current == previous:
+        # A status-only revision carries no cache version to replay on top of main.
+        git('fetch', 'origin', 'main')
+        git('rebase', 'origin/main')
+        return
     match = VERSION.search(current)
     if not match or len(VERSION.findall(current)) != 1:
         raise RuntimeError('Expected one data-version assignment')

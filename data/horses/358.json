@@ -1530,14 +1530,23 @@
     {
       "id": 91,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344225884733",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%BB%E3%83%B3%E3%83%88%E3%82%AA%E3%83%96%E3%82%B7%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
       "note": "父ドゥラメンテの繁殖登録馬。",
       "fees": [],
       "stallion_stats": [],
-      "coverings": [],
+      "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 2.10",
+          "due_date": "2027. 1.10",
+          "stallion_name": "ドレフォン(USA)",
+          "keeper_location": "北海道沙流郡日高町",
+          "keeper_name": "チャンピオンズファーム"
+        }
+      ],
       "foals": [
         {
           "result_year": 2026,

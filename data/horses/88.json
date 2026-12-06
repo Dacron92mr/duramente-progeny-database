@@ -1205,7 +1205,7 @@
     {
       "id": 3,
       "role": "stallion",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?sid=796405773",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%90%E3%83%88%E3%83%AB%E3%83%8F%E3%83%BC%E3%83%87%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": "https://own.netkeiba.com/db/db_sire_fee.html?id=2020103664",
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -1223,7 +1223,18 @@
           "source_url": "https://own.netkeiba.com/db/db_sire_fee.html?id=2020103664"
         }
       ],
-      "stallion_stats": [],
+      "stallion_stats": [
+        {
+          "year": 2026,
+          "bred_total": 9,
+          "bred_thoroughbred": 9,
+          "births": null,
+          "registered_total": null,
+          "no_foal": null,
+          "changed_mating": null,
+          "source_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%90%E3%83%88%E3%83%AB%E3%83%8F%E3%83%BC%E3%83%87%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+        }
+      ],
       "coverings": [],
       "foals": [],
       "news": []

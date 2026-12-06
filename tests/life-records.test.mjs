@@ -6,6 +6,7 @@ import {filterUpdates,updateRows} from '../src/updates.mjs';
 test('breeding results never infer infertility or birth from missing forecasts',()=>{
  const c={cover_year:2025,stallion_name:'A'};
  assert.equal(breedingOutcome(c,[]).label,'尚无结果报告');
+ assert.equal(breedingOutcome({...c,result:'报名时已确认受胎'},[]).label,'报名时已确认受胎');
  for(const [text,label] of [['不受胎','未受孕'],['流産','流产'],['死産','死产'],['生後直死','出生后死亡'],['報告なし','尚无报告']])assert.equal(breedingOutcome(c,[{result_year:2026,sire_name:'A',birth_date:text}]).label,label);
  assert.equal(breedingOutcome(c,[{result_year:2026,sire_name:'A',birth_date:'2026. 3.14'}]).label,'已确认生产');
  assert.equal(breedingOutcome({...c,due_date:'2026.3.14'},[]).label,'有预产记录 · 结果待报告');
@@ -22,9 +23,9 @@ test('mixed race history stays chronological and classification is per race',()=
  assert.deepEqual(races.map(raceJurisdiction),['NAR','海外','JRA']);const before=JSON.stringify(races);
  const html=renderRaceHistory(races,{finishBadge:v=>String(v),raceDistanceText:()=>'',overseasPrize:()=>''});assert(html.indexOf('2024/12/01')<html.indexOf('2024/03/30'));assert.equal(JSON.stringify(races),before);assert.match(html,/负磅/);assert.match(html,/马体重/);assert.match(html,/race-mobile-row/);
 });
-test('updates filter collection date independently of historical event date',()=>{
+test('updates filter by event date and explicitly include historical additions',()=>{
  const events=[{id:'a',horse_id:9,horse_name:'Dura',recorded_at:'2026-10-20',event_date:'2025-12-11',historical:true,type:'registration',title:'注销',source_url:'https://jra.jp/'}];
- assert.equal(filterUpdates(events,{date:'2026-10-20',horse:9,type:'registration'}).length,1);assert.equal(filterUpdates(events,{date:'2025-12-11'}).length,0);assert.match(updateRows(events),/新增历史资料/);assert.match(updateRows(events),/2025/);
+ assert.equal(filterUpdates(events,{date:'2025-12-11',horse:9,type:'registration',history:true}).length,1);assert.equal(filterUpdates(events,{date:'2025-12-11'}).length,0);assert.equal(filterUpdates(events,{date:'2026-10-20',history:true}).length,0);assert.match(updateRows(events),/新增历史资料/);assert.match(updateRows(events),/2025/);
 });
 test('Dura Erede history separates deregistration, later racing and trainer attribution',()=>{
  const history=JSON.parse(fs.readFileSync(new URL('../data/career_history.json',import.meta.url))).horses['9'];assert(history.affiliations.some(e=>e.trainer==='池添学'));assert(history.affiliations.some(e=>e.trainer==='藤田輝信'));assert.equal(history.registration.length,3);assert.equal(history.race_attributions.find(e=>e.date==='2023-12-29').trainer,'池添学');
@@ -53,7 +54,7 @@ test('genuine owner changes and returns to an earlier trainer remain distinct',(
 });
 test('internal horse links and external evidence use different arrows',()=>{
  const rows=updateRows([{horse_id:45,horse_name:'星象古盤',title:'资料补充',recorded_at:'2026-10-26',source_url:'https://www.hkjc.com/'}]);
- assert.match(rows,/星象古盤 →/);assert.match(rows,/来源 ↗/);
+ assert.match(rows,/星象古盤 <svg[^>]*><use href="\.\/icons\.svg#arrow-right"/);assert.match(rows,/来源 <svg[^>]*><use href="\.\/icons\.svg#external"/);
 });
 
 test('one retirement announcement is displayed once while registration changes remain',()=>{

@@ -1,3 +1,4 @@
+import { icon } from './icons.mjs';
 import { escapeHtml } from './format.mjs';
 import { references, researchTopics } from './research-references.mjs';
 
@@ -31,7 +32,7 @@ function renderDesktopCitation(reference) {
         rel="noopener noreferrer"
       >
         ${escapeHtml(reference.title)}
-        <span aria-hidden="true">↗</span>
+        ${icon('external')}
         <span class="sr-only">（新窗口）</span>
       </a>
       <div class="reference-publication">${escapeHtml(publicationMetadata(reference))}</div>
@@ -66,7 +67,7 @@ function renderMobileCitation(reference) {
           <span aria-hidden="true">·</span>
           ${escapeHtml(reference.mobile.publisher)}
         </span>
-        <span class="reference-mobile-icon" aria-hidden="true">↗</span>
+        <span class="reference-mobile-icon" aria-hidden="true">${icon('external')}</span>
       </span>
     </a>
   `;

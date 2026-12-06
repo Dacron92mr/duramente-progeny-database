@@ -6,7 +6,7 @@
     "birth_year": 2021,
     "birth_date": "2021年3月5日",
     "color": "黒鹿毛",
-    "status": "現役",
+    "status": "抹消",
     "sire": "ドゥラメンテ",
     "dam": "シュガーハート",
     "broodmare_sire": "サクラバクシンオー",
@@ -66,8 +66,8 @@
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/sugar+kun",
     "dosage_chef_version": "international-2026-04",
-    "has_breeding": 0,
-    "breeding_role": "なし"
+    "has_breeding": 1,
+    "breeding_role": "Stud Record"
   },
   "sources": [
     {
@@ -757,5 +757,34 @@
       "finish_note": null
     }
   ],
-  "stud": []
+  "stud": [
+    {
+      "id": 229,
+      "role": "stallion",
+      "studbook_url": "https://www.jscompany.jp/info/2026/12031636113476.html",
+      "own_netkeiba_url": null,
+      "external_links_json": null,
+      "source_name": "Arrow Stud",
+      "note": "2027年からアロースタッドに供用予定。",
+      "fees": [
+        {
+          "year": 2027,
+          "fee_text": "80万円（受胎条件）",
+          "service_year": "1年目",
+          "bred_count": null,
+          "registered_count": null,
+          "runners_count": null,
+          "winners_count": null,
+          "representative": null,
+          "source_url": "https://www.jscompany.jp/info/2026/12031636113476.html",
+          "source_name": "Arrow Stud",
+          "date": "2026-12-03"
+        }
+      ],
+      "stallion_stats": [],
+      "coverings": [],
+      "foals": [],
+      "news": []
+    }
+  ]
 }

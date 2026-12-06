@@ -5,7 +5,7 @@ import {createDetailContent} from '../src/detail-content.mjs';
 import {classifiedRace} from '../src/race-surfaces.mjs';
 import {createProfileModel} from '../src/profile-model.mjs';
 import {scopeRows,surfaceSample} from '../src/racecourse-analysis.mjs';
-import {renderPostRacing,renderBlackType,renderMaternalPedigree} from '../src/horse-profile.mjs';
+import {renderPostRacing,renderBlackType,renderMaternalPedigree,latestProfileEvent,profileStatus} from '../src/horse-profile.mjs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../data/'+p,import.meta.url)));
 test('four synthetic starts and one win are corrected without changing source records',()=>{
  const detail=read('horses/2371.json'),before=JSON.stringify(detail),vm=createProfileModel(detail);
@@ -31,7 +31,7 @@ test('jurisdiction counts reconcile and each surface has its own minimum sample'
 });
 test('dated careers match horse identity, distinguish plans and need no breeding record',()=>{
  const careers=read('post_racing_careers.json').horses;
- assert.deepEqual(Object.keys(careers),['9','14','17','57','67','591','677','689']);
+ assert.deepEqual(Object.keys(careers),['9','14','17','57','67','288','591','677','689']);
  for(const [id,row] of Object.entries(careers)){
   const horse=read('horses/'+id+'.json').horse;
   assert.equal(row.netkeiba_id,horse.netkeiba_id);assert.equal(row.name,horse.name);
@@ -40,6 +40,10 @@ test('dated careers match horse identity, distinguish plans and need no breeding
  }
  assert.match(renderPostRacing(careers[17].events),/已公布计划/);
  assert.match(renderPostRacing(careers[17].events),/已确认/);
+ const shiga=careers[288].events[0];
+ assert.equal(shiga.role,'planned_riding');assert.equal(shiga.status,'announced');
+ assert.equal(shiga.date,'2026-05-11');assert.equal(shiga.location,'滋賀県');assert.equal(shiga.organization,null);
+ assert.match(renderPostRacing([shiga]),/已公布计划/);
  assert.equal(renderPostRacing([]),'');
 });
 test('black type includes a verified placed sibling and retains event-level evidence',()=>{
@@ -57,7 +61,7 @@ test('black type includes a verified placed sibling and retains event-level evid
 
 test('profile omits the redundant legacy sibling block',()=>{
  const html=renderMaternalPedigree({pedigree:{dam:{}},sourceHorse:{},blackType:[],notableSiblings:[]},{horseDamCell:()=>'',damAgeText:()=>''});
- assert.match(html,/同母黑体马/);assert.doesNotMatch(html,/原有同母重赏资料|暂无同母重赏冠军资料/);
+ assert.doesNotMatch(html,/同母黑体马|原有同母重赏资料|暂无同母重赏冠军资料/);
 });
 test('new HKJC name matches list and detail and is searchable',()=>{
  const horse=read('horses.json').find(h=>h.id===45),detail=read('horses/45.json').horse;
@@ -70,4 +74,59 @@ test('Dark Eclipse retirement and planned teaser role remain separate facts',()=
  assert.equal(career.events[0].status,'announced');assert.equal(career.events[0].role,'planned_teaser');
  assert.match(renderPostRacing(career.events),/试情马/);
  assert.equal(read('career_history_verified.json').horses['67'].registration[0].status,'confirmed');
+});
+
+test('profile lead uses the event date and keeps deregistration separate from confirmed retirement',()=>{
+ const vm={sourceHorse:{status:'抹消'},breeding:{records:[]},racing:{records:[{race_date:'2026/03/01',race_name:'Recent start',finish:2}]},
+   news:[{date:'2026-02-28',verified_at:'2026-12-01',title:'Earlier report'}],
+   postRacing:[]};
+ assert.equal(profileStatus(vm),'竞赛登记注销');
+ assert.equal(latestProfileEvent(vm).kind,'最近出赛');
+ vm.news.push({date:'2026-04-01',title:'Return to training'});
+ assert.equal(latestProfileEvent(vm).title,'Return to training');
+ vm.postRacing.push({date:'2026-05-01',status:'confirmed',source_url:'https://example.org/career',summary:'已退役'});
+ assert.equal(profileStatus(vm),'已退役');
+ assert.equal(latestProfileEvent(vm).kind,'退役后去向');
+ vm.postRacing=[];vm.sourceHorse.status='牝5歳';
+ assert.equal(profileStatus(vm),'');
+ vm.sourceHorse.status='現役';assert.equal(profileStatus(vm),'现役');
+});
+
+test('a stud fee has a season and a separate announcement date',()=>{
+ const fee={year:2027,fee_text:'80万円'};
+ const vm={news:[{date:'2026-12-01',title:'较早的消息'}],racing:{records:[]},breeding:{records:[{fees:[fee]}]}};
+ assert.equal(latestProfileEvent(vm).date,'2026-12-01');
+ fee.date='2026-12-03';
+ assert.equal(latestProfileEvent(vm).date,'2026-12-03');
+ assert.match(latestProfileEvent(vm).title,/2027 年配种费/);
+});
+
+test('the mare’s own registration records take precedence over earlier coverings',()=>{
+ const record={role:'broodmare',coverings:[{}],cessation:{date:'2026-06-10',source_url:'https://example.org/register',reason:'死亡'}};
+ const vm={sourceHorse:{},breeding:{records:[record]}};
+ assert.equal(profileStatus(vm),'已故');
+ record.cessation.reason='輸出';
+ assert.equal(profileStatus(vm),'日本繁殖登记已结束');
+});
+
+test('aftercare dates and later starts determine the retirement label',()=>{
+ const event = {event_kind:'therapy_horse_update', date:'2024-06-15', source_url:'https://example.org/farm'};
+ const vm = {sourceHorse:{status:'現役'}, racing:{records:[]}, breeding:{records:[]}, news:[event]};
+ assert.equal(profileStatus(vm),'已退役');
+ vm.racing.records.push({race_date:'2025/02/01'});
+ assert.equal(profileStatus(vm),'现役');
+ vm.racing.records = [];
+ event.event_kind='regional_deregistration';
+ assert.equal(profileStatus(vm),'现役');
+ event.event_kind='riding_club_arrival';
+ event.date='2025-12';
+ assert.equal(profileStatus(vm),'乘用马记录');
+ vm.breeding.records=[{role:'broodmare',coverings:[{}]}];
+ assert.equal(profileStatus(vm),'繁殖母马');
+ vm.breeding.records=[{role:'broodmare',news:[{event_kind:'broodmare_expectation',url:'https://example.org/farm'}]}];
+ assert.equal(profileStatus(vm),'繁殖母马');
+ vm.breeding.records=[];
+ vm.news=[];
+ vm.sourceHorse.status='中央抹消';
+ assert.equal(profileStatus(vm),'中央竞马登记已注销');
 });

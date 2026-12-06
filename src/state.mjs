@@ -16,6 +16,7 @@ export const state = {
   broodmare_sire: "",
   female_family: "",
   dam_age_bucket: "",
+  course: "",
   bms_line: "",
   achievement: "",
   breeding: "",
@@ -31,6 +32,7 @@ export const state = {
 
 export const FILTER_META = {
   quick: { label: "快捷筛选", element: null },
+  course: { label: "赛马场", element: null },
   q: { label: "搜索", element: "search" },
   year: { label: "出生年", element: "year" },
   sex: { label: "性别", element: "sex" },

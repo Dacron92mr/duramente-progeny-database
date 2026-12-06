@@ -750,7 +750,7 @@
     {
       "id": 173,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344213552974",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%A2%E3%82%BA%E3%82%AA%E3%83%AA%E3%83%B3%E3%83%94%E3%83%83%E3%82%AF&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -758,6 +758,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 4.19",
+          "due_date": "2027. 3.19",
+          "stallion_name": "モズアスコット(USA)",
+          "keeper_location": "北海道沙流郡日高町",
+          "keeper_name": "坪田 晃宜"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 4.22",
@@ -799,14 +807,14 @@
           "sex": "♀",
           "foal_name": "",
           "sire_name": "モズアスコット（ＵＳＡ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": "産駒は血統登録申込済ですが血統登録されていません"
         },
         {
           "result_year": 2025,
           "birth_date": "2025. 3. 9",
           "color": "栗",
           "sex": "♂",
-          "foal_name": "馬名未登録",
+          "foal_name": "モズパラディン(JPN)",
           "sire_name": "モズアスコット（ＵＳＡ）",
           "note": null
         },

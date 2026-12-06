@@ -91,6 +91,7 @@ button:focus-visible {
 }
 
 .table-wrap {
+  max-width: 100%;
   overflow: auto;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -147,4 +148,7 @@ h1 {
 
 a { color:var(--accent); }
 
-.table-wrap { max-width:100%; }
+/* Shared sprite geometry; standalone controls inherit their text colour. */
+.ui-icon { display: inline-block; flex: none; width: 18px; height: 18px; vertical-align: -0.2em; pointer-events: none; }
+.icon-button, .sort-options button, .list-options-button { display: inline-grid; place-items: center; }
+.sidebar-updates .ui-icon, [data-link-purpose] .ui-icon, .source-link .ui-icon, .overview-toggle .ui-icon, .sort-heading .ui-icon { width: 13px; height: 13px; }

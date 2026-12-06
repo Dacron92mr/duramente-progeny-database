@@ -1,18 +1,24 @@
-name: Weekly data sync
+name: Race data sync
 on:
   schedule:
-    # Monday 08:23 Hong Kong / 00:23 UTC; weekly batch, not live streaming.
-    - cron: '23 0 * * 1'
-    # Tuesday reconciliation catches source pages updated after Monday's batch.
-    - cron: '23 0 * * 2'
+    # After evening racing, and again after the next morning's official publication (Japan).
+    - cron: '23 13 * * *'
+    - cron: '23 2 * * *'
+    # Resume the current month's retired-horse queue in bounded daily batches.
+    - cron: '43 6 * * *'
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'Refresh recent runners and rotate active horses, or resume monthly reviews'
+        type: choice
+        options: [incremental, monthly]
+        default: incremental
       limit:
-        description: 'netkeiba horse limit; 0 refreshes all registered IDs'
+        description: 'Maximum profiles; zero uses the mode default'
         default: '0'
         type: string
       horse_id:
-        description: 'Optional local horse ID to retry; leave empty for normal batch'
+        description: 'Optional local horse ID for one exact retry (limit must be zero)'
         default: ''
         type: string
       apply:
@@ -28,7 +34,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,44 +43,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install Japanese PDF text reader
+        run: python -m pip install 'pdfminer.six==20251230'
       - name: Test parsers and safeguards
         run: python -m unittest discover -s scripts/tests -v
-      - name: Fetch, stage and validate
+      - name: Fetch, validate and publish selected profiles
+        id: race
         env:
+          SYNC_MODE: ${{ inputs.horse_id && 'manual' || inputs.mode || (github.event.schedule == '43 6 * * *' && 'monthly' || 'incremental') }}
           SYNC_LIMIT: ${{ inputs.limit || '0' }}
           SYNC_HORSE_ID: ${{ inputs.horse_id }}
           APPLY_UPDATES: ${{ github.event_name == 'schedule' || inputs.apply }}
-        shell: bash
-        run: |
-          args=(--limit "$SYNC_LIMIT" --source netkeiba --jbis-limit 0 --report "$RUNNER_TEMP/sync-report.json")
-          if [ -n "$SYNC_HORSE_ID" ]; then args+=(--horse-id "$SYNC_HORSE_ID"); fi
-          if [ "$APPLY_UPDATES" = "true" ]; then args+=(--apply); fi
-          python scripts/weekly_sync.py "${args[@]}"
-      - name: Save diagnostic report
+        run: bash scripts/ci_race_refresh.sh
+      - name: Save diagnostic reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: weekly-sync-report
-          path: ${{ runner.temp }}/sync-report.json
+          name: race-sync-reports
+          path: ${{ runner.temp }}/sync-*.json
           retention-days: 30
           if-no-files-found: warn
-      - name: Commit validated data only
-        if: github.event_name == 'schedule' || inputs.apply
-        id: commit
-        shell: bash
-        run: |
-          git add data index.html .github/sync/state.json
-          if git diff --cached --quiet; then exit 0; fi
-          site_changed=false
-          if ! git diff --cached --quiet -- data index.html; then site_changed=true; fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh validated weekly horse data'
-          python scripts/rebase_sync.py
-          git push origin HEAD:main
-          echo "changed=$site_changed" >> "$GITHUB_OUTPUT"
       - name: Request existing GitHub Pages build
-        if: steps.commit.outputs.changed == 'true'
+        if: "${{ !cancelled() && steps.race.outputs.changed == 'true' }}"
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

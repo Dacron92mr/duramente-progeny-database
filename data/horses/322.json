@@ -425,7 +425,7 @@
     {
       "id": 74,
       "role": "broodmare",
-      "studbook_url": "https://www.studbook.jp/users/ja/Honba?hid=3344222252908",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B8%E3%83%A5%E3%83%AC%E3%83%96%E3%83%A9%E3%83%B3%E3%82%B7%E3%83%A5&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
       "own_netkeiba_url": null,
       "external_links_json": null,
       "source_name": "Japan Stud Book",
@@ -433,6 +433,14 @@
       "fees": [],
       "stallion_stats": [],
       "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026. 2.21",
+          "due_date": "2027. 1.21",
+          "stallion_name": "モズアスコット(USA)",
+          "keeper_location": "北海道勇払郡安平町",
+          "keeper_name": "追分ファーム"
+        },
         {
           "cover_year": 2025,
           "cover_date": "2025. 2.24",
@@ -448,9 +456,9 @@
           "birth_date": "2026. 1.29",
           "color": "栗",
           "sex": "♀",
-          "foal_name": "",
+          "foal_name": "馬名未登録",
           "sire_name": "マインドユアビスケッツ（ＵＳＡ）",
-          "note": "産駒は血統登録申込をされていません"
+          "note": null
         }
       ],
       "news": []

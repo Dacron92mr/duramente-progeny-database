@@ -23,7 +23,7 @@
     "breeder": "社台コーポレーション白老ファーム",
     "birthplace": "白老町",
     "career_summary": "20戦4勝 [4-3-1-12]",
-    "major_win": "23'トルマリンS()",
+    "major_win": "23'トルマリンS(3勝クラス)",
     "earnings_netkeiba": 7796.2,
     "earnings_jbis": 7796.2,
     "last_race": "2024 園田 兵庫女王盃(中央交流)",
@@ -66,8 +66,8 @@
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/thermal+soaring",
     "dosage_chef_version": "international-2026-04",
-    "has_breeding": 0,
-    "breeding_role": "なし"
+    "has_breeding": 1,
+    "breeding_role": "Progeny Record"
   },
   "sources": [
     {
@@ -1461,5 +1461,32 @@
       "finish_note": null
     }
   ],
-  "stud": []
+  "stud": [
+    {
+      "id": 231,
+      "role": "broodmare",
+      "studbook_url": "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B5%E3%83%BC%E3%83%9E%E3%83%AB%E3%82%BD%E3%82%A2%E3%83%AA%E3%83%B3%E3%82%B0&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+      "own_netkeiba_url": null,
+      "external_links_json": [
+        {
+          "label": "白老牧场原帖",
+          "url": "https://x.com/shiraoifarm/status/2099052968498860142"
+        }
+      ],
+      "source_name": "白老ファーム",
+      "note": "白老牧场在 2026 年 9 月介绍了它和シングザットソング，期待两匹同父姊妹来年春天第一次当妈妈。",
+      "fees": [],
+      "stallion_stats": [],
+      "coverings": [],
+      "foals": [],
+      "news": [
+        {
+          "date": "2026-09-13",
+          "event_kind": "broodmare_expectation",
+          "article": "白老牧场在 2026 年 9 月介绍了它和シングザットソング，期待两匹同父姊妹来年春天第一次当妈妈。",
+          "url": "https://x.com/shiraoifarm/status/2099052968498860142"
+        }
+      ]
+    }
+  ]
 }

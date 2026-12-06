@@ -1,0 +1,332 @@
+{
+  "version": 1,
+  "horses": {
+    "1": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2023-12-24",
+      "cold_checked": "2026-12-06"
+    },
+    "302": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-12-04",
+      "observed": [
+        {
+          "horse_id": 302,
+          "date": "2026-12-04",
+          "course": "笠松",
+          "finish": "5",
+          "race_no": "9",
+          "source": "NAR",
+          "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
+        }
+      ]
+    },
+    "364": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-12-03",
+      "observed": [
+        {
+          "horse_id": 364,
+          "date": "2026-12-03",
+          "course": "園田",
+          "finish": "11",
+          "race_no": "12",
+          "source": "NAR",
+          "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
+        }
+      ]
+    },
+    "138": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-12-05",
+      "observed": [
+        {
+          "horse_id": 138,
+          "date": "2026-12-05",
+          "course": "高知",
+          "finish": "6",
+          "race_no": "1",
+          "source": "NAR",
+          "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
+        }
+      ]
+    },
+    "44": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-12-05",
+      "observed": [
+        {
+          "horse_id": 44,
+          "date": "2026-12-05",
+          "course": "高知",
+          "finish": "8",
+          "race_no": "1",
+          "source": "NAR",
+          "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
+        }
+      ]
+    },
+    "127": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-12-05",
+      "observed": [
+        {
+          "horse_id": 127,
+          "date": "2026-12-05",
+          "course": "高知",
+          "finish": "2",
+          "race_no": "3",
+          "source": "NAR",
+          "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
+        }
+      ]
+    },
+    "178": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-12-05",
+      "observed": [
+        {
+          "horse_id": 178,
+          "date": "2026-12-05",
+          "course": "高知",
+          "finish": "9",
+          "race_no": "10",
+          "source": "NAR",
+          "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
+        }
+      ]
+    },
+    "141": {
+      "pending": [
+        {
+          "horse_id": 141,
+          "date": "2026-12-05",
+          "source": "JRA",
+          "url": "https://www.jra.go.jp/datafile/seiseki/report/2026/2026-5nakayama1.pdf",
+          "course": "中山",
+          "official_age": 4,
+          "official_sex": "牡"
+        }
+      ],
+      "attempted": "2026-12-06"
+    },
+    "23": {
+      "pending": [
+        {
+          "horse_id": 23,
+          "date": "2026-12-05",
+          "source": "JRA",
+          "url": "https://www.jra.go.jp/datafile/seiseki/report/2026/2026-5nakayama1.pdf",
+          "course": "中山",
+          "official_age": 6,
+          "official_sex": "セン"
+        }
+      ],
+      "attempted": "2026-12-06"
+    },
+    "284": {
+      "pending": [
+        {
+          "horse_id": 284,
+          "date": "2026-12-05",
+          "source": "JRA",
+          "url": "https://www.jra.go.jp/datafile/seiseki/report/2026/2026-5nakayama1.pdf",
+          "course": "中山",
+          "official_age": 4,
+          "official_sex": "牝"
+        }
+      ],
+      "attempted": "2026-12-06"
+    },
+    "25": {
+      "pending": [
+        {
+          "horse_id": 25,
+          "date": "2026-12-05",
+          "source": "JRA",
+          "url": "https://www.jra.go.jp/datafile/seiseki/report/2026/2026-5hanshin1.pdf",
+          "course": "阪神",
+          "official_age": 5,
+          "official_sex": "牡"
+        }
+      ],
+      "attempted": "2026-12-06"
+    },
+    "3": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-11-29"
+    },
+    "5": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-08-30"
+    },
+    "6": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-11-01"
+    },
+    "7": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2025-10-26"
+    },
+    "10": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-11-08"
+    },
+    "2": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2024-12-22",
+      "cold_checked": "2026-12-06"
+    },
+    "4": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2025-04-27",
+      "cold_checked": "2026-12-06"
+    },
+    "8": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2024-11-04",
+      "cold_checked": "2026-12-06"
+    },
+    "9": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-08-26",
+      "cold_checked": "2026-12-06"
+    },
+    "14": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2025-03-11",
+      "cold_checked": "2026-12-06"
+    },
+    "15": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2024-06-26",
+      "cold_checked": "2026-12-06"
+    },
+    "17": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2022-06-26",
+      "cold_checked": "2026-12-06"
+    },
+    "18": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2023-11-03",
+      "cold_checked": "2026-12-06"
+    },
+    "19": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2023-10-15",
+      "cold_checked": "2026-12-06"
+    },
+    "20": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2025-12-20",
+      "cold_checked": "2026-12-06"
+    },
+    "21": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2024-02-04",
+      "cold_checked": "2026-12-06"
+    },
+    "26": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2024-08-18",
+      "cold_checked": "2026-12-06"
+    },
+    "35": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2025-01-25",
+      "cold_checked": "2026-12-06"
+    },
+    "36": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2025-11-22",
+      "cold_checked": "2026-12-06"
+    },
+    "39": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2024-12-07",
+      "cold_checked": "2026-12-06"
+    },
+    "40": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-10-17",
+      "cold_checked": "2026-12-06"
+    },
+    "41": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2024-07-21",
+      "cold_checked": "2026-12-06"
+    },
+    "42": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2025-01-25",
+      "cold_checked": "2026-12-06"
+    },
+    "52": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2024-01-20",
+      "cold_checked": "2026-12-06"
+    },
+    "53": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2023-12-03",
+      "cold_checked": "2026-12-06"
+    },
+    "57": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2026-05-09",
+      "cold_checked": "2026-12-06"
+    },
+    "60": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2024-12-28",
+      "cold_checked": "2026-12-06"
+    },
+    "61": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2025-01-25",
+      "cold_checked": "2026-12-06"
+    },
+    "62": {
+      "attempted": "2026-12-06",
+      "checked": "2026-12-06",
+      "result_date": "2024-11-09",
+      "cold_checked": "2026-12-06"
+    }
+  }
+}

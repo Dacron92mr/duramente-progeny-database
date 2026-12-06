@@ -10,9 +10,13 @@ export function createDataClient() {
 
   const pending = new Map();
   let horsesRequest;
+  const isLiveDigest = path => ['updates_recent.json','sync_meta.json','news_sync_meta.json'].includes(path) || path.startsWith('horse_news/');
   function fetchStaticData(path) {
     if (!pending.has(path)) {
-      const request = fetchUncached(path).catch(error => { pending.delete(path); throw error; });
+      const request = fetchUncached(path).then(data => {
+        if (isLiveDigest(path)) pending.delete(path);
+        return data;
+      }, error => { pending.delete(path); throw error; });
       pending.set(path, request);
     }
     return pending.get(path);
@@ -33,7 +37,7 @@ export function createDataClient() {
       const query = version ? `?v=${encodeURIComponent(version)}${attempt ? `-${attempt}` : ""}` : "";
       try {
         const response = await fetch(`${staticBase()}/${path}${query}`, {
-          cache: attempt === 0 ? "default" : "reload",
+          cache: attempt ? "reload" : isLiveDigest(path) ? "no-cache" : "default",
         });
         if (!response.ok) throw new Error(`Request failed: ${response.status}`);
         return await response.json();
@@ -60,10 +64,19 @@ export function createDataClient() {
     return horsesRequest;
   }
 
+  async function listPopulation(params) {
+    const horses = await getStaticHorses();
+    const course = params.get('course');
+    if (!course) return horses;
+    const index = await getAnalytics('racecourse_population');
+    const ids = new Set(index.courses[course]?.horse_ids || []);
+    return horses.filter(horse => ids.has(String(horse.id)));
+  }
+
   async function getStaticJson(url) {
     const parsed = new URL(url, window.location.href);
     if (parsed.pathname === "/api/summary") return getStaticSummary();
-    if (parsed.pathname === "/api/horses") return staticHorseList(await getStaticHorses(), parsed.searchParams);
+    if (parsed.pathname === "/api/horses") return staticHorseList(await listPopulation(parsed.searchParams), parsed.searchParams);
     if (parsed.pathname === "/api/horse") {
       const id = parsed.searchParams.get("id");
       if (!staticData.details.has(id)) {
@@ -78,7 +91,7 @@ export function createDataClient() {
   }
 
   async function getJson(url) {
-    if (isStaticMode()) return getStaticJson(url);
+    if (isStaticMode() || (url.startsWith('/api/horses?') && new URL(url, location.href).searchParams.has('course'))) return getStaticJson(url);
     const response = await fetch(url);
     if (!response.ok) throw new Error(`Request failed: ${response.status}`);
     return response.json();
@@ -92,5 +105,5 @@ export function createDataClient() {
   }
 
 
-  return { staticData, isStaticMode, fetchStaticData, getStaticHorses, getJson, getAnalytics };
+  return { listPopulation, staticData, isStaticMode, fetchStaticData, getStaticHorses, getJson, getAnalytics };
 }

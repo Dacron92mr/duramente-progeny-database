@@ -6432,5 +6432,15 @@
     "2018102235": []
   },
   "updated_at": "2026-10-01T08:01:09.580601+00:00",
-  "source": "Photo IDs listed on each public netkeiba horse profile; images remain hosted by netkeiba."
+  "source": "Photo IDs listed on each public netkeiba horse profile; images remain hosted by netkeiba.",
+  "portraits": {
+    "2018103559": {
+      "path": "./media/horses/titleholder-takarazuka-2022.jpg",
+      "caption": "2022 年宝塚記念 · 阪神",
+      "photographer": "Nadaraikon",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Titleholder_Takarazuka_Kinen_2022(IMG1).jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  }
 }

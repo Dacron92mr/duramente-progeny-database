@@ -1,0 +1,52 @@
+name: 收录一条 X 近况
+description: 给资料库留一条牧场、马主、骑手或赛马媒体的原帖。
+title: "[X 近况] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        贴上原帖即可。日期和马名可以留空。公开投稿会留在此处，维护者核对后回复 `/收录`。资料库会单独记录原帖发布日期和已知的事件日期。
+  - type: input
+    id: url
+    attributes:
+      label: 原帖链接
+      placeholder: https://x.com/账号/status/数字
+    validations:
+      required: true
+  - type: input
+    id: horse
+    attributes:
+      label: 对应马匹
+      description: 原帖涉及多匹马时，填写这条近况的主角。可填日文名、英文名、香港译名或站内编号。
+  - type: textarea
+    id: note
+    attributes:
+      label: 一句话备注
+      description: 可留一句你在原帖里看到的近况，最多 400 个字符。
+  - type: input
+    id: event_date
+    attributes:
+      label: 事件发生日
+      description: 只在原文点明时填写。预定事项请在备注中写明「预定」。
+      placeholder: YYYY-MM-DD
+  - type: input
+    id: source_evidence
+    attributes:
+      label: 来源身份佐证
+      description: 新账号、引文或关系不明时，可补一条能确认发布者身份或照片归属的机构网页。
+  - type: dropdown
+    id: event_kind
+    attributes:
+      label: 已核实的事项
+      description: 已经落实的去向、配种或产驹才选择相应项。计划、预测、近照和日常观察请选择一般近况。此字段经编辑核对后生效。
+      default: 0
+      options:
+        - 一般近况 / reported_update
+        - 确认退役 / retirement
+        - 到场担任种牡马 / stud_arrival
+        - 到场担任繁殖母马 / broodmare_arrival_report
+        - 已配种 / covering
+        - 已产驹 / foaling
+        - 到达乘马机构 / riding_club_arrival
+        - 已首次担任诱导马 / leading_debut
+        - 已参加马术比赛 / equestrian_result

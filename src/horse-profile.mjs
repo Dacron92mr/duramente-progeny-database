@@ -1,53 +1,223 @@
+import { sourceCredit, syncTime, xPost } from './news-source.mjs';
+import { submissionButton } from './news-submission.mjs';
+import {icon} from './icons.mjs';
 import {renderAffiliations,renderRegistration} from './life-records.mjs';
 import { labels, conceptIntro } from './ux-copy.mjs';
 import { escapeHtml as html, uiValue, careerSummaryText, prize, formatNumber } from './format.mjs';
 import { majorWinLabel, affiliationBadge } from './racing-ui.mjs';
-const fact = (label,value) => `<div class="profile-fact"><dt>${label}</dt><dd>${value ?? '—'}</dd></div>`;
+const fact = (label,value) => {
+  if (!value || String(value).trim() === '—') return '';
+  return `<div class="profile-fact"><dt>${label}</dt><dd>${value}</dd></div>`;
+};
 const plain = value => html(value == null || value === '' ? '—' : value);
-const group = (title,body,relationship='') => `<section class="profile-group"><h4${relationship?` class="relationship relationship-${relationship}"`:''}>${title}</h4><dl>${body}</dl></section>`;
-const explore = (key,value) => value ? `<button type="button" class="profile-explore" data-link-purpose="drill" data-profile-filter="${key}" data-value="${html(value)}">${html(value)} <span aria-hidden="true">→</span></button>` : '—';
-export function renderHorseIdentity(vm) {
-  const i=vm.identity;
-  return `<header class="detail-head"><div class="profile-title"><p class="kicker">DURAMENTE PROGENY</p><h2 id="drawerTitle">${plain(i.name)}</h2>${i.english?`<div class="english-name">${html(i.english)}</div>`:''}${i.chinese?`<div class="hk-name detail-hk">${html(i.chinese)}</div>`:''}</div><div class="profile-identity-meta"><div class="tag-row"><span class="tag">${plain(i.born)}</span><span class="tag">${plain(uiValue(i.sex,'sex'))}</span><span class="tag">${plain(uiValue(i.color,'color'))}</span>${affiliationBadge(i.region)}</div><div class="external-links">${i.netkeibaId?`<a data-link-purpose="source" href="https://db.netkeiba.com/horse/${html(i.netkeibaId)}/" target="_blank" rel="noreferrer">netkeiba ↗</a>`:''}${i.jbisId?`<a data-link-purpose="source" href="https://www.jbis.or.jp/horse/${html(i.jbisId)}/" target="_blank" rel="noreferrer">JBIS ↗</a>`:''}</div></div></header>`;
+const group = (title,body,relationship='') => !body ? '' : `<section class="profile-group"><h4${relationship?` class="relationship relationship-${relationship}"`:''}>${title}</h4><dl>${body}</dl></section>`;
+const explore = (key,value) => value ? `<button type="button" class="profile-explore" data-link-purpose="drill" data-profile-filter="${key}" data-value="${html(value)}">${html(value)} ${icon('arrow-right')}</button>` : '—';
+function dateKey(value) {
+  const match = String(value || '').match(/^(\d{4})[./-]\s*(\d{1,2})[./-]\s*(\d{1,2})$/);
+  return match ? [match[1], match[2].padStart(2,'0'), match[3].padStart(2,'0')].join('-') : '';
+}
+const retiredEvidence = new Set(['retirement', 'retirement_decision', 'aftercare_arrival', 'retraining_admission', 'retraining_arrival_report',
+  'equestrian_career', 'equestrian_result', 'post_racing_appearance', 'therapy_horse_update']);
+const ridingEvidence = new Set(['riding_club_arrival', 'riding_club_arrival_report', 'riding_roster_observation', 'riding_club_update']);
+
+// Use only registration or career evidence. Many unverified status values are sex/age strings.
+export function profileStatus(vm) {
+  const {status} = vm.sourceHorse;
+  const cessation = vm.breeding.records.find(p => p.cessation?.date && p.cessation?.source_url)?.cessation;
+  if (cessation?.reason === '死亡' || vm.news?.some(event => event.event_kind === 'death' && event.source_url)) return '已故';
+  if (cessation) return '日本繁殖登记已结束';
+  if (vm.breeding.records.some(p => p.role === 'stallion' && (p.fees?.length || p.stallion_stats?.length))) return '退役 · 种牡马';
+  const starts = vm.racing?.records || [];
+  const confirmedBroodmare = vm.breeding.records.some(p => p.role === 'broodmare' && (p.coverings?.length || p.foals?.length ||
+    p.news?.some(item => item.event_kind === 'broodmare_expectation' && item.url)));
+  if (confirmedBroodmare) return starts.length ? '退役 · 繁殖母马' : '繁殖母马';
+  const lastRace = starts.reduce((latest,r) => dateKey(r.race_date) > latest ? dateKey(r.race_date) : latest, '');
+  if (vm.postRacing?.some(e => e.source_url && dateKey(e.date) >= lastRace && (e.status === 'confirmed' || /已退役|退役后已/.test(e.summary)))) return '已退役';
+  const laterNews = (vm.news || []).filter(e => {
+    const date = dateKey(e.date) || (/^\d{4}-(?:0[1-9]|1[012])$/.test(e.date) ? e.date : '');
+    return e.source_url && date && date >= lastRace;
+  });
+  if (laterNews.some(e => retiredEvidence.has(e.event_kind))) return '已退役';
+  if (laterNews.some(e => ridingEvidence.has(e.event_kind))) return '乘用马记录';
+  if (status === '現役') return '现役';
+  if (status === '中央抹消') return '中央竞马登记已注销';
+  if (status === '地方抹消') return '地方竞马登记已注销';
+  if (status === '抹消') return '竞赛登记注销';
+  return status === '現役外' ? '非现役登记' : '';
+}
+
+export function latestProfileEvent(vm) {
+  const candidates = [];
+  const add = (date,kind,title,url,source,news) => {
+    const day = dateKey(date) || (/^\d{4}(?:-(?:0[1-9]|1[012]))?$/.test(String(date)) ? String(date) : '');
+    if (day && title) candidates.push({date:day,kind,title,url,source,news});
+  };
+  for (const news of vm.news || []) {
+    const date = news.date_kind === 'publication' ? syncTime(news.published_at)?.day : news.date || syncTime(news.published_at)?.day;
+    add(date, news.historical ? '最近一条档案' : '近况', news.title, news.source_url, news.source_name, news);
+  }
+  for (const e of vm.postRacing || []) add(e.date, e.status === 'announced' ? '去向计划' : '退役后去向', e.summary, e.source_url, e.source_name);
+  for (const e of vm.registration || []) add(e.date, '登记动态', e.title, e.source_url, e.source_name);
+  for (const p of vm.breeding.records) {
+    for (const fee of p.fees || []) {
+      if (fee.fee_text && dateKey(fee.date)) {
+        add(fee.date, '种牡马近况', fee.year + ' 年配种费 ' + fee.fee_text.replace('万円',' 万日元'),
+          fee.source_url || p.studbook_url, fee.source_name || p.source_name || '查看来源');
+      }
+    }
+    for (const foal of p.foals || []) {
+      if (dateKey(foal.birth_date)) add(foal.birth_date, '繁殖近况', '产下' + (foal.sex ? uiValue(foal.sex,'sex').replace(/马$/, '') + '驹' : '一匹幼驹') + (foal.sire_name ? '，父马为 ' + foal.sire_name : ''), p.studbook_url, '血统书');
+    }
+    for (const covering of p.coverings || []) {
+      if (covering.stallion_name) add(covering.cover_date,'繁殖近况','与 ' + covering.stallion_name + ' 配种',covering.source_url || p.studbook_url,covering.source_name || '血统书');
+    }
+  }
+  for (const r of vm.racing.records) {
+    const placing = r.finish > 0 ? '第 ' + r.finish + ' 名' : r.finish_note;
+    add(r.race_date, '最近出赛', [r.race_name, placing].filter(Boolean).join(' · '), r.race_url, '赛果');
+  }
+  // Stable sorting keeps the more informative report when events fall on the same date.
+  return candidates.sort((a,b) => b.date.localeCompare(a.date))[0];
+}
+
+export function renderHorseIdentity(vm, recent = latestProfileEvent(vm)) {
+  const i = vm.identity;
+  const status = profileStatus(vm);
+  const basics = [i.born, i.sex && uiValue(i.sex,'sex'), i.color && uiValue(i.color,'color')].filter(Boolean);
+  const post = xPost(recent?.url);
+  const credit = sourceCredit(recent?.source, post);
+  const published = syncTime(recent?.news?.published_at)?.day;
+  const labelDate = recent?.news?.date_kind === 'event' ? '事项日期 · ' : published && published === recent?.date ? (post ? '原帖发布于 ' : '发布于 ') : '';
+  const dateNote = published && published !== recent?.date ? `<span>发布于 <time datetime="${html(published)}">${html(published)}</time></span>` : '';
+  const schedule = syncTime(recent?.news?.scheduled_for)?.day;
+  const source = recent?.url && /^https:\/\//.test(recent.url)
+    ? `<footer>${post ? `<span class="news-credit">${icon('social-x')}${html(credit)}</span>` : ''}<a class="profile-event-source" data-link-purpose="source" href="${html(recent.url)}" target="_blank" rel="noreferrer">${html(post ? '查看原帖' : credit || '查看来源')} ${icon('external')}</a>${dateNote}${schedule ? `<span>预定 · <time datetime="${html(schedule)}">${html(schedule)}</time></span>` : ''}</footer>` : '';
+  return `<header class="detail-head profile-lead">
+    <div class="profile-title">
+      <div class="profile-bio">${status ? `<span class="profile-status">${html(status)}</span>` : ''}${i.region ? affiliationBadge(i.region) : ''}</div>
+      <h2 id="drawerTitle" lang="ja">${plain(i.name)}</h2>
+      <div class="profile-aliases">${i.english ? `<span lang="en" class="english-name">${html(i.english)}</span>` : ''}${i.chinese ? `<span lang="zh-HK" class="hk-name detail-hk">${html(i.chinese)}</span>` : ''}</div>
+      ${basics.length ? `<p class="profile-basics">${basics.map(plain).join(' · ')}</p>` : ''}
+      ${vm.racing.majorWin ? `<div class="profile-highlight"><span>代表胜鞍</span><strong>${majorWinLabel(vm.racing.majorWin,vm.sourceHorse)}</strong></div>` : ''}
+    </div>
+    ${i.netkeibaId ? '<figure class="horse-photo" id="horsePhoto" hidden aria-label="产驹照片"></figure>' : ''}
+    ${recent ? `<aside class="profile-latest" aria-label="最近动态"><p><strong>${html(recent.kind)}</strong><time datetime="${html(recent.date)}">${labelDate}${html(recent.date)}</time>${submissionButton(i.name)}</p><div>${html(recent.title)}</div>${source}</aside>` : submissionButton(i.name)}
+  </header>`;
 }
 export function renderSiblings(siblings) {
-  if(!siblings.length) return '<p class="muted">暂无同母重赏冠军资料。</p>';
-  return `<ul class="profile-siblings">${siblings.map(s=>`<li>${s.localId!=null?`<button type="button" class="profile-explore" data-link-purpose="drill" data-related-horse="${html(s.localId)}">${plain(s.name)} →</button>`:`<a data-link-purpose="source" href="https://db.netkeiba.com/horse/${html(s.netkeiba_id)}/" target="_blank" rel="noopener noreferrer">${plain(s.name)} ↗</a>`} <small>${plain(s.major_win || s.achievement_class)}</small></li>`).join('')}</ul>`;
+  if (!siblings.length) return '';
+  return `<ul class="profile-siblings">${siblings.map(s=>`<li>${s.localId!=null?`<button type="button" class="profile-explore" data-link-purpose="drill" data-related-horse="${html(s.localId)}">${plain(s.name)} ${icon('arrow-right')}</button>`:`<a data-link-purpose="source" href="https://db.netkeiba.com/horse/${html(s.netkeiba_id)}/" target="_blank" rel="noopener noreferrer">${plain(s.name)} ${icon('external')}</a>`} <small>${plain(s.major_win || s.achievement_class)}</small></li>`).join('')}</ul>`;
 }
 export function renderHorseNews(events=[]) {
- return events.length?`<section class="profile-group horse-news"><h4>近况</h4>${events.map(e=>`<article><small>${html(e.date)}</small><p>${html(e.title)}</p><a data-link-purpose="source" href="${html(e.source_url)}" target="_blank" rel="noreferrer">${html(e.source_name)} ↗</a></article>`).join('')}</section>`:'';
+  if (!events.length) return '';
+  const eventDay = e => e.date_kind === 'publication' ? syncTime(e.published_at)?.day || e.date : e.date || syncTime(e.published_at)?.day;
+  const ordered = [...events].sort((a,b) => String(eventDay(b) || '').localeCompare(String(eventDay(a) || '')));
+  function article(e) {
+    const social = xPost(e.source_url);
+    const source = html(sourceCredit(e.source_name, social));
+    const day = syncTime(e.published_at)?.day;
+    const shown = eventDay(e);
+    const labelDate = e.date_kind === 'event' ? '事项日期 · ' : day && day === shown ? (social ? '原帖发布于 ' : '发布于 ') : '';
+    const published = day && day !== shown ? ` · 发布于 ${html(day)}` : '';
+    const schedule = syncTime(e.scheduled_for)?.day;
+    const references = (e.supporting_sources || []).flatMap(link => {
+      let url;
+      try { url = new URL(link); } catch { return []; }
+      if (url.protocol !== 'https:') return [];
+      const host = url.hostname.replace(/^www\./, '');
+      return [`<a data-link-purpose="source" href="${html(url.href)}" target="_blank" rel="noreferrer">${html(host)} ${icon('external')}</a>`];
+    });
+    const dateNote = e.date_basis ? `<p>${html(e.date_basis)}</p>` : '';
+    const evidence = dateNote || references.length ? `<details class="news-references"><summary>${dateNote ? '日期与出处' : '佐证资料'}</summary>${dateNote}${references.join(' ')}</details>` : '';
+    return `<article><small class="news-credit">${icon(social ? 'social-x' : 'book')}${social ? source + ' · ' : ''}<time datetime="${html(shown)}">${labelDate}${html(shown)}</time>${published}${schedule ? ` · 预定 · ${html(schedule)}` : ''}</small>
+      <p>${html(e.title)}</p><a data-link-purpose="source" href="${html(e.source_url)}" target="_blank" rel="noreferrer">${social ? '查看原帖' : source} ${icon('external')}</a>${evidence}</article>`;
+  }
+  const current = ordered.filter(e => !e.historical);
+  const earlier = ordered.filter(e => e.historical);
+  const archive = earlier.length ? `<details class="profile-method"><summary>查看早期记录（${earlier.length}）</summary>${earlier.map(article).join('')}</details>` : '';
+  return `<section class="profile-group horse-news"><h4>${current.length ? '近况' : '往年动态'}</h4>${current.map(article).join('')}${archive}</section>`;
 }
 export function renderPostRacing(events=[]) {
   if(!events.length)return '';
   const roles={planned_teaser:'预定转为试情马',stallion_transition:'退役 · 种牡马去向已公布',leading:'诱导马',riding:'乘马',equestrian:'马术竞赛马',planned_riding:'预定转为乘马'};
-  return `<section class="profile-group post-racing"><h4>退役后去向</h4>${[...events].sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<article><strong>${roles[e.role]||'退役后记录'}</strong><small>${html(e.date)} · ${e.status==='announced'?'已公布计划':'已确认'}</small><p>${html(e.summary)}</p>${e.organization?`<small>所属 · ${html(e.organization)}</small>`:''}${e.location?`<small>地点 · ${html(e.location)}</small>`:''}<a data-link-purpose="source" href="${html(e.source_url)}" target="_blank" rel="noopener noreferrer">${html(e.source_name)} ↗</a></article>`).join('')}</section>`;
+  return `<section class="profile-group post-racing"><h4>退役后去向</h4>${[...events].sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<article><strong>${roles[e.role]||'退役后记录'}</strong><small>${html(e.date)} · ${e.status==='announced'?'已公布计划':'已确认'}</small><p>${html(e.summary)}</p>${e.organization?`<small>所属 · ${html(e.organization)}</small>`:''}${e.location?`<small>地点 · ${html(e.location)}</small>`:''}<a data-link-purpose="source" href="${html(e.source_url)}" target="_blank" rel="noopener noreferrer">${html(e.source_name)} ${icon('external')}</a></article>`).join('')}</section>`;
 }
 export function renderBlackType(siblings=[],audit) {
- return `<section class="profile-group"><h4>同母黑体马</h4>${siblings.length?`<ul class="profile-siblings">${siblings.map(s=>`<li>${s.localId?`<button type="button" class="profile-explore" data-link-purpose="drill" data-related-horse="${s.localId}">${html(s.name)} →</button>`:`<a data-link-purpose="source" href="${html(s.identity_source)}" target="_blank" rel="noreferrer">${html(s.name)} ↗</a>`}<small>${s.evidence.slice(0,3).map(e=>`<a data-link-purpose="source" href="${html(e.source_url)}" target="_blank" rel="noreferrer">${html(e.date)} ${html(e.race.replace(/[（(](?:G|Jpn)(?:III|II|I|[123])[）)]$/,''))} · ${html(e.grade)} 第${e.finish}名 ↗</a>${e.designation_source?` · <a data-link-purpose="source" href="${html(e.designation_source)}" target="_blank" rel="noreferrer">资格依据 ${html(e.catalogue_designation)} ↗</a>`:''}`).join('<br>')}</small></li>`).join('')}</ul>`:'<p class="muted">暂无收录。</p>'}<details class="profile-method"><summary>收录说明与来源</summary>${audit?`<p>${audit.siblings_listed===null?'完整同母名单尚待核实。':`同母名单 ${audit.siblings_listed} 匹，已核对赛绩 ${audit.histories_checked} 匹；${audit.source_no_records||0} 匹源站暂无赛绩，${audit.histories_unavailable} 匹资料暂未取得，${audit.designation_review} 匹涉及待核定的赛事资格，仍待核对。`}${audit.note?`<br>${html(audit.note)} <a data-link-purpose="source" href="${html(audit.source_url)}" target="_blank" rel="noreferrer">核查来源 ↗</a>`:''}</p>`:''}<p>本栏收录符合国际编目标准的平地分级赛及 Listed（含 LR）前三名；不能仅凭国内重赏或 OP 标识判断资格。本栏按具体赛事成绩核对，并非完整名录。</p><a data-link-purpose="source" href="https://www.tjcis.com/pdf/icsc24/FrontMaterial2024.pdf" target="_blank" rel="noreferrer">国际编目标准 ↗</a></details></section>`;
+  if (!siblings.length && !audit) return '';
+  const evidence = `<details class="profile-method"><summary>${siblings.length ? '收录说明与来源' : '同母马核查记录'}</summary>${audit?`<p>${audit.siblings_listed===null?'完整同母名单尚待核实。':`同母名单 ${audit.siblings_listed} 匹，已核对赛绩 ${audit.histories_checked} 匹；${audit.source_no_records||0} 匹源站暂无赛绩，${audit.histories_unavailable} 匹资料暂未取得，${audit.designation_review} 匹涉及待核定的赛事资格，仍待核对。`}${audit.note?`<br>${html(audit.note)} <a data-link-purpose="source" href="${html(audit.source_url)}" target="_blank" rel="noreferrer">核查来源 ${icon('external')}</a>`:''}</p>`:''}<p>本栏收录符合国际编目标准的平地分级赛及 Listed（含 LR）前三名；不能仅凭国内重赏或 OP 标识判断资格。本栏按具体赛事成绩核对，并非完整名录。</p><a data-link-purpose="source" href="https://www.tjcis.com/pdf/icsc24/FrontMaterial2024.pdf" target="_blank" rel="noreferrer">国际编目标准 ${icon('external')}</a></details>`;
+  if (!siblings.length) return evidence;
+  return `<section class="profile-group"><h4>同母黑体马</h4><ul class="profile-siblings">${siblings.map(s=>`<li>${s.localId?`<button type="button" class="profile-explore" data-link-purpose="drill" data-related-horse="${s.localId}">${html(s.name)} ${icon('arrow-right')}</button>`:`<a data-link-purpose="source" href="${html(s.identity_source)}" target="_blank" rel="noreferrer">${html(s.name)} ${icon('external')}</a>`}<small>${s.evidence.slice(0,3).map(e=>`<a data-link-purpose="source" href="${html(e.source_url)}" target="_blank" rel="noreferrer">${html(e.date)} ${html(e.race.replace(/[（(](?:G|Jpn)(?:III|II|I|[123])[）)]$/,''))} · ${html(e.grade)} 第${e.finish}名 ${icon('external')}</a>${e.designation_source?` · <a data-link-purpose="source" href="${html(e.designation_source)}" target="_blank" rel="noreferrer">资格依据 ${html(e.catalogue_designation)} ${icon('external')}</a>`:''}`).join('<br>')}</small></li>`).join('')}</ul>${evidence}</section>`;
 }
 export function renderNotableSiblings(siblings=[]) {
  if(!siblings.length)return '';
- return `<section class="profile-group notable-siblings"><h4>其他知名同母马</h4>${siblings.map(s=>`<article><a data-link-purpose="source" href="${html(s.identity_source)}" target="_blank" rel="noreferrer">${html(s.name)} · ${html(s.name_en)} ↗</a><small>${html(s.role)}</small><p>${html(s.summary)}</p><details class="profile-method"><summary>成绩分类</summary><p>${html(s.classification)}</p></details><a data-link-purpose="source" href="${html(s.performance_source)}" target="_blank" rel="noreferrer">查看赛绩 ↗</a> · <a data-link-purpose="source" href="${html(s.story_source)}" target="_blank" rel="noreferrer">相关报道 ↗</a></article>`).join('')}</section>`;
+ return `<section class="profile-group notable-siblings"><h4>其他知名同母马</h4>${siblings.map(s=>`<article><a data-link-purpose="source" href="${html(s.identity_source)}" target="_blank" rel="noreferrer">${html(s.name)} · ${html(s.name_en)} ${icon('external')}</a><small>${html(s.role)}</small><p>${html(s.summary)}</p><details class="profile-method"><summary>成绩分类</summary><p>${html(s.classification)}</p></details><a data-link-purpose="source" href="${html(s.performance_source)}" target="_blank" rel="noreferrer">查看赛绩 ${icon('external')}</a> · <a data-link-purpose="source" href="${html(s.story_source)}" target="_blank" rel="noreferrer">相关报道 ${icon('external')}</a></article>`).join('')}</section>`;
 }
 export function renderMaternalPedigree(vm, helpers) {
   const d=vm.pedigree.dam;
   return group('母系 / Dam',fact('母马',helpers.horseDamCell(vm.sourceHorse))+fact('出生年',plain(d.birthYear))+fact('产驹时母龄',plain(helpers.damAgeText(vm.sourceHorse)))+fact('生产胎次',plain(d.parity))+fact('登记产驹序次',plain(d.registeredOrder)),'dam') + renderBlackType(vm.blackType,vm.siblingAudit)+renderNotableSiblings(vm.notableSiblings);
 }
 export function renderBroodmareSire(p) { return group('母父 / Broodmare Sire',fact('母父',explore('broodmare_sire',p.broodmareSire.name))+fact('母父系',explore('bms_line',p.broodmareSire.line)),'bms'); }
-export function renderFemaleFamily(p,helpers,horse={}) { return group('牝系与血统结构',fact('牝系',explore('female_family',p.family))+fact('近交 Cross',helpers.crossItems(p.crosses))+(p.dp?fact('DP',`${plain(p.dp)} (${plain(p.points)})`):'')+(p.di!=null?fact('DI',plain(formatNumber(p.di,2))):'')+(p.cd!=null?fact('CD',plain(formatNumber(p.cd,2))):''))+`<details class="profile-method"><summary>了解血统术语</summary>${conceptIntro('family')}${conceptIntro('cross')}${conceptIntro('dosage')}${/^https:\/\//.test(horse.dosage_source_url||'')?`<p><a data-link-purpose="source" href="${html(horse.dosage_source_url)}" target="_blank" rel="noopener noreferrer">查看这匹马的 Dosage 资料 ↗</a></p>`:''}</details>`; }
-export function renderRacingSummary(vm) { const r=vm.racing;return group('生涯概览',fact(labels.career,plain(careerSummaryText(r.summary)))+fact('主要胜鞍',majorWinLabel(r.majorWin,vm.sourceHorse))+fact('累计奖金',plain(prize(vm.sourceHorse)))); }
-export function renderRacingHistory(vm,helpers) { return `<details class="race-section" open><summary>${labels.history} <span data-race-count>${vm.racing.records.length}</span></summary><button type="button" class="race-reset" hidden>显示全部记录</button><div data-race-records>${helpers.raceRows(vm.racing.records,vm.sourceHorse)}</div></details>`; }
+export function renderFemaleFamily(p,helpers,horse={}) { return group('牝系与血统结构',fact('牝系',explore('female_family',p.family))+fact('近交 Cross',helpers.crossItems(p.crosses))+(p.dp?fact('DP',`${plain(p.dp)} (${plain(p.points)})`):'')+(p.di!=null?fact('DI',plain(formatNumber(p.di,2))):'')+(p.cd!=null?fact('CD',plain(formatNumber(p.cd,2))):''))+`<details class="profile-method"><summary>了解血统术语</summary>${conceptIntro('family')}${conceptIntro('cross')}${conceptIntro('dosage')}${/^https:\/\//.test(horse.dosage_source_url||'')?`<p><a data-link-purpose="source" href="${html(horse.dosage_source_url)}" target="_blank" rel="noopener noreferrer">查看这匹马的 Dosage 资料 ${icon('external')}</a></p>`:''}</details>`; }
+export function renderRacingSummary(vm) {
+  const summary = vm.racing.summary;
+  const earnings = prize(vm.sourceHorse);
+  const lines = (summary ? fact(labels.career,plain(careerSummaryText(summary))) : '') + (earnings !== '—' ? fact('累计奖金',plain(earnings)) : '');
+  return lines ? group('生涯概览',lines) : '';
+}
+export function renderRacingHistory(vm,helpers) { return `<details class="race-section"><summary>${labels.history} <span data-race-count>${vm.racing.records.length}</span></summary><button type="button" class="race-reset" hidden>显示全部记录</button><div data-race-records>${helpers.raceRows(vm.racing.records,vm.sourceHorse)}</div></details>`; }
 export function renderBreedingRecords(vm,helpers) { return helpers.studSection(vm.breeding.records,vm.sourceHorse); }
 export function renderPerformance(vm,dimension='year') {
   const breakdown=vm.racing.breakdown;
-  return `<section class="performance-study"><h4>${labels.performance}</h4><p class="muted">共收录 ${breakdown.total} 场比赛${breakdown.total!==breakdown.valid?`，其中 ${breakdown.valid} 场有正式名次`:""}。</p><label>分组 <select data-racing-dimension><option value="year"${dimension==='year'?' selected':''}>${labels.year}</option><option value="surface"${dimension==='surface'?' selected':''}>场地类型</option><option value="distance"${dimension==='distance'?' selected':''}>距离分布</option></select></label><div class="performance-rows">${breakdown[dimension].map((row,index)=>`<button type="button" data-race-group="${index}" data-dimension="${dimension}" aria-label="查看${html(row.key)}的${row.records.length}场比赛"><strong>${html(row.key)}</strong><span>${row.wins} 胜 / ${row.n} 有名次</span><span class="rate-track"><i style="width:${row.winRate==null?0:row.winRate*100}%"></i></span><span>${row.winRate==null?'—':(row.winRate*100).toFixed(1)+'%'} 胜率 · 前三 ${row.top3}/${row.n}${row.excluded?` · ${row.excluded} 条未计入比例`:''}</span></button>`).join('')}</div><p class="muted">点选一组，查看对应出赛记录。</p><details class="profile-method"><summary>统计说明</summary><p>胜率和前三率以有正式名次的比赛为分母；取消、未完成及名次缺失不计入比例。场地或距离不详的比赛单独列出。生涯战绩与逐场记录的收录范围可能不同。</p></details></section>`;
+  return `<section class="performance-study"><h4>${labels.performance}</h4><p class="muted">共收录 ${breakdown.total} 场比赛${breakdown.total!==breakdown.valid?`，其中 ${breakdown.valid} 场有正式名次`:""}。</p><label>分组 <select data-racing-dimension><option value="year"${dimension==='year'?' selected':''}>${labels.year}</option><option value="surface"${dimension==='surface'?' selected':''}>场地类型</option><option value="distance"${dimension==='distance'?' selected':''}>距离分布</option></select></label><div class="performance-rows">${breakdown[dimension].map((row,index)=>`<button type="button" data-race-group="${index}" data-dimension="${dimension}" aria-label="查看${html(row.key)}的${row.records.length}场比赛"><strong>${html(row.key)}</strong><span>${row.wins} 胜 / ${row.n} 有名次</span><span class="rate-track"><i style="width:${row.winRate==null?0:row.winRate*100}%"></i></span><span>${row.winRate==null?'—':(row.winRate*100).toFixed(1)+'%'} 胜率 · 前三 ${row.top3}/${row.n}${row.excluded?` · ${row.excluded} 条未计入比例`:''}</span></button>`).join('')}</div><p class="muted">点选一组，查看对应出赛记录。</p><details class="profile-method"><summary>统计说明</summary><p>胜率和前三率以有正式名次的比赛为分母；取消、未完成及名次缺失不计入比例。场地或距离不详的比赛单独列出。生涯战绩与逐场记录的收录范围可能不同。Jpn 与 J.G 分别保留地方交流重赏和障碍重赏的等级体系。</p></details></section>`;
 }
 export function renderProfile(vm,helpers) {
-  const i=vm.identity,p=vm.pedigree;const breeding=renderBreedingRecords(vm,helpers);
-  return {hasBreeding:Boolean(breeding),html:`${renderHorseIdentity(vm)}<div class="profile-controls"><div class="profile-modes" role="group" aria-label="资料显示方式"><button type="button" data-profile="quick">快速查看</button><button type="button" data-profile="full">完整资料</button></div><nav class="profile-sections" aria-label="资料分段"><a href="#profile-identity">身份与血统</a><a href="#profile-racing">竞赛生涯</a>${breeding?'<a href="#profile-breeding">繁殖生涯</a>':''}</nav></div><div class="profile-quick"><div data-photo-slot="quick"></div>${renderRacingSummary(vm)}${renderHorseNews(vm.news)}${renderPostRacing(vm.postRacing)}${group('探索相关产驹',fact('母父',explore('broodmare_sire',p.broodmareSire.name))+fact('牝系',explore('female_family',p.family))+fact('生产牧场',explore('breeder',i.breeder)))}<p class="muted">切换“完整资料”查看母系、同母兄弟姐妹、赛绩分布与繁殖记录。</p></div><div class="profile-columns"><section class="profile-section" id="profile-identity" data-section="identity"><h3>身份与血统</h3><div data-photo-slot="full"></div>${renderRacingSummary(vm)}${group('父 / Sire',fact('父马',plain(p.sire)),'sire')}${renderMaternalPedigree(vm,helpers)}${renderBroodmareSire(p)}${renderFemaleFamily(p,helpers,vm.sourceHorse)}${group('马主、练马师与牧场',fact('马主',helpers.ownerCell(vm.sourceHorse))+fact('练马师',`${affiliationBadge(i.region)} ${plain(i.trainer)}`)+fact('生产牧场',explore('breeder',i.breeder))+fact('产地',plain(i.birthplace)))}${renderAffiliations(vm.affiliations,vm.raceAttributions)}</section><section class="profile-section" id="profile-racing" data-section="racing"><h3>竞赛生涯</h3>${renderHorseNews(vm.news)}${renderRegistration(vm)}${renderPostRacing(vm.postRacing)}<details class="profile-method"><summary>成绩说明</summary><p>主要胜鞍与出赛记录的等级按具体赛事标注；Jpn 和 J.G 分别保留地方交流重赏与障碍重赏的等级体系。</p></details><div data-performance>${renderPerformance(vm)}</div>${renderRacingHistory(vm,helpers)}</section>${breeding?`<section class="profile-section" id="profile-breeding" data-section="breeding"><h3>繁殖生涯</h3>${breeding}</section>`:''}</div>${i.netkeibaId?'<figure class="horse-photo" id="horsePhoto" aria-label="产驹照片"></figure>':''}${helpers.detailSources(vm.sources)}`};
+  const i = vm.identity, p = vm.pedigree;
+  const breeding = renderBreedingRecords(vm, helpers);
+  const records = vm.racing.records.length > 0;
+  const registration = renderRegistration(vm);
+  const recent = latestProfileEvent(vm);
+  const news = renderHorseNews(vm.news);
+  const otherNews = renderHorseNews((vm.news || []).filter(event =>
+    !(recent && event.source_url === recent.url && event.title === recent.title)
+  ));
+  const career = renderPostRacing(vm.postRacing);
+  const racing = records || registration || news || career;
+  const links = [
+    ['netkeiba', i.netkeibaId && `https://db.netkeiba.com/horse/${i.netkeibaId}/`],
+    ['JBIS', i.jbisId && `https://www.jbis.or.jp/horse/${i.jbisId}/`],
+  ].filter(([,url]) => url);
+  const archive = [...vm.sources];
+  for (const [name,url] of links) {
+    if (!archive.some(source => source.url === url)) archive.push({source:name,url});
+  }
+  const related = [
+    ['母父','broodmare_sire',p.broodmareSire.name],
+    ['牝系','female_family',p.family],
+    ['生产牧场','breeder',i.breeder],
+  ].filter(([, ,value]) => value);
+  const navigation = `<div class="profile-controls">
+    <div class="profile-modes" role="group" aria-label="资料显示方式"><button type="button" data-profile="quick">快速查看</button><button type="button" data-profile="full">完整资料</button></div>
+    <nav class="profile-sections" aria-label="资料分段"><a href="#profile-identity">身份与血统</a>${racing ? '<a href="#profile-racing">竞赛生涯</a>' : ''}${breeding ? '<a href="#profile-breeding">繁殖生涯</a>' : ''}</nav>
+  </div>`;
+  return {hasBreeding:Boolean(breeding),html:`${navigation}${renderHorseIdentity(vm, recent)}
+    <div class="profile-quick">
+      ${renderRacingSummary(vm)}${otherNews}${career}
+      ${related.length ? group('相关产驹',related.map(([name,key,value]) => fact(name,explore(key,value))).join('')) : ''}
+    </div>
+    <div class="profile-columns">
+      <section class="profile-section" id="profile-identity" data-section="identity"><h3>身份与血统</h3>
+        ${renderRacingSummary(vm)}${group('父 / Sire',fact('父马',plain(p.sire)),'sire')}${renderMaternalPedigree(vm,helpers)}${renderBroodmareSire(p)}${renderFemaleFamily(p,helpers,vm.sourceHorse)}
+        ${group('马主、练马师与牧场',fact('马主',helpers.ownerCell(vm.sourceHorse))+fact('练马师',`${i.region ? affiliationBadge(i.region) : ''} ${plain(i.trainer)}`)+fact('生产牧场',explore('breeder',i.breeder))+fact('产地',plain(i.birthplace)))}
+        ${renderAffiliations(vm.affiliations,vm.raceAttributions)}
+      </section>
+      ${racing ? `<section class="profile-section" id="profile-racing" data-section="racing"><h3>竞赛生涯</h3>
+        ${news}${registration}${career}${records ? `<div data-performance>${renderPerformance(vm)}</div>${renderRacingHistory(vm,helpers)}` : ''}
+      </section>` : ''}
+      ${breeding ? `<section class="profile-section" id="profile-breeding" data-section="breeding"><h3>繁殖生涯</h3>${breeding}</section>` : ''}
+    </div>${helpers.detailSources(archive)}`};
 }
 export function bindProfile(root,panel,state,writeUrlState,vm,helpers,actions) {
-  const setMode=mode=>{state.profile=mode;panel.dataset.profile=mode;const photo=root.querySelector("#horsePhoto");if(photo)root.querySelector(`[data-photo-slot="${mode}"]`).append(photo);panel.querySelectorAll('[data-profile]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.profile===mode)));};setMode(state.profile||'quick');
+  const setMode=mode=>{state.profile=mode;panel.dataset.profile=mode;panel.querySelectorAll('[data-profile]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.profile===mode)));};setMode(state.profile||'quick');
   panel.querySelectorAll('[data-profile]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.profile);writeUrlState('replace');}));
   panel.querySelectorAll('.profile-sections a').forEach(a=>a.addEventListener('click',event=>{event.preventDefault();const section=root.querySelector(a.getAttribute('href'));section.scrollIntoView({block:'start'});section.tabIndex=-1;section.focus({preventScroll:true});}));
   root.querySelectorAll('[data-profile-filter]').forEach(b=>b.addEventListener('click',()=>actions.explore({[b.dataset.profileFilter]:b.dataset.value})));
@@ -56,5 +226,5 @@ export function bindProfile(root,panel,state,writeUrlState,vm,helpers,actions) {
   const bindPerformance=()=>{
     root.querySelector('[data-racing-dimension]').addEventListener('change',e=>{root.querySelector('[data-performance]').innerHTML=renderPerformance(vm,e.target.value);bindPerformance();showRecords(vm.racing.records,'全部');});
     root.querySelectorAll('[data-race-group]').forEach(b=>b.addEventListener('click',()=>{const row=vm.racing.breakdown[b.dataset.dimension][Number(b.dataset.raceGroup)];showRecords(row.records,row.key);root.querySelector('.race-section').open=true;root.querySelector('.race-section').scrollIntoView({block:'start'});}));
-  };bindPerformance();root.querySelector('.race-reset').addEventListener('click',()=>showRecords(vm.racing.records,'全部'));
+  };if (vm.racing.records.length) bindPerformance();root.querySelector('.race-reset')?.addEventListener('click',()=>showRecords(vm.racing.records,'全部'));
 }
