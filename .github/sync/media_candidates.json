@@ -1,5 +1,76 @@
 {
-  "items": [],
+  "items": [
+    {
+      "id": "media-3623bc8374b57bc2774be884",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39242.html",
+      "title": "【中日新聞杯】（中京）セキトバイースト、サクラファレル、ライヒスアドラーなど21頭が登録",
+      "source_name": "ラジオNIKKEI",
+      "published_at": "2026-12-06",
+      "horse_ids": [
+        32
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "media"
+    },
+    {
+      "id": "media-3fbabbbf2e0eb2acf067d6ba",
+      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9jMThKTlZWV2JVRGZadkpDUnVYaFhGNjVuelRVTzVTendUOE1qdGIwWDdGWE0xNnRHWnlDRDBUMjFXQl9XMEszTzBfZEpVMDlsTFFvR3I4QzZMVFRaWUEw?oc=5",
+      "title": "【香港国際競走】JRAが3競走の馬券発売を発表…スターアニス、ドゥレッツァなど日本馬9頭が参戦予定 - 千葉テレビ放送株式会社",
+      "source_name": "千葉テレビ放送株式会社",
+      "published_at": "2026-12-02",
+      "horse_ids": [
+        5
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
+      "id": "media-74dbff41f1b294059bc8ffca",
+      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB3WF91VGRBU3pOd1V1dEhldm44eTRfTHdiREdRNDRraGZValZ0ZGM1UTBtZ0kyanVSNHVXbi1GRUhaY19hbmhCOXVUUWF3WnlIYjF1Ng?oc=5",
+      "title": "【香港カップ国内最終追い切り】ドゥレッツァはラスト11・3秒 尾関調教師「しっかり動けていました」 - 東スポ競馬",
+      "source_name": "東スポ競馬",
+      "published_at": "2026-12-02",
+      "horse_ids": [
+        5
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
+      "id": "media-df75b2dd7c80a4212defcd29",
+      "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9qZHBxNzZqcWhoM2tCMlVrNjNhNGE3SzdyMTRUUURBdWFZaXNHOENDdkFjb1BGUm9lZFZ2SHdjVTBwOFhxRmM3UmkzMGpJc0RmbXJZbG14YjdWMUdfVWc?oc=5",
+      "title": "【香港国際競走】JRAが3競走の馬券発売を発表…スターアニス、ドゥレッツァなど日本馬9頭が参戦予定 (2026年12月3日掲載) - ライブドアニュース",
+      "source_name": "ライブドアニュース",
+      "published_at": "2026-12-03",
+      "horse_ids": [
+        5
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
+      "id": "media-f3b71b7922a093999db310a4",
+      "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPc0tKUXdWQ3pvM25feWFrUElnN0ZjcWpPbmRTcGNGc0hjcFFDaHRkSjVWZHBsTS16ZWI5UmR2Y2FfdGIzdlpPRjBZY1FPSFNfNkc1MXVLcVlnc2hJTndpOTBZZ3NDdkRrcVlla1VwaHB3NU83VlFEYXY4MDdLNDRLdjdvRzBSc0Q5M3FyQm9IQm9BZw?oc=5",
+      "title": "【記事全文】【香港国際競走】ドゥレッツァ 約3年ぶりの復活Vへ 尾関師「本数重ねて反応が良くなってきた」 - スポニチ Sponichi Annex",
+      "source_name": "スポニチ Sponichi Annex",
+      "published_at": "2026-12-03",
+      "horse_ids": [
+        5
+      ],
+      "topics": [
+        "health"
+      ],
+      "discovered_via": "keywords"
+    }
+  ],
   "resolved": {
     "media-2168a2d9403d6a71a2b3c982": [
       24
