@@ -41,7 +41,7 @@ const path = require('node:path');
       const wins = records.filter(r=>r.race_date.startsWith('2022') && r.finish===1);
       assert.equal(await rows.count(),wins.length);
       assert((await rows.allInnerTexts()).every(text=>text.includes('2022')));
-      await page.selectOption('[data-racing-dimension]','surface');
+      await page.locator('[data-racing-dimension="surface"]').click();
       await page.locator('[data-race-group]').filter({hasText:'草地'}).first().click();
       assert.equal(await history.locator('[data-race-year]').inputValue(),'2022');
       assert.equal(await rows.count(),wins.length);

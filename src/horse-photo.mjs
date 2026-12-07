@@ -8,7 +8,7 @@ export async function mountHorsePhoto(horse, container, fetchData) {
   const id = String(horse.netkeiba_id || '');
   if (!container || !/^\d{10}$/.test(id)) return;
   const album = `https://db.netkeiba.com/photo/list.html?id=${id}`;
-  const albumLink = `<a data-link-purpose="source" href="${album}" target="_blank" rel="noreferrer">在 netkeiba 查看全部照片 ${icon('external')}</a>`;
+  const albumLink = `<a data-link-purpose="source" href="${album}" target="_blank" rel="noreferrer" aria-label="在 netkeiba 查看全部照片">相册 ${icon('external')}</a>`;
   function albumOnly() {
     if (!container.isConnected) return;
     container.hidden = false;
@@ -43,7 +43,9 @@ export async function mountHorsePhoto(horse, container, fetchData) {
     container.hidden = false;
     showingPortrait = true;
     link.href = photo.source_url;
-    credit.innerHTML = `${h(photo.caption)} · <a data-link-purpose="source" href="${h(photo.source_url)}" target="_blank" rel="noreferrer">${h(photo.photographer)}</a> · <a data-link-purpose="source" href="${h(photo.license_url)}" target="_blank" rel="noreferrer">${h(photo.license)}</a>`;
+    image.alt = [horse.name, photo.caption].filter(Boolean).join(' · ');
+    credit.title = photo.caption || '';
+    credit.innerHTML = `<a data-link-purpose="source" href="${h(photo.source_url)}" target="_blank" rel="noreferrer">${h(photo.photographer)}</a> · <a data-link-purpose="source" href="${h(photo.license_url)}" target="_blank" rel="noreferrer">${h(photo.license)}</a>`;
     button.hidden = !images.length;
     image.onload = null;
     image.src = photo.path;
@@ -61,7 +63,9 @@ export async function mountHorsePhoto(horse, container, fetchData) {
       clearTimeout(timeout);
       timeout = null;
       showingPortrait = false;
+      image.alt = horse.name + '的照片';
       link.href = album;
+      credit.title = '';
       credit.textContent = '';
       container.hidden = false;
       button.hidden = images.length < 2 && !portrait;

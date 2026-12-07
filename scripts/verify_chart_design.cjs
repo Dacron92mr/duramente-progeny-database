@@ -11,7 +11,7 @@ assert.deepEqual(out.series[0].data[0].value,[50,0]);
 assert.equal(out.series[0].data[0].raw,raw);
 assert.equal(out.series[0].data[1].value[0],null);
 assert.equal(out.series.length,1);assert.equal(out.series[0].type,'bar');assert.deepEqual(out.series[0].data[0].counts,[5,10]);
-const panels=prepare('sireCropWinnersChart',{xAxis:rate.xAxis,yAxis:[{type:'value',name:'匹'},{type:'value',name:'胜马率'}],series:[rate.series[0],{...rate.series[0],yAxisIndex:1}]},ctx).option;
+const panels=prepare('sireCropGradedChart',{xAxis:rate.xAxis,yAxis:[{type:'value',name:'匹'},{type:'value',name:'胜马率'}],series:[rate.series[0],{...rate.series[0],yAxisIndex:1}]},ctx).option;
 assert.equal(panels.grid.length,2);assert.equal(panels.yAxis[1].max,100);assert.equal(panels.series[1].xAxisIndex,1);
 const comp=prepare('breederCropChart',{xAxis:{type:'value'},yAxis:{type:'category',data:['farm']},series:[{type:'bar',stack:'c',data:[2]},{type:'bar',stack:'c',data:[3]}]},ctx).option;
 assert.equal(comp.series.reduce((s,row)=>s+row.data[0].value,0),100);

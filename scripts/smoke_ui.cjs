@@ -31,7 +31,7 @@ async function check(name, run) {
     await page.selectOption('#themeMode', theme);
     await page.waitForFunction(theme => {
       const body = getComputedStyle(document.body);
-      return document.documentElement.dataset.theme === theme && body.backgroundColor === (theme === 'dark' ? 'rgb(32, 32, 36)' : 'rgb(246, 246, 248)') && body.color === (theme === 'dark' ? 'rgb(238, 238, 241)' : 'rgb(36, 36, 39)');
+      return document.documentElement.dataset.theme === theme && body.backgroundColor === (theme === 'dark' ? 'rgb(22, 22, 24)' : 'rgb(245, 245, 247)') && body.color === (theme === 'dark' ? 'rgb(245, 245, 247)' : 'rgb(29, 29, 31)');
     }, theme);
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   }
@@ -130,8 +130,19 @@ async function check(name, run) {
   });
   for(const width of [1440,390])for(const view of ['sire','pedigree','production','racecourse'])await check(`analysis ${view} at ${width}`,async()=>{
     await page.setViewportSize({width,height:900});await page.goto(`${base}?view=${view}`);await page.locator(`#${view}Content[data-loaded]`).waitFor({timeout:30000});
-    const missingContexts = await page.locator(`#${view}Content .chart-card`).evaluateAll(cards => cards.filter(card => card.querySelector('.is-rendered') && !card.querySelector('.chart-context')).map(card => card.querySelector('.is-rendered').id));
-    assert.deepEqual(missingContexts, [], 'Every rendered chart card needs research context');
+    const footer = page.locator(`#${view}Content .chart-sources`);
+    assert.equal(await footer.count(),1);
+    assert.equal(await footer.locator(':scope > summary').innerText(),'数据口径与来源');
+    assert.equal(await page.locator(`#${view}Content .chart-context`).count(),0);
+    assert(await footer.locator('.chart-source-links a').count()>0);
+    if (view === 'production') {
+      // An interrupted ECharts morph can retain a zero-width path despite correct series data.
+      await page.waitForFunction(() => {
+        const chart = window.echarts.getInstanceByDom(document.getElementById('breederMainChart'));
+        const bar = chart?.getModel().getSeriesByIndex(0)?.getData().getItemGraphicEl(0);
+        return bar?.shape.width > 0 && Math.abs(bar.getBoundingRect().width - bar.shape.width) < 2;
+      });
+    }
     const evidence=page.locator(`#${view}Content .research-evidence`);
     if(await evidence.count()) { await page.screenshot({path:path.join(output,`workspace-${view}-${width}.png`)}); await evidence.locator('summary').first().click(); }
     const attr={sire:'sire',pedigree:'pedigree',production:'production'}[view];

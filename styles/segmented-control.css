@@ -1,0 +1,41 @@
+/* One moving surface under a group of real, individually focusable buttons. */
+library-segments {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  max-width: 100%;
+}
+library-segments[data-thumb]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto auto 0;
+  width: var(--thumb-w);
+  height: var(--thumb-h);
+  transform: translate(var(--thumb-x),var(--thumb-y));
+  border-radius: 7px;
+  background: var(--raised);
+  box-shadow: var(--selection-shadow);
+  pointer-events: none;
+  transition: transform 300ms var(--easing), width 300ms var(--easing), height 200ms var(--easing);
+}
+library-segments[data-thumb] > button:is(.active,[aria-selected="true"],[aria-pressed="true"]) {
+  color: var(--ink);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+library-segments[data-thumb] > button:focus-visible,
+library-segments[data-thumb] > button:is(.active,[aria-selected="true"],[aria-pressed="true"]):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+library-segments > button { transition: color 180ms var(--easing); }
+.map-tools library-segments {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--neutral-chip);
+}
+.map-tools library-segments > button { margin: 0; border: 0; background: transparent; }

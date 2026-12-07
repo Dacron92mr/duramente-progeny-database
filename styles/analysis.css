@@ -161,48 +161,14 @@
 
 
 .lineage {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-  border-radius: 999px;
-  padding: 2px 9px;
-  background: #dddddd;
-  color: #2f3133;
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 5px; min-height: 22px;
+  border-radius: 999px; padding: 2px 8px;
+  background: color-mix(in srgb,var(--lineage-color,var(--muted)) 12%,var(--panel));
+  color: var(--ink); font-size: 12px; font-weight: 550; white-space: nowrap;
 }
-
-.lineage-sunday-silence {
-  background: #bfeef4;
-}
-
-.lineage-turn-to {
-  background: #bdfaa3;
-}
-
-.lineage-northern-dancer {
-  background: #d8aff7;
-}
-
-.lineage-nasrullah {
-  background: #f49ad7;
-}
-
-.lineage-native-dancer {
-  background: #ffd18c;
-}
-
-.lineage-hampton {
-  background: #e8b98f;
-}
-
-.lineage-st-simon {
-  background: #fff789;
-}
-
-.lineage-other {
-  background: #dddddd;
+.lineage::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--lineage-color,var(--muted));
 }
 
 .external-links {
@@ -255,7 +221,9 @@
 }
 
 .analysis-page {
-  max-width: 1360px;
+  width: 100%;
+  min-width: 0;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
@@ -264,7 +232,8 @@
 }
 
 .analysis-title h1 {
-  font-size: 30px;
+  font-family: ui-serif, "Songti SC", "Hiragino Mincho ProN", serif;
+  font-size: clamp(28px, 2.8vw, 38px);
   margin-bottom: 10px;
 }
 
@@ -896,22 +865,18 @@
 
 .chart-card {
   position: relative;
-  overflow: hidden;
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
-  padding: 18px 0;
-  background: transparent;
+  min-width: 0;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  padding: clamp(14px, 1.55vw, 22px);
+  background: var(--panel);
+  box-shadow: var(--card-shadow);
 }
-
-.chart-card::before {
-  content: none;
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: linear-gradient(90deg, #a3264f, #f06b4f, #f1b95f);
-  opacity: 0.72;
-  pointer-events: none;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :where(.chart-grid, .mini-chart-grid, .milestone-grid, .map-stage, #racecourseDynamic) > .chart-card,
+  .chart-exhibit, .index-exhibit { transition: transform 260ms var(--easing), box-shadow 260ms var(--easing); }
+  :where(.chart-grid, .mini-chart-grid, .milestone-grid, .map-stage, #racecourseDynamic) > .chart-card:hover,
+  .chart-exhibit:hover, .index-exhibit:hover { transform: translateY(-2px); box-shadow: var(--hover-shadow); }
 }
 
 .chart-card-head {
@@ -2488,8 +2453,8 @@ a.representative-horse-item:hover .representative-horse-name {
 }
 
 .sankey-viewport:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 #sireAchievementStepChart {
@@ -2693,14 +2658,6 @@ a.representative-horse-item:hover .representative-horse-name {
 .family-color-key {
   gap: 7px 12px;
   margin: 10px 0 0;
-}
-
-.chart-card {
-  box-shadow: none;
-}
-
-html[data-theme="light"] .chart-card {
-  background: #fff;
 }
 
 .chart-dialog-scroll {
@@ -3091,7 +3048,7 @@ html[data-theme="light"] .chart-card {
 }
 
 .rate-legend span {
-  background: linear-gradient(90deg,#f5f5f7,#d78b94,#b42335);
+  background: linear-gradient(90deg,var(--panel-soft),var(--selection),var(--accent));
   border-color: var(--line);
 }
 

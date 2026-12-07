@@ -1,0 +1,46 @@
+.library-chart-tooltip {
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  border-radius: 11px !important;
+  box-shadow: 0 6px 24px rgba(24,30,50,.1) !important;
+  max-width: min(310px, 88vw);
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+.chart-sources {
+  clear: both;
+  margin-block: 28px 12px;
+  border-top: 1px solid var(--hairline,var(--line));
+  color: var(--muted);
+  font-size: 13px;
+}
+.chart-sources > summary { cursor: pointer; padding-block: 13px; font-weight: 500; }
+.chart-methods { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:9px 16px; margin:12px 0; line-height:1.65; }
+.chart-methods dt, .chart-sources h3 { color:var(--ink); font-weight:600; }
+.chart-methods dd { margin:0; }
+.chart-source-links { display:flex; flex-wrap:wrap; gap:7px 15px; padding-block:8px 15px; }
+.chart-source-links a { color:var(--accent); text-underline-offset:3px; }
+.chart-sources .research-context { margin-block:16px; }
+#racecourseComparison .table-bar { height:31px; }
+#racecourseComparison .table-bar i {
+  height:4px;
+  border-radius:999px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--bar-ink) 52%,transparent),var(--bar-ink));
+  opacity:1;
+}
+#racecourseComparison td { --bar-ink:#3B74B8; }
+#racecourseComparison td:nth-child(3) { --bar-ink:#2E9E7A; }
+#racecourseComparison td:nth-child(4) { --bar-ink:var(--accent); }
+#racecourseComparison td:nth-child(5) { --bar-ink:#8468CA; }
+#racecourseComparison .table-bar b { font-variant-numeric:tabular-nums; font-weight:550; }
+.lineage[style*="--lineage-color"] { background:color-mix(in srgb,var(--lineage-color) 17%,var(--panel)); color:var(--ink); }
+#pedigree-bms .bms-family-card {
+  background:linear-gradient(125deg,color-mix(in srgb,var(--lineage-color) 11%,var(--panel)),var(--panel) 90%);
+  border:1px solid color-mix(in srgb,var(--lineage-color) 15%,var(--hairline,var(--line)));
+  box-shadow:var(--card-shadow);
+}
+#pedigree-bms .bms-family-swatch { background:var(--lineage-color); border-radius:999px; }
+@media(max-width:600px) {
+  .chart-methods { grid-template-columns:1fr; gap:3px; }
+  .chart-methods dd { margin-bottom:8px; }
+}

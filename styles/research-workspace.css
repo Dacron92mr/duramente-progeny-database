@@ -3,7 +3,7 @@
 .research-workbench {margin:20px 0 28px;}.research-workbench h2 {font-size:22px;margin:0 0 10px;}.study-scope,.study-limit,.study-source,[data-study-coverage] {font-size:12px;color:var(--muted);line-height:1.7;}.study-controls {display:flex;flex-wrap:wrap;gap:12px;margin:16px 0;}.study-controls label,.study-pair label {display:grid;gap:5px;font-size:12px;color:var(--muted);}.study-controls select {max-width:180px;}.study-evidence {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:18px;}.study-chart {height:340px!important;min-height:0!important;}.study-comparison {border-top:2px solid var(--line);padding-top:14px;min-width:0;}.study-comparison h3 {margin-top:0;}.study-pair {display:grid;grid-template-columns:1fr 1fr;gap:10px;}.study-pair select {min-width:0;max-width:100%;width:100%;}.comparison-values {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}.comparison-values section {min-width:0;}.comparison-values h4 {overflow-wrap:anywhere;font-size:13px;}.comparison-values strong {font-size:23px;}.comparison-values p,.comparison-difference {font-size:12px;color:var(--muted);}.comparison-values button {padding:8px;font-size:12px;}.research-evidence {border-top:1px solid var(--line);padding-top:18px;}.research-evidence>summary {font-size:15px;font-weight:600;cursor:pointer;margin-bottom:20px;}.study-chart .chart-fallback {padding:20px;}
 @media(max-width:800px){.study-evidence {grid-template-columns:1fr;}.research-workbench h2 {font-size:20px;}.study-controls {gap:8px;}.study-controls label {flex:1 1 100px;}.study-controls select {max-width:100%;}.comparison-values strong {font-size:20px;}}
 .map-tools button {border-radius:10px;}.course-horse-list {max-height:240px;overflow:auto;display:grid;gap:3px;}.course-horse-list button {text-align:left;min-height:40px;margin:0;}.study-evidence .chart-card-head {padding-right:0;}.study-evidence .chart-card-head .chart-actions {position:static;display:flex;justify-content:flex-end;margin:6px 0 0;}.study-evidence .chart-card-head h3 {padding-right:0;}
-.map-workbench button {border-radius:10px;}.map-list-rows button {border-radius:12px;}.map-detail:focus {outline:2px solid var(--accent);outline-offset:3px;}
+.map-workbench button {border-radius:10px;}.map-list-rows button {border-radius:12px;}.map-detail:focus-visible {outline:none;box-shadow:var(--focus-ring);}
 .map-canvas-card,.map-detail {scroll-margin-top:72px;}
 
 .study-selection {display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 20px 8px;font-size:12px;}
@@ -36,6 +36,7 @@
   gap: 14px;
   margin: 16px 0 26px;
 }
+.jurisdiction-cards article { box-shadow: var(--card-shadow); }
 .jurisdiction-cards article, .overseas-horse {
   min-width: 0;
   padding: 18px 20px;

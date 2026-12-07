@@ -8,7 +8,8 @@
   min-width: 0;
   padding: clamp(14px, 2vw, 22px);
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
   border-radius: var(--radius-card);
 }
 .chart-exhibit > .exhibit-heading, .index-exhibit > h2 { margin: 0 0 12px; }
@@ -85,7 +86,13 @@
 #clubBreederSankeyChart { min-width: 0; width: 100%; }
 #productionContent .club-sankey-scroll > .chart-card { padding-inline: clamp(12px, 2vw, 20px); }
 #pedigree-bms > .strategy-card { min-height: 0; margin: 12px 0 16px; }
-#pedigree-bms .bms-family-card { box-shadow: none; }
+#pedigree-bms .bms-family-card {
+  transition: transform 240ms var(--easing), box-shadow 240ms var(--easing);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #pedigree-bms .bms-family-card:hover { transform: translateY(-2px); box-shadow: var(--hover-shadow); }
+}
+
 .analysis-depth > [data-appendix-table], .analysis-depth > .research-context, .analysis-depth > .analysis-block { margin-block: 16px; }
 .analysis-depth > [data-appendix-table] > h3 { font-size: 16px; }
 .analysis-depth .detail-table-stack { grid-template-columns: minmax(0, 1fr); }

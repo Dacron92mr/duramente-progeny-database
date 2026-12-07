@@ -63,7 +63,7 @@ body.drawer-open {
   gap: 7px;
   width: fit-content;
   padding: 0 54px 12px 0;
-  background: var(--panel);
+  background: transparent;
 }
 
 .drawer-nav button {

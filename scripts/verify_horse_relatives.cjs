@@ -9,6 +9,6 @@ assert.deepEqual(new Set(rows.map(r=>r.name)),new Set(['B','C']));
 assert.equal(gradedSiblings({...focal,dam_netkeiba_id:null},[{...full,dam_jbis_id:'123'}],{}).length,1);
 assert.equal(gradedSiblings({...focal,dam_netkeiba_id:null,dam_jbis_id:null},local,{}).length,0);
 const {bms,grades,research}=require('../chart-colors');
-assert.equal(bms['Sunday Silence'],'#bfeef4');assert.equal(bms['Northern Dancer'],'#d8aff7');
-assert.deepEqual(grades,{G1:'#2f6fa7',G2:'#c73545',G3:'#3f8f68'});assert.equal(research.grades,grades);
+assert.equal(bms['Sunday Silence'],'#3489AD');assert.equal(bms['Northern Dancer'],'#8468CA');
+assert.deepEqual(grades,{G1:'#367DB9',G2:'#C42B45',G3:'#31876C'});assert.equal(research.grades,grades);
 console.log('Verified same-dam identity, winner eligibility, deduplication and semantic colours.');

@@ -38,7 +38,7 @@
   font-weight: 650; line-height: 1.55; color: var(--ink); background: transparent; cursor: pointer;
 }
 .race-open:focus-visible, .race-controls :focus-visible, .race-show-all:focus-visible {
-  outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px;
+  outline: none; box-shadow: var(--focus-ring); border-radius: 3px;
 }
 .race-location { display: block; color: var(--muted); font-size: 10px; margin-top: 1px; }
 .race-narrow-date { display: none; }

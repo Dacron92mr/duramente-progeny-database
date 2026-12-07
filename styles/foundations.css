@@ -75,11 +75,17 @@ select {
   outline: none;
 }
 
-input:focus,
-select:focus,
-button:focus-visible {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(155, 49, 93, 0.14);
+/* Keyboard focus takes precedence over resting card and selection shadows. */
+:root :focus-visible:not([tabindex="-1"]) {
+  outline: none;
+  box-shadow: var(--focus-ring) !important;
+}
+
+/* Route and dialog containers receive focus for reading, outside the tab order. */
+:where(main,section,.drawer-panel)[tabindex="-1"]:focus { outline: none; }
+
+@media (forced-colors: active) {
+  :focus-visible { outline: 2px solid Highlight !important; outline-offset: 2px; }
 }
 
 .icon-button {
@@ -96,7 +102,7 @@ button:focus-visible {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--panel);
-  box-shadow: 0 8px 30px rgba(31, 30, 24, 0.06);
+  box-shadow: var(--card-shadow);
 }
 
 table {
@@ -125,11 +131,6 @@ th {
 
 tbody tr {
   cursor: pointer;
-}
-
-tbody tr:focus-visible {
-  outline: 3px solid rgba(155, 49, 93, 0.3);
-  outline-offset: -3px;
 }
 
 tbody tr:hover {

@@ -1,9 +1,9 @@
 /* Every chart gets a layout chosen for its comparison; original records stay attached. */
 (function(root) {
   'use strict';
-  const dots=new Set(['sireSameAgeChart','sireCropIndexChart','bmsLineRelativeChart','bmsSireContributionChart','bmsCategoryScaleChart','bmsLineScaleChart','femaleFamilyOverallChart','crossAncestorCountChart','crossAncestorPerformanceChart','breederMainChart','dosageProfileChart','sireLeadingAnnualTop10Chart','sireLeadingJuvenileTop10Chart','firstSeasonSireChart']);
-  const comparisons=new Set(['bmsSexPerformanceChart','femaleFamilySexChart','breederGradedChart','racecourseSurfaceChart','damAgeWinRateChart','damAgeGradedRateChart','damAgePerformanceChart','coverMonthChart','foalMonthChart','sireAwdDumbbellChart']);
-  const split=new Set(['sireCropWinnersChart','sireCropGradedChart','annualPerformance-starts','damFoalOrderChart','racecourseDistanceChart']);
+  const dots=new Set(['sireCropIndexChart','bmsLineRelativeChart','bmsSireContributionChart','bmsCategoryScaleChart','bmsLineScaleChart','femaleFamilyOverallChart','crossAncestorCountChart','crossAncestorPerformanceChart','breederMainChart','dosageProfileChart','sireLeadingAnnualTop10Chart','sireLeadingJuvenileTop10Chart','firstSeasonSireChart']);
+  const comparisons=new Set(['bmsSexPerformanceChart','femaleFamilySexChart','breederGradedChart','racecourseSurfaceChart','damAgeWinRateChart','damAgeGradedRateChart','damAgePerformanceChart','coverMonthChart','foalMonthChart']);
+  const split=new Set(['sireCropGradedChart','annualPerformance-starts','damFoalOrderChart','racecourseDistanceChart']);
   const compositions=new Set(['sireConcentrationChart','bmsCropShareChart','clubSexShareChart','breederCropChart','bmsStageChart','femaleFamilyStageChart']);
   const scalar=d=>d && typeof d==='object' && !Array.isArray(d) ? d.value : d;
   const record=d=>d && typeof d==='object' && !Array.isArray(d) ? d : {value:d};
@@ -58,8 +58,8 @@
     option.grid={left:8,right:22,top:56,bottom:input.dataZoom?76:56,containLabel:true};
     for(const s of series){
       s.animationDuration=220;
-      if(s.type==='line'){s.smooth=false;s.symbolSize=6;s.showSymbol=true;s.lineStyle={...s.lineStyle,width:2};s.connectNulls=false;s.endLabel={show:false};}
-      if(s.type==='bar'){s.barMaxWidth=20;s.itemStyle.borderRadius=0;s.barCategoryGap='40%';}
+      if(s.type==='line'){s.symbolSize=6;s.showSymbol=true;s.lineStyle={...s.lineStyle,width:2};s.connectNulls=false;s.endLabel={show:false};}
+      if(s.type==='bar'){s.barMaxWidth=20;s.barCategoryGap='40%';}
     }
     if(type==='dot'||type==='comparison') {
       const categories=(horizontal?ya:xa)?.data||[];
@@ -67,8 +67,8 @@
       const rate=/%|率|比例/.test(valAxis?.name||'')||valAxis?.max===100;
       option.xAxis=[{...valAxis,type:'value',min:rate?0:valAxis?.min,max:rate?100:valAxis?.max,...(rate?{interval:small?25:20}:{}),nameLocation:'middle',nameGap:30,axisLabel:{...valAxis?.axisLabel,formatter:rate?'{value}%':v=>number(v),fontSize:11,color:theme.muted},splitNumber:small?3:5}];
       option.yAxis=[{type:'category',data:categories,inverse:true,axisLine:{show:false},axisTick:{show:false},axisLabel:{color:theme.muted,fontSize:11,interval:0,width:small?94:Math.min(175,ctx.width*.29),overflow:'truncate',margin:12}}];
-      option.grid={left:8,right:rate?22:58,top:56,bottom:48,containLabel:true};
-      height=Math.max(360,categories.length*Math.max(42,series.length*12+12)+112);
+      option.grid={left:8,right:small?48:64,top:56,bottom:48,containLabel:true};
+      height=Math.max(210,categories.length*Math.max(30,series.length*12+10)+86);
       option.series=series.map((s,j)=>{
         const color=s.itemStyle?.color && typeof s.itemStyle.color==='string'?s.itemStyle.color:colors[j%colors.length];
         const data=(s.data||[]).map((datum,i)=>{
@@ -80,7 +80,7 @@
         });
 
         return {...s,type:'bar',barMaxWidth:16,barGap:'20%',itemStyle:{...s.itemStyle,color:typeof s.itemStyle?.color==='object'?color:s.itemStyle?.color||color,opacity:.95},encode:{x:0,y:1},data,
-          markPoint:undefined,label:{show:type==='dot'&&!rate,position:'right',distance:8,color:theme.text,fontSize:11,formatter:p=>number(p.data.originalValue)},markLine:s.markLine?{...s.markLine,data:s.markLine.data?.map(m=>!horizontal&&m.yAxis!=null?{...m,xAxis:m.yAxis,yAxis:undefined}:m)}:undefined};
+          markPoint:undefined,label:{show:series.length<=3,position:'right',distance:8,color:theme.text,fontSize:11,formatter:p=>p.data.originalValue==null?'':number(p.data.originalValue)+(rate?'%':'')},markLine:s.markLine?{...s.markLine,data:s.markLine.data?.map(m=>!horizontal&&m.yAxis!=null?{...m,xAxis:m.yAxis,yAxis:undefined}:m)}:undefined};
       });
       option.tooltip={trigger:'item',confine:true,formatter:p=>{
         if(!p.data||p.seriesType==='custom')return '';
@@ -132,7 +132,7 @@
       option.yAxis=[{type:'category',inverse:true,data:rows.map(r=>r.label),axisLabel:{fontSize:11,color:theme.muted,width:small?95:170,overflow:'truncate'},axisLine:{show:false},axisTick:{show:false}}];
       option.grid={left:8,right:10,top:32,bottom:62,containLabel:true};
       option.legend=undefined;
-      option.visualMap={min:0,max:3,dimension:2,orient:'horizontal',left:'center',bottom:0,itemWidth:10,itemHeight:120,text:['≥3倍全库','0倍'],inRange:{color:ctx.sequential||['#f5f5f7','#d8a0a6','#a51d30']}};
+      option.visualMap={min:0,max:3,dimension:2,orient:'horizontal',left:'center',bottom:0,itemWidth:10,itemHeight:120,text:['≥3倍全库','0倍'],inRange:{color:ctx.sequential||['#EDF3FC','#AABDE8','#4B64A8']}};
       const data=rows.flatMap((r,y)=>metrics.map((m,x)=>({value:[x,y,all[m[1]]?r[m[1]]/all[m[1]]:null],raw:r,name:r.label,metric:m,label:{color:all[m[1]]&&r[m[1]]/all[m[1]]>1.8?'#fff':'#202024'}})));
       option.series=[{type:'heatmap',data,itemStyle:{borderColor:theme.surface,borderWidth:3},label:{show:true,fontSize:11,formatter:p=>p.value[2]==null?'—':`${number(p.value[2])}×`}}];
       option.tooltip={trigger:'item',confine:true,formatter:p=>`${esc(p.data.raw.label)} · ${p.data.raw.foals}匹<br>${p.data.metric[0]}：${number(p.data.raw[p.data.metric[1]]*(p.data.metric[2]==='%'?100:1))}${p.data.metric[2]}<br>相对全库 ${p.value[2]==null?'无基线':number(p.value[2])+'倍'}`};
@@ -146,10 +146,10 @@
       if(type==='scatter'){height=430;option.series=series.map(s=>({...s,itemStyle:{...s.itemStyle,opacity:.48,borderWidth:.5},data:(s.data||[]).map(d=>({...d,symbolSize:Math.max(5,Math.min(18,Math.sqrt(d.raw?.dosage_points||1)*2))}))}));option.grid={left:40,right:28,top:input.legend?60:24,bottom:58,containLabel:true};note='每点一匹；点选查看详情。坐标与点大小各自对应标题说明中的指标。';}
       if(type==='flow'){option.series=series.map(s=>({...s,label:input.series.find(x=>x.type==='sankey')?.label||s.label}));height=null;delete option.xAxis;delete option.yAxis;delete option.grid;note='连线宽度表示匹数；类别使用固定颜色，可横向滑动查看完整关系。';}
       if(type==='map'){height=null;delete option.xAxis;delete option.yAxis;delete option.grid;}
-      if(type==='matrix'){height=420;option.visualMap={...input.visualMap,inRange:{color:ctx.sequential||['#f5f5f7','#d8a0a6','#a51d30']}};}
+      if(type==='matrix'){height=420;option.visualMap={...input.visualMap,inRange:{color:ctx.sequential||['#EDF3FC','#AABDE8','#4B64A8']}};}
       if(id==='damAgeHistogramChart')series.forEach(s=>{s.barCategoryGap='8%';s.barMaxWidth=40;});
       if(id==='annualPerformance-earnings'){option.series=series.map(s=>({...s,type:'line',symbolSize:7,lineStyle:{width:2},areaStyle:{opacity:.06},connectNulls:false}));note='年度奖金走势；未完整数据保留原有状态标注，点选查看金额。';}
-      if(id==='sireStudFeeChart')option.series=series.map(s=>({...s,type:'line',step:'end',symbolSize:7,lineStyle:{width:2},areaStyle:undefined}));
+      if(id==='sireStudFeeChart')option.series=series.map(s=>({...s,type:'line',step:false,symbolSize:7,lineStyle:{width:2},areaStyle:undefined}));
       if(id==='sireDistanceDistributionChart'){height=400;option.grid.bottom=76;}
     }
     return {option:{...option,research:true},height,note:series.length?note:'',type};

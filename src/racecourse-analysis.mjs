@@ -1,3 +1,4 @@
+import { mountChartSources } from './chart-context.mjs';
 import { icon } from './icons.mjs';
 import { renderResearchSection } from './research-rendering.mjs';
 import { escapeHtml as html } from './format.mjs';
@@ -106,6 +107,7 @@ export function mountCourseAnalysis(root, { appendix, data, renderChart, openHor
     appendix.innerHTML = recordsTable(rows) + (overseas
       ? `<details class="study-method"><summary>海外场地与记录说明</summary><p>合成跑道独立于草地和泥地。Pakenham Synthetic、Ballarat Synthetic 依据 Racing Australia 场地目录分类。</p><a data-link-purpose="source" href="https://racingaustralia.horse/FAQ/Track-Information.aspx" target="_blank" rel="noopener noreferrer">Racing Australia 场地目录 ${icon('external')}</a></details>`
       : '') + renderResearchSection('racecourse');
+    mountChartSources(appendix, ['racecourse']);
 
     if (scope === 'All') {
       root.innerHTML = jurisdictionOverview(rows);

@@ -207,9 +207,9 @@ export function mountUpdateHistory(host, data) {
   const events = [...(data.events || [])].sort((a, b) => dayOf(b).localeCompare(dayOf(a)) || String(b.recorded_at || '').localeCompare(String(a.recorded_at || '')) || String(a.id).localeCompare(String(b.id)));
   const horses = [...new Map(events.map(e => [String(e.horse_id), e.horse_name]))].sort((a, b) => String(a[1]).localeCompare(String(b[1]), 'ja'));
   host.innerHTML = `<header class="history-heading"><h1>马匹动态</h1>${submissionButton()}</header>
-    <div class="update-tools"><div class="stream-switch" role="group" aria-label="动态范围">
+    <div class="update-tools"><library-segments class="stream-switch" role="group" aria-label="动态范围">
       <button type="button" data-stream="all" aria-pressed="true">全部</button><button type="button" data-stream="featured" aria-pressed="false">精选</button><button type="button" data-stream="regular" aria-pressed="false">常规赛果</button>
-    </div><button class="update-filter-button" type="button" aria-expanded="false" aria-controls="updateFilters">${icon('filter')} 筛选</button></div>
+    </library-segments><button class="update-filter-button" type="button" aria-expanded="false" aria-controls="updateFilters">${icon('filter')} 筛选</button></div>
     <form id="updateFilters" class="updates-filters" hidden>
       <label>日期<input type="date" name="date"></label>
       <label>产驹<select name="horse"><option value="">全部产驹</option>${horses.map(([id, name]) => `<option value="${h(id)}">${h(name)}</option>`).join('')}</select></label>

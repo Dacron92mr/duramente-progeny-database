@@ -102,7 +102,7 @@ fs.mkdirSync(out, {recursive:true});
       await page.keyboard.press('Escape');
       assert(!(await dialog.isVisible()));
       assert.equal(await submit.evaluate(el=>el===document.activeElement),true);
-      const past = page.locator('#profile-racing .horse-news > details');
+      const past = page.locator('.profile-latest .news-archive');
       await past.locator(':scope > summary').click();
       assert.match(await past.innerText(), /2021-04-06/);
       assert.match(await past.innerText(), /50 万澳元/);

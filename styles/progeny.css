@@ -3,7 +3,7 @@
 .search-field { flex: 1 1 230px; max-width: 360px; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid var(--line); background: var(--input-bg); border-radius: 8px; color: var(--muted); }
 .mobile-search { flex: 1; min-width: 0; }
 .mobile-search input { width: 100%; height: 34px; padding: 0; border: 0; background: transparent; font-size: 13px; }
-.search-field:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.search-field:has(input:focus-visible) { box-shadow: var(--focus-ring); }
 .search-field input:focus { outline: 0; box-shadow: none; }
 .search-field button { min-height: 24px; padding: 1px 4px; background: transparent; border: 0; color: var(--muted); }
 .search-field kbd { font-family: inherit; font-size: 11px; white-space: nowrap; }
@@ -49,9 +49,9 @@
 .filter-chip, .clear-filter-chips { min-height: 30px; padding: 4px 10px; font-size: 12px; border-radius: 6px; color: var(--accent); background: var(--selection); border: 0; }
 .filter-chip .ui-icon { width: 12px; height: 12px; }
 .clear-filter-chips { color: var(--muted); background: transparent; text-decoration: underline; }
-.progeny-table-wrap { border: 1px solid var(--line); border-radius: var(--radius); box-shadow: none; min-height: 0; overscroll-behavior-inline: contain; }
+.progeny-table-wrap { border: 1px solid var(--card-border); border-radius: var(--radius-card); box-shadow: var(--card-shadow); min-height: 0; overscroll-behavior-inline: contain; }
 .progeny-table { min-width: 0; width: 100%; table-layout: fixed; font-variant-numeric: tabular-nums; }
-.progeny-table th { font-size: 11px; font-weight: 550; white-space: nowrap; vertical-align: middle; height: 40px; padding: 7px 12px; }
+.progeny-table th { background: var(--panel-soft); color: var(--muted); font-size: 11px; font-weight: 550; white-space: nowrap; vertical-align: middle; height: 40px; padding: 7px 12px; }
 .progeny-table td { font-size: 13px; padding: 8px 12px; vertical-align: middle; }
 .progeny-table th:first-child { width: 31%; }
 .progeny-table th:nth-child(2) { width: 8%; }
@@ -114,7 +114,7 @@
 @media(max-width: 640px) {
   .filter-chip, .clear-filter-chips { min-height: 44px; }
   #progenyView[data-layout="list"][data-display="compact"] .progeny-table { min-width: 590px; }
-  #progenyView[data-layout="cards"] .horse-cards { display: block; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
+  #progenyView[data-layout="cards"] .horse-cards { display: block; border: 1px solid var(--card-border); border-radius: var(--radius-card); background: var(--panel); box-shadow: var(--card-shadow); overflow: hidden; }
   .horse-cards .horse-card { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
   .horse-cards .horse-card:last-child { border-bottom: 0; }
   .pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }

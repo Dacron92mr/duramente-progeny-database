@@ -1,26 +1,39 @@
 /* The collapsible guide stays one editorial band on desktop. */
-.discovery-overview { margin: 0 0 14px; border-bottom: 1px solid var(--line); }
-.discovery-overview > summary { display: flex; align-items: center; justify-content: space-between; padding: 0 0 10px; list-style: none; cursor: pointer; }
+.discovery-overview { margin: 0 0 14px; }
+.discovery-overview > summary { display: flex; align-items: center; justify-content: space-between; padding: 0 1px 8px; list-style: none; cursor: pointer; }
 .discovery-overview > summary::-webkit-details-marker { display: none; }
 .discovery-overview > summary > span:first-child, .overview-toggle { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
 .overview-toggle { font-size: 11px; }
 .discovery-overview[open] .when-closed, .discovery-overview:not([open]) .when-open { display: none; }
 .discovery-overview[open] .overview-toggle .ui-icon { transform: rotate(180deg); }
-.discovery-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 4px 0 20px; }
+.discovery-body {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 12px 20px 14px; border-radius: var(--radius-card); background: var(--panel);
+  border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
+}
+.guide-crops { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(8px,1.2vw,18px); }
+.guide-crops a { display: grid; gap: 3px; min-width: 0; color: var(--ink); text-decoration: none; font-variant-numeric: tabular-nums; }
+.guide-crops a::before { content: ""; height: 3px; border-radius: 9px; margin-bottom: 2px; background: var(--year-colour); }
+.guide-crops span, .guide-crops small { color: var(--muted); font-size: 11px; font-weight: 450; }
+.guide-crops strong { font-size: 18px; line-height: 1.2; letter-spacing: -.035em; }
+.guide-crops a:hover strong { color: var(--accent); }
+
 .discovery-intro h2 { font-family: ui-serif, "Songti SC", "Hiragino Mincho ProN", serif; font-size: clamp(25px, 2.2vw, 32px); font-weight: 600; line-height: 1.35; letter-spacing: .01em; }
 .discovery-intro p { margin: 5px 0 0; font-size: 13px; color: var(--muted); }
 .discovery-intro a { color: var(--ink); text-decoration-color: var(--line); text-underline-offset: 3px; }
-.discovery-paths { display: flex; align-items: center; gap: 18px; }
+.discovery-paths { display: flex; align-items: center; gap: 14px; margin-top: 7px; }
 .discovery-paths a { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; color: var(--muted); text-decoration: none; }
 .discovery-paths a:hover { color: var(--accent); }
 .discovery-paths .ui-icon { width: 12px; height: 12px; }
 @media(max-width: 900px) {
-  .discovery-body { display: grid; gap: 8px; }
+  .discovery-body { flex-wrap: wrap; }
 }
 @media(max-width: 640px) {
   .discovery-overview > summary { min-height: 44px; padding: 0; }
   .discovery-overview { margin-bottom: 10px; }
-  .discovery-body { padding-bottom: 12px; }
+  .discovery-body { display: grid; gap: 12px; padding: 14px; }
   .discovery-paths { gap: 12px; }
-  .discovery-paths a { min-height: 38px; }
+  .discovery-paths { flex-wrap: wrap; }
+  .discovery-paths a { min-height: 32px; }
+  .guide-crops a { min-height: 44px; }
 }

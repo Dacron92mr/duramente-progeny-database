@@ -1,4 +1,5 @@
 import test from 'node:test';
+import colors from '../chart-colors.js';
 import assert from 'node:assert/strict';
 import { gradeClass, raceLabel, affiliationBadge } from '../src/racing-ui.mjs';
 import { chartContext } from '../src/chart-context.mjs';
@@ -33,5 +34,12 @@ test('racing badges retain readable text in both themes', async()=>{
     const tokens=Object.fromEntries([...theme[1].matchAll(/--([\w-]+):\s*(#[\da-f]{6})/gi)].map(m=>[m[1],m[2]]));
     for(const key of Object.keys(tokens).filter(k=>k.endsWith('-bg')))assert(ratio(tokens[key],tokens[key.replace(/-bg$/,'-ink')])>=4.5,key);
   }
-  for(const [bg,fg] of [['#2f6fa7','#ffffff'],['#c73545','#ffffff'],['#3f8f68','#101113']])assert(ratio(bg,fg)>=4.5);
+  const mix = (a,b,t) => a.slice(1).match(/../g).map((ch,i) =>
+    Math.round(parseInt(ch,16)*t + parseInt(b.slice(1+i*2,3+i*2),16)*(1-t)).toString(16).padStart(2,'0')).join('');
+  const amount = target => Number(css.match(new RegExp(target + ': color-mix\\(in srgb, var\\(--badge-hue\\) (\\d+)%'))[1]) / 100;
+  for (const hue of Object.values(colors.grades)) {
+    for (const [surface,ink] of [['#ffffff','#1d1d1f'],['#202024','#f5f5f7']]) {
+      assert(ratio(mix(hue,surface,amount('background')),mix(hue,ink,amount('color'))) >= 4.5, hue);
+    }
+  }
 });

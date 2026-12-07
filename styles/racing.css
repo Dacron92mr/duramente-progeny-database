@@ -18,9 +18,13 @@
 .region.ritto { background: var(--affiliation-ritto-bg); color: var(--affiliation-ritto-ink); }
 .region.overseas { border: 1px dashed var(--muted); }
 .grade-pill { display: inline-flex; flex: 0 0 auto; vertical-align: middle; align-items: center; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; white-space: nowrap; }
-.grade-g1 { background: var(--grade-g1, #2f6fa7); color: white; }
-.grade-g2 { background: var(--grade-g2, #c73545); color: white; }
-.grade-g3 { background: var(--grade-g3, #3f8f68); color: #101113; }
+.grade-g1 { --badge-hue: var(--grade-g1, #367DB9); }
+.grade-g2 { --badge-hue: var(--grade-g2, #C42B45); }
+.grade-g3 { --badge-hue: var(--grade-g3, #31876C); }
+.grade-pill:is(.grade-g1,.grade-g2,.grade-g3) {
+  background: color-mix(in srgb, var(--badge-hue) 14%, var(--panel));
+  color: color-mix(in srgb, var(--badge-hue) 52%, var(--ink));
+}
 .grade-other { background: var(--neutral-chip); color: var(--ink); }
 .relationship { border-inline-start: 2px solid var(--relationship-ink); padding-inline-start: 9px; }
 .relationship-sire { --relationship-ink: var(--relationship-sire-ink); }

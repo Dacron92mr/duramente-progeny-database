@@ -1,9 +1,10 @@
 (function (root) {
   'use strict';
-  const crops = Object.freeze({2018:'#742c46',2019:'#b84c78',2020:'#db8990',2021:'#dfa064',2022:'#e4c568'});
+  const crops = Object.freeze({2018:'#3B74B8',2019:'#6D5BD0',2020:'#D14363',2021:'#E08E36',2022:'#2E9E7A'});
   const clamp = n => Math.max(0, Math.min(1, n));
   function tint(hex, amount) {
     const channels = hex.replace('#','').match(/../g).map(v => parseInt(v,16));
+    if (amount === 0) return hex;
     return '#'+channels.map(v => Math.round(v+(255-v)*clamp(amount)).toString(16).padStart(2,'0')).join('');
   }
   function hsl(h,s,l) {
@@ -16,7 +17,7 @@
     return m ? {prefix:(m[1]||'F').toUpperCase(),number:Number(m[2]),branch:(m[3]||'').toLowerCase()} : null;
   }
   function family(label) {
-    const id=familyIdentity(label);if(!id)return '#a5a0a4';
+    const id=familyIdentity(label);if(!id)return '#89939F';
     // Fixed numbering keeps colours stable when filters or rankings change.
     const sequence=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,21,22,23,25,26,31,52];
     const index=sequence.indexOf(id.number);
@@ -26,13 +27,13 @@
   }
   function ink(hex) {
     const c=hex.slice(1).match(/../g).map(v=>{const n=parseInt(v,16)/255;return n<=.04045?n/12.92:((n+.055)/1.055)**2.4;});
-    return .2126*c[0]+.7152*c[1]+.0722*c[2]>.179?'#29242a':'#ffffff';
+    return .2126*c[0]+.7152*c[1]+.0722*c[2]>.179?'#1d1d1f':'#ffffff';
   }
-  const bms=Object.freeze({'Northern Dancer':'#d8aff7','Sunday Silence':'#bfeef4','Native Dancer':'#ffd18c',Nasrullah:'#f49ad7','Turn-to':'#bdfaa3',Other:'#dddddd'});
-  const grades=Object.freeze({G1:'#2f6fa7',G2:'#c73545',G3:'#3f8f68'});
-  const research=Object.freeze({sequential:['#f5f5f7','#d8a0a6','#a51d30'],diverging:['#587f7a','#f5f1ed','#9b4266'],grades});
-  const ui=Object.freeze({duramente:'#b42335',primary:'#b42335',secondary:'#d77c88',plum:'#796584',rose:'#cc7785',coral:'#cb8064',gold:'#b88736',jra:'#b42335',nar:'#43877a',overseas:'#b88736',raceLine:'#4e79a7',average:'#8b8b91',blue:'#4e79a7',teal:'#43877a',green:'#43877a',muted:'#98989f',soft:'#f5f5f7',gray:'#98989f',negative:'#796584'});
-  const comparison=Object.freeze({a:'#9d3154',b:'#426db3',neutral:'#a4a4ad'});
+  const bms=Object.freeze({'Northern Dancer':'#8468CA','Sunday Silence':'#3489AD','Native Dancer':'#D38A3B',Nasrullah:'#C45D92','Turn-to':'#3B9D80',Other:'#7C899B'});
+  const grades=Object.freeze({G1:'#367DB9',G2:'#C42B45',G3:'#31876C'});
+  const research=Object.freeze({sequential:['#EDF3FC','#AABDE8','#4B64A8'],diverging:['#398B80','#F5F5F7','#B84A68'],grades});
+  const ui=Object.freeze({duramente:'#C42B45',primary:'#C42B45',secondary:'#DF637C',plum:'#7362C4',rose:'#D14363',coral:'#D56F55',gold:'#E08E36',jra:'#C42B45',nar:'#2E9E7A',overseas:'#E08E36',raceLine:'#3B74B8',average:'#818795',blue:'#3B74B8',teal:'#2B8F93',green:'#2E9E7A',muted:'#89939F',soft:'#F5F5F7',gray:'#89939F',negative:'#7362C4'});
+  const comparison=Object.freeze({a:'#C42B45',b:'#3B74B8',neutral:'#929AA6'});
   const api={bms,grades,ui,comparison,crops,tint,family,familyIdentity,ink,research};
   root.DuramenteColors=api;
   if(typeof module!=='undefined')module.exports=api;

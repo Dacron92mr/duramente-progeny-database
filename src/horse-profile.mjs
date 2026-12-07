@@ -81,7 +81,7 @@ export function latestProfileEvent(vm) {
   return candidates.sort((a,b) => b.date.localeCompare(a.date))[0];
 }
 
-export function renderHorseIdentity(vm, recent = latestProfileEvent(vm)) {
+export function renderHorseIdentity(vm, recent = latestProfileEvent(vm), archive = '') {
   const i = vm.identity;
   const status = profileStatus(vm);
   const basics = [i.born, i.sex && uiValue(i.sex,'sex'), i.color && uiValue(i.color,'color')].filter(Boolean);
@@ -92,7 +92,7 @@ export function renderHorseIdentity(vm, recent = latestProfileEvent(vm)) {
   const dateNote = published && published !== recent?.date ? `<span>发布于 <time datetime="${html(published)}">${html(published)}</time></span>` : '';
   const schedule = syncTime(recent?.news?.scheduled_for)?.day;
   const source = recent?.url && /^https:\/\//.test(recent.url)
-    ? `<footer>${post ? `<span class="news-credit">${icon('social-x')}${html(credit)}</span>` : ''}<a class="profile-event-source" data-link-purpose="source" href="${html(recent.url)}" target="_blank" rel="noreferrer">${html(post ? '查看原帖' : credit || '查看来源')} ${icon('external')}</a>${dateNote}${schedule ? `<span>预定 · <time datetime="${html(schedule)}">${html(schedule)}</time></span>` : ''}</footer>` : '';
+    ? `${post ? `<span class="news-credit">${icon('social-x')}${html(credit)}</span>` : ''}<a class="profile-event-source" data-link-purpose="source" href="${html(recent.url)}" target="_blank" rel="noreferrer">${html(post ? '查看原帖' : credit || '查看来源')} ${icon('external')}</a>${dateNote}${schedule ? `<span>预定 · <time datetime="${html(schedule)}">${html(schedule)}</time></span>` : ''}` : '';
   const summary = vm.racing.summary ? careerSummaryText(vm.racing.summary) : '';
   const earnings = prize(vm.sourceHorse);
   const keyFigures = [
@@ -102,14 +102,14 @@ export function renderHorseIdentity(vm, recent = latestProfileEvent(vm)) {
   ].join('');
   return `<header class="detail-head profile-lead">
     <div class="profile-title">
-      <div class="profile-bio">${status ? `<span class="profile-status">${html(status)}</span>` : ''}${i.region ? affiliationBadge(i.region) : ''}</div>
       <h2 id="drawerTitle" lang="ja">${plain(i.name)}</h2>
       <div class="profile-aliases">${i.english ? `<span lang="en" class="english-name">${html(i.english)}</span>` : ''}${i.chinese ? `<span lang="zh-HK" class="hk-name detail-hk">${html(i.chinese)}</span>` : ''}</div>
+      ${status || i.region ? `<div class="profile-bio">${status ? `<span class="profile-status">${html(status)}</span>` : ''}${i.region ? affiliationBadge(i.region) : ''}</div>` : ''}
       ${basics.length ? `<p class="profile-basics">${basics.map(plain).join(' · ')}</p>` : ''}
     </div>
     ${i.netkeibaId ? '<figure class="horse-photo" id="horsePhoto" hidden aria-label="产驹照片"></figure>' : ''}
     ${keyFigures ? `<dl class="profile-key-figures" aria-label="生涯关键数据">${keyFigures}</dl>` : ''}
-    ${recent ? `<aside class="profile-latest" aria-label="最近动态"><p><strong>${html(recent.kind)}</strong><time datetime="${html(recent.date)}">${labelDate}${html(recent.date)}</time>${submissionButton(i.name)}</p><div>${html(recent.title)}</div>${source}${newsEvidence(recent.news)}</aside>` : submissionButton(i.name)}
+    ${recent || archive ? `<aside class="profile-latest" aria-label="最近动态"><p><strong>${html(recent?.kind || '近况')}</strong>${recent ? `<time datetime="${html(recent.date)}">${labelDate}${html(recent.date)}</time>` : ''}${submissionButton(i.name)}</p>${recent ? `<div class="latest-title">${html(recent.title)}</div>` : ''}<footer>${source}${newsEvidence(recent?.news)}${archive}</footer></aside>` : submissionButton(i.name)}
   </header>`;
 }
 export function renderSiblings(siblings) {
@@ -129,11 +129,11 @@ function newsEvidence(e) {
     return dateNote || references.length ? `<details class="news-references"><summary>${dateNote ? '日期与出处' : '佐证资料'}</summary>${dateNote}${references.join(' ')}</details>` : '';
 }
 
-export function renderHorseNews(events=[]) {
-  if (!events.length) return '';
-  const eventDay = e => e.date_kind === 'publication' ? syncTime(e.published_at)?.day || e.date : e.date || syncTime(e.published_at)?.day;
+const eventDay = e => e.date_kind === 'publication' ? syncTime(e.published_at)?.day || e.date : e.date || syncTime(e.published_at)?.day;
+
+function newsArticles(events) {
   const ordered = [...events].sort((a,b) => String(eventDay(b) || '').localeCompare(String(eventDay(a) || '')));
-  function article(e) {
+  return ordered.map(e => {
     const social = xPost(e.source_url);
     const source = html(sourceCredit(e.source_name, social));
     const day = syncTime(e.published_at)?.day;
@@ -144,11 +144,11 @@ export function renderHorseNews(events=[]) {
     const evidence = newsEvidence(e);
     return `<article><small class="news-credit">${icon(social ? 'social-x' : 'book')}${social ? source + ' · ' : ''}<time datetime="${html(shown)}">${labelDate}${html(shown)}</time>${published}${schedule ? ` · 预定 · ${html(schedule)}` : ''}</small>
       <p>${html(e.title)}</p><a data-link-purpose="source" href="${html(e.source_url)}" target="_blank" rel="noreferrer">${social ? '查看原帖' : source} ${icon('external')}</a>${evidence}</article>`;
-  }
-  const current = ordered.filter(e => !e.historical);
-  const earlier = ordered.filter(e => e.historical);
-  const archive = earlier.length ? `<details class="profile-method"><summary>查看早期记录（${earlier.length}）</summary>${earlier.map(article).join('')}</details>` : '';
-  return `<section class="profile-group horse-news"><h4>${current.length ? '近况' : '往年动态'}</h4>${current.map(article).join('')}${archive}</section>`;
+  }).join('');
+}
+
+export function renderHorseNews(events=[]) {
+  return events.length ? `<section class="profile-group horse-news"><h4>近况</h4>${newsArticles(events)}</section>` : '';
 }
 export function renderPostRacing(events=[]) {
   if(!events.length)return '';
@@ -195,9 +195,25 @@ export function renderRacingHistory() {
   return `<section class="race-section"><h4>${labels.history}</h4><div data-race-records></div></section>`;
 }
 export function renderBreedingRecords(vm,helpers) { return helpers.studSection(vm.breeding.records,vm.sourceHorse); }
-export function renderPerformance(vm,dimension='year') {
-  const breakdown=vm.racing.breakdown;
-  return `<section class="performance-study"><h4>${labels.performance}</h4><p class="muted">共收录 ${breakdown.total} 场比赛${breakdown.total!==breakdown.valid?`，其中 ${breakdown.valid} 场有正式名次`:""}。</p><label>分组 <select data-racing-dimension><option value="year"${dimension==='year'?' selected':''}>${labels.year}</option><option value="surface"${dimension==='surface'?' selected':''}>场地类型</option><option value="distance"${dimension==='distance'?' selected':''}>距离分布</option></select></label><div class="performance-rows">${breakdown[dimension].map((row,index)=>`<button type="button" data-race-group="${index}" data-dimension="${dimension}" aria-label="查看${html(row.key)}的${row.records.length}场比赛"><strong>${html(row.key)}</strong><span>${row.wins} 胜 / ${row.n} 有名次</span><span class="rate-track"><i style="width:${row.winRate==null?0:row.winRate*100}%"></i></span><span>${row.winRate==null?'—':(row.winRate*100).toFixed(1)+'%'} 胜率 · 前三 ${row.top3}/${row.n}${row.excluded?` · ${row.excluded} 条未计入比例`:''}</span></button>`).join('')}</div><p class="muted">点选一组，查看对应出赛记录。</p><details class="profile-method"><summary>统计说明</summary><p>胜率和前三率以有正式名次的比赛为分母；取消、未完成及名次缺失不计入比例。场地或距离不详的比赛单独列出。生涯战绩与逐场记录的收录范围可能不同。Jpn 与 J.G 分别保留地方交流重赏和障碍重赏的等级体系。</p></details></section>`;
+function performanceRows(breakdown, dimension) {
+  return breakdown[dimension].map((row, index) => {
+    const figures = row.winRate == null ? `${row.records.length} 场无正式名次`
+      : `<b>${(row.winRate * 100).toFixed(1)}%</b> · ${row.wins}胜/${row.n}战 · 前三 ${row.top3}/${row.n}`;
+    const note = row.excluded ? `，其中 ${row.excluded} 场无正式名次` : '';
+    return `<button type="button" data-race-group="${index}" data-dimension="${dimension}" aria-label="查看${html(row.key)}的${row.records.length}场比赛" aria-describedby="performance-result-${dimension}-${index}" title="共 ${row.records.length} 场${note}">
+      <strong>${html(row.key)}</strong><span class="rate-track" aria-hidden="true"><i style="width:${(row.winRate ?? 0) * 100}%"></i></span>
+      <span class="performance-result" id="performance-result-${dimension}-${index}">${figures}</span></button>`;
+  }).join('');
+}
+
+export function renderPerformance(vm) {
+  const breakdown = vm.racing.breakdown;
+  const options = [['year','年度'], ['surface','场地'], ['distance','距离']];
+  const excluded = breakdown.total - breakdown.valid;
+  return `<section class="performance-study"><header><h4>${labels.performance}</h4>
+    <library-segments class="performance-dimensions" data-segmented role="group" aria-label="竞技表现分组">${options.map(([key,label]) => `<button type="button" data-racing-dimension="${key}" aria-pressed="${key === 'year'}">${label}</button>`).join('')}</library-segments></header>
+    <div class="performance-rows" aria-live="polite">${performanceRows(breakdown,'year')}</div>
+    <details class="profile-method"><summary>出赛口径</summary><p>共收录 ${breakdown.total} 场，胜率和前三率按其中有正式名次的 ${breakdown.valid} 场计算。${excluded ? `另有 ${excluded} 条取消、未完成或名次缺失的记录。` : ''}分组可打开对应的逐场赛果。</p></details></section>`;
 }
 export function renderProfile(vm,helpers) {
   const i = vm.identity, p = vm.pedigree;
@@ -205,9 +221,12 @@ export function renderProfile(vm,helpers) {
   const records = vm.racing.records.length > 0;
   const registration = renderRegistration(vm);
   const recent = latestProfileEvent(vm);
-  const earlierNews = (vm.news || []).filter(event => event !== recent?.news || event.historical);
-  const news = renderHorseNews(earlierNews);
-  const otherNews = renderHorseNews(earlierNews.filter(event => !event.historical)
+  const earlierNews = (vm.news || []).filter(event => event !== recent?.news);
+  const historical = earlierNews.filter(event => event.historical);
+  const archiveNews = historical.length ? `<details class="news-archive"><summary>查看早期记录（${historical.length}）</summary>${newsArticles(historical)}</details>` : '';
+  const current = earlierNews.filter(event => !event.historical);
+  const news = renderHorseNews(current);
+  const otherNews = renderHorseNews([...current]
     .sort((a,b) => String(b.date).localeCompare(String(a.date))).slice(0, 1));
   const career = renderPostRacing(vm.postRacing);
   const racing = records || registration || news || career;
@@ -229,10 +248,10 @@ export function renderProfile(vm,helpers) {
     ['生产牧场','breeder',i.breeder],
   ].filter(([, ,value]) => value);
   const navigation = `<div class="profile-controls">
-    <div class="profile-modes" role="group" aria-label="资料显示方式"><button type="button" data-profile="quick">快速查看</button><button type="button" data-profile="full">完整资料</button></div>
+    <library-segments class="profile-modes" data-segmented role="group" aria-label="资料显示方式"><button type="button" data-profile="quick">快速查看</button><button type="button" data-profile="full">完整资料</button></library-segments>
     <nav class="profile-sections" aria-label="资料分段"><a href="#profile-identity">身份与血统</a>${racing ? '<a href="#profile-racing">竞赛生涯</a>' : ''}${breeding ? '<a href="#profile-breeding">繁殖生涯</a>' : ''}</nav>
   </div>`;
-  return {hasBreeding:Boolean(breeding),html:`${navigation}${renderHorseIdentity(vm, recent)}
+  return {hasBreeding:Boolean(breeding),html:`${navigation}${renderHorseIdentity(vm, recent, archiveNews)}
     <div class="profile-quick">
       ${renderRacingSummary(vm)}${otherNews}${career}
       ${related.length ? group('相关产驹',related.map(([name,key,value]) => fact(name,explore(key,value))).join('')) : ''}
@@ -271,12 +290,18 @@ export function bindProfile(root,panel,state,writeUrlState,vm,helpers,actions) {
   root.querySelectorAll('[data-related-horse]').forEach(b=>b.addEventListener('click',()=>actions.openHorse(b.dataset.relatedHorse)));
   if (!vm.racing.records.length) return;
   const performance = root.querySelector('[data-performance]');
-  performance.addEventListener('change',event => {
-    if (!event.target.matches('[data-racing-dimension]')) return;
-    performance.innerHTML = renderPerformance(vm,event.target.value);
-    races?.setGroup(null);
-  });
   performance.addEventListener('click',event => {
+    const dimension = event.target.closest('[data-racing-dimension]');
+    if (dimension) {
+      if (dimension.getAttribute('aria-pressed') !== 'true') {
+        for (const option of performance.querySelectorAll('[data-racing-dimension]')) {
+          option.setAttribute('aria-pressed', String(option === dimension));
+        }
+        performance.querySelector('.performance-rows').innerHTML = performanceRows(vm.racing.breakdown,dimension.dataset.racingDimension);
+        races?.setGroup(null);
+      }
+      return;
+    }
     const button = event.target.closest('[data-race-group]');
     if (!button) return;
     const row = vm.racing.breakdown[button.dataset.dimension][Number(button.dataset.raceGroup)];

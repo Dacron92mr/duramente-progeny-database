@@ -28,6 +28,30 @@ const path = require('node:path');
     assert.equal(await page.locator('.dosage-summary dt').allTextContents().then(labels=>labels.join('/')), 'DP/DI/CD');
     assert(await page.locator('#drawerPanel').evaluate(el=>el.scrollWidth<=el.clientWidth));
     assert.equal(await page.locator('[data-profile="full"][aria-pressed="true"]').count(),1);
+    if (id === 1) {
+      await page.locator('#horsePhoto img').evaluate(image => image.decode());
+      const geometry = await page.evaluate(() => {
+        const bounds = selector => document.querySelector(selector).getBoundingClientRect();
+        return {
+          name: bounds('#drawerTitle').top, photo: bounds('#horsePhoto img').top,
+          nameSize: parseFloat(getComputedStyle(document.querySelector('#drawerTitle')).fontSize),
+          captionHeight: bounds('.horse-photo figcaption').height,
+          track: bounds('.performance-rows .rate-track').width, height: bounds('.performance-rows .rate-track').height,
+        };
+      });
+      assert(geometry.nameSize >= 34 && geometry.nameSize <= 38);
+      assert(geometry.captionHeight <= 29);
+      assert.equal(geometry.height,3);
+      if (width > 390) {
+        assert(Math.abs(geometry.name-geometry.photo) < 1);
+        assert(geometry.track >= 180 && geometry.track <= 220);
+      }
+      assert.equal(await page.locator('.performance-dimensions button').count(),3);
+      const archive = page.locator('.profile-latest footer > .news-archive');
+      assert(await archive.isVisible());
+      assert.equal(await archive.evaluate(el => el.open),false);
+      assert.equal(await page.getByRole('heading',{name:'往年动态'}).count(),0);
+    }
     const grade = page.locator('.race-table .grade-g1').first(); assert(await grade.count());
     await page.screenshot({path:path.join(output,`profile-${id}-${width}-${theme}.png`)});
     await page.getByRole('link',{name:'竞赛生涯',exact:true}).click();

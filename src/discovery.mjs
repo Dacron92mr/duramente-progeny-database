@@ -1,3 +1,4 @@
+import { mountChartSources } from './chart-context.mjs';
 import { readPreference, savePreference } from './preferences.mjs';
 import { icon } from './icons.mjs';
 import { matchesQuickFilter } from './filtering.mjs';
@@ -10,13 +11,20 @@ export function discoveryStats(horses) {
 export function mountDiscovery(host, horses) {
   if (!host || host.childElementCount) return;
   const { years, graded } = discoveryStats(horses);
+  const counts = new Map();
+  for (const horse of horses) {
+    const year = Number(horse.birth_year);
+    counts.set(year, (counts.get(year) || 0) + 1);
+  }
+  const cohorts = years.map(year => `<a href="?year=${year}" style="--year-colour:${window.DuramenteColors.crops[year] || 'var(--muted)'}" aria-label="${year} 年出生 · ${counts.get(year)} 匹"><span>${year}</span><strong>${counts.get(year)}<small> 匹</small></strong></a>`).join('');
   const defaultGuide = matchMedia('(min-width: 1001px)').matches ? 'open' : 'closed';
   const open = readPreference('duramente-guide', defaultGuide) === 'open';
   host.innerHTML = `<details class="discovery-overview" ${open ? 'open' : ''}>
     <summary><span>${icon('book')} 典藏导览</span><span class="overview-toggle"><span class="when-open">收起</span><span class="when-closed">展开</span>${icon('chevron-down')}</span></summary>
     <div class="discovery-body">
-      <div class="discovery-intro"><h2>一匹父马，五个世代</h2><p>${years[0]} 至 ${years.at(-1)} 年出生的子嗣中，有 <a href="?quick=graded">${graded} 匹重赏冠军</a>。</p></div>
-      <nav class="discovery-paths" aria-label="探索资料库"><a href="?quick=g1">认识 G1 冠军 ${icon('chevron-right')}</a><a href="?view=sire&sire=crop">比较出生世代 ${icon('chevron-right')}</a><a href="?view=pedigree">读懂母系血统 ${icon('chevron-right')}</a></nav>
+      <div class="discovery-intro"><h2>一匹父马，五个世代</h2><p>${years[0]} 至 ${years.at(-1)} 年出生的子嗣中，有 <a href="?quick=graded">${graded} 匹重赏冠军</a>。</p>
+      <nav class="discovery-paths" aria-label="探索资料库"><a href="?quick=g1">认识 G1 冠军 ${icon('chevron-right')}</a><a href="?view=sire&sire=crop">比较出生世代 ${icon('chevron-right')}</a><a href="?view=pedigree">读懂母系血统 ${icon('chevron-right')}</a></nav></div>
+      <nav class="guide-crops" aria-label="按出生世代浏览">${cohorts}</nav>
     </div>
   </details>`;
   const guide = host.querySelector('details');
@@ -33,14 +41,16 @@ export function organizeAnalysis(root, render) {
   if (root.dataset.organized) return;
   root.dataset.organized = 'true';
   const panels = root.querySelectorAll('[data-sire-panel], [data-pedigree-panel], [data-production-panel]');
+  const ids = [...root.querySelectorAll('[id]')].map(el => el.id);
+  if (root.id === 'sireContent') ids.push('sireSameAgeChart', 'sireCropWinnersChart', 'sireAwdDumbbellChart');
+  mountChartSources(root, ids);
   for (const panel of panels) {
     const appendix = document.createElement('details');
     appendix.className = 'analysis-depth';
     const summary = document.createElement('summary');
-    summary.textContent = panel.querySelector('[data-appendix-table], [data-appendix]')
-      ? '完整数据表与统计来源' : '统计口径与来源';
+    summary.textContent = '完整数据表';
     appendix.append(summary);
-    const records = panel.querySelectorAll('.research-context, .source-note:not([id]), [data-appendix-table], [data-appendix]');
+    const records = panel.querySelectorAll('[data-appendix-table], [data-appendix]');
     for (const record of records) {
       if (!panel.contains(record)) continue;
       const section = record.parentElement;

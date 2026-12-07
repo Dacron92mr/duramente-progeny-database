@@ -146,8 +146,8 @@ button[data-link-purpose="drill"] {
 .research-disclosure > summary:focus-visible,
 .research-details > summary:focus-visible {
   border-radius: 3px;
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 @media (max-width: 600px) {

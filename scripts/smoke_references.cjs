@@ -42,7 +42,7 @@ const path = require('node:path');
 
         for (const topic of testCase.topics) {
           const target = page.locator(`[data-research-topic="${topic}"]`).first();
-          const appendix = target.locator('xpath=ancestor::details[contains(@class,"analysis-depth")]').first();
+          const appendix = target.locator('xpath=ancestor::details[contains(@class,"chart-sources")]').first();
           if (await appendix.count() && !await appendix.evaluate(el => el.open)) await appendix.locator(':scope > summary').click();
           const section = page.locator(`[data-research-topic="${topic}"]:visible`).first();
           await section.waitFor();

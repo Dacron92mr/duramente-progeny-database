@@ -22,26 +22,63 @@ const groups = [
   [/racecourse/, 'racecourses.json', '胜率、连对率、前三率以有正式名次的出赛为分母；胜场平均距离仅用有效胜场。', '赛马场、场地与距离；重复出赛不是独立马匹样本。'],
 ];
 export function chartContext(id) { return groups.find(([pattern]) => pattern.test(id))?.slice(1); }
-export function addChartContext(el, id, option) {
-  const card = el.closest('.chart-card');
-  if (!card) return;
-  const context = chartContext(id);
-  if (!context) return;
-  let details = card.querySelector('.chart-context');
-  if (!details) { details = document.createElement('details'); details.className = 'chart-context'; card.append(details); }
-  const heading = card.querySelector('h3')?.textContent || id;
-  const lead = card.querySelector('.chart-card-head p')?.textContent || '';
-  const axes = [option.xAxis, option.yAxis].flat().filter(Boolean).map(axis => axis.name).filter(Boolean);
-  const series = (option.series || []).map(item => item.name).filter(Boolean);
-  const fields = [
-    ['研究问题', `${heading}：${lead}`],
-    ['资料来源', '各项统计所用资料及更新时间见本页资料说明；马匹资料中保留原网站链接。'],
-    ['统计量与分母', `${[...new Set([...axes, ...series])].join(' · ')}。${context[1]}`],
-    ['比较组与局限', context[2]],
-  ];
-  details.replaceChildren();
-  const summary = document.createElement('summary'); summary.textContent = '统计说明'; details.append(summary);
-  const list = document.createElement('dl');
-  for (const [label, value] of fields) { const dt = document.createElement('dt'); dt.textContent = label; const dd = document.createElement('dd'); dd.textContent = value; list.append(dt, dd); }
-  details.append(list);
+
+const topics = ['同龄世代', '分组比较', 'AEI 与 CPI', '种牡马排名', '供用与配种费', '年度表现', '重赏胜利', '世代成长', '平均胜距', '世代奖金', '世代成就', '母父系', '牝系', '近交祖先', 'Dosage', '母龄与胎次', '出生与配种月份', '生产牧场', '俱乐部', '赛马场'];
+const fileLabels = {
+  'sire_profile':'种牡马生涯', 'horses':'产驹名录', 'sire_indices':'JBIS 指数',
+  'leading_sire_history':'历年排名', 'leading_sire_top10':'历年十强', 'sire_category_rankings':'分类排名',
+  'sire_market':'供用记录', 'annual_progeny_performance':'年度实绩', 'crops':'世代汇总',
+  'awd':'平均胜距', 'distance_surface':'场地与距离', 'bms_lines':'母父系', 'broodmare_sires':'母父',
+  'pedigree':'血统', 'dosage':'血统剂量', 'dam_age':'母龄', 'parity':'胎次',
+  'covering_months':'配种月份', 'breeders':'生产牧场', 'racecourses':'赛马场实绩',
+};
+
+export function mountChartSources(root, chartIds) {
+  const details = document.createElement('details');
+  details.className = 'chart-sources';
+  const summary = document.createElement('summary');
+  summary.textContent = '数据口径与来源';
+  details.append(summary);
+  const fields = document.createElement('dl');
+  fields.className = 'chart-methods';
+  const files = new Set();
+  for (const [index, [pattern, paths, definition, scope]] of groups.entries()) {
+    if (!chartIds.some(id => pattern.test(id))) continue;
+    const title = document.createElement('dt');
+    title.textContent = topics[index];
+    const note = document.createElement('dd');
+    note.textContent = definition + scope;
+    fields.append(title, note);
+    for (const path of paths.split('、')) if (!path.includes('*')) files.add(path);
+  }
+  details.append(fields);
+  const sources = document.createElement('nav');
+  sources.className = 'chart-source-links';
+  sources.setAttribute('aria-label','图表原始数据');
+  for (const path of files) {
+    const link = document.createElement('a');
+    const name = path.split('/').at(-1).replace('.json','');
+    link.href = './data/analytics/' + path;
+    link.textContent = fileLabels[name] || name;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    sources.append(link);
+  }
+  if (files.size) details.append(sources);
+  const seen = new Set();
+  for (const node of root.querySelectorAll('.source-note:not([id]), .research-context, .study-method')) {
+    const key = node.dataset.researchTopic || node.textContent.trim();
+    if (seen.has(key)) node.remove();
+    else {
+      seen.add(key);
+      if (node.matches('.study-method')) {
+        const header = document.createElement('h3');
+        header.textContent = node.querySelector('summary').textContent;
+        if (header.textContent === '统计说明') header.textContent = '分组比较';
+        details.append(header, ...[...node.children].filter(el => el.tagName !== 'SUMMARY'));
+        node.remove();
+      } else details.append(node);
+    }
+  }
+  root.append(details);
 }

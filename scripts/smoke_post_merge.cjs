@@ -38,7 +38,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
     if(scope==='NAR')assert(await page.locator('.morioka-turf').isVisible());
    }else if(scope==='Overseas'){
     assert.equal(await page.locator('.overseas-horse li:visible').count(),overseas.length);assert.equal(await page.locator('#racecourseSurfaceChart').count(),0);
-    assert(!(await page.locator('.race-map-block').isVisible()));await page.locator('#racecourseAppendix .study-method > summary').click();assert.match(await page.locator('#racecourseAppendix .study-method').innerText(),/合成跑道/);
+    assert(!(await page.locator('.race-map-block').isVisible()));await page.locator('#racecourseAppendix .chart-sources > summary').click();assert.match(await page.locator('#racecourseAppendix .chart-sources').innerText(),/合成跑道/);
    }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
@@ -55,6 +55,6 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   await page.locator('[data-profile="quick"]').click();assert(await page.locator('.profile-quick .post-racing').isVisible());
  }
  await page.goto(base+'?horse=689&profile=full');await page.locator('.profile-columns').waitFor();assert.match(await page.locator('#profile-identity').innerText(),/ルージュスティリア/);
- await page.goto(base+'?horse=2371&profile=full');await page.locator('.profile-columns').waitFor();await page.selectOption('[data-racing-dimension]','surface');await page.getByRole('button',{name:'查看合成跑道的4场比赛'}).click();assert.equal(await page.locator('[data-race-row]').count(),4);assert.match(await page.locator('[data-race-records]').innerText(),/合成跑道/);
+ await page.goto(base+'?horse=2371&profile=full');await page.locator('.profile-columns').waitFor();await page.locator('[data-racing-dimension="surface"]').click();await page.getByRole('button',{name:'查看合成跑道的4场比赛'}).click();assert.equal(await page.locator('[data-race-row]').count(),4);assert.match(await page.locator('[data-race-records]').innerText(),/合成跑道/);
  assert.deepEqual(errors,[]);console.log('PASS post-racing, black type, sticky header and runtime');await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
