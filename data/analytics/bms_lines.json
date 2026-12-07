@@ -104,7 +104,7 @@
     "graded_winners": 10,
     "stakes_winners": 12,
     "g1_winners": 3,
-    "total_earnings": 613607.1,
+    "total_earnings": 614829.1,
     "representatives": [
       {
         "name": "タイトルホルダー",
@@ -148,8 +148,8 @@
     "graded_foal_rate": 0.0333,
     "graded_runner_rate": 0.0361,
     "g1_foal_rate": 0.01,
-    "avg_earnings_per_foal": 2045.4,
-    "avg_earnings_per_runner": 2215.2,
+    "avg_earnings_per_foal": 2049.4,
+    "avg_earnings_per_runner": 2219.6,
     "median_earnings_per_runner": 523.0,
     "earnings_q25": 50.0,
     "earnings_q75": 1783.9,
@@ -163,7 +163,7 @@
     "graded_winners": 4,
     "stakes_winners": 4,
     "g1_winners": 2,
-    "total_earnings": 156629.0,
+    "total_earnings": 157884.6,
     "representatives": [
       {
         "name": "エネルジコ",
@@ -200,8 +200,8 @@
     "graded_foal_rate": 0.0513,
     "graded_runner_rate": 0.0588,
     "g1_foal_rate": 0.0256,
-    "avg_earnings_per_foal": 2008.1,
-    "avg_earnings_per_runner": 2303.4,
+    "avg_earnings_per_foal": 2024.2,
+    "avg_earnings_per_runner": 2321.8,
     "median_earnings_per_runner": 483.0,
     "earnings_q25": 0.0,
     "earnings_q75": 2505.5,
@@ -313,7 +313,7 @@
     "graded_winners": 3,
     "stakes_winners": 5,
     "g1_winners": 0,
-    "total_earnings": 192303.4,
+    "total_earnings": 192423.4,
     "representatives": [
       {
         "name": "フォーヴィスム",
@@ -357,8 +357,8 @@
     "graded_foal_rate": 0.04,
     "graded_runner_rate": 0.0441,
     "g1_foal_rate": 0.0,
-    "avg_earnings_per_foal": 2564.0,
-    "avg_earnings_per_runner": 2828.0,
+    "avg_earnings_per_foal": 2565.6,
+    "avg_earnings_per_runner": 2829.8,
     "median_earnings_per_runner": 1143.0,
     "earnings_q25": 138.3,
     "earnings_q75": 2967.6,

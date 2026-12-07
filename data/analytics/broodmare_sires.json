@@ -567,7 +567,7 @@
     "graded_winners": 1,
     "stakes_winners": 1,
     "g1_winners": 1,
-    "total_earnings": 45295.6,
+    "total_earnings": 45933.6,
     "representatives": [
       {
         "name": "ルガル",
@@ -583,11 +583,11 @@
     "graded_foal_rate": 0.1667,
     "graded_runner_rate": 0.1667,
     "g1_foal_rate": 0.1667,
-    "avg_earnings_per_foal": 7549.3,
-    "avg_earnings_per_runner": 7549.3,
+    "avg_earnings_per_foal": 7655.6,
+    "avg_earnings_per_runner": 7655.6,
     "median_earnings_per_runner": 1051.3,
     "earnings_q25": 431.2,
-    "earnings_q75": 2969.9,
+    "earnings_q75": 3448.4,
     "max_earnings": 39106.0
   },
   {
@@ -1634,7 +1634,7 @@
     "graded_winners": 1,
     "stakes_winners": 1,
     "g1_winners": 0,
-    "total_earnings": 11901.5,
+    "total_earnings": 12305.5,
     "representatives": [
       {
         "name": "ジョンソンテソーロ",
@@ -1650,12 +1650,12 @@
     "graded_foal_rate": 0.3333,
     "graded_runner_rate": 0.3333,
     "g1_foal_rate": 0.0,
-    "avg_earnings_per_foal": 3967.2,
-    "avg_earnings_per_runner": 3967.2,
-    "median_earnings_per_runner": 4414.0,
-    "earnings_q25": 3696.2,
-    "earnings_q75": 4461.5,
-    "max_earnings": 4509.0
+    "avg_earnings_per_foal": 4101.8,
+    "avg_earnings_per_runner": 4101.8,
+    "median_earnings_per_runner": 4509.0,
+    "earnings_q25": 3743.8,
+    "earnings_q75": 4663.5,
+    "max_earnings": 4818.0
   },
   {
     "label": "Street Cry",
@@ -2193,7 +2193,7 @@
     "graded_winners": 0,
     "stakes_winners": 0,
     "g1_winners": 0,
-    "total_earnings": 11133.2,
+    "total_earnings": 11253.2,
     "representatives": [],
     "runner_rate": 1.0,
     "winner_foal_rate": 1.0,
@@ -2201,11 +2201,11 @@
     "graded_foal_rate": 0.0,
     "graded_runner_rate": 0.0,
     "g1_foal_rate": 0.0,
-    "avg_earnings_per_foal": 5566.6,
-    "avg_earnings_per_runner": 5566.6,
-    "median_earnings_per_runner": 5566.6,
-    "earnings_q25": 4525.3,
-    "earnings_q75": 6607.9,
+    "avg_earnings_per_foal": 5626.6,
+    "avg_earnings_per_runner": 5626.6,
+    "median_earnings_per_runner": 5626.6,
+    "earnings_q25": 4615.3,
+    "earnings_q75": 6637.9,
     "max_earnings": 7649.2
   },
   {
@@ -3882,7 +3882,7 @@
     "graded_winners": 0,
     "stakes_winners": 0,
     "g1_winners": 0,
-    "total_earnings": 3580.0,
+    "total_earnings": 4080.0,
     "representatives": [],
     "runner_rate": 1.0,
     "winner_foal_rate": 1.0,
@@ -3890,12 +3890,12 @@
     "graded_foal_rate": 0.0,
     "graded_runner_rate": 0.0,
     "g1_foal_rate": 0.0,
-    "avg_earnings_per_foal": 3580.0,
-    "avg_earnings_per_runner": 3580.0,
-    "median_earnings_per_runner": 3580.0,
-    "earnings_q25": 3580.0,
-    "earnings_q75": 3580.0,
-    "max_earnings": 3580.0
+    "avg_earnings_per_foal": 4080.0,
+    "avg_earnings_per_runner": 4080.0,
+    "median_earnings_per_runner": 4080.0,
+    "earnings_q25": 4080.0,
+    "earnings_q75": 4080.0,
+    "max_earnings": 4080.0
   },
   {
     "label": "Custom for Carlos",
@@ -4089,7 +4089,7 @@
     "graded_winners": 0,
     "stakes_winners": 0,
     "g1_winners": 0,
-    "total_earnings": 4798.4,
+    "total_earnings": 5554.0,
     "representatives": [],
     "runner_rate": 1.0,
     "winner_foal_rate": 1.0,
@@ -4097,12 +4097,12 @@
     "graded_foal_rate": 0.0,
     "graded_runner_rate": 0.0,
     "g1_foal_rate": 0.0,
-    "avg_earnings_per_foal": 4798.4,
-    "avg_earnings_per_runner": 4798.4,
-    "median_earnings_per_runner": 4798.4,
-    "earnings_q25": 4798.4,
-    "earnings_q75": 4798.4,
-    "max_earnings": 4798.4
+    "avg_earnings_per_foal": 5554.0,
+    "avg_earnings_per_runner": 5554.0,
+    "median_earnings_per_runner": 5554.0,
+    "earnings_q25": 5554.0,
+    "earnings_q75": 5554.0,
+    "max_earnings": 5554.0
   },
   {
     "label": "Event of the Year",
@@ -5087,7 +5087,7 @@
     "graded_winners": 0,
     "stakes_winners": 0,
     "g1_winners": 0,
-    "total_earnings": 1882.0,
+    "total_earnings": 2062.0,
     "representatives": [],
     "runner_rate": 1.0,
     "winner_foal_rate": 1.0,
@@ -5095,12 +5095,12 @@
     "graded_foal_rate": 0.0,
     "graded_runner_rate": 0.0,
     "g1_foal_rate": 0.0,
-    "avg_earnings_per_foal": 1882.0,
-    "avg_earnings_per_runner": 1882.0,
-    "median_earnings_per_runner": 1882.0,
-    "earnings_q25": 1882.0,
-    "earnings_q75": 1882.0,
-    "max_earnings": 1882.0
+    "avg_earnings_per_foal": 2062.0,
+    "avg_earnings_per_runner": 2062.0,
+    "median_earnings_per_runner": 2062.0,
+    "earnings_q25": 2062.0,
+    "earnings_q75": 2062.0,
+    "max_earnings": 2062.0
   },
   {
     "label": "Privately Held",

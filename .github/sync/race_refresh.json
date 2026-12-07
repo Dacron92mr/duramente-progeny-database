@@ -104,7 +104,10 @@
       ]
     },
     "141": {
-      "pending": [
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-12-05",
+      "observed": [
         {
           "horse_id": 141,
           "date": "2026-12-05",
@@ -114,12 +117,13 @@
           "official_age": 4,
           "official_sex": "牡"
         }
-      ],
-      "attempted": "2026-12-07",
-      "failed_at": "2026-12-07"
+      ]
     },
     "23": {
-      "pending": [
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-12-05",
+      "observed": [
         {
           "horse_id": 23,
           "date": "2026-12-05",
@@ -129,12 +133,13 @@
           "official_age": 6,
           "official_sex": "セン"
         }
-      ],
-      "attempted": "2026-12-07",
-      "failed_at": "2026-12-07"
+      ]
     },
     "284": {
-      "pending": [
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-12-05",
+      "observed": [
         {
           "horse_id": 284,
           "date": "2026-12-05",
@@ -144,12 +149,13 @@
           "official_age": 4,
           "official_sex": "牝"
         }
-      ],
-      "attempted": "2026-12-07",
-      "failed_at": "2026-12-07"
+      ]
     },
     "25": {
-      "pending": [
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-12-05",
+      "observed": [
         {
           "horse_id": 25,
           "date": "2026-12-05",
@@ -159,9 +165,7 @@
           "official_age": 5,
           "official_sex": "牡"
         }
-      ],
-      "attempted": "2026-12-07",
-      "failed_at": "2026-12-07"
+      ]
     },
     "3": {
       "attempted": "2026-12-06",
@@ -555,7 +559,18 @@
     "33": {
       "attempted": "2026-12-07",
       "checked": "2026-12-07",
-      "result_date": "2026-08-23"
+      "result_date": "2026-12-06",
+      "observed": [
+        {
+          "horse_id": 33,
+          "date": "2026-12-06",
+          "source": "JRA",
+          "url": "https://www.jra.go.jp/datafile/seiseki/report/2026/2026-5nakayama2.pdf",
+          "course": "中山",
+          "official_age": 7,
+          "official_sex": "牡"
+        }
+      ]
     },
     "34": {
       "attempted": "2026-12-07",
@@ -705,7 +720,18 @@
     "77": {
       "attempted": "2026-12-07",
       "checked": "2026-12-07",
-      "result_date": "2026-11-07"
+      "result_date": "2026-12-06",
+      "observed": [
+        {
+          "horse_id": 77,
+          "date": "2026-12-06",
+          "source": "JRA",
+          "url": "https://www.jra.go.jp/datafile/seiseki/report/2026/2026-5hanshin2.pdf",
+          "course": "阪神",
+          "official_age": 5,
+          "official_sex": "牡"
+        }
+      ]
     },
     "78": {
       "attempted": "2026-12-07",
@@ -746,6 +772,238 @@
       "attempted": "2026-12-07",
       "checked": "2026-12-07",
       "result_date": "2026-12-01"
+    },
+    "171": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-12-06",
+      "observed": [
+        {
+          "horse_id": 171,
+          "date": "2026-12-06",
+          "source": "JRA",
+          "url": "https://www.jra.go.jp/datafile/seiseki/report/2026/2026-4chukyo2.pdf",
+          "course": "中京",
+          "official_age": 5,
+          "official_sex": "牝"
+        }
+      ]
+    },
+    "123": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-12-06",
+      "observed": [
+        {
+          "horse_id": 123,
+          "date": "2026-12-06",
+          "source": "JRA",
+          "url": "https://www.jra.go.jp/datafile/seiseki/report/2026/2026-4chukyo2.pdf",
+          "course": "中京",
+          "official_age": 5,
+          "official_sex": "牝"
+        }
+      ]
+    },
+    "128": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2025-03-29"
+    },
+    "129": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2024-04-28"
+    },
+    "131": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2023-05-28"
+    },
+    "132": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2024-06-30"
+    },
+    "133": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-08-01"
+    },
+    "135": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2025-06-28"
+    },
+    "87": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2024-04-27"
+    },
+    "89": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-08-01"
+    },
+    "90": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-09-17"
+    },
+    "92": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-08-01"
+    },
+    "93": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-10-25"
+    },
+    "94": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-10-17"
+    },
+    "95": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2025-06-22"
+    },
+    "96": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2025-06-01"
+    },
+    "97": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-10-12"
+    },
+    "98": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-11-01"
+    },
+    "99": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-01-31"
+    },
+    "100": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2024-01-20"
+    },
+    "101": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2025-12-21"
+    },
+    "102": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-10-15"
+    },
+    "103": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-10-18"
+    },
+    "105": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-08-15"
+    },
+    "107": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-08-30"
+    },
+    "108": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2024-12-08"
+    },
+    "109": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-11-29"
+    },
+    "111": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-11-23"
+    },
+    "112": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2025-08-02"
+    },
+    "113": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2022-08-20"
+    },
+    "114": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2024-02-18"
+    },
+    "115": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-11-23"
+    },
+    "116": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2025-06-27"
+    },
+    "117": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2024-06-16"
+    },
+    "118": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-05-08"
+    },
+    "119": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2025-12-19"
+    },
+    "120": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-06-28"
+    },
+    "121": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-11-15"
+    },
+    "122": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-12-02"
+    },
+    "124": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2025-02-19"
+    },
+    "125": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-11-14"
+    },
+    "126": {
+      "attempted": "2026-12-07",
+      "checked": "2026-12-07",
+      "result_date": "2026-10-25"
     }
   }
 }

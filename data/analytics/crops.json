@@ -7,7 +7,7 @@
     "graded_winners": 6,
     "stakes_winners": 7,
     "g1_winners": 2,
-    "total_earnings": 267925.4,
+    "total_earnings": 269147.4,
     "representatives": [
       {
         "name": "マスカレードボール",
@@ -51,8 +51,8 @@
     "graded_foal_rate": 0.0632,
     "graded_runner_rate": 0.0714,
     "g1_foal_rate": 0.0211,
-    "avg_earnings_per_foal": 2820.3,
-    "avg_earnings_per_runner": 3189.6,
+    "avg_earnings_per_foal": 2833.1,
+    "avg_earnings_per_runner": 3204.1,
     "median_earnings_per_runner": 459.9,
     "earnings_q25": 0.0,
     "earnings_q75": 2386.5,
@@ -66,7 +66,7 @@
     "graded_winners": 3,
     "stakes_winners": 5,
     "g1_winners": 0,
-    "total_earnings": 162619.1,
+    "total_earnings": 163994.7,
     "representatives": [
       {
         "name": "シュガークン",
@@ -110,8 +110,8 @@
     "graded_foal_rate": 0.0254,
     "graded_runner_rate": 0.0283,
     "g1_foal_rate": 0.0,
-    "avg_earnings_per_foal": 1378.1,
-    "avg_earnings_per_runner": 1534.1,
+    "avg_earnings_per_foal": 1389.8,
+    "avg_earnings_per_runner": 1547.1,
     "median_earnings_per_runner": 526.5,
     "earnings_q25": 13.6,
     "earnings_q75": 1547.2,
