@@ -58,6 +58,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   const cards=page.locator('.cohort-card'),first=cards.first();
   assert.equal(await cards.count(),5);
   const analysis = page.locator('#sireContent');
+  assert.equal(await analysis.locator('[data-sire-panel="crop"] .chart-color-key').count(),0);
   assert((await analysis.boundingBox()).width <= 1120);
   assert.equal(await analysis.locator('.chart-context').count(),0);
   assert.equal(await analysis.locator('.chart-sources').count(),1);

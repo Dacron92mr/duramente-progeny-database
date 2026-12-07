@@ -2327,7 +2327,7 @@ async function renderSireAnalysis() {
       ${renderResearchSection('cohort')}
     ${renderCohortExhibit(sireProfile, CROP_COLORS)}
     ${sectionBlock("世代的成绩与成长", "",
-      `<div class="chart-color-key" aria-label="五世代固定代表色">${Object.entries(CROP_COLORS).map(([year,color]) => `<span><i style="background:${color}"></i>${year} 年</span>`).join("")}</div><div class="chart-grid cohort-grid">
+      `<div class="chart-grid cohort-grid">
         ${chartBlock("重赏表现", "观察重赏马在各世代中的分布。", "sireCropGradedChart")}
         ${chartBlock("各世代 AEI", "按出生世代比较产驹平均收得奖金相对同期全部出赛马的水平；虚线 1.00 为平均。", "sireCropIndexChart")}
         ${chartExhibit("crop-prize", "世代奖金分布", [
