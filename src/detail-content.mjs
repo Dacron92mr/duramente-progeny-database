@@ -29,9 +29,8 @@ export function createDetailContent({ finishBadge }) {
   }
 
   function overseasPrize(race) {
-    if (race.prize === null || race.prize === undefined || race.prize === "") return "—";
-    const currency = race.data?.currency || (race.source === "breednet" ? "AUD" : "");
-    return `${currency === "AUD" ? "A$" : ""}${formatNumber(race.prize)}`;
+    if (race.data?.earned_aud != null && race.data.earned_aud !== "") return `A$${formatNumber(race.data.earned_aud)}`;
+    return money(race.prize);
   }
 
   function raceDistanceText(value, race) {
@@ -43,8 +42,8 @@ export function createDetailContent({ finishBadge }) {
     return `${surface} ${match[2]}m`;
   }
 
-  function raceRows(races, horse) {
-    return renderRaceHistory(races, {finishBadge, raceDistanceText, overseasPrize});
+  function raceRows(races, horse, options) {
+    return renderRaceHistory(races, {finishBadge, raceDistanceText, overseasPrize}, options);
   }
 
   function detailSources(sources = []) {
@@ -117,6 +116,8 @@ export function createDetailContent({ finishBadge }) {
         <h2>${escapeHtml(studTitle(studProfiles))}</h2>
         ${studProfiles.map((profile) => `
           <div class="stud-profile">
+            ${renderBreedingYears(profile)}
+            ${profile.note && !(profile.coverings?.length || profile.fees?.length || profile.foals?.length || profile.stallion_stats?.length) ? `<p class="muted stud-note">${escapeHtml(localizedRecordText(profile.note))}</p>` : ""}
             <div class="stud-head">
               <div class="stud-links">
                 <a class="stud-chip" data-link-purpose="source" href="${escapeHtml(studbookHref(profile))}" target="_blank" rel="noreferrer">Studbook 血统书 ${icon('external')}</a>
@@ -126,8 +127,7 @@ export function createDetailContent({ finishBadge }) {
                 ${profile.own_netkeiba_url ? `<a class="stud-chip" data-link-purpose="source" href="${escapeHtml(profile.own_netkeiba_url)}" target="_blank" rel="noreferrer">Netkeiba Owners ${icon('external')}</a>` : ""}
               </div>
             </div>
-            ${profile.note ? `<p class="muted stud-note">${escapeHtml(localizedRecordText(profile.note))}</p>` : ""}
-            ${renderBreedingYears(profile)}${[profile.fees, profile.stallion_stats, profile.coverings, profile.foals].some(rows => rows?.length) ? `<details class="breeding-original"><summary>原始繁殖资料与完整明细</summary>${profile.fees.length ? `
+            ${[profile.fees, profile.stallion_stats, profile.coverings, profile.foals].some(rows => rows?.length) ? `<details class="breeding-original"><summary>原始繁殖资料与完整明细</summary>${profile.note ? `<p class="muted stud-note">${escapeHtml(localizedRecordText(profile.note))}</p>` : ""}${profile.fees?.length ? `
               <h3>配种费变化</h3>
               <div class="stud-table-wrap" tabindex="0" role="region" aria-label="配种费变化，可横向滚动">
                 <table class="stud-table">
@@ -151,7 +151,7 @@ export function createDetailContent({ finishBadge }) {
                 </table>
               </div>
             ` : ""}
-            ${profile.stallion_stats.length ? `
+            ${profile.stallion_stats?.length ? `
               <h3>配种与生产</h3>
               <div class="stud-table-wrap" tabindex="0" role="region" aria-label="配种与生产，可横向滚动">
                 <table class="stud-table">
@@ -174,7 +174,7 @@ export function createDetailContent({ finishBadge }) {
                 </table>
               </div>
             ` : ""}
-            ${profile.coverings.length ? `
+            ${profile.coverings?.length ? `
               <h3>配种记录</h3>
               <div class="stud-table-wrap" tabindex="0" role="region" aria-label="配种记录，可横向滚动">
                 <table class="stud-table">
@@ -194,7 +194,7 @@ export function createDetailContent({ finishBadge }) {
                 </table>
               </div>
             ` : ""}
-            ${profile.foals.length ? `
+            ${profile.foals?.length ? `
               <h3>繁殖记录</h3>
               <div class="stud-table-wrap" tabindex="0" role="region" aria-label="繁殖记录，可横向滚动">
                 <table class="stud-table">

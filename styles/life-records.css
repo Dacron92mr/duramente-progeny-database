@@ -1,37 +1,30 @@
-.breeding-years {display:grid;gap:0;margin:16px 0;border:0;border-radius:12px;overflow:hidden}
-.breeding-years>details {padding:18px 0;border-bottom:1px solid var(--line)}
-.breeding-years>details:last-child {border-bottom:0}
-.breeding-years summary {display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none}
-.breeding-years summary .ui-icon {width:14px;height:14px;color:var(--muted)}
-.breeding-years details[open] summary .ui-icon {transform:rotate(180deg)}
-.breeding-years summary span {font-size:12px;color:var(--muted);margin-left:auto;text-align:right}
-.breeding-years dl {background:var(--panel-soft,var(--paper));padding:14px;border-radius:12px;margin:14px 0 0}
-.breeding-years dl>div {display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
-.breeding-years dl>div:last-child {border:0}
-.breeding-years dt {color:var(--muted);font-size:13px;flex-shrink:0}
-.breeding-years dd {text-align:right;margin:0;font-weight:500;overflow-wrap:anywhere}
-.breeding-original {margin-top:18px}.breeding-original>summary{cursor:pointer;color:var(--muted);font-size:12px;padding:12px 0}
+.breeding-years { display: grid; margin: 8px 0 16px; }
+.breeding-year { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 12px 0; }
+.breeding-year h5 { align-self: stretch; position: relative; margin: 0 0 0 5px; padding-left: 17px; }
+.breeding-year h5::before { content: ''; position: absolute; top: 10px; left: -3px; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
+.breeding-year:not(:last-child) h5::after { content: ''; position: absolute; top: 19px; bottom: -31px; left: 0; border-left: 1px solid var(--line); }
+.breeding-year h5 b { display: block; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.breeding-year h5 span, .season-source { color: var(--muted); font-size: 11px; font-weight: 450; }
+.breeding-story { min-width: 0; }
+.breeding-story > strong { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.breeding-story dl { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 6px 0 0; }
+.breeding-story dl > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; }
+.breeding-story dt { color: var(--muted); font-size: 12px; }
+.breeding-story dd { margin: 0; font-size: 13px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.season-source { display: inline-block; margin-top: 4px; text-decoration: none; }
+.season-source svg, .breeding-story dd svg { width: 12px; height: 12px; vertical-align: -.13em; }
+.breeding-original { margin-top: 14px; border-top: 1px solid var(--line); }
+.breeding-original > summary { cursor: pointer; color: var(--muted); font-size: 12px; padding: 12px 0; }
+@media (max-width: 600px) {
+ .breeding-year { grid-template-columns: 66px minmax(0,1fr); gap: 8px; }
+ .breeding-year h5 { padding-left: 11px; }
+ .breeding-story dl { gap: 5px 12px; }
+}
 .life-timeline {list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
 .life-timeline li {display:grid;gap:8px;padding:4px 0 18px;position:relative;font-size:14px}
 .life-timeline li:before{content:'';position:absolute;left:-19px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--muted)}
 .life-timeline time,.life-timeline span{color:var(--muted)}.life-timeline p{margin:0}.life-timeline a{width:fit-content}
-.race-mobile{display:none}.race-detail-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:250px;white-space:normal}
-.race-detail-fields>div{display:grid;gap:3px}.race-detail-fields dt{font-size:11px;color:var(--muted)}.race-detail-fields dd{margin:0;overflow-wrap:anywhere}
-@media(max-width:600px){
- .race-desktop{display:none}.race-mobile{display:block}
- .race-mobile-row{border-bottom:1px solid var(--line);padding:14px 0}
- .race-mobile-row>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;list-style:none;cursor:pointer}
- .race-mobile-meta{grid-column:1/-1;font-size:11px;color:var(--muted);line-height:1.6}
- .race-mobile-meta small{display:inline-block;padding:1px 5px;border:1px solid var(--line);border-radius:5px}
- .race-mobile-name{font-size:13px;line-height:1.8;overflow-wrap:anywhere}
- .race-mobile-finish{grid-column:2;grid-row:2/4;align-self:center}
- .race-mobile-finish .finish{font-size:20px}
- .race-mobile-sub,.race-mobile-expand{font-size:11px;color:var(--muted)}
- .race-mobile-expand{grid-column:1/-1;text-align:right}
- .race-mobile-row[open]>summary{padding-bottom:12px;border-bottom:1px solid var(--line)}
- .race-mobile-row>.race-detail-fields{margin:14px 0}
- .breeding-years>details{padding:14px}.breeding-years summary{gap:8px}.breeding-years summary strong{font-size:13px}.breeding-years dl>div{gap:8px}
-}
+
 #profile-breeding .stud-section>h2{display:none}
 #profile-breeding .stud-profile{border:0;padding:0;background:transparent}
 

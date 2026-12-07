@@ -87,7 +87,9 @@ async function check(name, run) {
     await page.keyboard.press('Shift+Tab');assert(await page.evaluate(()=>document.querySelector('#drawerPanel').contains(document.activeElement)));
     await page.click('#nextHorse');await page.waitForFunction(()=>document.querySelector('#drawerTitle')?.textContent==='スターズオンアース');
     await page.click('#previousHorse');await page.waitForFunction(()=>document.querySelector('#drawerTitle')?.textContent==='タイトルホルダー');
-    assert(await page.locator('.race-table').count());assert(await page.locator('.stud-section').count());assert(await page.locator('.source-section a').count());
+    assert.equal(await page.locator('.race-table').count(),0);
+    await page.getByRole('button',{name:'完整资料',exact:true}).click();
+    assert(await page.locator('.race-table').isVisible());assert(await page.locator('.stud-section').count());assert(await page.locator('.source-section a').count());
     await page.keyboard.press('Escape');assert.equal(await page.locator('#drawer').getAttribute('aria-hidden'),'true');assert.equal(await opener.evaluate(el=>el===document.activeElement),true);
     await page.goBack();await page.waitForFunction(()=>document.querySelector('#drawer').classList.contains('open'));await page.goForward();await page.waitForFunction(()=>!document.querySelector('#drawer').classList.contains('open'));
   });

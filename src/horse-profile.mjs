@@ -1,3 +1,4 @@
+import { bindRaceHistory } from './race-history.mjs';
 import { sourceCredit, syncTime, xPost } from './news-source.mjs';
 import { submissionButton } from './news-submission.mjs';
 import {icon} from './icons.mjs';
@@ -92,22 +93,42 @@ export function renderHorseIdentity(vm, recent = latestProfileEvent(vm)) {
   const schedule = syncTime(recent?.news?.scheduled_for)?.day;
   const source = recent?.url && /^https:\/\//.test(recent.url)
     ? `<footer>${post ? `<span class="news-credit">${icon('social-x')}${html(credit)}</span>` : ''}<a class="profile-event-source" data-link-purpose="source" href="${html(recent.url)}" target="_blank" rel="noreferrer">${html(post ? '查看原帖' : credit || '查看来源')} ${icon('external')}</a>${dateNote}${schedule ? `<span>预定 · <time datetime="${html(schedule)}">${html(schedule)}</time></span>` : ''}</footer>` : '';
+  const summary = vm.racing.summary ? careerSummaryText(vm.racing.summary) : '';
+  const earnings = prize(vm.sourceHorse);
+  const keyFigures = [
+    summary ? `<div class="hero-career-stat"><dt>生涯战绩</dt><dd>${html(summary)}</dd></div>` : '',
+    earnings !== '—' ? `<div class="hero-career-stat"><dt>累计奖金</dt><dd>${html(earnings)}</dd></div>` : '',
+    vm.racing.majorWin ? `<div class="profile-highlight"><dt>代表胜鞍</dt><dd>${majorWinLabel(vm.racing.majorWin,vm.sourceHorse,{leadingGrade:true})}</dd></div>` : '',
+  ].join('');
   return `<header class="detail-head profile-lead">
     <div class="profile-title">
       <div class="profile-bio">${status ? `<span class="profile-status">${html(status)}</span>` : ''}${i.region ? affiliationBadge(i.region) : ''}</div>
       <h2 id="drawerTitle" lang="ja">${plain(i.name)}</h2>
       <div class="profile-aliases">${i.english ? `<span lang="en" class="english-name">${html(i.english)}</span>` : ''}${i.chinese ? `<span lang="zh-HK" class="hk-name detail-hk">${html(i.chinese)}</span>` : ''}</div>
       ${basics.length ? `<p class="profile-basics">${basics.map(plain).join(' · ')}</p>` : ''}
-      ${vm.racing.majorWin ? `<div class="profile-highlight"><span>代表胜鞍</span><strong>${majorWinLabel(vm.racing.majorWin,vm.sourceHorse)}</strong></div>` : ''}
     </div>
     ${i.netkeibaId ? '<figure class="horse-photo" id="horsePhoto" hidden aria-label="产驹照片"></figure>' : ''}
-    ${recent ? `<aside class="profile-latest" aria-label="最近动态"><p><strong>${html(recent.kind)}</strong><time datetime="${html(recent.date)}">${labelDate}${html(recent.date)}</time>${submissionButton(i.name)}</p><div>${html(recent.title)}</div>${source}</aside>` : submissionButton(i.name)}
+    ${keyFigures ? `<dl class="profile-key-figures" aria-label="生涯关键数据">${keyFigures}</dl>` : ''}
+    ${recent ? `<aside class="profile-latest" aria-label="最近动态"><p><strong>${html(recent.kind)}</strong><time datetime="${html(recent.date)}">${labelDate}${html(recent.date)}</time>${submissionButton(i.name)}</p><div>${html(recent.title)}</div>${source}${newsEvidence(recent.news)}</aside>` : submissionButton(i.name)}
   </header>`;
 }
 export function renderSiblings(siblings) {
   if (!siblings.length) return '';
   return `<ul class="profile-siblings">${siblings.map(s=>`<li>${s.localId!=null?`<button type="button" class="profile-explore" data-link-purpose="drill" data-related-horse="${html(s.localId)}">${plain(s.name)} ${icon('arrow-right')}</button>`:`<a data-link-purpose="source" href="https://db.netkeiba.com/horse/${html(s.netkeiba_id)}/" target="_blank" rel="noopener noreferrer">${plain(s.name)} ${icon('external')}</a>`} <small>${plain(s.major_win || s.achievement_class)}</small></li>`).join('')}</ul>`;
 }
+function newsEvidence(e) {
+    if (!e) return '';
+    const references = (e.supporting_sources || []).flatMap(link => {
+      let url;
+      try { url = new URL(link); } catch { return []; }
+      if (url.protocol !== 'https:') return [];
+      const host = url.hostname.replace(/^www\./, '');
+      return [`<a data-link-purpose="source" href="${html(url.href)}" target="_blank" rel="noreferrer">${html(host)} ${icon('external')}</a>`];
+    });
+    const dateNote = e.date_basis ? `<p>${html(e.date_basis)}</p>` : '';
+    return dateNote || references.length ? `<details class="news-references"><summary>${dateNote ? '日期与出处' : '佐证资料'}</summary>${dateNote}${references.join(' ')}</details>` : '';
+}
+
 export function renderHorseNews(events=[]) {
   if (!events.length) return '';
   const eventDay = e => e.date_kind === 'publication' ? syncTime(e.published_at)?.day || e.date : e.date || syncTime(e.published_at)?.day;
@@ -120,15 +141,7 @@ export function renderHorseNews(events=[]) {
     const labelDate = e.date_kind === 'event' ? '事项日期 · ' : day && day === shown ? (social ? '原帖发布于 ' : '发布于 ') : '';
     const published = day && day !== shown ? ` · 发布于 ${html(day)}` : '';
     const schedule = syncTime(e.scheduled_for)?.day;
-    const references = (e.supporting_sources || []).flatMap(link => {
-      let url;
-      try { url = new URL(link); } catch { return []; }
-      if (url.protocol !== 'https:') return [];
-      const host = url.hostname.replace(/^www\./, '');
-      return [`<a data-link-purpose="source" href="${html(url.href)}" target="_blank" rel="noreferrer">${html(host)} ${icon('external')}</a>`];
-    });
-    const dateNote = e.date_basis ? `<p>${html(e.date_basis)}</p>` : '';
-    const evidence = dateNote || references.length ? `<details class="news-references"><summary>${dateNote ? '日期与出处' : '佐证资料'}</summary>${dateNote}${references.join(' ')}</details>` : '';
+    const evidence = newsEvidence(e);
     return `<article><small class="news-credit">${icon(social ? 'social-x' : 'book')}${social ? source + ' · ' : ''}<time datetime="${html(shown)}">${labelDate}${html(shown)}</time>${published}${schedule ? ` · 预定 · ${html(schedule)}` : ''}</small>
       <p>${html(e.title)}</p><a data-link-purpose="source" href="${html(e.source_url)}" target="_blank" rel="noreferrer">${social ? '查看原帖' : source} ${icon('external')}</a>${evidence}</article>`;
   }
@@ -153,18 +166,34 @@ export function renderNotableSiblings(siblings=[]) {
  return `<section class="profile-group notable-siblings"><h4>其他知名同母马</h4>${siblings.map(s=>`<article><a data-link-purpose="source" href="${html(s.identity_source)}" target="_blank" rel="noreferrer">${html(s.name)} · ${html(s.name_en)} ${icon('external')}</a><small>${html(s.role)}</small><p>${html(s.summary)}</p><details class="profile-method"><summary>成绩分类</summary><p>${html(s.classification)}</p></details><a data-link-purpose="source" href="${html(s.performance_source)}" target="_blank" rel="noreferrer">查看赛绩 ${icon('external')}</a> · <a data-link-purpose="source" href="${html(s.story_source)}" target="_blank" rel="noreferrer">相关报道 ${icon('external')}</a></article>`).join('')}</section>`;
 }
 export function renderMaternalPedigree(vm, helpers) {
-  const d=vm.pedigree.dam;
-  return group('母系 / Dam',fact('母马',helpers.horseDamCell(vm.sourceHorse))+fact('出生年',plain(d.birthYear))+fact('产驹时母龄',plain(helpers.damAgeText(vm.sourceHorse)))+fact('生产胎次',plain(d.parity))+fact('登记产驹序次',plain(d.registeredOrder)),'dam') + renderBlackType(vm.blackType,vm.siblingAudit)+renderNotableSiblings(vm.notableSiblings);
+  const p = vm.pedigree, d = p.dam;
+  const relatives = [
+    d.name && `<div class="pedigree-mother"><dt>母马</dt><dd lang="ja">${helpers.horseDamCell(vm.sourceHorse)}</dd></div>`,
+    p.broodmareSire?.name && `<div class="pedigree-grandsire"><dt>母父</dt><dd>${explore('broodmare_sire',p.broodmareSire.name)}</dd></div>`,
+    p.family && `<div class="pedigree-family"><dt>牝系</dt><dd>${explore('female_family',p.family)}</dd></div>`,
+  ].filter(Boolean).join('');
+  const motherDetails = fact('母马出生年',plain(d.birthYear)) + fact('产驹时母龄',plain(helpers.damAgeText(vm.sourceHorse))) + fact('生产胎次',plain(d.parity)) + fact('登记产驹序次',plain(d.registeredOrder));
+  return (relatives ? `<section class="profile-group mini-pedigree"><h4>母系血统</h4><dl class="pedigree-branch">${relatives}</dl></section>` : '') +
+    (motherDetails ? `<details class="profile-method"><summary>母马资料</summary><dl>${motherDetails}</dl></details>` : '');
 }
-export function renderBroodmareSire(p) { return group('母父 / Broodmare Sire',fact('母父',explore('broodmare_sire',p.broodmareSire.name))+fact('母父系',explore('bms_line',p.broodmareSire.line)),'bms'); }
-export function renderFemaleFamily(p,helpers,horse={}) { return group('牝系与血统结构',fact('牝系',explore('female_family',p.family))+fact('近交 Cross',helpers.crossItems(p.crosses))+(p.dp?fact('DP',`${plain(p.dp)} (${plain(p.points)})`):'')+(p.di!=null?fact('DI',plain(formatNumber(p.di,2))):'')+(p.cd!=null?fact('CD',plain(formatNumber(p.cd,2))):''))+`<details class="profile-method"><summary>了解血统术语</summary>${conceptIntro('family')}${conceptIntro('cross')}${conceptIntro('dosage')}${/^https:\/\//.test(horse.dosage_source_url||'')?`<p><a data-link-purpose="source" href="${html(horse.dosage_source_url)}" target="_blank" rel="noopener noreferrer">查看这匹马的 Dosage 资料 ${icon('external')}</a></p>`:''}</details>`; }
+export function renderFemaleFamily(p,helpers,horse={}) {
+  const values = [
+    ['DP',p.dp], ['DI',p.di == null ? null : formatNumber(p.di,2)], ['CD',p.cd == null ? null : formatNumber(p.cd,2)],
+  ].filter(([,value]) => value != null && value !== '');
+  const terms = fact('母父系',p.broodmareSire.line ? explore('bms_line',p.broodmareSire.line) : '') + fact('近交',p.crosses ? helpers.crossItems(p.crosses) : '') + fact('剂量总点数',p.points == null ? '' : html(p.points));
+  const reference = /^https:\/\//.test(horse.dosage_source_url||'') ? `<p><a data-link-purpose="source" href="${html(horse.dosage_source_url)}" target="_blank" rel="noopener noreferrer">这匹马的 Dosage 资料 ${icon('external')}</a></p>` : '';
+  const data = values.length ? `<section class="profile-group dosage-summary"><h4>血统剂量</h4><dl>${values.map(([label,value]) => `<div><dt>${label}</dt><dd>${html(value)}</dd></div>`).join('')}</dl></section>` : '';
+  return data + (data || terms || reference ? `<details class="profile-method"><summary>血统细目与术语</summary>${terms ? `<dl>${terms}</dl>` : ''}${reference}${conceptIntro('family')}${conceptIntro('cross')}${conceptIntro('dosage')}</details>` : '');
+}
 export function renderRacingSummary(vm) {
   const summary = vm.racing.summary;
   const earnings = prize(vm.sourceHorse);
   const lines = (summary ? fact(labels.career,plain(careerSummaryText(summary))) : '') + (earnings !== '—' ? fact('累计奖金',plain(earnings)) : '');
   return lines ? group('生涯概览',lines) : '';
 }
-export function renderRacingHistory(vm,helpers) { return `<details class="race-section"><summary>${labels.history} <span data-race-count>${vm.racing.records.length}</span></summary><button type="button" class="race-reset" hidden>显示全部记录</button><div data-race-records>${helpers.raceRows(vm.racing.records,vm.sourceHorse)}</div></details>`; }
+export function renderRacingHistory() {
+  return `<section class="race-section"><h4>${labels.history}</h4><div data-race-records></div></section>`;
+}
 export function renderBreedingRecords(vm,helpers) { return helpers.studSection(vm.breeding.records,vm.sourceHorse); }
 export function renderPerformance(vm,dimension='year') {
   const breakdown=vm.racing.breakdown;
@@ -176,10 +205,10 @@ export function renderProfile(vm,helpers) {
   const records = vm.racing.records.length > 0;
   const registration = renderRegistration(vm);
   const recent = latestProfileEvent(vm);
-  const news = renderHorseNews(vm.news);
-  const otherNews = renderHorseNews((vm.news || []).filter(event =>
-    !(recent && event.source_url === recent.url && event.title === recent.title)
-  ));
+  const earlierNews = (vm.news || []).filter(event => event !== recent?.news || event.historical);
+  const news = renderHorseNews(earlierNews);
+  const otherNews = renderHorseNews(earlierNews.filter(event => !event.historical)
+    .sort((a,b) => String(b.date).localeCompare(String(a.date))).slice(0, 1));
   const career = renderPostRacing(vm.postRacing);
   const racing = records || registration || news || career;
   const links = [
@@ -187,6 +216,10 @@ export function renderProfile(vm,helpers) {
     ['JBIS', i.jbisId && `https://www.jbis.or.jp/horse/${i.jbisId}/`],
   ].filter(([,url]) => url);
   const archive = [...vm.sources];
+  const silk = vm.sourceHorse.owner_color_url;
+  if (i.owner && /^https:\/\//.test(silk || '') && i.region !== '地方' && !String(vm.sourceHorse.affiliation || '').includes('地方')) {
+    links.push([`${i.owner} · 马主服色`, silk]);
+  }
   for (const [name,url] of links) {
     if (!archive.some(source => source.url === url)) archive.push({source:name,url});
   }
@@ -206,25 +239,48 @@ export function renderProfile(vm,helpers) {
     </div>
     <div class="profile-columns">
       <section class="profile-section" id="profile-identity" data-section="identity"><h3>身份与血统</h3>
-        ${renderRacingSummary(vm)}${group('父 / Sire',fact('父马',plain(p.sire)),'sire')}${renderMaternalPedigree(vm,helpers)}${renderBroodmareSire(p)}${renderFemaleFamily(p,helpers,vm.sourceHorse)}
-        ${group('马主、练马师与牧场',fact('马主',helpers.ownerCell(vm.sourceHorse))+fact('练马师',`${i.region ? affiliationBadge(i.region) : ''} ${plain(i.trainer)}`)+fact('生产牧场',explore('breeder',i.breeder))+fact('产地',plain(i.birthplace)))}
-        ${renderAffiliations(vm.affiliations,vm.raceAttributions)}
+        ${renderMaternalPedigree(vm,helpers)}${renderFemaleFamily(p,helpers,vm.sourceHorse)}
+        ${group('马主、练马师与牧场',fact('马主',explore('owner',i.owner))+fact('练马师',i.trainer ? `${i.region ? affiliationBadge(i.region) : ''} ${explore('trainer',i.trainer)}` : '')+fact('生产牧场',explore('breeder',i.breeder))+fact('产地',plain(i.birthplace)))}
+        ${renderAffiliations(vm.affiliations,vm.raceAttributions)}${renderBlackType(vm.blackType,vm.siblingAudit)}${renderNotableSiblings(vm.notableSiblings)}
       </section>
-      ${racing ? `<section class="profile-section" id="profile-racing" data-section="racing"><h3>竞赛生涯</h3>
-        ${news}${registration}${career}${records ? `<div data-performance>${renderPerformance(vm)}</div>${renderRacingHistory(vm,helpers)}` : ''}
+      <div class="profile-reading-column">${racing ? `<section class="profile-section" id="profile-racing" data-section="racing"><h3>竞赛生涯</h3>
+        ${news}${registration}${career}${records ? `<div data-performance>${renderPerformance(vm)}</div>${renderRacingHistory()}` : ''}
       </section>` : ''}
       ${breeding ? `<section class="profile-section" id="profile-breeding" data-section="breeding"><h3>繁殖生涯</h3>${breeding}</section>` : ''}
-    </div>${helpers.detailSources(archive)}`};
+      ${helpers.detailSources(archive)}</div>
+    </div>`};
 }
 export function bindProfile(root,panel,state,writeUrlState,vm,helpers,actions) {
-  const setMode=mode=>{state.profile=mode;panel.dataset.profile=mode;panel.querySelectorAll('[data-profile]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.profile===mode)));};setMode(state.profile||'quick');
+  const raceHost = root.querySelector('[data-race-records]');
+  let races;
+  function setMode(mode) {
+    state.profile = mode;
+    panel.dataset.profile = mode;
+    panel.querySelectorAll('button[data-profile]').forEach(button =>
+      button.setAttribute('aria-pressed',String(button.dataset.profile === mode)));
+    if (mode === 'full' && raceHost && !races) {
+      const render = options => helpers.raceRows(vm.racing.records,vm.sourceHorse,options);
+      raceHost.innerHTML = render();
+      races = bindRaceHistory(raceHost,vm.racing.records,render);
+    }
+  }
+  setMode(state.profile || 'quick');
   panel.querySelectorAll('[data-profile]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.profile);writeUrlState('replace');}));
   panel.querySelectorAll('.profile-sections a').forEach(a=>a.addEventListener('click',event=>{event.preventDefault();const section=root.querySelector(a.getAttribute('href'));section.scrollIntoView({block:'start'});section.tabIndex=-1;section.focus({preventScroll:true});}));
   root.querySelectorAll('[data-profile-filter]').forEach(b=>b.addEventListener('click',()=>actions.explore({[b.dataset.profileFilter]:b.dataset.value})));
   root.querySelectorAll('[data-related-horse]').forEach(b=>b.addEventListener('click',()=>actions.openHorse(b.dataset.relatedHorse)));
-  const showRecords=(records,label)=>{root.querySelector('[data-race-records]').innerHTML=helpers.raceRows(records,vm.sourceHorse);root.querySelector('[data-race-count]').textContent=`${records.length} · ${label}`;root.querySelector('.race-reset').hidden=records===vm.racing.records;};
-  const bindPerformance=()=>{
-    root.querySelector('[data-racing-dimension]').addEventListener('change',e=>{root.querySelector('[data-performance]').innerHTML=renderPerformance(vm,e.target.value);bindPerformance();showRecords(vm.racing.records,'全部');});
-    root.querySelectorAll('[data-race-group]').forEach(b=>b.addEventListener('click',()=>{const row=vm.racing.breakdown[b.dataset.dimension][Number(b.dataset.raceGroup)];showRecords(row.records,row.key);root.querySelector('.race-section').open=true;root.querySelector('.race-section').scrollIntoView({block:'start'});}));
-  };if (vm.racing.records.length) bindPerformance();root.querySelector('.race-reset')?.addEventListener('click',()=>showRecords(vm.racing.records,'全部'));
+  if (!vm.racing.records.length) return;
+  const performance = root.querySelector('[data-performance]');
+  performance.addEventListener('change',event => {
+    if (!event.target.matches('[data-racing-dimension]')) return;
+    performance.innerHTML = renderPerformance(vm,event.target.value);
+    races?.setGroup(null);
+  });
+  performance.addEventListener('click',event => {
+    const button = event.target.closest('[data-race-group]');
+    if (!button) return;
+    const row = vm.racing.breakdown[button.dataset.dimension][Number(button.dataset.raceGroup)];
+    races?.setGroup(row,button.dataset.dimension);
+    root.querySelector('.race-section').scrollIntoView({block:'start'});
+  });
 }

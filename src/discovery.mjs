@@ -10,7 +10,8 @@ export function discoveryStats(horses) {
 export function mountDiscovery(host, horses) {
   if (!host || host.childElementCount) return;
   const { years, graded } = discoveryStats(horses);
-  const open = readPreference('duramente-guide', 'closed') === 'open';
+  const defaultGuide = matchMedia('(min-width: 1001px)').matches ? 'open' : 'closed';
+  const open = readPreference('duramente-guide', defaultGuide) === 'open';
   host.innerHTML = `<details class="discovery-overview" ${open ? 'open' : ''}>
     <summary><span>${icon('book')} 典藏导览</span><span class="overview-toggle"><span class="when-open">收起</span><span class="when-closed">展开</span>${icon('chevron-down')}</span></summary>
     <div class="discovery-body">
@@ -26,61 +27,66 @@ export function mountDiscovery(host, horses) {
   });
 }
 
-// Each topic leads with a finding and its supporting figure. Move the original
-// cards so their controls, source links, IDs, and listeners keep working.
-const TOPIC_FIGURES = {
-  annual: ['#annualPerformance-wins', '#sireAnnualIndexChart'],
-  crop: ['#sireSameAgeChart', '#sireCropGradedChart'],
-  market: ['#sireMaresCoveredChart', '#sireStudFeeChart'],
-  graded: ['.graded-timeline-card'],
-  bms: ['#bmsCategoryScaleChart', '#bmsSireEfficiencyChart'],
-  family: ['#femaleFamilyOverallChart', '#femaleFamilySexChart'],
-  inbreeding: ['#crossAncestorCountChart', '#crossAncestorPerformanceChart'],
-  dosage: ['#dosageScatterChart', '#dosageProfileChart'],
-  farm: ['#breederMainChart', '#breederGradedChart'],
-  broodmare: ['#damAgeHistogramChart', '#damAgeWinRateChart'],
-  club: ['#clubSexShareChart', '#clubComparisonChart'],
-};
-
+// Appendices collect source notes, citations and the original long tables.
+// Exhibits stay in their authored order and keep their chart-specific controls.
 export function organizeAnalysis(root, render) {
   if (root.dataset.organized) return;
   root.dataset.organized = 'true';
   const panels = root.querySelectorAll('[data-sire-panel], [data-pedigree-panel], [data-production-panel]');
-  const topicDetails = new Map();
   for (const panel of panels) {
-    const topic = panel.dataset.sirePanel || panel.dataset.pedigreePanel || panel.dataset.productionPanel;
-    // The source template has a separate crop table panel for the same tab.
-    if (topicDetails.has(topic)) {
-      topicDetails.get(topic).append(...panel.children);
-      panel.remove();
-      continue;
-    }
-    const finding = panel.querySelector(':scope > .analysis-finding');
-    const figures = document.createElement('div');
-    figures.className = 'analysis-figures';
-    for (const selector of TOPIC_FIGURES[topic]) {
-      const card = panel.querySelector(selector)?.closest('.chart-card');
-      if (card) figures.append(card);
-    }
-    const details = document.createElement('details');
-    details.className = 'analysis-depth';
+    const appendix = document.createElement('details');
+    appendix.className = 'analysis-depth';
     const summary = document.createElement('summary');
-    summary.textContent = '明细与资料来源';
-    details.append(summary);
-    for (const child of [...panel.children]) {
-      if (child !== finding) details.append(child);
+    summary.textContent = panel.querySelector('[data-appendix-table], [data-appendix]')
+      ? '完整数据表与统计来源' : '统计口径与来源';
+    appendix.append(summary);
+    const records = panel.querySelectorAll('.research-context, .source-note:not([id]), [data-appendix-table], [data-appendix]');
+    for (const record of records) {
+      if (!panel.contains(record)) continue;
+      const section = record.parentElement;
+      if (record.hasAttribute('data-appendix-table') && section.matches('.analysis-block')) {
+        const heading = section.querySelector(':scope > .analysis-block-head');
+        if (heading && section.children.length === 2) {
+          appendix.append(section);
+          continue;
+        }
+        if (heading) {
+          const label = document.createElement('h3');
+          label.textContent = heading.querySelector('h2').textContent + '明细';
+          record.prepend(label);
+        }
+      }
+      appendix.append(record);
     }
-    for (const grid of details.querySelectorAll('.chart-grid, .mini-chart-grid')) {
-      if (!grid.childElementCount) grid.remove();
-    }
-    for (const block of details.querySelectorAll('.analysis-block')) {
-      if (block.childElementCount === 1 && block.firstElementChild.matches('.analysis-block-head')) block.remove();
-    }
-    panel.append(figures);
-    if (details.children.length > 1) panel.append(details);
-    topicDetails.set(topic, details);
+    for (const node of panel.querySelectorAll('.concept-intro:empty')) node.remove();
+    if (appendix.children.length > 1) panel.append(appendix);
   }
-  // Also render charts located inside a second, independently opened disclosure.
+
+  function showView(button, focus) {
+    const exhibit = button.closest('.chart-exhibit');
+    for (const tab of exhibit.querySelectorAll('[data-exhibit-view]')) {
+      const selected = tab === button;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+    }
+    if (focus) button.focus();
+    render();
+  }
+  root.addEventListener('click', event => {
+    const button = event.target.closest('[data-exhibit-view]');
+    if (button && button.getAttribute('aria-selected') !== 'true') showView(button, false);
+  });
+  root.addEventListener('keydown', event => {
+    if (!event.target.matches('[data-exhibit-view]')) return;
+    const tabs = [...event.target.parentElement.querySelectorAll('[role="tab"]')];
+    const index = tabs.indexOf(event.target);
+    const next = {ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      Home: 0, End: tabs.length - 1}[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    showView(tabs[next], true);
+  });
   root.addEventListener('toggle', event => {
     if (event.target instanceof HTMLDetailsElement && event.target.open && event.target.closest('.analysis-depth')) {
       requestAnimationFrame(render);

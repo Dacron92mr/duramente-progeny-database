@@ -23,7 +23,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   await fresh.goto(base);await fresh.locator('.discovery-overview').waitFor();
   const list=fresh.locator('#progenyView'),initial=width===390?'cards':'list',other=initial==='list'?'cards':'list';
   assert.equal(await list.getAttribute('data-layout'),initial);
-  assert.equal(await fresh.locator('.discovery-overview').getAttribute('open'),null);
+  assert.equal(await fresh.locator('.discovery-overview').evaluate(el=>el.open),width===1440);
   await list.locator(`[data-list-layout="${other}"]`).click();
   await fresh.reload();await fresh.locator('.discovery-overview').waitFor();
   assert.equal(await list.getAttribute('data-layout'),other);
@@ -36,11 +36,20 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   await page.goto(base+'?view='+view);await page.locator('#'+view+'Content[data-loaded]').waitFor();
   for(const button of await page.locator(`[data-${view}-section]`).all()){
    await button.click();await page.waitForTimeout(300);
-   const sections=page.locator('.analysis-depth:visible');
-   for(const d of await sections.all()){
-    assert.equal(await d.getAttribute('open'),null);await d.locator(':scope > summary').click();await page.waitForTimeout(300);
-    const sizes=await d.locator('.chart-canvas:visible').evaluateAll(es=>es.map(e=>({id:e.id,width:e.clientWidth,canvas:!!e.querySelector('canvas'),htmlChart:!!e.querySelector('table, svg, [data-milestone-index]')})));
-    assert(sizes.every(s=>s.width>100 && (s.canvas || s.htmlChart)),JSON.stringify(sizes));await d.locator(':scope > summary').click();
+   const panel=page.locator(`[data-${view}-panel]:visible`).first();
+   const selectors=panel.locator('[data-exhibit-view]');
+   for(const tab of await selectors.all()){
+    await tab.click();assert.equal(await tab.getAttribute('aria-selected'),'true');
+    assert(await page.locator('#'+await tab.getAttribute('aria-controls')).isVisible());
+   }
+   const figures=panel.locator('.chart-canvas:visible');
+   const sizes=await figures.evaluateAll(es=>es.map(e=>({id:e.id,width:e.clientWidth,drawn:!!e.querySelector('canvas, table, svg, [data-milestone-index], .graded-timeline-list')})));
+   assert(sizes.every(s=>s.width>100&&s.drawn),JSON.stringify(sizes));
+   for(const d of await panel.locator('.analysis-depth:visible').all()){
+    assert.equal(await d.getAttribute('open'),null);
+    assert.equal(await d.locator('.chart-canvas, .career-honours, .bms-family-grid').count(),0);
+    await d.locator(':scope > summary').click();
+    assert(await d.evaluate(el=>el.open));await d.locator(':scope > summary').click();
    }
   }
  }

@@ -14,7 +14,18 @@ const path = require('node:path');
     await page.locator('.profile-columns').waitFor();
     await page.evaluate(theme => {document.documentElement.dataset.theme=theme;},theme);
     const columns = await page.locator('.profile-columns').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
-    assert.equal(columns,width===390?1:id===1?3:2);
+    assert.equal(columns,width===390?1:2);
+    const sheet = await page.locator('#drawerPanel').boundingBox();
+    assert(sheet.width<=1120);
+    if (width > 390) {
+      const rail = await page.locator('#profile-identity').boundingBox();
+      const reading = await page.locator('.profile-reading-column').boundingBox();
+      assert(rail.width >= 275 && rail.width <= 305 && reading.width > rail.width);
+    }
+    assert.match(await page.locator('.profile-key-figures').innerText(),/生涯战绩/);
+    assert(await page.locator('.mini-pedigree [data-profile-filter="broodmare_sire"]').isVisible());
+    assert(await page.locator('.mini-pedigree [data-profile-filter="female_family"]').isVisible());
+    assert.equal(await page.locator('.dosage-summary dt').allTextContents().then(labels=>labels.join('/')), 'DP/DI/CD');
     assert(await page.locator('#drawerPanel').evaluate(el=>el.scrollWidth<=el.clientWidth));
     assert.equal(await page.locator('[data-profile="full"][aria-pressed="true"]').count(),1);
     const grade = page.locator('.race-table .grade-g1').first(); assert(await grade.count());

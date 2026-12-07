@@ -29,7 +29,52 @@
 #firstSeasonSireChart {height:auto!important;min-height:0!important;}.first-season-ranking-group .chart-grid {display:block;}.first-season-summary {font-weight:700;padding:12px 0;}
 .graded-mobile-tabs {display:flex!important;}.graded-dual-timelines {display:block!important;}.graded-timeline-column {display:none!important;}.graded-timeline-column.is-active {display:block!important;}.graded-events {border-left:0!important;padding-left:0!important;}.graded-event::before {display:none!important;}
 
-.jurisdiction-cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}.jurisdiction-cards article,.overseas-horse,.morioka-turf {padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:16px 0;}.jurisdiction-cards strong {font-size:28px;}.jurisdiction-cards p {font-size:13px;}.overseas-horse ol {list-style:none;margin:0;padding:0;}.overseas-horse li {display:grid;grid-template-columns:100px 1fr 80px 60px;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:13px;}.overseas-horse small {display:block;color:var(--muted);margin-top:4px;}.course-analysis-heading {display:flex;justify-content:space-between;align-items:center;gap:16px;margin:24px 0;}.course-all-records {margin-top:24px;}#racecourseDynamic>.chart-card {margin:20px 0;}.course-all-records td,.course-all-records th {padding:10px;font-size:13px;}.course-all-records table {width:100%;}.morioka-turf small {color:var(--muted);}@media(max-width:600px){.jurisdiction-cards {grid-template-columns:1fr;gap:0;}.overseas-horse li {grid-template-columns:1fr auto;gap:6px;}.overseas-horse li>div {grid-column:1/-1;grid-row:2;}.course-analysis-heading {display:block;}.course-analysis-heading label {display:flex;align-items:center;gap:10px;}.course-analysis-heading select {width:auto;}}
+/* Racecourse exhibits */
+.jurisdiction-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 26px;
+}
+.jurisdiction-cards article, .overseas-horse {
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.jurisdiction-cards h3 { margin: 0; font-size: 14px; }
+.jurisdiction-cards strong { display: block; margin: 10px 0 3px; font-size: 28px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.jurisdiction-cards small { font-size: 13px; font-weight: 500; }
+.jurisdiction-cards p, .overseas-history > p, .morioka-turf { color: var(--muted); font-size: 13px; }
+.jurisdiction-cards p { margin: 0; }
+.jurisdiction-cards button {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 14px; padding: 6px 0;
+  background: transparent; border: 0; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer;
+}
+.jurisdiction-cards button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.overseas-history > h2, .course-analysis-heading h2 { font-family: ui-serif, "Songti SC", serif; }
+.overseas-horse { margin: 14px 0; }
+.overseas-horse h3 { margin: 0 0 8px; }
+.overseas-horse ol { list-style: none; margin: 0; padding: 0; }
+.overseas-horse li { display: grid; grid-template-columns: 95px minmax(0,1fr) 72px 55px; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.overseas-horse small { display: block; color: var(--muted); margin-top: 4px; }
+.overseas-horse time, .race-result { font-variant-numeric: tabular-nums; }
+.course-analysis-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 22px 0 12px; }
+.course-analysis-heading label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+.course-analysis-heading select { width: auto; }
+#racecourseDistanceChart { width: 100%; height: clamp(280px, 34vw, 380px); }
+#racecourseDynamic > .chart-card, #racecourseAppendix > * { margin: 18px 0; }
+.course-all-records td, .course-all-records th { padding: 10px; font-size: 13px; }
+.course-all-records table { width: 100%; }
+@media (max-width: 640px) {
+  .jurisdiction-cards { grid-template-columns: 1fr; gap: 8px; }
+  .jurisdiction-cards article { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 8px; padding: 10px 14px; }
+  .jurisdiction-cards strong { justify-self: end; margin: 0; font-size: 22px; }
+  .jurisdiction-cards button { justify-self: end; margin: 0; min-height: 32px; }
+  .overseas-horse li { grid-template-columns: 1fr auto auto; gap: 5px 10px; }
+  .overseas-horse li > div { grid-column: 1 / -1; grid-row: 2; }
+  .course-analysis-heading { flex-wrap: wrap; gap: 8px; }
+}
 .graded-event .event-horse {background:transparent;border:0;border-radius:0;padding:0;color:var(--accent);text-decoration:underline;white-space:normal;text-align:left;}
 @media(min-width:900px){.graded-timeline-column .graded-event {grid-template-columns:44px 90px minmax(0,1.4fr) minmax(0,1fr) 130px;min-height:48px;}.graded-timeline-column .event-horse,.graded-timeline-column .event-meeting {grid-column:auto;}}
-.jurisdiction-cards button {padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel-soft);color:var(--accent);font:inherit;font-size:13px;cursor:pointer;}

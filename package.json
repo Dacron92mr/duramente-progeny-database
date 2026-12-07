@@ -6,7 +6,7 @@
     "test:updates": "node scripts/smoke_updates.cjs",
     "test:exploration": "node scripts/smoke_exploration.cjs",
     "test:browser": "node scripts/smoke_ui.cjs",
-    "test:profile": "node scripts/smoke_profile.cjs",
+    "test:profile": "node scripts/smoke_profile.cjs && node scripts/smoke_race_history.cjs",
     "test:research": "node scripts/smoke_research.cjs",
     "test:content": "node scripts/smoke_content_photo.cjs",
     "test:mobile": "node scripts/smoke_mobile_webkit.cjs",

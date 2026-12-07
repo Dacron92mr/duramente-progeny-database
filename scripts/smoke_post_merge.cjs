@@ -11,28 +11,34 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   assert.equal(await page.locator('.research-evidence').count(),0);assert.equal(await page.locator('.comparison-tool').getAttribute('aria-expanded'),'false');
   const buttons=page.locator(`[data-${view}-section]`);assert.equal(await buttons.count(),view==='production'?3:4);
   for(const b of await buttons.all()){assert(await b.isVisible());await b.click();await page.locator('#'+view+'Content canvas:visible, #'+view+'Content .graded-timeline-list:visible').first().waitFor();}
-  await buttons.first().click();if(view==='sire'){const depth=page.locator('.analysis-depth:visible > summary');await depth.click();assert.match(await page.locator('.career-honours').innerText(),/2022.*两岁马种牡马冠军/);await depth.click();}
+  await buttons.first().click();if(view==='sire'){
+    assert.equal(await page.locator('.career-honour:visible').count(),3);
+    assert.match(await page.locator('.career-honours').innerText(),/2022[\s\S]*两岁马种牡马冠军/);
+  }
   await page.evaluate(()=>scrollTo(0,0));await snap('hierarchy-'+view);
  }
  await page.goto(base);await page.locator('#horseRows tr').first().waitFor();
- assert.equal(await page.locator('.discovery-overview').getAttribute('open'),null);
+ assert(await page.locator('.discovery-overview').evaluate(guide=>guide.open));
+ await page.locator('.discovery-overview > summary').click();
  const density=await page.locator('#horseRows tr').evaluateAll(rows=>rows.map(r=>r.getBoundingClientRect()).filter(r=>r.top>=0&&r.bottom<=Math.min(innerHeight,document.querySelector('.progeny-table-wrap').getBoundingClientRect().bottom)).map(r=>r.height));
  assert(density.length>=10);assert(density.every(h=>h>=48&&h<=60));console.log('Compact 1440×900:',density.length,'fully visible rows;',density[0],'px');await snap('compact');
  for(const width of [390,430,768,1440])for(const theme of ['light','dark']){
   await page.setViewportSize({width,height:900});await page.goto(base+'?view=racecourse');await page.locator('#racecourseContent[data-loaded]').waitFor();await page.selectOption('#themeMode',theme);
-  assert.equal(await page.locator('.jurisdiction-cards article').count(),3);
+  assert.equal(await page.locator('.jurisdiction-cards article:visible').count(),3);
   for(const scope of ['JRA','NAR','Overseas','All','JRA']){
    await page.locator(`#racecourseScope [data-scope="${scope}"]`).click();assert.equal(await page.locator('#racecourseDynamic').getAttribute('data-scope'),scope);
    if(['JRA','NAR'].includes(scope)){
     assert.equal(await page.locator('#courseMinStarts').inputValue(),'30');
     const option=await page.locator('#racecourseSurfaceChart').evaluate(el=>window.echarts.getInstanceByDom(el).getOption());
-    assert.equal(option.xAxis[0].max,100);assert.equal(option.series.length,scope==='JRA'?2:1);
+    assert.equal(option.xAxis[0].max,100);assert.deepEqual(option.series.map(s=>s.name),['草地','泥地']);
+    assert(await page.locator('#racecourseComparison tbody tr:visible').count()>0);
+    assert(await page.locator('#racecourseDistanceChart canvas').isVisible());
     assert(option.series.flatMap(s=>s.data).filter(Boolean).every(d=>d.starts>=30));
     await page.selectOption('#courseMinStarts','1');await page.selectOption('#courseMinStarts','30');
     if(scope==='NAR')assert(await page.locator('.morioka-turf').isVisible());
    }else if(scope==='Overseas'){
-    assert.equal(await page.locator('.overseas-horse li').count(),overseas.length);assert.equal(await page.locator('#racecourseSurfaceChart').count(),0);
-    assert(!(await page.locator('.race-map-block').isVisible()));await page.locator('.overseas-history .study-method > summary').click();assert.match(await page.locator('.overseas-history').innerText(),/合成跑道/);
+    assert.equal(await page.locator('.overseas-horse li:visible').count(),overseas.length);assert.equal(await page.locator('#racecourseSurfaceChart').count(),0);
+    assert(!(await page.locator('.race-map-block').isVisible()));await page.locator('#racecourseAppendix .study-method > summary').click();assert.match(await page.locator('#racecourseAppendix .study-method').innerText(),/合成跑道/);
    }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
@@ -49,6 +55,6 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   await page.locator('[data-profile="quick"]').click();assert(await page.locator('.profile-quick .post-racing').isVisible());
  }
  await page.goto(base+'?horse=689&profile=full');await page.locator('.profile-columns').waitFor();assert.match(await page.locator('#profile-identity').innerText(),/ルージュスティリア/);
- await page.goto(base+'?horse=2371&profile=full');await page.locator('.profile-columns').waitFor();await page.selectOption('[data-racing-dimension]','surface');await page.getByRole('button',{name:'查看合成跑道的4场比赛'}).click();assert.equal(await page.locator('[data-race-records] tbody tr').count(),4);assert.match(await page.locator('[data-race-records]').innerText(),/合成跑道/);
+ await page.goto(base+'?horse=2371&profile=full');await page.locator('.profile-columns').waitFor();await page.selectOption('[data-racing-dimension]','surface');await page.getByRole('button',{name:'查看合成跑道的4场比赛'}).click();assert.equal(await page.locator('[data-race-row]').count(),4);assert.match(await page.locator('[data-race-records]').innerText(),/合成跑道/);
  assert.deepEqual(errors,[]);console.log('PASS post-racing, black type, sticky header and runtime');await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

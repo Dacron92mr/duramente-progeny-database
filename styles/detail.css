@@ -131,67 +131,6 @@ body.drawer-open {
   overflow: hidden;
 }
 
-.race-empty {
-  margin: 10px 0 18px;
-}
-
-.race-section {
-  margin-top: 22px;
-}
-
-.race-section > summary {
-  cursor: pointer;
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.15;
-  list-style: none;
-}
-
-.race-section > summary::-webkit-details-marker {
-  display: none;
-}
-
-.race-section > summary::after {
-  content: "";
-  inline-size: 7px;
-  block-size: 7px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(225deg);
-  margin: .4em;
-  float: right;
-  color: var(--muted);
-  font-size: 22px;
-}
-
-.race-section:not([open]) > summary::after {
-  transform: rotate(45deg);
-}
-
-.race-table-wrap {
-  overflow: auto;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  margin: 12px 0 22px;
-  background: var(--panel);
-}
-
-.race-table {
-  min-width: 920px;
-}
-
-.race-table th,
-.race-table td {
-  padding: 9px 10px;
-  font-size: 13px;
-}
-
-.race-table a {
-  color: var(--accent);
-  font-weight: 700;
-  text-decoration: none;
-}
-
 .stud-section {
   margin-top: 24px;
 }
@@ -228,17 +167,12 @@ body.drawer-open {
   min-height: 30px;
   border-radius: 999px;
   padding: 4px 11px;
-  background: #f7e4d1;
-  color: var(--accent);
+  background: var(--panel-soft);
+  color: var(--ink);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
   overflow-wrap: anywhere;
-}
-
-.stud-chip.aus-chip {
-  background: #f6d29e;
-  color: #6d335f;
 }
 
 .stud-news a {

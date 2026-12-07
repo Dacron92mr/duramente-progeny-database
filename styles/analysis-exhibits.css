@@ -1,0 +1,122 @@
+/* Named exhibitions and their chart-local controls. */
+.annual-exhibits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.chart-exhibit, .index-exhibit {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 22px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+.chart-exhibit > .exhibit-heading, .index-exhibit > h2 { margin: 0 0 12px; }
+.exhibit-heading { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.exhibit-heading h2, .index-exhibit > h2, .win-history > h2 { font-size: 19px; line-height: 1.4; margin: 0; }
+.exhibit-choices {
+  display: inline-grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 2px;
+  border-radius: 8px;
+  padding: 2px;
+  background: var(--panel-soft);
+}
+.exhibit-choices button {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 9px;
+  min-height: 32px;
+  white-space: nowrap;
+}
+.exhibit-choices button[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 650;
+  border-color: var(--line);
+  background: var(--panel);
+}
+.exhibit-pane[hidden] { display: none; }
+.exhibit-pane > .chart-card, .index-exhibit > .chart-card {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.exhibit-pane > .chart-card > .chart-card-head, .index-exhibit > .chart-card > .chart-card-head { padding: 0; }
+.exhibit-pane > .chart-card > .chart-canvas { height: 320px; min-height: 270px; }
+.index-exhibit > .chart-card > .chart-canvas { height: 240px; min-height: 210px; }
+.index-readings { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin: 14px 0 16px; }
+.index-readings > div { display: grid; align-content: start; gap: 2px; }
+.index-readings span, .index-readings small { font-size: 11px; color: var(--muted); }
+.index-readings strong { font-size: clamp(19px,2vw,27px); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.win-history { margin: 24px 0; }
+.win-history > h2 { margin-bottom: 12px; }
+.career-honours {
+  gap: 0;
+  margin: 0 0 16px;
+  border-block: 1px solid var(--line);
+}
+.career-honours .career-honour {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 8px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.career-honours .career-honour + .career-honour { border-inline-start: 1px solid var(--line); }
+.career-honour time { color: var(--accent); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.career-honour h3 { grid-column: 1 / -1; font-size: 16px; margin: 0; }
+.career-honours .career-honour span { color: var(--muted); }
+.career-honours .career-honour a { grid-row: 1; grid-column: 2; color: var(--muted); text-decoration: none; }
+.career-honours .career-honour a svg { width: 12px; height: 12px; }
+.farm-exhibits > [data-sankey-slot] { min-width: 0; }
+.farm-exhibits { align-items: start; }
+#clubFarmExhibit .sankey-viewport { max-height: 620px; overflow: auto; }
+#clubBreederSankeyChart { min-width: 0; width: 100%; }
+#productionContent .club-sankey-scroll > .chart-card { padding-inline: clamp(12px, 2vw, 20px); }
+#pedigree-bms > .strategy-card { min-height: 0; margin: 12px 0 16px; }
+#pedigree-bms .bms-family-card { box-shadow: none; }
+.analysis-depth > [data-appendix-table], .analysis-depth > .research-context, .analysis-depth > .analysis-block { margin-block: 16px; }
+.analysis-depth > [data-appendix-table] > h3 { font-size: 16px; }
+.analysis-depth .detail-table-stack { grid-template-columns: minmax(0, 1fr); }
+.analysis-depth [data-appendix-table], .pedigree-explorer [data-appendix-table] { min-width: 0; max-width: 100%; }
+.analysis-depth .analysis-table-wrap, .pedigree-explorer .analysis-table-wrap { max-width: 100%; overflow-x: auto; }
+.career-honours .first-season-summary { padding: 0; font-weight: 400; }
+
+@media (max-width: 1050px) {
+  .annual-exhibits { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .career-honours { grid-template-columns: 1fr; }
+  .career-honours .career-honour {
+    grid-template-columns: 40px minmax(0,1fr) auto;
+    align-items: center;
+    column-gap: 9px;
+    row-gap: 2px;
+    padding: 9px 0;
+  }
+  .career-honours .career-honour + .career-honour { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .career-honour time { grid-column: 1; grid-row: 1 / 3; }
+  .career-honour h3 { grid-column: 2; grid-row: 1; font-size: 15px; }
+  .career-honours .career-honour span { grid-column: 2; grid-row: 2; }
+  .career-honours .career-honour a { grid-column: 3; grid-row: 1 / 3; }
+  .exhibit-choices { width: 100%; }
+  .exhibit-choices button { min-height: 38px; padding-inline: 5px; }
+  .exhibit-pane > .chart-card > .chart-canvas { height: 265px; min-height: 240px; }
+  #pedigree-bms .bms-family-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  #pedigree-bms .bms-family-card { display: grid; grid-template-columns: 3px minmax(0,1fr); gap: 3px 7px; min-height: 0; padding: 8px; }
+  #pedigree-bms .bms-family-swatch { width: 3px; min-height: 0; grid-row: 1 / 5; }
+  #pedigree-bms .bms-family-card :is(strong,small,em,.card-action) { grid-column: 2; }
+  #pedigree-bms .bms-family-card small { line-height: 1.4; font-size: 11px; }
+  #pedigree-bms .bms-family-card .card-action { display: none; }
+}

@@ -38,13 +38,14 @@ export async function mountHorsePhoto(horse, container, fetchData) {
     if (!portrait) { albumOnly(); return; }
     const photo = portrait;
     image.onerror = () => { portrait = null; showAlbum(); };
-    image.onload = () => {
-      container.hidden = false;
-      showingPortrait = true;
-      link.href = photo.source_url;
-      credit.innerHTML = `${h(photo.caption)} · <a data-link-purpose="source" href="${h(photo.source_url)}" target="_blank" rel="noreferrer">${h(photo.photographer)}</a> · <a data-link-purpose="source" href="${h(photo.license_url)}" target="_blank" rel="noreferrer">${h(photo.license)}</a>`;
-      button.hidden = !images.length;
-    };
+    // A licensed local portrait has known geometry. Reserve the photo and its credit together
+    // so restoring a reading position is independent of when the cached bitmap decodes.
+    container.hidden = false;
+    showingPortrait = true;
+    link.href = photo.source_url;
+    credit.innerHTML = `${h(photo.caption)} · <a data-link-purpose="source" href="${h(photo.source_url)}" target="_blank" rel="noreferrer">${h(photo.photographer)}</a> · <a data-link-purpose="source" href="${h(photo.license_url)}" target="_blank" rel="noreferrer">${h(photo.license)}</a>`;
+    button.hidden = !images.length;
+    image.onload = null;
     image.src = photo.path;
   }
   function showAlbum() {

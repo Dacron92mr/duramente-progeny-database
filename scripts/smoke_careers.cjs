@@ -4,10 +4,21 @@ const feed = JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../
 const horseNineEvents = feed.events.filter(event => String(event.horse_id) === '9');
 assert(horseNineEvents.length > 0);
 for(const width of [390,430,768,1440])for(const theme of ['light','dark']){
- await page.setViewportSize({width,height:900});await page.goto(base+'?horse=2&profile=full');await page.locator('.breeding-years').waitFor();await page.selectOption('#themeMode',theme);await page.getByRole('link',{name:'繁殖生涯',exact:true}).click();const earlierSeason = page.locator('.breeding-years details').filter({has:page.locator('summary', {hasText:'2025 配种年度'})});
- if(!(await earlierSeason.evaluate(element => element.open))) await earlierSeason.locator('summary').click();
- assert.match(await earlierSeason.innerText(),/2025 配种年度/);assert.match(await page.locator('.breeding-years').innerText(),/2026 生产结果/);assert.match(await page.locator('.breeding-years').innerText(),/已确认生产/);assert.equal(await page.locator('.breeding-original').getAttribute('open'),null);assert(await page.locator('#drawerPanel').evaluate(e=>e.scrollWidth<=e.clientWidth));await page.screenshot({path:`${out}/breeding-${width}-${theme}.png`});
- await page.goto(base+'?horse=40&profile=full');await page.locator('.race-mobile').waitFor({state:'attached'});await page.getByRole('link',{name:'竞赛生涯',exact:true}).click();await page.locator('.race-section > summary').click();if(width<600){const row=page.locator('.race-mobile-row').first();await row.scrollIntoViewIfNeeded();await row.locator('summary').click();assert.match(await row.innerText(),/负磅/);assert.match(await row.innerText(),/富士/);await page.screenshot({path:`${out}/race-${width}-${theme}.png`});}else assert(await page.locator('.race-desktop').isVisible());
+ await page.setViewportSize({width,height:900});await page.goto(base+'?horse=2&profile=full');await page.locator('.breeding-years').waitFor();await page.selectOption('#themeMode',theme);await page.getByRole('link',{name:'繁殖生涯',exact:true}).click();const earlierSeason = page.locator('.breeding-year').filter({has:page.getByRole('heading',{name:'2025 配种年度'})});
+ assert(await earlierSeason.isVisible());assert.match(await earlierSeason.innerText(),/エピファネイア/);assert.match(await page.locator('.breeding-years').innerText(),/2026 生产结果/);assert.match(await page.locator('.breeding-years').innerText(),/已确认生产/);assert.equal(await page.locator('.breeding-original').getAttribute('open'),null);assert(await page.locator('#drawerPanel').evaluate(e=>e.scrollWidth<=e.clientWidth));await page.screenshot({path:`${out}/breeding-${width}-${theme}.png`});
+ if (width===390) {
+  await page.locator('.breeding-original > summary').click();
+  const raw = page.getByRole('region',{name:'配种记录，可横向滚动'});
+  await raw.focus();
+  const visibleEnd = await raw.evaluate(el=>{el.scrollLeft=el.scrollWidth;return Math.abs(el.scrollWidth-el.clientWidth-el.scrollLeft)<=1;});
+  assert(visibleEnd);assert(await raw.locator('th').last().isVisible());
+ }
+ await page.goto(base+'?horse=40&profile=full');await page.locator('.race-open').first().waitFor();
+ await page.getByRole('link',{name:'竞赛生涯',exact:true}).click();
+ const race=page.locator('[data-race-row]').filter({hasText:'富士'}).first();await race.locator('.race-open').click();
+ const detail=race.locator('xpath=following-sibling::tr[1]');assert.match(await detail.innerText(),/负磅/);
+ assert(await detail.getByRole('link',{name:/原始赛果/}).isVisible());await page.screenshot({path:`${out}/race-${width}-${theme}.png`});
+
  await page.goto(base+'?horse=9&profile=full');await page.locator('.affiliation-history').waitFor();assert.match(await page.locator('.affiliation-history').innerText(),/池添学/);assert.match(await page.locator('.affiliation-history').innerText(),/藤田輝信/);assert.match(await page.locator('.registration-history').innerText(),/地方赛事继续出赛/);await page.locator('.affiliation-history').scrollIntoViewIfNeeded();await page.screenshot({path:`${out}/history-${width}-${theme}.png`});
  await page.goto(base+'?trainer='+encodeURIComponent('池添学'));await page.locator('.sidebar-updates li').first().waitFor({state:'attached'});await page.locator('#horseRows').getByText('ドゥラエレーデ',{exact:true}).waitFor({state:'attached'});assert.match(await page.locator('#horseRows').innerText(),/ドゥラエレーデ/);if(width<=1000)await page.locator('#sidebarToggle').click();await page.locator('.sidebar-updates').scrollIntoViewIfNeeded();await page.screenshot({path:`${out}/updates-${width}-${theme}.png`});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.equal(await page.locator('#discoveryOverview .recent-updates').count(),0);assert((await page.locator('.sidebar-updates').boundingBox()).height<320);
  await page.goto(base+'updates.html');await page.locator('[data-update-list]').waitFor();

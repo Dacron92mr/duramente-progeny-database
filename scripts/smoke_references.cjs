@@ -40,9 +40,10 @@ const path = require('node:path');
         await page.selectOption('#themeMode', theme);
         if (testCase.tab) await page.locator(testCase.tab).click();
 
-        const depth = page.locator(".analysis-depth:visible > summary").first();
-        if (await depth.count()) await depth.click();
         for (const topic of testCase.topics) {
+          const target = page.locator(`[data-research-topic="${topic}"]`).first();
+          const appendix = target.locator('xpath=ancestor::details[contains(@class,"analysis-depth")]').first();
+          if (await appendix.count() && !await appendix.evaluate(el => el.open)) await appendix.locator(':scope > summary').click();
           const section = page.locator(`[data-research-topic="${topic}"]:visible`).first();
           await section.waitFor();
           const disclosure = section.locator('.research-disclosure');
@@ -116,8 +117,9 @@ const path = require('node:path');
 
   // Representative-card and update-history links are dynamic internal actions.
   await page.goto(`${base}?view=pedigree`);
-  await page.locator(".analysis-depth:visible > summary").click();
-  const representative = page.locator('.representative-horse-item:visible').first();
+  const representatives = page.locator('#pedigree-bms .analysis-depth').filter({has: page.locator('.representative-horse-item')});
+  await representatives.locator(':scope > summary').click();
+  const representative = representatives.locator('.representative-horse-item:visible').first();
   await representative.waitFor();
   assert.equal(await representative.getAttribute('data-link-purpose'), 'drill');
   assert.equal(await representative.locator('use[href$="#arrow-right"]').count(),1);

@@ -2,7 +2,7 @@ import { icon } from './icons.mjs';
 import {escapeHtml as h, uiValue} from './format.mjs';
 const norm=s=>String(s||'').replace(/[\s　]/g,'').replaceAll('（','(').replaceAll('）',')');
 const recordText=v=>String(v||'').replaceAll('不受胎','未受孕').replaceAll('流産','流产').replaceAll('死産','死产').replaceAll('生後直死','出生后死亡').replaceAll('報告なし','暂无报告').replaceAll('生産予定','预计生产').replaceAll('種付せず','未配种').replaceAll('産駒は血統登録申込をされていません','该产驹尚未申请血统登记').replaceAll('ASB mare produce: foal deceased after birth.','产驹出生后死亡。').replaceAll('ASB mare produce: missed.','未受孕。').replaceAll('ASB mare produce: parentage verified.','血统关系已核验。');
-const row=(name,value)=>`<div><dt>${h(name)}</dt><dd>${h(value===null||value===undefined||value===''?'—':value)}</dd></div>`;
+const row = (name, value) => value == null || value === '' ? '' : `<div><dt>${h(name)}</dt><dd>${h(value)}</dd></div>`;
 export function breedingOutcome(covering,foals=[]) {
  const matches=foals.filter(f=>Number(f.result_year)===Number(covering.cover_year)+1&&norm(f.sire_name)===norm(covering.stallion_name));
  const foal=matches.length===1?matches[0]:null;
@@ -15,19 +15,59 @@ export function breedingOutcome(covering,foals=[]) {
  // A due date is a forecast, never proof of pregnancy loss or of birth.
  return {label:covering.due_date?'有预产记录 · 结果待报告':'尚无结果报告',foal};
 }
-export function renderBreedingYears(profile) {
- if(profile.role==='stallion') {
-  const years=[...new Set([...(profile.fees||[]),...(profile.stallion_stats||[])].map(r=>r.year))].sort((a,b)=>b-a);
-  return `<div class="breeding-years">${years.map((year,i)=>{const fee=profile.fees.find(r=>r.year===year)||{},stat=profile.stallion_stats.find(r=>r.year===year)||{};return `<details ${i===0?'open':''}><summary><strong>${h(year)} 供用年度</strong><span>${h(fee.fee_text||'年度记录')}</span>${icon('chevron-down')}</summary><dl>${row('配种费',fee.fee_text)}${row('配种数',stat.bred_total??fee.bred_count)}${row('出生',stat.births)}${row('登记产驹',stat.registered_total??fee.registered_count)}</dl></details>`;}).join('')}</div>`;
- }
- const coverings=[...(profile.coverings||[])].sort((a,b)=>b.cover_year-a.cover_year);
- const linked=new Set();
- const cards=coverings.map((c,i)=>{const {label,foal}=breedingOutcome(c,profile.foals);if(foal)linked.add(foal);return `<details ${i===0?'open':''}><summary><strong>${h(c.cover_year)} 配种年度</strong><span>${h(label)}</span>${icon('chevron-down')}</summary><dl>${row('配种对象',c.stallion_name)}${row('配种日期',c.cover_date)}${foal?`${row(`${foal.result_year} 生产结果`,[label,uiValue(foal.sex,'sex'),uiValue(foal.color,'color')].filter(Boolean).join(' · '))}${row('出生／记录日期',recordText(foal.birth_date))}${foalIdentity(foal)}`:`${row('预产日期',c.due_date)}`}${row('当时饲养者',[c.keeper_location,c.keeper_name].filter(Boolean).join(' · '))}</dl></details>`;});
- // Unpaired reports are displayed in their actual production year, never assigned a guessed mating year.
- for(const f of [...(profile.foals||[])].sort((a,b)=>b.result_year-a.result_year))if(!linked.has(f))cards.push(`<details><summary><strong>${h(f.result_year)} 生产记录</strong><span>查看记录</span>${icon('chevron-down')}</summary><dl>${row('父马',f.sire_name)}${row('出生／结果',recordText(f.birth_date))}${row('性别／毛色',[uiValue(f.sex,'sex'),uiValue(f.color,'color')].filter(Boolean).join(' · '))}${foalIdentity(f)}${row('备注',recordText(f.note))}</dl></details>`);
- return cards.length?`<div class="breeding-years">${cards.join('')}</div>`:'';
+function breedingDate(value) {
+ const match = String(value || '').match(/^(\d{4})[.\/-]\s*(\d{1,2})[.\/-]\s*(\d{1,2})$/);
+ return match ? `${match[1]} 年 ${Number(match[2])} 月 ${Number(match[3])} 日` : '';
 }
-function foalIdentity(f){const url=f.source_url||f.foal_url||f.jbis_url;return `<div><dt>产驹登记</dt><dd>${f.horse_id?`<a data-link-purpose="drill" href="?horse=${encodeURIComponent(f.horse_id)}&profile=full">${h(f.foal_name||'查看产驹')} ${icon('arrow-right')}</a>`:/^https:\/\//.test(url||'')?`<a data-link-purpose="source" href="${h(url)}" target="_blank" rel="noreferrer">${h(f.foal_name||'查看登记')} ${icon('external')}</a>`:h(f.foal_name||'暂无登记马名')}</dd></div>`;}
+function foalIdentity(foal) {
+ const url = foal.foal_url || foal.jbis_url || foal.source_url;
+ const name = h(foal.foal_name || '产驹登记');
+ if (foal.horse_id) return `<a data-link-purpose="drill" href="?horse=${encodeURIComponent(foal.horse_id)}&profile=full">${name} ${icon('arrow-right')}</a>`;
+ if (/^https:\/\//.test(url || '')) return `<a data-link-purpose="source" href="${h(url)}" target="_blank" rel="noreferrer">${name} ${icon('external')}</a>`;
+ return foal.foal_name ? name : '';
+}
+function season(year, kind, title, details, source = '') {
+ return `<article class="breeding-year"><h5 aria-label="${h(year)} ${h(kind)}"><b>${h(year)}</b> <span>${h(kind)}</span></h5><div class="breeding-story">${title ? `<strong>${h(title)}</strong>` : ''}${details ? `<dl>${details}</dl>` : ''}${source}</div></article>`;
+}
+function foalDetails(foal) {
+ const appearance = [foal.sex && uiValue(foal.sex,'sex'), foal.color && uiValue(foal.color,'color')].filter(Boolean).join(' · ');
+ const identity = foalIdentity(foal);
+ return row('出生日期',breedingDate(foal.birth_date)) + row('产驹',appearance) + (identity ? `<div><dt>产驹登记</dt><dd>${identity}</dd></div>` : '');
+}
+export function renderBreedingYears(profile) {
+ const seasons = [];
+ if (profile.role === 'stallion') {
+  const fees = profile.fees || [], stats = profile.stallion_stats || [];
+  const years = new Set([...fees, ...stats].map(entry => Number(entry.year)).filter(Boolean));
+  for (const year of years) {
+   const fee = fees.find(record => Number(record.year) === year) || {};
+   const stat = stats.find(record => Number(record.year) === year) || {};
+   const amount = String(fee.fee_text || '').replaceAll('万円', ' 万日元');
+   const source = /^https:\/\//.test(fee.source_url || '') && fee.source_name ? `<a class="season-source" data-link-purpose="source" href="${h(fee.source_url)}" target="_blank" rel="noreferrer">${h(fee.source_name)} ${icon('external')}</a>` : '';
+   const details = row('配种数',stat.bred_total ?? fee.bred_count) + row('出生',stat.births) + row('登记产驹',stat.registered_total ?? fee.registered_count);
+   seasons.push({year, html:season(year,'供用年度',amount && `配种费 · ${amount}`,details,source)});
+  }
+ } else {
+  const foals = profile.foals || [], paired = new Set();
+  for (const cover of profile.coverings || []) {
+   const {label,foal} = breedingOutcome(cover, foals);
+   if (foal) paired.add(foal);
+   const details = row('配种日期',breedingDate(cover.cover_date)) +
+    (foal ? row(`${foal.result_year} 生产结果`,label) + foalDetails(foal) :
+      row('配种结果',label) + row('预产日期',breedingDate(cover.due_date)));
+   seasons.push({year:cover.cover_year, html:season(cover.cover_year,'配种年度',cover.stallion_name && `配种对象 · ${cover.stallion_name}`,details)});
+  }
+  // A production report may exist independently of a covering, even for the same mare and year.
+  for (const foal of foals) {
+   if (paired.has(foal)) continue;
+   const outcome = breedingDate(foal.birth_date) ? '' : recordText(foal.birth_date);
+   const details = row('生产结果',outcome) + foalDetails(foal) + row('记录',recordText(foal.note));
+   seasons.push({year:foal.result_year, html:season(foal.result_year,'生产记录',foal.sire_name && `父马 · ${foal.sire_name}`,details)});
+  }
+ }
+ seasons.sort((a,b) => Number(b.year) - Number(a.year));
+ return seasons.length ? `<div class="breeding-years">${seasons.map(entry => entry.html).join('')}</div>` : '';
+}
 export function historyNames(horse,field){return [...new Set([horse[field],...(horse.affiliation_history||[]).map(e=>e[field])].filter(Boolean))];}
 export function attributionCounts(records=[]) {
  const groups=new Map();for(const r of records){if(!r.trainer||!r.source_url)continue;const g=groups.get(r.trainer)||new Map();g.set(r.race_id||r.date,r);groups.set(r.trainer,g);}

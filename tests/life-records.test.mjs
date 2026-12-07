@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {breedingOutcome,renderBreedingYears,historyNames,affiliationChanges,renderAffiliations,renderRegistration} from '../src/life-records.mjs';
 import {filterAndSortHorses} from '../src/filtering.mjs';
-import {raceJurisdiction,renderRaceHistory} from '../src/race-history.mjs';
+import {raceJurisdiction,renderRaceHistory,raceSelection,isGradedRace} from '../src/race-history.mjs';
 import {filterUpdates,updateRows} from '../src/updates.mjs';
 test('breeding results never infer infertility or birth from missing forecasts',()=>{
  const c={cover_year:2025,stallion_name:'A'};
@@ -12,6 +12,17 @@ test('breeding results never infer infertility or birth from missing forecasts',
  assert.equal(breedingOutcome({...c,due_date:'2026.3.14'},[]).label,'有预产记录 · 结果待报告');
  const profile={role:'broodmare',coverings:[c],foals:[{result_year:2026,sire_name:'B',birth_date:'死産'}]};const html=renderBreedingYears(profile);assert.match(html,/2025 配种年度/);assert.match(html,/2026 生产记录/);assert.doesNotMatch(html,/已确认生产/);
 });
+test('mare seasons show dated births and forecasts inline, with unpaired production kept in its own year',()=>{
+ const mare = JSON.parse(fs.readFileSync(new URL('../data/horses/2.json',import.meta.url))).stud[0];
+ const records = renderBreedingYears(mare);
+ assert.doesNotMatch(records, /<details/);
+ const years=records.split('<article class="breeding-year">').slice(1);
+ assert.match(years[0],/2026 配种年度[\s\S]*キタサンブラック[\s\S]*预产日期[\s\S]*2027 年 3 月 23 日/);
+ assert.doesNotMatch(years[0],/已确认生产/);
+ assert.match(years[1],/2025 配种年度[\s\S]*エピファネイア[\s\S]*2026 生产结果[\s\S]*已确认生产[\s\S]*2026 年 3 月 14 日/);
+ const withEarlierFoal=renderBreedingYears({...mare,foals:[...mare.foals,{result_year:2024,sire_name:'Unpaired',birth_date:'2024-03-10'}]});
+ assert(withEarlierFoal.indexOf('2024 生产记录')>withEarlierFoal.indexOf('2025 配种年度'));
+});
 test('verified historical trainer and owner filters include a horse once',()=>{
  const horse={id:9,name:'Dura',trainer:'B',owner:'Y',affiliation_history:[{trainer:'A',owner:'X'},{trainer:'A',owner:'X'}]};
  assert.deepEqual(historyNames(horse,'trainer'),['B','A']);
@@ -19,9 +30,19 @@ test('verified historical trainer and owner filters include a horse once',()=>{
  assert.equal(filterAndSortHorses([horse],new URLSearchParams('trainer=C')).length,0);
 });
 test('mixed race history stays chronological and classification is per race',()=>{
- const races=[{race_date:'2023/12/29',meeting:'大井',race_name:'東京大賞典',finish:3},{race_date:'2024/03/30',meeting:'メイダン',race_name:'Dubai',finish:5},{race_date:'2024/12/01',meeting:'4中京2',race_name:'Champions',finish:3}];
+ const races=[{race_date:'2023/12/29',meeting:'大井',race_name:'東京大賞典',finish:3},{race_date:'2024/03/30',meeting:'メイダン',race_name:'Dubai',finish:5},{race_date:'2024/12/01',meeting:'4中京2',race_name:'Champions',finish:3,body_weight:'420(+2)',carried_weight:53}];
  assert.deepEqual(races.map(raceJurisdiction),['NAR','海外','JRA']);const before=JSON.stringify(races);
- const html=renderRaceHistory(races,{finishBadge:v=>String(v),raceDistanceText:()=>'',overseasPrize:()=>''});assert(html.indexOf('2024/12/01')<html.indexOf('2024/03/30'));assert.equal(JSON.stringify(races),before);assert.match(html,/负磅/);assert.match(html,/马体重/);assert.match(html,/race-mobile-row/);
+ const html=renderRaceHistory(races,{finishBadge:v=>String(v),raceDistanceText:()=>'',overseasPrize:()=>''});assert(html.indexOf('2024/12/01')<html.indexOf('2024/03/30'));assert.equal(JSON.stringify(races),before);assert.match(html,/负磅/);assert.match(html,/马体重/);assert.match(html,/class="race-open" aria-expanded="false"/);assert.equal((html.match(/<tr data-race-row=/g)||[]).length,3);
+});
+test('recent ten, full career and year/graded/win intersections use the same immutable records',()=>{
+ const rows=JSON.parse(fs.readFileSync(new URL('../data/horses/1.json',import.meta.url))).races;
+ const expected=rows.filter(r=>r.race_date.startsWith('2022') && r.finish===1 && isGradedRace(r));
+ assert.equal(raceSelection(rows).rows.length,10);
+ assert.equal(raceSelection(rows,{all:true}).rows.length,rows.length);
+ assert.deepEqual(raceSelection(rows,{year:'2022',graded:true,wins:true}).rows,expected);
+ for(const level of ['GI','G2','JpnIII','JGII','J.G1','重賞']) assert(isGradedRace({race_name:'競走（'+level+'）'}));
+ for(const level of ['L','OP','1勝クラス','C2']) assert(!isGradedRace({race_name:'競走（'+level+'）'}));
+ assert.equal(raceSelection([{race_date:'2026/2/3'},{race_date:'2026-12-01'}]).rows[0].race_date,'2026-12-01');
 });
 test('updates filter by event date and explicitly include historical additions',()=>{
  const events=[{id:'a',horse_id:9,horse_name:'Dura',recorded_at:'2026-10-20',event_date:'2025-12-11',historical:true,type:'registration',title:'注销',source_url:'https://jra.jp/'}];

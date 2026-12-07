@@ -91,8 +91,8 @@ export function createHorseDrawer({ state, els, writeUrlState, getHorseIds, ensu
       openHorse,
       explore: navigateToProgeny,
     });
-    mountHorsePhoto(horse, els.detail.querySelector("#horsePhoto"), fetchStaticData);
     updateHorseNavigation();
+    await mountHorsePhoto(horse, els.detail.querySelector("#horsePhoto"), fetchStaticData);
   }
 
   function closeDrawer({ updateHistory = true, restoreFocus = true } = {}) {

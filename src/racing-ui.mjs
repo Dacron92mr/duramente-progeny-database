@@ -12,12 +12,12 @@ export function affiliationBadge(value) {
   return `<span class="region ${type}" aria-label="所属：${html(value)}">${html(value)}</span>`;
 }
 // Share the same explicit annotations between inline results and the aligned win column.
-const levelPattern = /[（(]((?:Jpn|J[.]G|G)(?:III|II|I|[123ⅠⅡⅢ])|[123１２３]勝クラス|[123]勝級|OP|Listed|L|オープン|1600万下|1000万下|500万下)[）)]/gi;
+const levelPattern = /[（(]((?:Jpn|J[.]?G|G)(?:III|II|I|[123ⅠⅡⅢ])|[123１２３]勝クラス|[123]勝級|OP|Listed|L|重賞|オープン|1600万下|1000万下|500万下)[）)]/gi;
 
 function gradePill(level) {
   const raw = level.normalize('NFKC');
   const normalized = { GI: 'G1', GII: 'G2', GIII: 'G3' }[raw.toUpperCase()] || raw;
-  const label = normalized.replace('勝クラス', '胜级').replace('勝級', '胜级').replace('オープン', '公开赛');
+  const label = normalized.replace('勝クラス', '胜级').replace('勝級', '胜级').replace('オープン', '公开赛').replace('重賞', '重赏');
   return `<span class="grade-pill ${gradeClass(level)}" title="赛事等级；不代表本马获胜">${html(label)}</span>`;
 }
 

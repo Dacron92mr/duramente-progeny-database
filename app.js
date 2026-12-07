@@ -797,8 +797,8 @@ function renderChart(id, option) {
     el.innerHTML = `<div class="chart-fallback">图表暂时无法显示，可先查看下方表格。</div>`;
     return null;
   }
-  if (chartRegistry.has(id)) {
-    const oldChart = chartRegistry.get(id);
+  const oldChart = chartRegistry.get(id);
+  if (oldChart && !oldChart.isDisposed()) {
     oldChart.__resizeObserver?.disconnect?.();
     oldChart.dispose();
   }
@@ -1055,6 +1055,17 @@ function racingMapGeoJson(geoJson) {
   };
 }
 
+function chartExhibit(id, title, views) {
+  return `<section class="chart-exhibit" aria-label="${escapeHtml(title)}">
+    <div class="exhibit-heading"><h2>${escapeHtml(title)}</h2>
+      <div class="exhibit-choices" role="tablist" aria-label="${escapeHtml(title)}指标">
+        ${views.map(([key,label],i) => `<button type="button" role="tab" data-exhibit-view="${key}" id="${id}-tab-${key}" aria-controls="${id}-pane-${key}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${escapeHtml(label)}</button>`).join("")}
+      </div>
+    </div>
+    ${views.map(([key,label,markup],i) => `<div class="exhibit-pane" id="${id}-pane-${key}" role="tabpanel" aria-labelledby="${id}-tab-${key}" ${i ? 'hidden' : ''}>${markup}</div>`).join("")}
+  </section>`;
+}
+
 function chartBlock(title, lead, id) {
   return `
     <article class="chart-card">
@@ -1198,7 +1209,7 @@ function analysisTable(columns, rows, options = {}) {
   const shownRows = rows.slice(0, limit);
   const hasMore = shownRows.length > visibleLimit;
   return `
-    <div class="analysis-table-wrap${options.wrapperClass ? ` ${escapeHtml(options.wrapperClass)}` : ""}">
+    <div data-appendix-table><div class="analysis-table-wrap${options.wrapperClass ? ` ${escapeHtml(options.wrapperClass)}` : ""}">
       <table class="analysis-table${options.tableClass ? ` ${escapeHtml(options.tableClass)}` : ""}">
         <thead>
           <tr>${columns.map((column) => `<th class="${escapeHtml(column.className || "")}">${escapeHtml(column.label)}</th>`).join("")}</tr>
@@ -1217,6 +1228,7 @@ function analysisTable(columns, rows, options = {}) {
         <button class="table-toggle" type="button" data-expand-table="${tableId}" data-visible-limit="${visibleLimit}" data-expanded="false" data-open-label="展开全部 ${shownRows.length} 条" data-close-label="收起到 ${visibleLimit} 条">展开全部 ${shownRows.length} 条</button>
       </div>
     ` : ""}
+    </div>
   `;
 }
 
@@ -2288,27 +2300,33 @@ async function renderSireAnalysis() {
       ['年度种牡马冠军','jra_nar_overall',2023],
     ].map(([label,category,year])=>{
       const row=leadingHistory.history.find(r=>r.category===category&&r.year===year&&r.rank===1);
-      return row?`<article class="career-honour"><p>${year} · ${label}</p><strong>第 1 名</strong><span>JRA + NAR · ${row.winners} 匹胜马 · ${row.wins} 胜</span><small>奖金 ${formatNumber(row.earnings,1)} 万日元</small><a data-link-purpose="source" href="${escapeHtml(row.source_url)}" target="_blank" rel="noreferrer">JBIS 排名来源 ${icon('external')}</a></article>`:'';
+      return row ? `<article class="career-honour">
+        <time>${year}</time><h3>${label}</h3>
+        <span${category === 'first_crop_all' ? ' class="first-season-summary"' : ''}>${category === 'first_crop_all' ? escapeHtml(firstChampion?.sire || '')+' · ' : ''}${formatNumber(row.winners)} 匹胜马 · ${formatNumber(row.wins)} 胜</span>
+        <a data-link-purpose="source" href="${escapeHtml(row.source_url)}" target="_blank" rel="noreferrer" aria-label="${year} 年 ${label}，JBIS 综合第 1 名">JBIS 第 1 名 ${icon('external')}</a>
+      </article>` : '';
     }).join('')}</div>
-    ${sectionBlock("AEI / CPI 指数", "", `${conceptIntro('indices',{heading:false})}
-      <div class="awd-summary-band sire-index-summary-band" aria-label="AEI CPI 指数概览">
-        <div><span>AEI</span><strong>${Number(sireIndices.summary?.crop_aei).toFixed(2)}</strong><small>世代合计 · 1.00 为同期平均</small></div>
-        <div><span>CPI</span><strong>${Number(sireIndices.summary?.cpi).toFixed(2)}</strong><small>母群质量对照</small></div>
-        <div><span>AEI / CPI</span><strong>${Number(sireIndices.summary?.aei_cpi_ratio).toFixed(2)}</strong><small>本站按官方值计算</small></div>
-        <div><span>ANNUAL AEI</span><strong>${Number(sireIndices.summary?.annual_aei).toFixed(2)}</strong><small>年次数据生涯合计</small></div>
-      </div>
-      <div class="chart-grid single-chart">
-        ${chartBlock("年度 AEI 走势", "AEI 与重赏 AEI；虚线 1.00 表示同期平均。", "sireAnnualIndexChart")}
-      </div>
-      <p class="source-note">中央平地赛统计，截至 ${escapeHtml(sireIndices.source?.updated_at || "—")}。<a data-link-purpose="source" href="${escapeHtml(sireIndices.source?.url || "https://www.jbis.or.jp/")}" target="_blank" rel="noopener noreferrer">来源：JBIS-Search ${icon('external')}</a></p>
-    `, "EARNINGS INDEX")}
-    ${sectionBlock("年度表现", "按比赛年份查看胜场、出赛马、重赏胜利和奖金变化。",
-      `<div class="mini-chart-grid annual-mini-grid">
-        ${chartBlock("胜场", "JRA／NAR／海外", "annualPerformance-wins")}
-        ${chartBlock("出赛", "出赛次数／出赛马", "annualPerformance-starts")}
-        ${chartBlock("重赏", "G1／G2／G3", "annualPerformance-graded")}
-        ${chartBlock("奖金", "年度奖金（万日元）", "annualPerformance-earnings")}
-      </div>
+    <div class="annual-exhibits">
+      ${chartExhibit("annual-exhibit", "产驹的年度表现", [
+        ["wins","胜场",chartBlock("年度胜场", "按中央、地方与海外赛场拆分。", "annualPerformance-wins")],
+        ["starts","出赛",chartBlock("年度出赛", "同年出赛马匹数与总出赛次数。", "annualPerformance-starts")],
+        ["graded","重赏",chartBlock("年度重赏胜利", "按当场赛事的等级统计。", "annualPerformance-graded")],
+        ["earnings","奖金",chartBlock("年度奖金", "按比赛年份统计，单位为万日元。", "annualPerformance-earnings")],
+      ])}
+      <section class="index-exhibit" aria-labelledby="sire-index-heading">
+        <h2 id="sire-index-heading">AEI 与 CPI</h2>
+        <div class="index-readings">
+          <div><span>AEI</span><strong>${Number(sireIndices.summary?.crop_aei).toFixed(2)}</strong><small>世代合计</small></div>
+          <div><span>CPI</span><strong>${Number(sireIndices.summary?.cpi).toFixed(2)}</strong><small>母群质量对照</small></div>
+          <div><span>AEI / CPI</span><strong>${Number(sireIndices.summary?.aei_cpi_ratio).toFixed(2)}</strong><small>两项指数之比</small></div>
+          <div><span>年次 AEI</span><strong>${Number(sireIndices.summary?.annual_aei).toFixed(2)}</strong><small>生涯合计</small></div>
+        </div>
+        ${chartBlock("年度 AEI 走势", "虚线 1.00 为同期平均值。", "sireAnnualIndexChart")}
+        ${conceptIntro('indices',{heading:false})}
+        <p class="source-note">中央平地赛 · ${escapeHtml(sireIndices.source?.updated_at || "—")} · <a data-link-purpose="source" href="${escapeHtml(sireIndices.source?.url || "https://www.jbis.or.jp/")}" target="_blank" rel="noreferrer">JBIS 指数 ${icon('external')}</a></p>
+      </section>
+    </div>
+    <section class="win-history" aria-label="累计胜场里程碑"><h2>累计胜场里程碑</h2>
       <div class="milestone-grid annual-milestone-grid">
         <article class="chart-card milestone-timeline-card milestone-compact-card">
           <div class="chart-card-head"><h3>JRA 累计胜场</h3><p>每100胜的代表节点。</p></div>
@@ -2322,8 +2340,8 @@ async function renderSireAnalysis() {
           <div class="chart-card-head"><h3>全部累计胜场</h3><p>JRA、NAR及海外合计，每100胜的代表节点。</p></div>
           <div id="cumulativeMilestoneTimeline"></div>
         </article>
-      </div>`
-    , "ANNUAL PERFORMANCE")}
+      </div>
+    </section>
     ${sectionBlock("年度种牡马排名", "查看ドゥラメンテ在不同榜单中的年度排名，并与同年头部种牡马比较。",
       `<article class="leading-ranking-group">
         <div class="chart-card-head leading-section-title"><h3>年度排名</h3></div>
@@ -2353,27 +2371,29 @@ async function renderSireAnalysis() {
           ${chartBlock("同年 Top 10", "比较同一分类中的头部种牡马。", "sireLeadingJuvenileTop10Chart")}
         </div>
       </article>
-      <article class="leading-ranking-group first-season-ranking-group">
+      <article class="leading-ranking-group first-season-ranking-group" data-appendix>
         <div class="chart-card-head leading-section-title"><h3>First Season Sire</h3><p>2020 年初年度综合榜单，仅展示同年 Top 10。</p></div>
         <div class="chart-grid single-chart">
-          <p class="first-season-summary">2020 初年度冠军：${escapeHtml(firstChampion?.sire||'—')} · ${formatNumber(firstChampion?.wins)} 胜</p><div id="firstSeasonSireChart"></div>
+          <div id="firstSeasonSireChart"></div>
         </div>
       </article>`
     , "LEADING SIRE")}
     </div>
     <div class="analysis-subpanel" data-sire-panel="crop">
       <p class="analysis-finding">${sireProfile.crops.length} 个出生世代，共有 ${profile.graded_winners} 匹重赏胜马。</p>${renderResearchSection('cohort')}
-    ${sectionBlock("出生世代表现", "比较不同出生世代的奖金、胜马和重赏表现。",
-      `<div class="chart-color-key" aria-label="五世代固定代表色">${Object.entries(CROP_COLORS).map(([year,color]) => `<span><i style="background:${color}"></i>${year}年</span>`).join("")}<small>世代代表色 · 深浅表示组内比例</small></div><div class="chart-grid cohort-grid">
-        ${chartBlock("各世代奖金分布", "箱体显示中间一半的奖金范围与中位数；仅标出超出上须的高奖金产驹，可点选查看。横轴采用对数刻度。", "sireCropEarningsChart")}
-        ${chartBlock("胜马表现", "比较各世代的胜马数量与比例。", "sireCropWinnersChart")}
+    ${chartExhibit("crop-exhibit", "五个出生世代", [
+      ["age","同龄累计",controlledChartBlock("同龄累计胜场", "仅比较已经完整经历所选年龄年度的世代；每100匹以该世代全部产驹为分母。", "sireSameAgeChart", `<label><span>截至年龄</span><select id="sireSameAge"><option value="3">3岁末</option><option value="4">4岁末</option><option value="5">5岁末</option></select></label>`)],
+      ["winners","胜马率",chartBlock("各世代胜马率", "以该世代全部产驹为分母，同时列出胜马数量。", "sireCropWinnersChart")],
+      ["earnings","奖金",chartBlock("各世代奖金分布", "箱体为中间一半产驹及中位数，点选高奖金产驹可查看档案。横轴为对数刻度。", "sireCropEarningsChart")],
+      ["awd","AWD",chartBlock("各出生世代的平均胜距", "平均获胜距离（AWD）：整体、草地与泥地；整体包含有距离记录的草地、泥地及合成跑道胜场。", "sireAwdDumbbellChart")],
+    ])}
+    ${sectionBlock("世代的成绩与成长", "",
+      `<div class="chart-color-key" aria-label="五世代固定代表色">${Object.entries(CROP_COLORS).map(([year,color]) => `<span><i style="background:${color}"></i>${year} 年</span>`).join("")}</div><div class="chart-grid cohort-grid">
         ${chartBlock("重赏表现", "观察重赏马在各世代中的分布。", "sireCropGradedChart")}
         ${chartBlock("各世代 AEI", "按出生世代比较产驹平均收得奖金相对同期全部出赛马的水平；虚线 1.00 为平均。", "sireCropIndexChart")}
-        ${controlledChartBlock("同龄累计胜场", "仅比较已经完整经历所选年龄年度的世代；每100匹以该世代全部产驹为分母。", "sireSameAgeChart", `<label><span>截至年龄</span><select id="sireSameAge"><option value="3">3岁末</option><option value="4">4岁末</option><option value="5">5岁末</option></select></label>`)}
         ${chartBlock("世代奖金集中度", "每个世代固定代表色；由深至浅依次为最高1匹、第2—3匹、其余产驹。点击查看金额。", "sireConcentrationChart")}
         ${chartBlock("获胜距离分布", "草地、泥地分别统计实际获胜距离；不含障碍赛及距离缺失的记录。", "sireDistanceDistributionChart")}
         ${chartBlock("世代成就 · 等级分布", "按原库最高成就分类，G1、G2、G3 分段互斥；点击查看该世代。具体赛事等级见单马赛绩。", "sireAchievementStepChart")}
-        ${chartBlock("各出生世代的平均胜距", "平均获胜距离（AWD）：整体、草地与泥地；整体包含有距离记录的草地、泥地及合成跑道胜场。", "sireAwdDumbbellChart")}
         ${controlledChartBlock("产驹成长曲线", "按年龄观察胜场积累；空心点为尚未结束的年龄年度，6+为开放区间；缺失阶段不连线。", "sireDevelopmentChart", `
           <label><span>标准化</span><select id="sireDevelopmentMetric">
             <option value="cumulative_wins">累计胜场</option>
@@ -2395,6 +2415,23 @@ async function renderSireAnalysis() {
       </div>
       ${awdDiscrepancyHighlights(awd.discrepancies || [])}
     `, "AVERAGE WINNING DISTANCE")}
+    ${sectionBlock("出生世代明细", "按出生年份汇总产驹规模、成绩转化、奖金和距离适性。",
+      analysisTable([
+        { label: "出生年", value: (row) => progenyFilterButton("year", row.label), html: true },
+        { label: "产驹数", value: (row) => formatNumber(row.foals) },
+        { label: "出赛马", value: (row) => `${formatNumber(row.runners)} (${formatRate(row.debut_rate)})` },
+        { label: "胜马", value: (row) => `${formatNumber(row.winners)} (${formatRate(row.winner_foal_rate)})` },
+        { label: "2胜以上", value: (row) => `${formatNumber(row.two_win_horses)} (${formatRate(row.two_win_rate)})` },
+        { label: "3胜以上", value: (row) => `${formatNumber(row.three_win_horses)} (${formatRate(row.three_win_rate)})` },
+        { label: "重赏胜马", value: (row) => formatNumber(row.graded_winners) },
+        { label: "G1/G2/G3", value: (row) => `${formatNumber(row.g1_horses)}/${formatNumber(row.g2_horses)}/${formatNumber(row.g3_horses)}` },
+        { label: "总奖金", value: (row) => money(row.total_earnings) },
+        { label: "每匹平均", value: (row) => money(row.earnings_per_foal) },
+        { label: "芝地平均胜距", value: (row) => row.turf_awd ? `${formatNumber(row.turf_awd)} m` : "—" },
+        { label: "泥地平均胜距", value: (row) => row.dirt_awd ? `${formatNumber(row.dirt_awd)} m` : "—" },
+        { label: "代表马", className: "name-column", value: representativeCell, html: true },
+      ], sireProfile.crops, { initialLimit: 10, wrapperClass: "sire-crop-table-wrap", tableClass: "sire-crop-table" })
+    , "CROP DETAILS")}
     </div>
     <div class="analysis-subpanel" data-sire-panel="market">
       <p class="analysis-finding">配种最繁忙的一季有 ${market.summary.max_mares_covered} 匹母马到访。</p>
@@ -2425,25 +2462,7 @@ async function renderSireAnalysis() {
       </article>`
     , "GRADED WINS")}
     </div>
-    <div class="analysis-subpanel" data-sire-panel="crop">
-    ${sectionBlock("出生世代明细", "按出生年份汇总产驹规模、成绩转化、奖金和距离适性。",
-      analysisTable([
-        { label: "出生年", value: (row) => progenyFilterButton("year", row.label), html: true },
-        { label: "产驹数", value: (row) => formatNumber(row.foals) },
-        { label: "出赛马", value: (row) => `${formatNumber(row.runners)} (${formatRate(row.debut_rate)})` },
-        { label: "胜马", value: (row) => `${formatNumber(row.winners)} (${formatRate(row.winner_foal_rate)})` },
-        { label: "2胜以上", value: (row) => `${formatNumber(row.two_win_horses)} (${formatRate(row.two_win_rate)})` },
-        { label: "3胜以上", value: (row) => `${formatNumber(row.three_win_horses)} (${formatRate(row.three_win_rate)})` },
-        { label: "重赏胜马", value: (row) => formatNumber(row.graded_winners) },
-        { label: "G1/G2/G3", value: (row) => `${formatNumber(row.g1_horses)}/${formatNumber(row.g2_horses)}/${formatNumber(row.g3_horses)}` },
-        { label: "总奖金", value: (row) => money(row.total_earnings) },
-        { label: "每匹平均", value: (row) => money(row.earnings_per_foal) },
-        { label: "芝地平均胜距", value: (row) => row.turf_awd ? `${formatNumber(row.turf_awd)} m` : "—" },
-        { label: "泥地平均胜距", value: (row) => row.dirt_awd ? `${formatNumber(row.dirt_awd)} m` : "—" },
-        { label: "代表马", className: "name-column", value: representativeCell, html: true },
-      ], sireProfile.crops, { initialLimit: 10, wrapperClass: "sire-crop-table-wrap", tableClass: "sire-crop-table" })
-    , "CROP DETAILS")}
-    </div>
+
   `;
   wireAnalysisFilters(els.sireContent);
   wireExpandableTables(els.sireContent);
@@ -3409,12 +3428,7 @@ async function renderPedigreeAnalysis() {
 
     <div id="pedigree-bms" class="pedigree-panel" role="tabpanel" data-pedigree-panel="bms">
       <p class="analysis-finding">六大母父系覆盖 ${formatNumber(primaryBmsRows.reduce((sum, row) => sum + row.foals, 0))} 匹产驹，其中 ${escapeHtml(largestBms?.label)} 一系有 ${formatNumber(largestBms?.foals)} 匹。</p>
-      <div class="pedigree-panel-intro">
-        <p class="kicker">BROODMARE SIRE</p>
-        <h2>母父分析</h2>
-        <p>比较六大母父系的产驹数量与成绩，也可按性别或出生世代细看。</p>
-        ${conceptIntro('bms',{heading:false})}
-      </div>
+      ${conceptIntro('bms',{heading:false})}
       <div class="bms-family-grid">
         ${primaryBmsRows.map((row) => `
           <button type="button" class="bms-family-card" data-bms-filter="${escapeHtml(row.label)}" style="--lineage-color:${BMS_CATEGORY_COLORS[row.label]}">
@@ -3427,16 +3441,17 @@ async function renderPedigreeAnalysis() {
         `).join("")}
       </div>
       <p class="source-note">六大分类共 ${formatNumber(primaryBmsRows.reduce((sum, row) => sum + row.foals, 0))} 匹。</p>
+        <article class="chart-card strategy-card">
+          <div class="chart-card-head"><p class="kicker">BREEDING SHIFT</p><h3>配种策略线索</h3></div>
+          ${bmsTrendInsight(horses)}
+        </article>
       <div class="chart-grid pedigree-feature-grid">
         ${chartBlock("六大母父系规模", "比较各母父系的产驹数量。", "bmsCategoryScaleChart")}
         ${controlledChartBlock("按性别表现", "比较同一母父系中牡马、牝马和骟马的成绩；比例以各性别产驹数为分母。", "bmsSexPerformanceChart", `
           <label><span>指标</span><select id="bmsSexMetric"><option value="winner_foal_rate">胜马率</option><option value="graded_foal_rate">重赏马率</option></select></label>
         `)}
         ${chartBlock("五个出生世代的母父系构成", "各年份合计为100%，用来观察配种选择的相对变化。", "bmsCropShareChart")}
-        <article class="chart-card strategy-card">
-          <div class="chart-card-head"><p class="kicker">BREEDING SHIFT</p><h3>配种策略线索</h3></div>
-          ${bmsTrendInsight(horses)}
-        </article>
+
       </div>
       ${sectionBlock("具体母父表现", "比较具体母父对产驹规模、奖金和成绩转化的贡献。", `
         <div class="chart-grid">
@@ -3457,11 +3472,7 @@ async function renderPedigreeAnalysis() {
 
     <div id="pedigree-family" class="pedigree-panel" role="tabpanel" data-pedigree-panel="family" hidden>
       <p class="analysis-finding">产驹来自 ${familyRows.length} 支已知牝系，其中 ${escapeHtml(familyRows[0]?.label)} 有 ${formatNumber(familyRows[0]?.foals)} 匹。</p>
-      <div class="pedigree-panel-intro">
-        <p class="kicker">FEMALE FAMILY</p>
-        <h2>牝系分析</h2>
-        ${conceptIntro('family',{heading:false})}
-      </div>
+      ${conceptIntro('family',{heading:false})}
       <div class="chart-grid">
         ${controlledChartBlock("牝系整体表现", "按产驹规模、奖金、胜马率或重赏马率比较主要牝系。", "femaleFamilyOverallChart", `
           <label><span>指标</span><select id="familyMetric"><option value="winner_foal_rate">胜马率</option><option value="graded_foal_rate">重赏马率</option><option value="foals">产驹数</option><option value="total_earnings">总奖金</option></select></label>
@@ -3481,8 +3492,8 @@ async function renderPedigreeAnalysis() {
           }).join("") : "<p>当前样本门槛下没有符合条件的牝系。</p>"}
         </div>
       `)}
-      <details class="analysis-block family-detail-table">
-        <summary>查看牝系完整表现表</summary>
+      <section data-appendix class="analysis-block family-detail-table">
+        <h3>牝系完整表现表</h3>
         ${analysisTable([
           { label: "牝系", className: "entity-column", value: (row) => progenyFilterButton("female_family", row.label), html: true },
           { label: "产驹数", value: (row) => formatNumber(row.foals) },
@@ -3493,16 +3504,12 @@ async function renderPedigreeAnalysis() {
           { label: "重赏马率", value: (row) => rateWithCount(row.graded_foal_rate, row.graded_winners, row.foals) },
           { label: "代表马", className: "name-column", value: representativeCell, html: true },
         ], familyRows, { initialLimit: 15 })}
-      </details>
+      </section>
     </div>
 
     <div id="pedigree-inbreeding" class="pedigree-panel" role="tabpanel" data-pedigree-panel="inbreeding" hidden>
       <p class="analysis-finding">${cross.summary.horses} 匹产驹的五代血统表中，${cross.summary.horses_with_cross} 匹可以找到重复祖先。</p>
-      <div class="pedigree-panel-intro">
-        <p class="kicker">INBREEDING</p>
-        <h2>近交与 Cross</h2>
-        ${conceptIntro('cross',{heading:false})}
-      </div>
+      ${conceptIntro('cross',{heading:false})}
       ${sectionBlock("配合相性", "", `${conceptIntro('nicking',{heading:false})}
         <p class="section-inline-note">分别观察胜马率、重赏马率和每匹奖金；按样本量排列，不将不同指标合成为一个分数。小样本仅作线索。</p>
         <div class="nicking-highlight-grid">
@@ -3537,8 +3544,8 @@ async function renderPedigreeAnalysis() {
         </div>
         <div id="ancestorGroupedTable"></div>
       </details>
-      <details class="analysis-block compact-detail">
-        <summary>查看 Cross 结构与完整明细</summary>
+      <section data-appendix class="analysis-block compact-detail">
+        <h3> Cross 结构与完整明细</h3>
         <div class="detail-table-stack">
           <h3>Cross 结构分布</h3>
           ${analysisTable([
@@ -3567,7 +3574,7 @@ async function renderPedigreeAnalysis() {
             { label: "代表马", className: "name-column", value: representativeCell, html: true },
           ], cross.ancestor_patterns, { initialLimit: 8 })}
         </div>
-      </details>
+      </section>
     </div>
 
     <div id="pedigree-dosage" class="pedigree-panel" role="tabpanel" data-pedigree-panel="dosage" hidden>
@@ -3587,8 +3594,8 @@ async function renderPedigreeAnalysis() {
         `)}
         ${chartBlock("平均 DP 构成", "比较 B、I、C、S、P 五类的平均点数。", "dosageProfileChart")}
       </div>
-      <details class="analysis-block dosage-detail-table" id="dosage-records">
-        <summary>查看 DP・DI・CD 明细</summary>
+      <section data-appendix class="analysis-block dosage-detail-table" id="dosage-records">
+        <h3> DP・DI・CD 明细</h3>
         ${analysisTable([
           { label: "马名", className: "name-column", value: (row) => `<button type="button" class="link-button" data-open-horse="${row.horse_id}">${escapeHtml(row.name)}</button>`, html: true },
           { label: "English", className: "name-column", value: (row) => row.name_en || "—" },
@@ -3597,7 +3604,7 @@ async function renderPedigreeAnalysis() {
           { label: "剂量指数（DI）", value: (row) => row.dosage_index == null ? "—" : formatNumber(row.dosage_index, 2) },
           { label: "重心值（CD）", value: (row) => row.center_of_distribution == null ? "—" : formatNumber(row.center_of_distribution, 2) },
         ], dosage.records || [], { initialLimit: 10 })}
-      </details>
+      </section>
       <p class="chart-note">DI 越高通常越偏速度端，CD 越低通常越偏耐力端；请与实际赛绩和胜距一并阅读。</p>
     </div>
   `;
@@ -3802,6 +3809,7 @@ function renderProductionCharts() {
   const { breeders, damAge, horses, coveringMonths } = productionRuntime;
   if (state.production === "farm") {
     renderBreederCharts(breeders);
+    renderClubBreederSankey(horses);
     return;
   }
   if (state.production === "club") {
@@ -3827,6 +3835,13 @@ function activateProductionSection(section, { updateHistory = true } = {}) {
     button.tabIndex = active ? 0 : -1;
   }
   for (const panel of els.productionContent.querySelectorAll("[data-production-panel]")) panel.hidden = panel.dataset.productionPanel !== next;
+  if (next === 'farm' || next === 'club') {
+    const panel = els.productionContent.querySelector(`[data-production-panel="${next}"]`);
+    const exhibit = els.productionContent.querySelector('#clubFarmExhibit');
+    const table = els.productionContent.querySelector('#clubSankeyDetails');
+    panel.querySelector('[data-sankey-slot]').append(exhibit);
+    panel.querySelector('[data-sankey-table-slot]').append(table);
+  }
   updateWorkspaceTitle();
   if (updateHistory) writeUrlState("push");
   requestAnimationFrame(renderProductionCharts);
@@ -3861,18 +3876,16 @@ async function renderProductionAnalysis() {
     </div>
     <section class="analysis-block production-section analysis-subpanel" data-production-panel="farm" id="farm-analysis">
       <p class="analysis-finding">${escapeHtml(topFarm?.label)} 出产了 ${formatNumber(topFarm?.foals)} 匹，其中 ${formatNumber(topFarm?.graded_winners)} 匹赢过重赏。</p>
-      <div class="section-heading">
-        <p class="kicker">BREEDING FARM</p>
-        <h2>生产牧场</h2>
-        <p>比较主要生产牧场的产驹规模、胜马率、重赏马来源和出生世代构成。</p>${renderResearchSection('farm')}
+      ${renderResearchSection('farm')}
+      <div class="chart-grid farm-exhibits">
+        ${controlledChartBlock("主要生产牧场", "按产驹规模排列；切换指标比较同一批牧场。", "breederMainChart", `<label><span>指标</span><select id="breederMainMetric"><option value="foals">产驹数</option><option value="rate">胜马率</option></select></label>`)}
+        <div data-sankey-slot></div>
       </div>
       <div class="chart-grid">
-        ${controlledChartBlock("主要生产牧场", "按产驹规模排列；切换指标比较同一批牧场。", "breederMainChart", `<label><span>指标</span><select id="breederMainMetric"><option value="foals">产驹数</option><option value="rate">胜马率</option></select></label>`)}
         ${chartBlock("重赏胜马生产牧场分布", "观察重赏胜马来自哪些牧场。", "breederGradedChart")}
-      </div>
-      <div class="chart-grid single-chart">
         ${chartBlock("各牧场出生世代构成", "观察主要牧场的世代分布。", "breederCropChart")}
       </div>
+      <div data-sankey-table-slot data-appendix></div>
       ${sectionBlock("生产牧场综合表", "汇总各生产牧场的产驹数量、成绩和代表马。",
         analysisTable([
           { label: "生产牧场", value: (row) => progenyFilterButton("breeder", row.label), html: true },
@@ -3888,11 +3901,7 @@ async function renderProductionAnalysis() {
     </section>
     <section class="analysis-block production-section analysis-subpanel" data-production-panel="broodmare" id="broodmare-analysis">
       <p class="analysis-finding">产驹最集中的母龄段是 ${escapeHtml(largestAgeGroup?.label)} 岁，共 ${formatNumber(largestAgeGroup?.foals)} 匹。</p>
-      <div class="section-heading">
-        <p class="kicker">BROODMARE</p>
-        <h2>繁殖母马</h2>
-        <p>比较繁殖母马生产本胎时的年龄、胎次和具体繁殖母马的产驹表现。</p>
-      </div>
+
       ${sectionBlock("配种与生产月份", "比较实际配种月份与登记出生月份的成绩分布。",
         `${renderResearchSection('birthMonth')}<div class="analysis-controls"><label><span>指标</span><select id="monthMetric"><option value="winner">胜马率</option><option value="graded">重赏马率</option></select></label></div>
         <div class="chart-grid">${chartBlock("实际配种月份", `Japan Stud Book 匹配 ${formatNumber(coveringMonths.coverage?.matched || 0)} / ${formatNumber(coveringMonths.coverage?.horses || 0)} 匹。`, "coverMonthChart")}${chartBlock("生产月份", "按登记出生日期统计。", "foalMonthChart")}</div>`
@@ -3940,11 +3949,14 @@ async function renderProductionAnalysis() {
     </section>
     <section class="analysis-block production-section analysis-subpanel" data-production-panel="club" id="club-analysis">
       <p class="analysis-finding">按最后确认的马主归类，${horses.length} 匹产驹中有 ${clubHorses.length} 匹俱乐部马。</p>
-      <div class="section-heading">
-        <p class="kicker">CLUB OWNERSHIP</p>
-        <h2>俱乐部马</h2>
-        <p>比较俱乐部马的规模、性别构成和成绩，并在任意两个俱乐部之间进行同口径对比。</p>
-      </div>
+      <div data-sankey-slot><div class="club-sankey-scroll" id="clubFarmExhibit">
+        ${controlledChartBlock("生产牧场与俱乐部", "连线越宽，两端对应的产驹越多。选择俱乐部可单看它的生产牧场。", "clubBreederSankeyChart", `
+          <label><span>俱乐部</span><select id="clubSankeyOwner"><option value="all">全部俱乐部（${formatNumber(clubHorses.length)} 匹）</option>${clubOptions("all")}</select></label>
+        `)}
+        <div class="club-sankey-legend" id="clubSankeyLegend" aria-label="桑基图颜色说明"></div>
+      </div></div>
+      <div data-sankey-table-slot data-appendix><section id="clubSankeyDetails" class="sankey-details"></section></div>
+
       <div class="awd-summary-band club-summary-band" aria-label="俱乐部马概览">
         <div><span>CLUB HORSES</span><strong>${formatNumber(clubHorses.length)}</strong><small>全库 ${formatNumber(horses.length)} 匹</small></div>
         <div><span>SHARE</span><strong>${formatRate(clubHorses.length / horses.length)}</strong><small>${matchedOwners.length} 个匹配马主名</small></div>
@@ -3969,14 +3981,6 @@ async function renderProductionAnalysis() {
           ${chartShell("clubComparisonChart")}
         </article>
       `, "HEAD TO HEAD")}
-      ${sectionBlock("俱乐部与生产牧场", "桑基图展示俱乐部马由哪些生产牧场出产；连线宽度代表产驹数量。", `
-        <div class="club-sankey-scroll">
-          ${controlledChartBlock("生产牧场 → 俱乐部", "按登记生产牧场与马主展示产驹来源关系；连线宽度表示匹数，不代表直接交易记录。窄屏可左右滑动，或查看下方完整明细。", "clubBreederSankeyChart", `
-            <label><span>俱乐部</span><select id="clubSankeyOwner"><option value="all">全部俱乐部（${formatNumber(clubHorses.length)}匹）</option>${clubOptions("all")}</select></label>
-          `)}
-          <div class="club-sankey-legend" id="clubSankeyLegend" aria-label="桑基图颜色说明"></div>
-        </div>
-      `, "SANKEY")}
       <p class="source-note">俱乐部范围参考 <a data-link-purpose="source" href="https://ja.wikipedia.org/wiki/%E4%B8%80%E5%8F%A3%E9%A6%AC%E4%B8%BB" target="_blank" rel="noopener noreferrer">Wikipedia：一口马主俱乐部列表 ${icon('external')}</a>，按中央与地方现存俱乐部法人的马主登记名匹配。</p>
     </section>
   `;
@@ -4008,14 +4012,16 @@ async function renderRacecourseAnalysis() {
       <button type="button" data-scope="Overseas">海外</button>
     </div>
     <p class="analysis-finding" id="racecourseFinding"></p>
+    <span id="racecourse-results" class="anchor-target" aria-hidden="true"></span>
+    <div id="racecourseDynamic"></div>
     <section class="analysis-block race-map-block" id="racecourse-map">
       <div id="racecourseExplorer"></div>
     </section>
-    <span id="racecourse-results" class="anchor-target" aria-hidden="true"></span>
-    <div id="racecourseDynamic"></div>
+    <div id="racecourseAppendix"></div>
   `;
   let mapInstance;
-  const courseAnalysis=mountCourseAnalysis(document.getElementById('racecourseDynamic'),{data,renderChart,openHorse,onScope(scope){
+  const courseAnalysis=mountCourseAnalysis(document.getElementById('racecourseDynamic'),{
+    appendix: document.getElementById('racecourseAppendix'), data, renderChart, openHorse, onScope(scope){
     for (const tab of els.racecourseContent.querySelectorAll('#racecourseScope button')) {
       tab.classList.toggle('active', tab.dataset.scope === scope);
       tab.setAttribute('aria-pressed', String(tab.dataset.scope === scope));
@@ -4253,18 +4259,12 @@ function renderClubBreederSankey(horses) {
     viewport.className = "sankey-viewport";
     viewport.tabIndex = 0;
     viewport.setAttribute("role", "region");
-    viewport.setAttribute("aria-label", "生产牧场到俱乐部桑基图，可左右滚动");
+    viewport.setAttribute("aria-label", "生产牧场到俱乐部的产驹流向");
     chartNode.before(viewport);
     viewport.append(chartNode);
   }
-  let detail = document.getElementById("clubSankeyDetails");
-  if (!detail && legendNode) {
-    detail = document.createElement("details");
-    detail.id = "clubSankeyDetails";
-    detail.className = "sankey-details";
-    legendNode.after(detail);
-  }
-  if (detail) detail.innerHTML = `<summary>查看完整来源明细（${links.length}组 · ${rows.length}匹）</summary><div class="table-wrap"><table><thead><tr><th>生产牧场</th><th>俱乐部</th><th>匹数</th></tr></thead><tbody>${[...links].sort((a,b) => b.value-a.value).map(link => `<tr><td>${escapeHtml(link.breeder)}</td><td>${escapeHtml(link.owner)}</td><td>${link.value}</td></tr>`).join("")}</tbody></table></div>`;
+  const detail = document.getElementById("clubSankeyDetails");
+  if (detail) detail.innerHTML = `<h3>生产牧场与俱乐部明细 · ${links.length} 组，${rows.length} 匹</h3><div class="table-wrap"><table><thead><tr><th>生产牧场</th><th>俱乐部</th><th>匹数</th></tr></thead><tbody>${[...links].sort((a,b) => b.value-a.value).map(link => `<tr><td>${escapeHtml(link.breeder)}</td><td>${escapeHtml(link.owner)}</td><td>${link.value}</td></tr>`).join("")}</tbody></table></div>`;
   const nodes = [
     ...clubNames.map((name) => ({
       name: `club:${name}`,
@@ -4277,7 +4277,8 @@ function renderClubBreederSankey(horses) {
       itemStyle: { color: farmColors.get(name) },
     })),
   ];
-  if (chartNode) chartNode.style.height = `${Math.max(420, Math.max(clubNames.length, farmNames.length) * 48 + 80)}px`;
+  const compact = chartNode && chartNode.clientWidth < 560;
+  if (chartNode) chartNode.style.height = `${Math.max(390, Math.max(clubNames.length, farmNames.length) * (compact ? 24 : 30) + 64)}px`;
   renderChart("clubBreederSankeyChart", {
     tooltip: { trigger: "item", formatter: (params) => params.dataType === "edge"
       ? `${escapeHtml(params.data.breeder)} → ${escapeHtml(params.data.owner)}<br>产驹：${formatNumber(params.data.value)}匹`
@@ -4289,11 +4290,11 @@ function renderClubBreederSankey(horses) {
       top: 18,
       bottom: 18,
       nodeWidth: 13,
-      nodeGap: 22,
+      nodeGap: compact ? 10 : 14,
       draggable: false,
       data: nodes,
       links: coloredLinks,
-      label: { color: chartThemeColors().text, fontSize: 12, lineHeight: 17, width: 235, overflow: "break", fontWeight: 650, formatter: (params) => params.data.displayName || params.name },
+      label: { color: chartThemeColors().text, fontSize: 12, lineHeight: 16, width: compact ? 98 : 210, overflow: compact ? "truncate" : "break", fontWeight: 600, formatter: (params) => params.data.displayName || params.name },
       lineStyle: { color: "source", opacity: 0.27, curveness: 0.46 },
       emphasis: { focus: "adjacency", lineStyle: { opacity: 0.72 } },
       levels: [
