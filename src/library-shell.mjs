@@ -1,5 +1,5 @@
-import { installChoiceControls, syncChoice } from './choice-controls.mjs';
-import { defineLibrarySegments } from './segmented-control.mjs';
+import { installChoiceControls } from './choice-controls.mjs';
+import { choiceField, defineLibrarySegments } from './segmented-control.mjs';
 import { bindNewsSubmission } from './news-submission.mjs';
 import { icon } from './icons.mjs';
 import { readPreference, savePreference } from './preferences.mjs';
@@ -40,9 +40,7 @@ export function renderLibraryShell(page) {
       <button class="icon-button" id="sidebarToggle" type="button" aria-controls="appSidebar" aria-expanded="true" aria-label="折叠导航侧栏" title="导航侧栏">${icon('sidebar')}</button>
       <div class="workspace-title">${title}</div>
       ${page === 'updates' ? `<button id="archiveCommand" class="icon-button" type="button" aria-label="搜索资料库" title="搜索资料库 (⌘ K)" aria-keyshortcuts="Meta+K Control+K">${icon('search')}</button>` : ''}
-      <div class="theme-picker"><select id="themeMode" aria-label="外观模式">
-        <option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option>
-      </select></div>
+      <div class="theme-picker">${choiceField('themeMode','外观模式',[['system','跟随系统','display'],['light','浅色','sun'],['dark','深色','moon']])}</div>
     </header>`;
   installChoiceControls(document.body);
 }
@@ -80,6 +78,5 @@ export function applyShellTheme(preference, persist = true) {
   if (persist) savePreference('duramente-theme', next);
   const field = document.querySelector('#themeMode');
   field.value = next;
-  syncChoice(field);
   document.querySelector('meta[name="theme-color"]').content = resolved === 'dark' ? '#161618' : '#F5F5F7';
 }

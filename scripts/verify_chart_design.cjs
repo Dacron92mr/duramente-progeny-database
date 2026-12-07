@@ -23,7 +23,12 @@ assert(rate.series[0].type==='bar');
 const graded=prepare('bmsSexPerformanceChart',{...rate,yAxis:{type:'value',name:'重赏马率'},series:[{name:'牡马',type:'bar',data:[{value:10,raw}]}]},ctx).option;
 assert.equal(graded.series[0].type,'bar');assert.deepEqual(graded.series[0].data[0].counts,[1,10]);
 assert.equal(graded.xAxis[0].max,15);
-const highRate=prepare('damAgeGradedRateChart',{...rate,series:[{type:'bar',data:[{value:83}]}]},ctx).option;
+const damAgeOption = value => prepare('damAgeRateChart', {
+  xAxis:{type:'value',name:'重赏马率'}, yAxis:{type:'category',data:['3–6岁']},
+  series:[{name:'重赏马率',type:'bar',data:[{value}]}],
+},ctx).option;
+assert.equal(damAgeOption(9).xAxis[0].max,15);
+const highRate = damAgeOption(83);
 assert.equal(highRate.xAxis[0].max,100);
 const rarePanel=prepare('sireCropGradedChart',{xAxis:rate.xAxis,yAxis:[{type:'value',name:'匹'},{type:'value',name:'%'}],series:[rate.series[0],{name:'重赏马率',type:'line',data:[16,22],yAxisIndex:1}]},ctx).option;
 assert.equal(rarePanel.yAxis[1].max,30);

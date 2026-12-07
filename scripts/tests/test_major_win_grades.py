@@ -39,17 +39,21 @@ class MajorWinTests(unittest.TestCase):
     def test_catalogue_evidence_reproduces_from_matching_horse_dossiers(self):
         data = Path(__file__).resolve().parents[2] / 'data'
         horses = json.loads((data / 'horses.json').read_text())
+        evidence = json.loads((data / 'major_win_evidence.json').read_text())
         for horse in horses:
             with self.subTest(horse=horse['id']):
                 detail = json.loads((data / 'horses' / f"{horse['id']}.json").read_text())
                 self.assertEqual(detail['horse']['id'], horse['id'])
                 self.assertEqual(detail['horse'].get('netkeiba_id'), horse.get('netkeiba_id'))
-                self.assertEqual(horse.get('major_win_evidence'), win_evidence(horse, detail['races']))
+                record = win_evidence(horse, detail['races'])
+                self.assertEqual(evidence.get(str(horse['id'])), record)
+                self.assertEqual(horse.get('major_win_grade'), record and record['grade'])
+                self.assertNotIn('major_win_evidence', horse)
 
     def test_sync_replaces_or_removes_prior_evidence_on_a_summary_change(self):
         horse = {'id':1, 'major_win':"24'4歳以上1勝クラス"}
         detail = {'horse':horse, 'races':[won('4歳以上1勝クラス')]}
         updated,detail = merge(horse, detail, {})
-        self.assertEqual(updated['major_win_evidence']['grade'], '1胜级')
+        self.assertEqual(updated['major_win_grade'], '1胜级')
         updated,_ = merge(updated, detail, {'major_win':"25'別の勝鞍()"})
-        self.assertNotIn('major_win_evidence', updated)
+        self.assertNotIn('major_win_grade', updated)

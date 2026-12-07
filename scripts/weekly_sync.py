@@ -22,7 +22,7 @@ from urllib.robotparser import RobotFileParser
 from urllib.parse import urlsplit
 from sync_sources import CareerCountMismatch, parse_profile, parse_races, parse_dynamic_races, reconcile_race_sources, parse_jra_winners, verify_known_winners
 from rebuild_synced_analytics import rebuild, read, write
-from build_major_win_grades import win_evidence
+from build_major_win_grades import build as build_win_catalogue, win_evidence
 from jbis_queue import (
     commit_state_after_publication,
     cycle_for_day,
@@ -153,10 +153,11 @@ def merge(horse,detail,patch,races=None):
             sources.append({'source':'netkeiba','source_horse_id':horse['netkeiba_id'],'url':f"https://db.netkeiba.com/horse/{horse['netkeiba_id']}/",'fetched_at':datetime.now(timezone.utc).isoformat(),'data':affiliation})
     # Keep the compact evidence on the catalogue row, separate from the raw profile.
     result.pop('major_win_evidence', None)
+    result.pop('major_win_grade', None)
     updated['horse']={**updated.get('horse',{}),**result}
     evidence = win_evidence(result, updated.get('races', []))
     if evidence:
-        result['major_win_evidence'] = evidence
+        result['major_win_grade'] = evidence['grade']
     return result,updated
 
 def validate(stage,original):
@@ -441,7 +442,7 @@ def refresh(args):
         publication_ready=False
         if acceptable and report['changed_horses']:
             try:
-                write(stage/'data/horses.json',horses);rebuild(stage);validate(stage,root)
+                build_win_catalogue(stage/'data', horses);rebuild(stage);validate(stage,root)
                 if full_netkeiba and report['netkeiba_ok']==len(candidates):
                     path=stage/'data/analytics/methodology.json';method=read(path);method['last_updated']=datetime.now(timezone.utc).date().isoformat();write(path,method)
                 publication_ready=True

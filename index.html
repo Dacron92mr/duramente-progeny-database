@@ -3,15 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
+  <script src="./data/static-version.js"></script>
+  <link id="cataloguePreload" rel="preload" as="fetch" crossorigin="anonymous">
+  <script>
+    if (window.STATIC_DATA_BASE) {
+      document.getElementById('cataloguePreload').href = window.STATIC_DATA_BASE + '/horses.json?v=' + encodeURIComponent(window.STATIC_DATA_VERSION);
+    }
+    if (['sire', 'pedigree', 'production'].includes(new URLSearchParams(location.search).get('view'))) {
+      const chartPreload = document.createElement('link');
+      chartPreload.rel = 'preload';
+      chartPreload.as = 'script';
+      chartPreload.href = './vendor/echarts-5.6.0/echarts.min.js';
+      document.head.append(chartPreload);
+    }
+  </script>
   <title>ドゥラメンテ产驹数据库</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#F5F5F7">
   <script src="./src/initial-theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=20261207-list-rankings">
+  <link rel="stylesheet" href="style.css?v=20261207-studbook-b">
   <link rel="stylesheet" href="styles/research-references.css?v=20261207-collection">
+  <script type="importmap">
+{
+  "imports": {
+    "./src/choice-controls.mjs": "./src/choice-controls.mjs?v=20261207-studbook-b",
+    "./src/cohort-bento.mjs": "./src/cohort-bento.mjs?v=20261207-studbook-b",
+    "./src/detail-content.mjs": "./src/detail-content.mjs?v=20261207-studbook-b",
+    "./src/horse-profile.mjs": "./src/horse-profile.mjs?v=20261207-studbook-b",
+    "./src/library-shell.mjs": "./src/library-shell.mjs?v=20261207-studbook-b",
+    "./src/profile-model.mjs": "./src/profile-model.mjs?v=20261207-studbook-b",
+    "./src/racecourse-analysis.mjs": "./src/racecourse-analysis.mjs?v=20261207-studbook-b",
+    "./src/racing-ui.mjs": "./src/racing-ui.mjs?v=20261207-studbook-b",
+    "./src/research-references.mjs": "./src/research-references.mjs?v=20261207-studbook-b",
+    "./src/segmented-control.mjs": "./src/segmented-control.mjs?v=20261207-studbook-b"
+  }
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#progenyView">跳至内容</a>
@@ -88,7 +115,7 @@
             <button type="button" data-display-mode="detailed" aria-pressed="false">详细</button>
           </library-segments>
           <label for="sort">排序依据</label>
-          <div class="sort-options"><select id="sort" aria-label="排序依据"><option value="earnings_netkeiba">奖金</option><option value="birth_year">出生年</option><option value="name">马名</option></select>
+          <div class="sort-options"><library-segments class="choice-control" id="sort" role="radiogroup" aria-label="排序依据"><button type="button" value="earnings_netkeiba" role="radio" aria-checked="true" tabindex="0">奖金</button><button type="button" value="birth_year" role="radio" aria-checked="false" tabindex="-1">出生年</button><button type="button" value="name" role="radio" aria-checked="false" tabindex="-1">马名</button></library-segments>
           <button id="direction" type="button" aria-label="排序方向"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#arrow-down"></use></svg></button></div>
           <button id="exportCsv" class="export-button" type="button"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#download"></use></svg> 导出 CSV</button>
         </div>
@@ -119,7 +146,7 @@
       <div class="horse-cards" id="horseCards" aria-live="polite"></div>
 
       <div class="pager">
-        <label class="page-size">每页 <select id="pageSize" aria-label="每页显示数量"><option value="20">20</option><option value="50" selected>50</option><option value="100">100</option></select> 匹</label>
+        <label class="page-size">每页 <library-segments class="choice-control" id="pageSize" role="radiogroup" aria-label="每页显示数量"><button type="button" value="20" role="radio" aria-checked="false" tabindex="-1">20</button><button type="button" value="50" role="radio" aria-checked="true" tabindex="0">50</button><button type="button" value="100" role="radio" aria-checked="false" tabindex="-1">100</button></library-segments> 匹</label>
         <button id="prev" type="button" aria-label="上一页"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#chevron-left"></use></svg></button>
         <span id="pageLabel" role="status"></span>
         <button id="next" type="button" aria-label="下一页"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#chevron-right"></use></svg></button>
@@ -159,12 +186,11 @@
   </div>
 
   <script src="chart-animation.js?v=20261207-collection"></script>
-  <script src="./data/static-version.js"></script>
   <script src="chart-colors.js?v=20261207-collection"></script>
-  <script src="chart-analysis.js?v=20261207-collection"></script>
-  <script src="chart-design.js?v=20261207-list-rankings"></script>
+  <script src="chart-analysis.js?v=20261207-studbook-b"></script>
+  <script src="chart-design.js?v=20261207-studbook-b"></script>
   <script src="horse-relatives.js?v=20261007-semantic"></script>
-  <script type="module" src="app.js?v=20261207-list-rankings"></script>
+  <script type="module" src="app.js?v=20261207-studbook-b"></script>
   <div id="actionStatus" class="sr-only" role="status" aria-live="polite"></div>
 </body>
 </html>

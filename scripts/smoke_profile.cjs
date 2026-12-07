@@ -47,9 +47,11 @@ const path = require('node:path');
         assert(geometry.track >= 180 && geometry.track <= 220);
       }
       assert.equal(await page.locator('.performance-dimensions button').count(),3);
-      const archive = page.locator('.profile-latest footer > .news-archive');
-      assert(await archive.isVisible());
-      assert.equal(await archive.evaluate(el => el.open),false);
+      assert.equal(await page.locator('.profile-latest strong').first().innerText(),'最新动态');
+      assert.equal(await page.locator('.profile-latest .news-archive').count(),0);
+      assert(await page.locator('#profile-racing .horse-news h4').getByText('相关新闻').isVisible());
+      const dates = await page.locator('#profile-racing .horse-news .news-credit time').evaluateAll(nodes => nodes.map(n => n.dateTime));
+      assert.deepEqual(dates,[...dates].sort().reverse());
       assert.equal(await page.getByRole('heading',{name:'往年动态'}).count(),0);
     }
     const grade = page.locator('.race-table .grade-g1').first(); assert(await grade.count());

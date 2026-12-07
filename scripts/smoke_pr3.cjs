@@ -25,6 +25,23 @@ const{chromium,webkit}=require('playwright'),assert=require('node:assert/strict'
   }
   if(width===1440){await page.locator('#cumulativeMilestoneTimeline').scrollIntoViewIfNeeded();await page.screenshot({path:`${out}/milestones-${theme}.png`});}
   await page.goto(base+'?view=production&production=club');await page.locator('#productionContent[data-loaded]').waitFor();assert.equal(await page.locator('#clubSankeyOwner').inputValue(),'all');
+  const clubKpis = page.locator('.club-summary-band');
+  assert(await clubKpis.evaluate(el => el.getBoundingClientRect().bottom <= document.querySelector('#clubFarmExhibit').getBoundingClientRect().top));
+  assert.equal(await page.locator('#clubCompareA,#clubCompareB').count(),0);
+  await chooseOption(page.locator('#clubWinSex'),'牝');
+  await page.locator('#clubWinSex [aria-checked="true"]').press('End');
+  assert.equal(await page.locator('#clubWinSex [aria-checked="true"]').innerText(),'骟');
+  await page.locator('[data-production-section="broodmare"]').click();
+  await chooseOption(page.locator('#damAgeMetric'),'graded');
+  await page.waitForFunction(() => echarts.getInstanceByDom(document.querySelector('#damAgeRateChart'))?.getOption().series[0].name === '重赏马率');
+  await page.locator('[data-production-section="farm"]').click();
+  const farmChart = page.locator('#breederMainChart');
+  await page.waitForFunction(() => echarts.getInstanceByDom(document.querySelector('#breederMainChart'))?.getOption().yAxis[0].data.length === 10);
+  await chooseOption(page.locator('#breederMainLimit'),'all');
+  const farmTotal = require('../data/analytics/breeders.json').table.length;
+  assert.equal(await farmChart.evaluate(el => echarts.getInstanceByDom(el).getOption().yAxis[0].data.length),farmTotal);
+  assert(await farmChart.evaluate(el => el.parentElement.scrollHeight > el.parentElement.clientHeight));
+
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.goto(base+'?horse=8&profile=full');await page.locator('.profile-columns').waitFor();assert.match(await page.locator('.profile-highlight .grade-pill').innerText(),/JpnI/);await page.locator('[data-race-records] .race-open').first().waitFor();assert.match(await page.locator('#profile-racing .race-table').textContent(),/JpnI/);
   await page.goto(base+'?horse=1&profile=full');await page.locator('.notable-siblings').waitFor();assert.match(await page.locator('.notable-siblings').innerText(),/Melody Lane/);
@@ -32,6 +49,6 @@ const{chromium,webkit}=require('playwright'),assert=require('node:assert/strict'
   assert(await page.locator('#drawerPanel').evaluate(e=>e.scrollWidth<=e.clientWidth));
   console.log('PASS PR3',width,theme);
  }
- await page.setViewportSize({width:1440,height:900});await page.goto(base+'?view=pedigree&pedigree=family');const rep=page.locator('.family-signal-horses a.representative-horse-item:visible').first();await rep.waitFor();assert(Number.parseFloat(await rep.evaluate(el=>getComputedStyle(el).borderRadius))>0);await rep.click();await page.locator('#drawer.open').waitFor();
+ await page.setViewportSize({width:1440,height:900});await page.goto(base+'?view=pedigree&pedigree=bms');const rep=page.locator('.nicking-representatives a.representative-horse-item:visible').first();await rep.waitFor();assert(Number.parseFloat(await rep.evaluate(el=>getComputedStyle(el).borderRadius))>0);await rep.click();await page.locator('#drawer.open').waitFor();
  assert.deepEqual(errors,[]);console.log('PASS no runtime errors');await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

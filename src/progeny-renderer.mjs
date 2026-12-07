@@ -1,4 +1,4 @@
-import { affiliationBadge, majorWinLabel } from './racing-ui.mjs?v=20261207-list-rankings';
+import { affiliationBadge, majorWinLabel } from './racing-ui.mjs';
 import { escapeHtml as html, uiValue, careerSummaryText, formatNumber, prize } from './format.mjs';
 
 export function horseName(horse, showAffiliation = false) {

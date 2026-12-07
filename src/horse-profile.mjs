@@ -12,7 +12,7 @@ const fact = (label,value) => {
 };
 const plain = value => html(value == null || value === '' ? '—' : value);
 const group = (title,body,relationship='') => !body ? '' : `<section class="profile-group"><h4${relationship?` class="relationship relationship-${relationship}"`:''}>${title}</h4><dl>${body}</dl></section>`;
-const explore = (key,value) => value ? `<button type="button" class="profile-explore${key === 'broodmare_sire' ? ' horse-link' : ''}" data-link-purpose="drill" data-profile-filter="${key}" data-value="${html(value)}">${html(value)} ${icon('arrow-right')}</button>` : '—';
+const explore = (key,value,style = '') => value ? `<button type="button" class="profile-explore${style ? ' ' + style : key === 'broodmare_sire' ? ' horse-link' : ''}" data-link-purpose="drill" data-profile-filter="${key}" data-value="${html(value)}">${html(value)} ${icon('arrow-right')}</button>` : '—';
 function dateKey(value) {
   const match = String(value || '').match(/^(\d{4})[./-]\s*(\d{1,2})[./-]\s*(\d{1,2})$/);
   return match ? [match[1], match[2].padStart(2,'0'), match[3].padStart(2,'0')].join('-') : '';
@@ -81,7 +81,7 @@ export function latestProfileEvent(vm) {
   return candidates.sort((a,b) => b.date.localeCompare(a.date))[0];
 }
 
-export function renderHorseIdentity(vm, recent = latestProfileEvent(vm), archive = '') {
+export function renderHorseIdentity(vm, recent = latestProfileEvent(vm)) {
   const i = vm.identity;
   const status = profileStatus(vm);
   const basics = [i.born, i.sex && uiValue(i.sex,'sex'), i.color && uiValue(i.color,'color')].filter(Boolean);
@@ -98,7 +98,7 @@ export function renderHorseIdentity(vm, recent = latestProfileEvent(vm), archive
   const keyFigures = [
     summary ? `<div class="hero-career-stat"><dt>生涯战绩</dt><dd>${html(summary)}</dd></div>` : '',
     earnings !== '—' ? `<div class="hero-career-stat"><dt>累计奖金</dt><dd>${html(earnings)}</dd></div>` : '',
-    vm.racing.majorWin ? `<div class="profile-highlight"><dt>代表胜鞍</dt><dd>${majorWinLabel(vm.racing.majorWin,vm.sourceHorse,{leadingGrade:true, evidence:vm.racing.majorWinEvidence})}</dd></div>` : '',
+    vm.racing.majorWin ? `<div class="profile-highlight"><dt>代表胜鞍</dt><dd>${majorWinLabel(vm.racing.majorWin,vm.sourceHorse,{leadingGrade:true, grade:vm.racing.majorWinGrade})}</dd></div>` : '',
   ].join('');
   return `<header class="detail-head profile-lead">
     <div class="profile-title">
@@ -109,7 +109,7 @@ export function renderHorseIdentity(vm, recent = latestProfileEvent(vm), archive
     </div>
     ${i.netkeibaId ? '<figure class="horse-photo" id="horsePhoto" hidden aria-label="产驹照片"></figure>' : ''}
     ${keyFigures ? `<dl class="profile-key-figures" aria-label="生涯关键数据">${keyFigures}</dl>` : ''}
-    ${recent || archive ? `<aside class="profile-latest" aria-label="最近动态"><p><strong>${html(recent?.kind || '近况')}</strong>${recent ? `<time datetime="${html(recent.date)}">${labelDate}${html(recent.date)}</time>` : ''}${submissionButton(i.name)}</p>${recent ? `<div class="latest-title">${html(recent.title)}</div>` : ''}<footer>${source}${newsEvidence(recent?.news)}${archive}</footer></aside>` : submissionButton(i.name)}
+    ${recent ? `<aside class="profile-latest" aria-label="最新动态"><p><strong>最新动态</strong><time datetime="${html(recent.date)}">${labelDate}${html(recent.date)}</time>${submissionButton(i.name)}</p><div class="latest-title">${html(recent.title)}</div><footer>${source}${newsEvidence(recent.news)}</footer></aside>` : submissionButton(i.name)}
   </header>`;
 }
 export function renderSiblings(siblings) {
@@ -148,7 +148,7 @@ function newsArticles(events) {
 }
 
 export function renderHorseNews(events=[]) {
-  return events.length ? `<section class="profile-group horse-news"><h4>近况</h4>${newsArticles(events)}</section>` : '';
+  return events.length ? `<section class="profile-group horse-news"><h4>相关新闻</h4>${newsArticles(events)}</section>` : '';
 }
 export function renderPostRacing(events=[]) {
   if(!events.length)return '';
@@ -168,9 +168,9 @@ export function renderNotableSiblings(siblings=[]) {
 export function renderMaternalPedigree(vm, helpers) {
   const p = vm.pedigree, d = p.dam;
   const relatives = [
-    d.name && `<div class="pedigree-mother"><dt>母马</dt><dd lang="ja">${helpers.horseDamCell(vm.sourceHorse)}</dd></div>`,
-    p.broodmareSire?.name && `<div class="pedigree-grandsire"><dt>母父</dt><dd>${explore('broodmare_sire',p.broodmareSire.name)}</dd></div>`,
-    p.family && `<div class="pedigree-family"><dt>牝系</dt><dd>${explore('female_family',p.family)}</dd></div>`,
+    d.name && `<div class="pedigree-mother"><dt>母马</dt><dd lang="ja">${helpers.horseDamCell(vm.sourceHorse, 'pedigree-link')}</dd></div>`,
+    p.broodmareSire?.name && `<div class="pedigree-grandsire"><dt>母父</dt><dd>${explore('broodmare_sire',p.broodmareSire.name,'pedigree-link')}</dd></div>`,
+    p.family && `<div class="pedigree-family"><dt>牝系</dt><dd>${explore('female_family',p.family,'pedigree-link')}</dd></div>`,
   ].filter(Boolean).join('');
   const motherDetails = fact('母马出生年',plain(d.birthYear)) + fact('产驹时母龄',plain(helpers.damAgeText(vm.sourceHorse))) + fact('生产胎次',plain(d.parity)) + fact('登记产驹序次',plain(d.registeredOrder));
   return (relatives ? `<section class="profile-group mini-pedigree"><h4>母系血统</h4><dl class="pedigree-branch">${relatives}</dl></section>` : '') +
@@ -222,12 +222,9 @@ export function renderProfile(vm,helpers) {
   const registration = renderRegistration(vm);
   const recent = latestProfileEvent(vm);
   const earlierNews = (vm.news || []).filter(event => event !== recent?.news);
-  const historical = earlierNews.filter(event => event.historical);
-  const archiveNews = historical.length ? `<details class="news-archive"><summary>查看早期记录（${historical.length}）</summary>${newsArticles(historical)}</details>` : '';
-  const current = earlierNews.filter(event => !event.historical);
-  const news = renderHorseNews(current);
-  const otherNews = renderHorseNews([...current]
-    .sort((a,b) => String(b.date).localeCompare(String(a.date))).slice(0, 1));
+  const news = renderHorseNews(earlierNews);
+  const silkColor = globalThis.DuramenteColors?.clubSilk(i.owner);
+  const owner = i.owner ? `<span class="profile-owner">${silkColor ? `<span class="owner-silk-color" style="--silk:${silkColor}" role="img" aria-label="马主彩衣主色"></span>` : ''}${explore('owner',i.owner)}</span>` : '';
   const career = renderPostRacing(vm.postRacing);
   const racing = records || registration || news || career;
   const links = [
@@ -251,15 +248,15 @@ export function renderProfile(vm,helpers) {
     <library-segments class="profile-modes" data-segmented role="group" aria-label="资料显示方式"><button type="button" data-profile="quick">快速查看</button><button type="button" data-profile="full">完整资料</button></library-segments>
     <nav class="profile-sections" aria-label="资料分段"><a href="#profile-identity">身份与血统</a>${racing ? '<a href="#profile-racing">竞赛生涯</a>' : ''}${breeding ? '<a href="#profile-breeding">繁殖生涯</a>' : ''}</nav>
   </div>`;
-  return {hasBreeding:Boolean(breeding),html:`${navigation}${renderHorseIdentity(vm, recent, archiveNews)}
+  return {hasBreeding:Boolean(breeding),html:`${navigation}${renderHorseIdentity(vm, recent)}
     <div class="profile-quick">
-      ${renderRacingSummary(vm)}${otherNews}${career}
+      ${renderRacingSummary(vm)}${career}
       ${related.length ? group('相关产驹',related.map(([name,key,value]) => fact(name,explore(key,value))).join('')) : ''}
     </div>
     <div class="profile-columns">
       <section class="profile-section" id="profile-identity" data-section="identity"><h3>身份与血统</h3>
         ${renderMaternalPedigree(vm,helpers)}${renderFemaleFamily(p,helpers,vm.sourceHorse)}
-        ${group('马主、练马师与牧场',fact('马主',explore('owner',i.owner))+fact('练马师',i.trainer ? `${i.region ? affiliationBadge(i.region) : ''} ${explore('trainer',i.trainer)}` : '')+fact('生产牧场',explore('breeder',i.breeder))+fact('产地',plain(i.birthplace)))}
+        ${group('马主、练马师与牧场',fact('马主',owner)+fact('练马师',i.trainer ? `${i.region ? affiliationBadge(i.region) : ''} ${explore('trainer',i.trainer)}` : '')+fact('生产牧场',explore('breeder',i.breeder))+fact('产地',plain(i.birthplace)))}
         ${renderAffiliations(vm.affiliations,vm.raceAttributions)}${renderBlackType(vm.blackType,vm.siblingAudit)}${renderNotableSiblings(vm.notableSiblings)}
       </section>
       <div class="profile-reading-column">${racing ? `<section class="profile-section" id="profile-racing" data-section="racing"><h3>竞赛生涯</h3>

@@ -1,3 +1,4 @@
+import { choiceField } from './segmented-control.mjs';
 import { mountChartSources } from './chart-context.mjs';
 import { icon } from './icons.mjs';
 import { escapeHtml as html } from './format.mjs';
@@ -125,7 +126,7 @@ export function mountCourseAnalysis(root, { appendix, data, renderChart, loadCha
     const plotRows = rows.filter(row => surfaces.some(surface => surfaceSample(row, surface, minimum)));
     const morioka = scope === 'NAR' && rows.find(row => row.label === '盛岡')?.surface?.芝;
     root.innerHTML = `<div class="course-analysis-heading"><h2>${names[scope]}赛马场</h2>
-      <label>排行最低出赛 <select id="courseMinStarts">${[1, 10, 30, 100].map(n => `<option value="${n}"${minimum === n ? ' selected' : ''}>${n} 场</option>`).join('')}</select></label></div>
+      <div>排行最低出赛 ${choiceField('courseMinStarts','排行最低出赛',[1,10,30,100].map(n=>[n,n+' 场']),minimum)}</div></div>
       <article class="chart-card course-comparison"><div class="chart-card-head"><h3>赛场规模与效率</h3><library-segments class="course-ranking-options exhibit-choices" role="group" aria-label="赛马场排行指标"></library-segments></div><div id="racecourseComparison"></div></article>
       <article class="chart-card"><div class="chart-card-head"><h3>草地与泥地胜率</h3><p>每一条标出胜场与出赛数，仅比较同一场地类型满 ${minimum} 场的样本。</p></div>
         ${plotRows.length ? '<div id="racecourseSurfaceChart" class="chart"></div>' : '<p class="empty-note">这个门槛下的样本不足，可以调低最低出赛数。</p>'}
@@ -135,7 +136,7 @@ export function mountCourseAnalysis(root, { appendix, data, renderChart, loadCha
     root.querySelector('#courseMinStarts').onchange = event => {
       minimum = Number(event.target.value);
       render();
-      root.querySelector('#courseMinStarts').focus({ preventScroll: true });
+      root.querySelector('#courseMinStarts [aria-checked="true"]').focus({ preventScroll: true });
     };
     window.DuramenteAnalysis.racecourses(rows, minimum, 'racecourseComparison');
     if (plotRows.length) {

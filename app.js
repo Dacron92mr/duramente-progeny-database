@@ -1,3 +1,5 @@
+import { choiceField } from './src/segmented-control.mjs';
+import { cohortShares, pairingGroups } from './src/pedigree-pairings.mjs';
 import { championBadge, mountSireRankings, rankingExhibits } from './src/sire-rankings.mjs';
 import { syncChoice } from './src/choice-controls.mjs';
 import { bindSidebar, renderLibraryShell, syncSidebarButton } from './src/library-shell.mjs';
@@ -23,9 +25,9 @@ import { createHorseDrawer } from "./src/horse-drawer.mjs";
 import { createDetailContent } from "./src/detail-content.mjs";
 import { readPreference, savePreference } from "./src/preferences.mjs";
 import { filterAndSortHorses, QUICK_FILTER_LABELS } from "./src/filtering.mjs";
-import { renderProgenyRows, renderHorseCards } from "./src/progeny-renderer.mjs?v=20261207-list-rankings";
+import { renderProgenyRows, renderHorseCards } from "./src/progeny-renderer.mjs?v=20261207-studbook-b";
 import { exportHorsesCsv } from "./src/csv.mjs";
-import { loadChartLibrary } from "./src/chart-loader.mjs";
+import { loadChartLibrary } from "./src/chart-loader.mjs?v=5.6.0-local";
 import { setBackgroundInert, trapFocus } from "./src/dialog.mjs";
 
 renderLibraryShell('progeny');
@@ -304,10 +306,8 @@ function syncControlsFromState() {
   fillTrainerFacet();
   setSelectValue(els.trainer, state.trainer);
   els.sort.value = state.sort;
-  syncChoice(els.sort);
   updateDirectionButton();
   els.pageSize.value = String(state.limit);
-  syncChoice(els.pageSize);
   renderActiveFilters();
 }
 
@@ -540,8 +540,6 @@ const CHART_DRILLDOWNS = {
   sireCropEarningsChart: (params) => ({ year: params.name }),
   sireCropGradedChart: (params) => ({ year: params.name }),
   sireAchievementStepChart: (params) => ({ year: params.name }),
-  bmsLineScaleChart: (params) => ({ bms_line: params.name }),
-  bmsLineRelativeChart: (params) => ({ bms_line: params.name }),
   bmsLineChart: (params) => ({ bms_line: params.name }),
   bmsSireContributionChart: (params) => ({ broodmare_sire: params.name }),
   bmsSireEfficiencyChart: (params) => ({ broodmare_sire: params.name }),
@@ -550,9 +548,7 @@ const CHART_DRILLDOWNS = {
   breederGradedChart: (params) => ({ breeder: params.name }),
   breederCropChart: (params) => ({ breeder: params.name, year: params.seriesName }),
   clubSexShareChart: (params) => ({ year: params.name }),
-  "clubWinCompare-牡": (params) => ({ year: params.name, sex: "牡" }),
-  "clubWinCompare-牝": (params) => ({ year: params.name, sex: "牝" }),
-  "clubWinCompare-セン": (params) => ({ year: params.name, sex: "セン" }),
+  clubWinCompareChart: params => ({ year: params.name, sex: document.querySelector("#clubWinSex").value }),
 };
 
 let chartDialog;
@@ -869,7 +865,7 @@ function chartBlock(title, lead, id) {
   `;
 }
 
-function controlledChartBlock(title, lead, id, controls) {
+function controlledChartBlock(title, lead, id, controls, viewport = "") {
   return `
     <article class="chart-card">
       <div class="chart-card-head with-controls">
@@ -879,7 +875,7 @@ function controlledChartBlock(title, lead, id, controls) {
         </div>
         <div class="analysis-controls inline-controls">${controls}</div>
       </div>
-      ${chartShell(id)}
+      ${viewport ? `<div class="${viewport}">${chartShell(id)}</div>` : chartShell(id)}
     </article>
   `;
 }
@@ -1856,101 +1852,7 @@ async function renderSireAnalysis() {
   els.sireContent.dataset.loaded = "true";
 }
 
-async function renderBmsAnalysis() {
-  if (els.bmsContent.dataset.loaded) return;
-  const [overview, bmsLines, broodmareSires] = await Promise.all([
-    getAnalytics("overview"),
-    getAnalytics("bms_lines"),
-    getAnalytics("broodmare_sires"),
-  ]);
-  const totalFoals = overview.summary.foals || 0;
-  const overallWinnerRate = overview.summary.winner_foal_rate || weightedRate(bmsLines, "winners", "foals");
-  const topLine = [...bmsLines].sort((a, b) => b.foals - a.foals)[0];
-  const highLine = [...bmsLines].filter((row) => row.foals >= 20).sort((a, b) => (b.winner_foal_rate || 0) - (a.winner_foal_rate || 0))[0];
-  const topSire = [...broodmareSires].sort((a, b) => b.foals - a.foals)[0];
-  const highSire = [...broodmareSires].filter((row) => row.foals >= 10).sort((a, b) => (b.winner_foal_rate || 0) - (a.winner_foal_rate || 0))[0];
-  els.bmsContent.innerHTML = `
-    <div class="analysis-title">
-
-      <h1>母父分析</h1>
-      <p>比较母父大系统与具体母父对ドゥラメンテ产驹表现的影响。</p>
-    </div>
-    <div class="metric-grid compact-metrics">
-      ${metricCard("最大母父系", topLine?.label || "—", `${formatNumber(topLine?.foals || 0)}匹`)}
-      ${metricCard("最高胜马率母父系", highLine?.label || "—", `${formatRate(highLine?.winner_foal_rate)}（${formatNumber(highLine?.winners || 0)}/${formatNumber(highLine?.foals || 0)}）`)}
-      ${metricCard("最多具体母父", topSire?.label || "—", `${formatNumber(topSire?.foals || 0)}匹`)}
-      ${metricCard("高效率母父", highSire?.label || "—", `${formatRate(highSire?.winner_foal_rate)}（${formatNumber(highSire?.winners || 0)}/${formatNumber(highSire?.foals || 0)}）`)}
-    </div>
-    ${sectionBlock("母父系构成", "观察八大母父系的规模与胜马表现。",
-      `<div class="chart-grid">
-        ${chartBlock("母父系产驹规模", "比较主要母父系的构成。", "bmsLineScaleChart")}
-        ${chartBlock("相对整体胜马率", "观察各母父系相对整体水平的位置。", "bmsLineRelativeChart")}
-      </div>`
-    )}
-    ${sectionBlock("具体母父表现", "比较具体母父的贡献与效率。",
-      `<div class="chart-grid">
-        ${chartBlock("奖金贡献", "按总奖金查看主要母父。", "bmsSireContributionChart")}
-        ${chartBlock("胜马效率", "比较样本充足母父的胜马率。", "bmsSireEfficiencyChart")}
-      </div>
-`
-    )}
-  `;
-  renderBmsOverviewCharts(bmsLines, broodmareSires, totalFoals, overallWinnerRate);
-  wireAnalysisFilters(els.bmsContent);
-  els.bmsContent.dataset.loaded = "true";
-}
-
-function renderBmsOverviewCharts(bmsLines, broodmareSires, totalFoals, overallWinnerRate) {
-  const lineRows = [...bmsLines].sort((a, b) => b.foals - a.foals);
-  renderChart("bmsLineScaleChart", {
-    color: [COLORS.duramente],
-    tooltip: {
-      trigger: "axis",
-      axisPointer: { type: "shadow" },
-      formatter: (items) => {
-        const row = items[0].data.raw;
-        return `${escapeHtml(row.label)}<br>产驹数：${formatNumber(row.foals)}<br>构成比：${formatRate(row.foals / totalFoals)}<br>胜马：${formatNumber(row.winners)}<br>重赏胜马：${formatNumber(row.graded_winners)}`;
-      },
-    },
-    grid: horizontalGrid(18, 42, 130),
-    xAxis: { type: "value", name: "匹" },
-    yAxis: longCategoryAxis(lineRows.map((row) => row.label), { width: 150 }),
-    series: [{
-      name: "产驹数",
-      type: "bar",
-      barMaxWidth: 16,
-      data: lineRows.map((row) => ({ value: row.foals, raw: row })),
-      label: safeHorizontalBarLabel((params) => `${formatNumber(params.value)}匹`),
-    }],
-  })?.on("click", (params) => applyBmsFilter(params.data.raw.label));
-
-  const relativeRows = lineRows.map((row) => ({
-    ...row,
-    diff: Number((((row.winner_foal_rate || 0) - overallWinnerRate) * 100).toFixed(1)),
-  })).sort((a, b) => b.diff - a.diff);
-  renderChart("bmsLineRelativeChart", {
-    color: [COLORS.coral],
-    tooltip: {
-      trigger: "axis",
-      axisPointer: { type: "shadow" },
-      formatter: (items) => {
-        const row = items[0].data.raw;
-        return `${escapeHtml(row.label)}<br>胜马率：${formatRate(row.winner_foal_rate)}（${formatNumber(row.winners)}/${formatNumber(row.foals)}）<br>相对整体：${row.diff > 0 ? "+" : ""}${row.diff}%`;
-      },
-    },
-    grid: horizontalGrid(18, 44, 130),
-    xAxis: { type: "value", name: "百分点", axisLabel: { formatter: (value) => `${value > 0 ? "+" : ""}${value}` } },
-    yAxis: longCategoryAxis(relativeRows.map((row) => row.label), { width: 150 }),
-    series: [{
-      name: "相对整体胜马率",
-      type: "bar",
-      barMaxWidth: 16,
-      data: relativeRows.map((row) => ({ value: row.diff, raw: row, itemStyle: { color: row.diff >= 0 ? COLORS.coral : COLORS.muted } })),
-      markLine: safeAverageMarkLine(0,'相对全库','xAxis',{format:n=>n+' 个百分点'}),
-      label: safeHorizontalBarLabel((params) => `${params.value > 0 ? "+" : ""}${params.value}%`),
-    }],
-  })?.on("click", (params) => applyBmsFilter(params.data.raw.label));
-
+function renderBmsOverviewCharts(broodmareSires, overallWinnerRate) {
   const contributionRows = [...broodmareSires].sort((a, b) => b.total_earnings - a.total_earnings).slice(0, 15);
   renderChart("bmsSireContributionChart", {
     color: [COLORS.duramente],
@@ -1997,8 +1899,6 @@ function paddedAxisMax(value) {
 const PEDIGREE_SEXES = ["牡", "牝", "セン"];
 const BMS_PRIMARY_LINES = ["Northern Dancer", "Sunday Silence", "Native Dancer", "Nasrullah", "Turn-to", "Other"];
 const BMS_CATEGORY_COLORS = window.DuramenteColors.bms;
-const BMS_CATEGORY_LIGHT_COLORS = Object.fromEntries(Object.keys(BMS_CATEGORY_COLORS).map(key => [key, COLORS.soft]));
-
 function horseStarts(horse) {
   return Number(String(horse.career_summary || "").match(/(\d+)戦/)?.[1] || 0);
 }
@@ -2057,54 +1957,16 @@ function pedigreeRateCount(stats, metric) {
   return metric === "graded_foal_rate" ? stats.graded_winners : stats.winners;
 }
 
-function bmsTrendInsight(horses) {
-  const years = [...new Set(horses.map((horse) => Number(horse.birth_year)).filter(Boolean))].sort((a, b) => a - b);
-  if (years.length < 2) return "<p>世代数据不足，暂时无法比较构成变化。</p>";
-  const shares = (year) => {
-    const rows = horses.filter((horse) => Number(horse.birth_year) === year && BMS_PRIMARY_LINES.includes(horse.bms_line || "Other"));
-    return Object.fromEntries(BMS_PRIMARY_LINES.map((line) => [line, rows.length ? rows.filter((horse) => (horse.bms_line || "Other") === line).length / rows.length : 0]));
-  };
-  const first = shares(years[0]);
-  const last = shares(years.at(-1));
-  const changes = BMS_PRIMARY_LINES.map((line) => ({
-    line,
-    start: first[line] * 100,
-    end: last[line] * 100,
-    change: (last[line] - first[line]) * 100,
-  }));
-  const signed = (value) => `${value > 0 ? "+" : ""}${value.toFixed(1)}pt`;
-  return `
-    <p class="strategy-period">${years[0]} → ${years.at(-1)} 年出生世代</p>
-    <div class="strategy-insight-list">
-      ${changes.map((row) => `<div><span style="--lineage-color:${BMS_CATEGORY_COLORS[row.line]}">${escapeHtml(row.line)}</span><strong>${row.start.toFixed(1)}% → ${row.end.toFixed(1)}%</strong><em class="${row.change > 0 ? "is-up" : row.change < 0 ? "is-down" : ""}">${signed(row.change)}</em></div>`).join("")}
-    </div>
-  `;
+function bmsTrendTable({lines, years}) {
+  return `<div class="cohort-share-wrap"><table class="cohort-shares">
+    <thead><tr><th scope="col">母父系</th>${years.map(row=>`<th scope="col">${row.year}</th>`).join('')}</tr></thead>
+    <tbody>${lines.map(line=>`<tr><th scope="row"><i style="--lineage-color:${BMS_CATEGORY_COLORS[line] || COLORS.muted}"></i>${escapeHtml(line)}</th>
+      ${years.map(row=>`<td title="${row.counts[line] || 0} / ${row.total} 匹">${formatRate((row.counts[line] || 0)/row.total)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
-function renderBmsSectionCharts(horses, broodmareSires) {
+function renderBmsSectionCharts(horses, broodmareSires, overallWinnerRate) {
   const allRows = lineagePerformanceRows(horses, "bms_line");
   const rows = BMS_PRIMARY_LINES.map((line) => allRows.find((row) => row.label === line)).filter(Boolean);
-  renderChart("bmsCategoryScaleChart", {
-    tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, formatter: (items) => {
-      const row = items[0].data.raw;
-      return `${escapeHtml(row.label)}<br>产驹：${row.foals}匹<br>胜马率：${rateWithCount(row.winner_foal_rate, row.winners, row.foals)}<br>重赏马率：${rateWithCount(row.graded_foal_rate, row.graded_winners, row.foals)}`;
-    } },
-    grid: horizontalGrid(18, 38, 112),
-    xAxis: { type: "value", name: "产驹数" },
-    yAxis: longCategoryAxis(rows.map((row) => row.label), { width: 130 }),
-    series: [{ type: "bar", barMaxWidth: 22, data: rows.map((row) => ({
-      value: row.foals,
-      raw: row,
-      itemStyle: {
-        borderRadius: [0, 6, 6, 0],
-        color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
-          { offset: 0, color: BMS_CATEGORY_LIGHT_COLORS[row.label] },
-          { offset: 1, color: BMS_CATEGORY_COLORS[row.label] },
-        ]),
-      },
-    })), label: safeHorizontalBarLabel((params) => `${params.value}匹`) }],
-  })?.on("click", (params) => applyBmsFilter(params.data.raw.label));
-
   const metric = document.querySelector("#bmsSexMetric")?.value || "winner_foal_rate";
   renderChart("bmsSexPerformanceChart", {
     color: [COLORS.duramente, COLORS.blue, COLORS.rose, COLORS.gold],
@@ -2122,24 +1984,20 @@ function renderBmsSectionCharts(horses, broodmareSires) {
     ],
   });
 
-  const years = [...new Set(horses.map((horse) => Number(horse.birth_year)).filter(Boolean))].sort((a, b) => a - b);
-  const trendRows = years.map((year) => {
-    const yearHorses = horses.filter((horse) => Number(horse.birth_year) === year && BMS_PRIMARY_LINES.includes(horse.bms_line || "Other"));
-    return { year, total: yearHorses.length, counts: Object.fromEntries(BMS_PRIMARY_LINES.map((line) => [line, yearHorses.filter((horse) => (horse.bms_line || "Other") === line).length])) };
-  });
+  const {lines,years} = cohortShares(horses,BMS_PRIMARY_LINES);
   renderChart("bmsCropShareChart", {
-    color: BMS_PRIMARY_LINES.map((line) => BMS_CATEGORY_COLORS[line]),
-    tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, formatter: (items) => `${items[0].axisValue}年（${items[0].data.raw.total}匹）<br>${items.map((item) => `${item.marker}${item.seriesName}: ${item.value}%（${item.data.count}匹）`).join("<br>")}` },
+    color: lines.map(line=>BMS_CATEGORY_COLORS[line] || COLORS.muted),
+    tooltip: { trigger: "axis", formatter: items => `${items[0].axisValue} 年 · ${items[0].data.total} 匹<br>${items.map(item=>`${item.marker}${escapeHtml(item.seriesName)}　${item.value}%（${item.data.count} 匹）`).join("<br>")}` },
     legend: { top: 0, type: "scroll" },
-    grid: getResponsiveGrid({ left: 48, right: 22, top: 76, bottom: 42 }),
-    xAxis: { type: "category", data: years.map(String) },
-    yAxis: { type: "value", max: 100, name: "世代内占比", axisLabel: { formatter: "{value}%" } },
-    series: BMS_PRIMARY_LINES.map((line) => ({ name: line, type: "bar", stack: "share", itemStyle: { color: BMS_CATEGORY_COLORS[line] }, data: trendRows.map((row) => ({ value: ratePercent(row.counts[line], row.total), count: row.counts[line], raw: row })) })),
+    grid: {left:12, right:18, top:55, bottom:24, containLabel:true},
+    xAxis: { type: "category", boundaryGap:false, data:years.map(row=>String(row.year)) },
+    yAxis: { type: "value", min:0, axisLabel:{formatter:"{value}%"} },
+    series: lines.map(line=>({name:line, type:"line", data:years.map(row=>({
+      value:ratePercent(row.counts[line] || 0,row.total), count:row.counts[line] || 0, total:row.total,
+    }))})),
   });
 
-  const totalFoals = rows.reduce((sum, row) => sum + row.foals, 0);
-  const totalWinners = rows.reduce((sum, row) => sum + row.winners, 0);
-  renderBmsOverviewCharts(rows, broodmareSires, totalFoals, totalFoals ? totalWinners / totalFoals : 0);
+  renderBmsOverviewCharts(broodmareSires, overallWinnerRate);
 }
 
 function renderFemaleFamilyCharts(horses) {
@@ -2195,15 +2053,31 @@ function renderFemaleFamilyCharts(horses) {
   })?.on("click", (params) => applyFemaleFamilyFilter(params.data.family));
 }
 
-function renderNickingCharts(broodmareSires, overall) {
-  const rows = [...broodmareSires].filter(row => row.foals >= 2)
-    .sort((a,b) => b.foals-a.foals || b.winners-a.winners).slice(0,18);
+function renderNickingCards(groups) {
+  const stable = document.querySelector('#nickingStandard [aria-pressed=true]')?.value === 'steady';
+  const grid = document.getElementById('nickingPairs');
+  const rows = stable ? groups.steady : groups.graded;
+  grid.closest('.analysis-block').querySelector('[data-research-topic="nicking"] > p').textContent = stable
+    ? '这里精选的配合各有至少 4 匹产驹。胜马率达到 75%，或至少两匹赢到 2 胜级及以上。'
+    : '同一母父至少跑出两匹重赏马，才入选这一组。';
+  grid.innerHTML = rows.map(row => `<article class="nicking-entity-card">
+    <button type="button" class="nicking-filter-link horse-link" data-link-purpose="drill" data-progeny-filter-key="broodmare_sire" data-progeny-filter-value="${escapeHtml(row.label)}">${escapeHtml(row.label)} ${icon('arrow-right')}</button>
+    <strong class="nicking-count">${stable ? formatRate(row.winner_foal_rate) : row.graded_winners+' 匹'}<small>${stable ? '胜马率' : '重赏马'}</small></strong>
+    <p>${row.foals} 匹产驹 · ${row.winners} 匹胜马${row.listed ? ' · '+row.listed+' 匹 Listed' : ''}${stable && row.established ? ' · '+row.established+' 匹达 2 胜级及以上' : ''}</p>
+    <div class="nicking-representatives">${renderRepresentativeHorses(stable ? row.representatives : row.representatives.filter(horse => ["G1","G2","G3","Listed"].includes(horse.achievement_class)),{limit:3})}</div></article>`).join('');
+  wireAnalysisFilters(grid);
+}
+
+function renderNickingChart(groups) {
+  const mode = document.querySelector('#nickingMatrixScope [aria-pressed=true]')?.value;
+  const rows = mode === 'largest' ? groups.largest : groups.core;
   renderChart("nickingSireChart", {series:[{data:rows.map(raw=>({raw}))}]});
 }
 
-function renderPedigreeCharts(pedigree, bmsLines, broodmareSires, dosage, horses, overview) {
+function renderPedigreeCharts({pedigree, broodmareSires, dosage, horses, pairings, overallWinnerRate}) {
   if (state.pedigree === "bms") {
-    renderBmsSectionCharts(horses, broodmareSires);
+    renderBmsSectionCharts(horses, broodmareSires, overallWinnerRate);
+    renderNickingChart(pairings);
     return;
   }
   if (state.pedigree === "family") {
@@ -2214,7 +2088,6 @@ function renderPedigreeCharts(pedigree, bmsLines, broodmareSires, dosage, horses
     renderDosageCharts(dosage, horses);
     return;
   }
-  renderNickingCharts(broodmareSires, overview.summary || {});
   const charts = pedigree.charts || {};
   const ancestorRows = [...(charts.cross_bubble || [])].sort((a, b) => b.foals - a.foals);
   const topAncestors = ancestorRows.slice(0, 15);
@@ -2302,7 +2175,7 @@ function renderDosageCharts(dosage, horses = []) {
         return `${escapeHtml(row.name)}${row.name_en ? ` / ${escapeHtml(row.name_en)}` : ""}<br>${row.birth_year}年生 · ${escapeHtml(uiValue(row.sex, "sex"))}<br>血统构成 DP：${escapeHtml(row.dosage_profile_text)}（总点数 ${row.dosage_points}）<br>剂量指数 DI：${formatNumber(row.dosage_index, 2)}<br>重心值 CD：${formatNumber(row.center_of_distribution, 2)}`;
       },
     },
-    legend: grouping === "overall" ? undefined : { top: 0, type: "scroll" },
+    legend: { show: grouping !== "overall", top: 0, type: "scroll" },
     grid: { left: 68, right: 34, top: grouping === "overall" ? 30 : 62, bottom: 62, containLabel: true },
     xAxis: { type: "value", name: "剂量指数 DI", nameLocation: "middle", nameGap: 38, scale: true, splitNumber: 7 },
     yAxis: { type: "value", name: "重心值 CD", nameLocation: "middle", nameGap: 48, scale: true, splitNumber: 7 },
@@ -2719,50 +2592,29 @@ function activatePedigreeSection(section, { updateHistory = true } = {}) {
   updateWorkspaceTitle();
   if (updateHistory) writeUrlState("push");
   if (pedigreeRuntime) {
-    requestAnimationFrame(() => renderPedigreeCharts(
-      pedigreeRuntime.pedigree,
-      pedigreeRuntime.bmsLines,
-      pedigreeRuntime.broodmareSires,
-      pedigreeRuntime.dosage,
-      pedigreeRuntime.horses,
-      pedigreeRuntime.overview,
-    ));
+    requestAnimationFrame(() => renderPedigreeCharts(pedigreeRuntime));
   }
 }
 
 async function renderPedigreeAnalysis() {
   if (els.pedigreeContent.dataset.loaded) return;
-  const [pedigree, bmsLines, broodmareSires, dosage, horses, overview] = await Promise.all([
+  const [pedigree, broodmareSires, dosage, horses, overview] = await Promise.all([
     getAnalytics("pedigree"),
-    getAnalytics("bms_lines"),
     getAnalytics("broodmare_sires"),
     getAnalytics("dosage"),
     getStaticHorses(),
-    getAnalytics("overview"),
+    getAnalytics("overview"), // Supplies the all-progeny comparison used by the matrix.
   ]);
-  pedigreeRuntime = { pedigree, bmsLines, broodmareSires, dosage, horses, overview };
+  const pairings = pairingGroups(horses,broodmareSires);
+  pedigreeRuntime = { pedigree, broodmareSires, dosage, horses, pairings, overallWinnerRate: overview.summary.winner_foal_rate };
   const cross = pedigree.cross;
   const ancestorOptions = [...new Set((pedigree.charts?.ancestor_form_comparison || []).map((row) => row.ancestor).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b, "ja"));
   const bmsRows = lineagePerformanceRows(horses, "bms_line");
   const primaryBmsRows = BMS_PRIMARY_LINES.map((line) => bmsRows.find((row) => row.label === line)).filter(Boolean);
-  const largestBms = [...primaryBmsRows].sort((a, b) => b.foals - a.foals)[0];
   const familyRows = lineagePerformanceRows(horses, "female_family")
     .filter((row) => row.label !== "未分類")
     .sort((a, b) => b.foals - a.foals);
-  const sexLimitedFamilies = familyRows
-    .map((row) => ({ ...row, winningSexes: PEDIGREE_SEXES.filter((sex) => row.sexes[sex].winners > 0) }))
-    .filter((row) => row.foals >= 5 && row.winners > 0 && row.winningSexes.length === 1)
-    .sort((a, b) => b.winners - a.winners || b.foals - a.foals)
-    .slice(0, 8);
-  const nickingSires = [...broodmareSires]
-    .filter((row) => row.foals >= 2)
-    .sort((a, b) => b.foals - a.foals || b.winners - a.winners);
-  const nickingHighlights = [
-    ...nickingSires.filter((row) => row.foals >= 5).slice(0, 3).map((row) => ({ ...row, filter: "broodmare_sire", type: "主要母父组合" })),
-    ...nickingSires.filter((row) => row.foals >= 2 && row.foals < 5).slice(0, 3).map((row) => ({ ...row, filter: "broodmare_sire", type: "母父小样本组合" })),
-  ];
-
   els.pedigreeContent.innerHTML = `
     <div class="analysis-title pedigree-title">
       <h1>血统分析</h1>
@@ -2776,7 +2628,6 @@ async function renderPedigreeAnalysis() {
 
     <div id="pedigree-bms" class="pedigree-panel" role="tabpanel" data-pedigree-panel="bms">
       ${renderResearchSection('bms',{title:'母父与六大母父系'})}
-      <p class="analysis-finding">六大母父系覆盖 ${formatNumber(primaryBmsRows.reduce((sum, row) => sum + row.foals, 0))} 匹产驹，其中 ${escapeHtml(largestBms?.label)} 一系有 ${formatNumber(largestBms?.foals)} 匹。</p>
       <div class="bms-family-grid">
         ${primaryBmsRows.map((row) => `
           <button type="button" class="bms-family-card" data-bms-filter="${escapeHtml(row.label)}" style="--lineage-color:${BMS_CATEGORY_COLORS[row.label]}">
@@ -2788,23 +2639,28 @@ async function renderPedigreeAnalysis() {
           </button>
         `).join("")}
       </div>
-      <p class="source-note">六大分类共 ${formatNumber(primaryBmsRows.reduce((sum, row) => sum + row.foals, 0))} 匹。</p>
-        <article class="chart-card strategy-card">
-          <div class="chart-card-head"><h3>配种策略线索</h3></div>
-          ${bmsTrendInsight(horses)}
-        </article>
+      <article class="chart-card strategy-card">
+        <div class="chart-card-head"><h3>五年间的配种选择</h3><p>读每一列，看当年出生的产驹中，各母父系占了多少。</p></div>
+        ${bmsTrendTable(cohortShares(horses,BMS_PRIMARY_LINES))}
+      </article>
       <div class="chart-grid pedigree-feature-grid">
-        ${chartBlock("六大母父系规模", "比较各母父系的产驹数量。", "bmsCategoryScaleChart")}
         ${controlledChartBlock("按性别表现", "同一个母父家族里，牡马、牝马和骟马各有多少赢家？", "bmsSexPerformanceChart", `
-          <label><span>指标</span><select id="bmsSexMetric"><option value="winner_foal_rate">胜马率</option><option value="graded_foal_rate">重赏马率</option></select></label>
+          ${choiceField("bmsSexMetric", "指标", [["winner_foal_rate", "胜马率"], ["graded_foal_rate", "重赏马率"]])}
         `)}
-        ${chartBlock("五个出生世代的母父系构成", "各年份合计为100%，用来观察配种选择的相对变化。", "bmsCropShareChart")}
+        ${chartBlock("五个出生世代的母父系构成", "沿着同一条线，看母父系的份额怎样变化。", "bmsCropShareChart")}
 
       </div>
+      ${sectionBlock("配合相性 · Nicking", "", `${conceptIntro('nicking',{heading:false})}
+        ${sireSwitch('nickingStandard','配合入选标准',[['graded','多匹重赏验证'],['steady','高成材率稳定配合']])}
+        <div class="nicking-highlight-grid" id="nickingPairs"></div>
+        <p class="section-inline-note">Motivator 的两匹产驹中有标题持有者，All American 的一匹是自由岛。这两组各有一匹 G1 马。</p>
+        ${controlledChartBlock("Duramente × 具体母父", "横向读一行，1× 是全库平均。", "nickingSireChart",
+          sireSwitch('nickingMatrixScope','矩阵范围',[['core','核心配合'],['largest','产驹规模前 12']]))}
+      `)}
       ${sectionBlock("具体母父表现", "", `${renderResearchSection('damsires')}
         <div class="chart-grid">
           ${chartBlock("奖金贡献", "按总奖金查看主要母父。", "bmsSireContributionChart")}
-          ${controlledChartBlock("胜马效率", "按样本量排列前15组；横条显示胜马率，标签为胜马数/产驹数，虚线为样本平均。", "bmsSireEfficiencyChart", `<label><span>最少产驹</span><select id="bmsMinSample"><option value="5">5匹</option><option value="10">10匹</option><option value="20">20匹</option></select></label>`)}
+          ${controlledChartBlock("胜马效率", "从产驹较多的母父中，看哪一组最常跑出赢家。", "bmsSireEfficiencyChart", `${choiceField("bmsMinSample", "最少产驹", [["5", "5 匹起"], ["10", "10 匹起"], ["20", "20 匹起"]])}`)}
         </div>
 
       `)}
@@ -2815,42 +2671,22 @@ async function renderPedigreeAnalysis() {
       <p class="analysis-finding">产驹来自 ${familyRows.length} 支已知牝系，其中 ${escapeHtml(familyRows[0]?.label)} 有 ${formatNumber(familyRows[0]?.foals)} 匹。</p>
       <div class="chart-grid">
         ${controlledChartBlock("牝系整体表现", "按产驹规模、奖金、胜马率或重赏马率比较主要牝系。", "femaleFamilyOverallChart", `
-          <label><span>指标</span><select id="familyMetric"><option value="winner_foal_rate">胜马率</option><option value="graded_foal_rate">重赏马率</option><option value="foals">产驹数</option><option value="total_earnings">总奖金</option></select></label>
-          <label><span>样本下限</span><select id="familyMinFoals"><option value="3">3匹</option><option value="5" selected>5匹</option><option value="10">10匹</option></select></label>
+          ${choiceField("familyMetric", "指标", [["winner_foal_rate", "胜马率"], ["graded_foal_rate", "重赏马率"], ["foals", "产驹数"], ["total_earnings", "总奖金"]])}
+          ${choiceField("familyMinFoals", "样本下限", [["3", "3 匹起"], ["5", "5 匹起"], ["10", "10 匹起"]], "5")}
         `)}
-        ${controlledChartBlock("按性别表现", "优先显示样本较大的牝系，对比牡马、牝马和骟马的成绩转化。", "femaleFamilySexChart", `
-          <label><span>指标</span><select id="familySexMetric"><option value="winner_foal_rate">胜马率</option><option value="graded_foal_rate">重赏马率</option></select></label>
+        ${controlledChartBlock("按性别表现", "一支牝系里，牡马、牝马和骟马各有多少赢家？", "femaleFamilySexChart", `
+          ${choiceField("familySexMetric", "指标", [["winner_foal_rate", "胜马率"], ["graded_foal_rate", "重赏马率"]])}
         `)}
       </div>
-      ${sectionBlock("成绩集中于单一性别的牝系", "", `${renderResearchSection('familySex')}
-        <div class="family-signal-grid">
-          ${sexLimitedFamilies.length ? sexLimitedFamilies.map((row) => {
-            const sex = row.winningSexes[0];
-            const stats = row.sexes[sex];
-            const winners = horses.filter((horse) => horse.female_family === row.label && horse.sex === sex && horseWins(horse) > 0);
-            return `<article class="family-signal-card"><button type="button" class="family-signal-title" data-link-purpose="drill" data-progeny-filter-key="female_family" data-progeny-filter-value="${escapeHtml(row.label)}"><strong>${escapeHtml(row.label)}</strong><em>查看产驹 ${icon('arrow-right')}</em></button><span>目前胜马仅见于${uiValue(sex, "sex")}</span><small>${formatNumber(stats.winners)}匹胜马 / ${formatNumber(stats.foals)}匹该性别产驹 · 全系 ${formatNumber(row.foals)}匹</small><div class="family-signal-horses"><b>胜马</b>${renderRepresentativeHorses(sortedRepresentativesForHorses(winners), { limit: 6 })}</div></article>`;
-          }).join("") : "<p>当前样本门槛下没有符合条件的牝系。</p>"}
-        </div>
-      `)}
     </div>
 
     <div id="pedigree-inbreeding" class="pedigree-panel" role="tabpanel" data-pedigree-panel="inbreeding" hidden>
       ${renderResearchSection('cross',{title:'五代血统里的近交 Cross'})}
       <p class="analysis-finding">${cross.summary.horses} 匹产驹的五代血统表中，${cross.summary.horses_with_cross} 匹可以找到重复祖先。</p>
-      ${sectionBlock("配合相性", "", `${conceptIntro('nicking',{heading:false})}
-        <p class="section-inline-note">分别观察胜马率、重赏马率和每匹奖金；按样本量排列，不将不同指标合成为一个分数。小样本仅作线索。</p>
-        <div class="nicking-highlight-grid">
-          ${nickingHighlights.map((row) => `<article class="nicking-entity-card"><span>${row.type}</span><button type="button" class="nicking-filter-link${row.filter === 'broodmare_sire' ? ' horse-link' : ''}" data-progeny-filter-key="${row.filter}" data-progeny-filter-value="${escapeHtml(row.label)}">${escapeHtml(row.label)}${row.filter === 'broodmare_sire' ? icon('arrow-right') : ''}</button><em>${formatNumber(row.foals)}匹</em><small>${formatNumber(row.foals)}匹 · 胜马 ${formatRate(row.winner_foal_rate)} · 重赏 ${formatRate(row.graded_foal_rate)}</small><div class="nicking-representatives">${renderRepresentativeHorses(row.representatives || [], { limit: 5 })}</div></article>`).join("")}
-        </div>
-        <div class="chart-grid single-chart">
-          ${chartBlock("Duramente × 具体母父", "展示样本量最多的18个母父组合；每格为对应指标相对全库的倍数。", "nickingSireChart")}
-        </div>
-
-      `)}
       <div class="chart-grid">
         ${chartBlock("最常见的 Cross 祖先", "按产驹数量排列前 15 位。一匹产驹的家谱里可以有多位重复祖先。", "crossAncestorCountChart")}
-        ${controlledChartBlock("主要 Cross 祖先的产驹表现", "比较主要祖先组合的胜马率、重赏马率和奖金表现。", "crossAncestorPerformanceChart", `
-          <label><span>指标</span><select id="crossPerformanceMetric"><option value="winner_foal_rate">胜马率</option><option value="graded_foal_rate">重赏马率</option><option value="median_earnings_per_runner">中位奖金</option><option value="avg_earnings_per_foal">平均奖金</option></select></label>
+        ${controlledChartBlock("主要 Cross 祖先的产驹表现", "看同一个祖先重复出现时，这些产驹赢过多少、跑得怎样。", "crossAncestorPerformanceChart", `
+          ${choiceField("crossPerformanceMetric", "指标", [["winner_foal_rate", "胜马率"], ["graded_foal_rate", "重赏马率"], ["median_earnings_per_runner", "中位奖金"], ["avg_earnings_per_foal", "平均奖金"]])}
           <label><span>样本下限</span><input id="crossMinFoals" type="number" min="1" max="50" value="10"></label>
         `)}
       </div>
@@ -2878,7 +2714,7 @@ async function renderPedigreeAnalysis() {
       </div>
       <div class="chart-grid dosage-chart-layout" id="dosage-charts">
         ${controlledChartBlock("DI 与 CD 分布", "每个点代表一匹产驹，点大小反映 DP 总点数；点击可打开详情。", "dosageScatterChart", `
-          <label><span>查看方式</span><select id="dosageScatterGroup"><option value="overall">全部</option><option value="crop">按出生世代</option><option value="sex">按性别</option></select></label>
+          ${choiceField("dosageScatterGroup", "查看方式", [["overall", "全部"], ["crop", "按出生世代"], ["sex", "按性别"]])}
         `)}
         ${chartBlock("平均 DP 构成", "比较 B、I、C、S、P 五类的平均点数。", "dosageProfileChart")}
       </div>
@@ -2887,7 +2723,10 @@ async function renderPedigreeAnalysis() {
   `;
 
   wireAnalysisFilters(els.pedigreeContent);
-  const rerender = () => renderPedigreeCharts(pedigree, bmsLines, broodmareSires, dosage, horses, overview);
+  renderNickingCards(pairings);
+  bindSireSwitch("nickingStandard", () => renderNickingCards(pairings));
+  bindSireSwitch("nickingMatrixScope", () => renderNickingChart(pairings));
+  const rerender = () => renderPedigreeCharts(pedigreeRuntime);
   for (const id of ["crossPerformanceMetric", "crossMinFoals", "bmsMinSample", "bmsSexMetric", "familyMetric", "familyMinFoals", "familySexMetric", "dosageScatterGroup"]) {
     els.pedigreeContent.querySelector(`#${id}`)?.addEventListener("change", rerender);
   }
@@ -2911,11 +2750,15 @@ async function renderPedigreeAnalysis() {
 }
 
 function renderBreederCharts(breeders) {
-  const topRows = [...(breeders.top_foals || [])].slice(0, 15);
+  const allFarms = document.querySelector("#breederMainLimit")?.value === "all";
+  const rankingWindow = document.querySelector(".farm-ranking-window");
+  rankingWindow.tabIndex = allFarms ? 0 : -1;
+  rankingWindow.setAttribute("role", "region");
+  rankingWindow.setAttribute("aria-label", allFarms ? "全部生产牧场排名" : "产驹数前十的牧场");
+  const ranked = [...breeders.table].sort((a, b) => b.foals - a.foals || a.label.localeCompare(b.label, "ja"));
+  const topRows = allFarms ? ranked : ranked.slice(0, 10);
   const farmMetric = document.querySelector("#breederMainMetric")?.value || "foals";
   const isRate = farmMetric === "rate";
-  const farmCanvas = document.getElementById("breederMainChart");
-  if (farmCanvas) farmCanvas.style.height = `${topRows.length * 44 + 80}px`;
   renderChart("breederMainChart", {
     color: [isRate ? COLORS.blue : COLORS.duramente],
     tooltip: { trigger: "axis", formatter: items => { const row = items[0].data.raw; return `${escapeHtml(row.label)}<br>产驹：${row.foals}匹<br>胜马：${row.winners}匹 / ${formatRate(row.winner_foal_rate)}`; } },
@@ -2975,33 +2818,20 @@ function renderDamAgeProductionCharts(damAge) {
     yAxis: { type: "value", name: "产驹数" },
     series: [{ type: "bar", data: damAge.histogram.map((row) => row.foals), label: safeTopBarLabel((params) => formatNumber(params.value)) }],
   });
-  renderChart("damAgeWinRateChart", {
-    color: [COLORS.coral],
-    tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
-    grid: fixedHorizontalGrid(96, 54, 42, 132),
-    xAxis: { type: "value", name: "%" },
-    yAxis: longCategoryAxis(bucketRows.map((row) => row.label), { width: 90 }),
+  const graded = document.querySelector('#damAgeMetric')?.value === 'graded';
+  const rateKey = graded ? 'graded_foal_rate' : 'winner_foal_rate';
+  const label = graded ? '重赏马率' : '胜马率';
+  const baseline = graded ? weightedRate(allBuckets,'graded_winners','foals') * 100 : overallWinnerRate;
+  renderChart("damAgeRateChart", {
+    color: [graded ? COLORS.gold : COLORS.coral],
+    tooltip: { trigger: "axis" },
+    xAxis: { type: "value", name: label },
+    yAxis: longCategoryAxis(bucketRows.map(row => row.label)),
     series: [{
-      type: "bar",
-      data: bucketRows.map((row) => ({ value: Number(((row.winner_foal_rate || 0) * 100).toFixed(1)), raw: row })),
-      itemStyle: { color: COLORS.coral },
-      label: safeHorizontalBarLabel((params) => {
-        const row = params.data.raw;
-        return `${params.value}% (${row.winners}/${row.foals})`;
-      }),
-      markLine:safeAverageMarkLine(overallWinnerRate,'全库均值'),
+      name: label, type: "bar",
+      data: bucketRows.map(row => ({value: Number((row[rateKey] * 100).toFixed(1)), raw:row})),
+      markLine: safeAverageMarkLine(baseline, '全库均值'),
     }],
-  });
-  renderChart("damAgeGradedRateChart", {
-    color: [COLORS.gold],
-    tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
-    grid: fixedHorizontalGrid(96, 36, 42, 132),
-    xAxis: { type: "value", name: "%" },
-    yAxis: longCategoryAxis(bucketRows.map((row) => row.label), { width: 90 }),
-    series: [{ type: "bar", data: bucketRows.map((row) => ({ value: Number(((row.graded_foal_rate || 0) * 100).toFixed(1)), raw: row })), label: safeHorizontalBarLabel((params) => {
-      const row = params.data.raw;
-      return `${params.value}% (${row.graded_winners}/${row.foals})`;
-    }) }],
   });
   const orderSort = (label) => label === "unknown" ? 99 : Number(label || 0);
   const selectedParity = parityModes[currentParityMode] || { heatmap: damAge.foal_order_heatmap || [], label: "真实生产胎次", confirmed: 0, total: damAge.summary?.total || 0 };
@@ -3064,7 +2894,6 @@ function renderProductionCharts() {
   if (state.production === "club") {
     renderClubSexChart(horses);
     renderClubWinChart(horses);
-    renderClubComparisonChart(horses);
     renderClubBreederSankey(horses);
     return;
   }
@@ -3103,10 +2932,9 @@ async function renderProductionAnalysis() {
     getAnalytics("covering_months"),
   ]);
   const clubHorses = horses.filter(isClubHorse);
+  const clubWinners = clubHorses.filter(horse => horseWins(horse) > 0).length;
   const matchedOwners = [...new Set(clubHorses.map((horse) => horse.owner))]
     .sort((a, b) => clubOwnerRows(clubHorses, b).length - clubOwnerRows(clubHorses, a).length || a.localeCompare(b, "ja"));
-  const defaultClubA = matchedOwners[0] || "";
-  const defaultClubB = matchedOwners[1] || matchedOwners[0] || "";
   const clubOptions = (selected) => matchedOwners.map((owner) => `<option value="${escapeHtml(owner)}" ${owner === selected ? "selected" : ""}>${escapeHtml(owner)}（${formatNumber(clubOwnerRows(clubHorses, owner).length)}匹）</option>`).join("");
   const damAgeBucketRows = (damAge.buckets || []).filter((row) => row.label !== "unknown" && Number(row.foals || 0) > 0);
   const topFarm = [...breeders.table].sort((a, b) => b.foals - a.foals)[0];
@@ -3124,12 +2952,12 @@ async function renderProductionAnalysis() {
       ${renderResearchSection('farm',{title:'生产牧场'})}
       <p class="analysis-finding">${escapeHtml(topFarm?.label)} 出产了 ${formatNumber(topFarm?.foals)} 匹，其中 ${formatNumber(topFarm?.graded_winners)} 匹赢过重赏。</p>
       <div class="chart-grid farm-exhibits">
-        ${controlledChartBlock("主要生产牧场", "按产驹规模排列；切换指标比较同一批牧场。", "breederMainChart", `<label><span>指标</span><select id="breederMainMetric"><option value="foals">产驹数</option><option value="rate">胜马率</option></select></label>`)}
+        ${controlledChartBlock("主要生产牧场", "按产驹数排列。", "breederMainChart",
+          choiceField("breederMainMetric", "牧场指标", [["foals","产驹数"],["rate","胜马率"]]) +
+          choiceField("breederMainLimit", "显示牧场", [["10","前 10"],["all","全部"]]), "farm-ranking-window")}
         <div data-sankey-slot></div>
-      </div>
-      <div class="chart-grid">
-        ${chartBlock("重赏胜马生产牧场分布", "观察重赏胜马来自哪些牧场。", "breederGradedChart")}
-        ${chartBlock("各牧场出生世代构成", "观察主要牧场的世代分布。", "breederCropChart")}
+        ${chartBlock("重赏胜马生产牧场分布", "", "breederGradedChart")}
+        ${chartBlock("各牧场出生世代构成", "", "breederCropChart")}
       </div>
     </section>
     <section class="analysis-block production-section analysis-subpanel" data-production-panel="broodmare" id="broodmare-analysis">
@@ -3137,16 +2965,16 @@ async function renderProductionAnalysis() {
       <p class="analysis-finding">产驹最集中的母龄段是 ${escapeHtml(largestAgeGroup?.label)} 岁，共 ${formatNumber(largestAgeGroup?.foals)} 匹。</p>
 
       ${sectionBlock("配种与生产月份", "",
-        `${renderResearchSection('birthMonth')}<div class="analysis-controls"><label><span>指标</span><select id="monthMetric"><option value="winner">胜马率</option><option value="graded">重赏马率</option></select></label></div>
+        `${renderResearchSection('birthMonth')}<div class="analysis-controls">${choiceField("monthMetric", "指标", [["winner", "胜马率"], ["graded", "重赏马率"]])}</div>
         <div class="chart-grid">${chartBlock("实际配种月份", `Japan Stud Book 匹配 ${formatNumber(coveringMonths.coverage?.matched || 0)} / ${formatNumber(coveringMonths.coverage?.horses || 0)} 匹。`, "coverMonthChart")}${chartBlock("生产月份", "按登记出生日期统计。", "foalMonthChart")}</div>`
       )}
       ${renderResearchSection('maternalAge',{title:'母马的年龄'})}<div class="chart-grid">
         ${chartBlock("母马生产本胎时的年龄", "观察产驹集中出生在哪些母龄段。", "damAgeHistogramChart")}
-        ${chartBlock("不同母龄组的产驹胜马率", "比较不同母龄组的胜马表现。", "damAgeWinRateChart")}
+        ${controlledChartBlock("各母龄组的产驹表现", "", "damAgeRateChart",
+          choiceField("damAgeMetric", "母龄组指标", [["winner","胜马率"],["graded","重赏马率"]]))}
       </div>
-      ${renderResearchSection('parity',{title:'胎次与成长'})}<div class="chart-grid">
-        ${chartBlock("不同母龄组的重赏马率", "观察重赏马在母龄组中的分布。", "damAgeGradedRateChart")}
-        ${controlledChartBlock("胎次与表现", "比较母马生产履历与产驹表现。", "damFoalOrderChart", `
+      ${renderResearchSection('parity',{title:'胎次与成长'})}<div>
+        ${controlledChartBlock("胎次与表现", "", "damFoalOrderChart", `
           <library-segments class="segmented-sort" aria-label="胎次口径">
             <button type="button" class="active" data-parity-mode="biological">真实生产胎次</button>
             <button type="button" data-parity-mode="registered">登记产驹序次</button>
@@ -3156,7 +2984,11 @@ async function renderProductionAnalysis() {
     </section>
     <section class="analysis-block production-section analysis-subpanel" data-production-panel="club" id="club-analysis">
       ${renderResearchSection('club',{title:'俱乐部马'})}
-      <p class="analysis-finding">按最后确认的马主归类，${horses.length} 匹产驹中有 ${clubHorses.length} 匹俱乐部马。</p>
+      <div class="club-summary-band" aria-label="俱乐部马概览">
+        <div><span>俱乐部马</span><strong>${formatNumber(clubHorses.length)}</strong><small>全库 ${formatNumber(horses.length)} 匹</small></div>
+        <div><span>产驹占比</span><strong>${formatRate(clubHorses.length / horses.length)}</strong><small>${matchedOwners.length} 家俱乐部</small></div>
+        <div><span>胜马率</span><strong>${formatRate(clubWinners / clubHorses.length)}</strong><small>${formatNumber(clubWinners)} 匹赢过比赛</small></div>
+      </div>
       <div data-sankey-slot><div class="club-sankey-scroll" id="clubFarmExhibit">
         ${controlledChartBlock("生产牧场与俱乐部", "连线越宽，两端对应的产驹越多。选择俱乐部可单看它的生产牧场。", "clubBreederSankeyChart", `
           <label><span>俱乐部</span><select id="clubSankeyOwner"><option value="all">全部俱乐部（${formatNumber(clubHorses.length)} 匹）</option>${clubOptions("all")}</select></label>
@@ -3164,30 +2996,11 @@ async function renderProductionAnalysis() {
         <div class="club-sankey-legend" id="clubSankeyLegend" aria-label="桑基图颜色说明"></div>
       </div></div>
 
-      <div class="club-summary-band" aria-label="俱乐部马概览">
-        <div><span>俱乐部马</span><strong>${formatNumber(clubHorses.length)}</strong><small>全库 ${formatNumber(horses.length)} 匹</small></div>
-        <div><span>产驹占比</span><strong>${formatRate(clubHorses.length / horses.length)}</strong><small>${matchedOwners.length} 个匹配马主名</small></div>
-        <div><span>胜马率</span><strong>${formatRate(clubHorses.filter((horse) => horseWins(horse) > 0).length / clubHorses.length)}</strong><small>独立胜马／俱乐部马</small></div>
-      </div>
       <div class="mini-chart-grid club-analysis-grid">
         ${chartBlock("五个出生世代的性别构成", "比较牡马、牝马和骟马在各出生世代中的占比。", "clubSexShareChart")}
-        ${chartBlock("牡马", "比较俱乐部马与全部产驹的胜马率。", "clubWinCompare-牡")}
-        ${chartBlock("牝马", "比较俱乐部马与全部产驹的胜马率。", "clubWinCompare-牝")}
-        ${chartBlock("骟马", "比较俱乐部马与全部产驹的胜马率。", "clubWinCompare-セン")}
+        ${controlledChartBlock("各世代胜马率", "俱乐部马与同一性别的全库产驹。", "clubWinCompareChart",
+          choiceField("clubWinSex", "性别", [["牡","牡"],["牝","牝"],["セン","骟"]]))}
       </div>
-      ${sectionBlock("俱乐部任意对比", "", `${renderResearchSection('clubPair')}
-        <article class="chart-card club-comparison-card">
-          <div class="chart-card-head with-controls">
-            <div><h3>俱乐部 A vs 俱乐部 B</h3><p>点选横条，查看两组各有几匹马。</p></div>
-            <div class="analysis-controls inline-controls club-compare-controls">
-              <label><span>俱乐部 A</span><select id="clubCompareA">${clubOptions("all")}</select></label>
-              <label><span>俱乐部 B</span><select id="clubCompareB">${clubOptions(defaultClubB)}</select></label>
-            </div>
-          </div>
-          <div class="club-comparison-summary" id="clubComparisonSummary"></div>
-          ${chartShell("clubComparisonChart")}
-        </article>
-      `)}
       <p class="source-note">俱乐部范围参考 <a data-link-purpose="source" href="https://ja.wikipedia.org/wiki/%E4%B8%80%E5%8F%A3%E9%A6%AC%E4%B8%BB" target="_blank" rel="noopener noreferrer">Wikipedia：一口马主俱乐部列表 ${icon('external')}</a>，按中央与地方现存俱乐部法人的马主登记名匹配。</p>
     </section>
   `;
@@ -3195,7 +3008,7 @@ async function renderProductionAnalysis() {
   productionRuntime = { breeders, damAge, horses, coveringMonths };
   for (const button of els.productionContent.querySelectorAll("[data-production-section]")) button.addEventListener("click", () => activateProductionSection(button.dataset.productionSection));
   els.productionContent.querySelector("#monthMetric")?.addEventListener("change", renderProductionCharts);
-  for (const id of ["clubCompareA", "clubCompareB", "clubSankeyOwner", "breederMainMetric"]) {
+  for (const id of ["clubWinSex", "clubSankeyOwner", "breederMainMetric", "breederMainLimit", "damAgeMetric"]) {
     els.productionContent.querySelector(`#${id}`)?.addEventListener("change", renderProductionCharts);
   }
   organizeAnalysis(els.productionContent, renderProductionCharts);
@@ -3334,74 +3147,27 @@ function renderClubSexChart(horses) {
 }
 
 function renderClubWinChart(horses) {
-  const sexes = ["牡", "牝", "セン"];
-  for (const sex of sexes) {
-    const years = [2018, 2019, 2020, 2021, 2022];
-    const values = (clubOnly) => years.map((year) => {
-      const rows = horses.filter((horse) => Number(horse.birth_year) === year && horse.sex === sex && (!clubOnly || isClubHorse(horse)));
-      const winners = rows.filter((horse) => horseWins(horse) > 0).length;
-      return { value: ratePercent(winners, rows.length), winners, total: rows.length };
-    });
-    renderChart(`clubWinCompare-${sex}`, {
-      color: [COLORS.duramente, COLORS.muted],
-      tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, formatter: (items) => `${items[0].axisValue}年<br>${items.map((item) => `${item.marker}${item.seriesName}: ${item.value}%（${item.data.winners}/${item.data.total}）`).join("<br>")}` },
-      legend: { top: 0, itemWidth: 14, itemHeight: 9 },
-      grid: getResponsiveGrid({ left: 38, right: 12, top: 48, bottom: 32 }),
-      xAxis: { type: "category", data: years },
-      yAxis: { type: "value", max: 100, axisLabel: { formatter: "{value}%" } },
-      series: [{ name: "俱乐部马", type: "bar", data: values(true) }, { name: "全产驹", type: "bar", data: values(false) }],
-    });
-  }
+  const sex = document.querySelector("#clubWinSex")?.value || "牡";
+  const years = [2018, 2019, 2020, 2021, 2022];
+  const values = (clubOnly) => years.map((year) => {
+    const rows = horses.filter((horse) => Number(horse.birth_year) === year && horse.sex === sex && (!clubOnly || isClubHorse(horse)));
+    const winners = rows.filter((horse) => horseWins(horse) > 0).length;
+    return { value: rows.length ? ratePercent(winners, rows.length) : null, winners, total: rows.length };
+  });
+  renderChart("clubWinCompareChart", {
+    color: [COLORS.duramente, COLORS.muted],
+    tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, formatter: (items) => `${items[0].axisValue}年<br>${items.map((item) => `${item.marker}${item.seriesName}: ${item.value}%（${item.data.winners}/${item.data.total}）`).join("<br>")}` },
+    legend: { top: 0, itemWidth: 14, itemHeight: 9 },
+    grid: getResponsiveGrid({ left: 38, right: 12, top: 48, bottom: 32 }),
+    xAxis: { type: "category", data: years },
+    yAxis: { type: "value", max: 100, axisLabel: { formatter: "{value}%" } },
+    series: [{ name: "俱乐部马", type: "bar", data: values(true) }, { name: "全产驹", type: "bar", data: values(false) }],
+  });
 }
 
 function clubOwnerRows(horses, owner) {
   const normalized = normalizedOwnerName(owner);
   return horses.filter((horse) => normalizedOwnerName(horse.owner) === normalized);
-}
-
-function clubPerformanceStats(horses, owner) {
-  const rows = clubOwnerRows(horses, owner);
-  const count = (predicate) => rows.filter(predicate).length;
-  const earnings = rows.reduce((sum, horse) => sum + Number(horse.earnings_netkeiba ?? horse.earnings_jbis ?? 0), 0);
-  return {
-    owner,
-    foals: rows.length,
-    runners: count((horse) => horseStarts(horse) > 0),
-    winners: count((horse) => horseWins(horse) > 0),
-    two_plus: count((horse) => horseWins(horse) >= 2),
-    three_plus: count((horse) => horseWins(horse) >= 3),
-    graded: count(horseIsGraded),
-    g1: count((horse) => horse.achievement_class === "G1"),
-    total_earnings: earnings,
-    avg_earnings: rows.length ? earnings / rows.length : 0,
-  };
-}
-
-function renderClubComparisonChart(horses) {
-  const firstSelect = document.querySelector("#clubCompareA");
-  const secondSelect = document.querySelector("#clubCompareB");
-  if (!firstSelect || !secondSelect) return;
-  const ownerOptions = [...firstSelect.options].map((option) => option.value);
-  if (firstSelect.value === secondSelect.value) {
-    secondSelect.value = ownerOptions.find((owner) => owner !== firstSelect.value) || secondSelect.value;
-  }
-  const first = clubPerformanceStats(horses, firstSelect.value);
-  const second = clubPerformanceStats(horses, secondSelect.value);
-  const metrics = [
-    { label: "出赛率", key: "runners" },
-    { label: "胜马率", key: "winners" },
-    { label: "2胜以上率", key: "two_plus" },
-    { label: "3胜以上率", key: "three_plus" },
-    { label: "重赏马率", key: "graded" },
-    { label: "G1马率", key: "g1" },
-  ];
-  window.DuramenteAnalysis.clubs(first, second, metrics);
-  const summary = document.querySelector("#clubComparisonSummary");
-  if (summary) {
-    summary.innerHTML = [first, second].map((stats) => `
-      <article><strong>${escapeHtml(stats.owner)}</strong><span>${formatNumber(stats.foals)}匹</span><small>总奖金 ${money(stats.total_earnings)} · 每匹平均 ${money(stats.avg_earnings)}</small></article>
-    `).join("");
-  }
 }
 
 function renderClubBreederSankey(horses) {
@@ -3998,7 +3764,6 @@ function bindControls() {
         state.dir = sort === "name" ? "asc" : "desc";
       }
       els.sort.value = state.sort;
-      syncChoice(els.sort);
       updateDirectionButton();
       refresh();
     });

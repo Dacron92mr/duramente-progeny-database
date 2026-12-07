@@ -1,18 +1,12 @@
 // Keep a single form value for URL restoration, native submission and existing
 // chart listeners. Short choices display as radios; long lists retain typeahead.
-import { icon } from './icons.mjs';
 
 const groups = new WeakMap();
-const themeIcons = {system:'display',light:'sun',dark:'moon'};
 
 export function syncChoice(select) {
   const group = groups.get(select);
   if (!group) return;
-  for (const button of group.children) {
-    const checked = button.value === select.value;
-    button.setAttribute('aria-checked',String(checked));
-    button.tabIndex = checked ? 0 : -1;
-  }
+  group.value = select.value;
 }
 
 function choiceLabel(select) {
@@ -28,25 +22,6 @@ function makeGroup(select) {
   group.className = 'choice-control';
   group.setAttribute('role','radiogroup');
   group.setAttribute('aria-label',choiceLabel(select));
-  group.onclick = event => {
-    const button = event.target.closest('button');
-    if (!button || button.disabled || select.value === button.value) return;
-    select.value = button.value;
-    syncChoice(select);
-    select.dispatchEvent(new Event('input',{bubbles:true}));
-    select.dispatchEvent(new Event('change',{bubbles:true}));
-  };
-  group.onkeydown = event => {
-    if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key)) return;
-    event.preventDefault();
-    const buttons = [...group.querySelectorAll('button:enabled')];
-    const index = buttons.indexOf(event.target);
-    const step = ['ArrowLeft','ArrowUp'].includes(event.key) ? -1 : 1;
-    const next = event.key==='Home' ? buttons[0] : event.key==='End' ? buttons.at(-1)
-      : buttons[(index+step+buttons.length)%buttons.length];
-    next?.focus();
-    next?.click();
-  };
   select.after(group);
   groups.set(select,group);
   return group;
@@ -71,11 +46,7 @@ function refresh(select) {
     button.setAttribute('role','radio');
     button.value = option.value;
     button.disabled = select.disabled || option.disabled;
-    if (select.id === 'themeMode') {
-      button.innerHTML = icon(themeIcons[option.value]);
-      button.setAttribute('aria-label',option.label);
-      button.title = option.label;
-    } else button.textContent = option.label;
+    button.textContent = option.label;
     return button;
   }));
   syncChoice(select);

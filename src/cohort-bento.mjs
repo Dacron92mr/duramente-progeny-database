@@ -1,3 +1,4 @@
+import { choiceField } from './segmented-control.mjs';
 import { renderResearchSection } from './research-rendering.mjs';
 import { escapeHtml } from './format.mjs';
 import { icon } from './icons.mjs';
@@ -50,8 +51,8 @@ export function renderCohortExhibit(profile, colors) {
       <library-segments class="exhibit-choices" role="tablist" aria-label="世代指标">${choices}</library-segments>
     </div>
     ${renderResearchSection('cohort')}
-    <div class="cohort-caption"><span data-cohort-caption></span><label class="cohort-age">
-      <select id="sireSameAge" aria-label="比较截至年龄"><option value="3">3 岁末</option><option value="4">4 岁末</option><option value="5">5 岁末</option></select></label></div>
+    <div class="cohort-caption"><span data-cohort-caption></span><span class="cohort-age">
+      ${choiceField('sireSameAge','比较截至年龄',[[3,'3 岁末'],[4,'4 岁末'],[5,'5 岁末']])}</span></div>
     <div id="cohort-bento-grid" class="cohort-grid-cards" role="tabpanel" aria-labelledby="crop-exhibit-tab-age">${cards}</div>
   </section>`;
 }

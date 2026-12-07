@@ -7,6 +7,7 @@ versioned separately and can be rebuilt from a PedigreeQuery validation export.
 
 from __future__ import annotations
 
+from catalogue import write_catalogue
 import argparse
 import html as html_module
 import json
@@ -628,7 +629,7 @@ def main() -> None:
         },
         "records": dosage_records,
     }
-    atomic_json(horses_path, updated_horses, compact=True)
+    write_catalogue(horses_path, updated_horses)
     atomic_json(args.root / "data/analytics/dosage.json", analytics)
     atomic_json(args.root / "data/dosage_review.json", {"count": len(reviews), "records": reviews})
 

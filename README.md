@@ -122,18 +122,19 @@ python3 scripts/track_news.py review --help
 python3 scripts/ingest_x_news.py --help
 ```
 
-**重点马匹的历史近况**　依据本地登记种牡马、同母 G1 / JpnI 冠军以及编辑收录的知名同母马建立第一批队列。后两批分别纳入其余重赏冠军、已有子嗣登记的繁殖母马。检索先核对 netkeiba 的马匹编号和日文名，再按每个来源的 robots、访问间隔和页数预算翻查公开新闻。队列保存在 `.github/sync/history_backfill.json`，每读完一页即保存位置。运行下列命令可续查、查看已刊记录与待审线索，或为排除的候选留下理由。
+**重点马匹的历史近况**　依据本地登记种牡马、同母 G1 / JpnI 冠军以及编辑收录的知名同母马建立第一批队列。第二批收录重赏（含 Jpn、地方重赏及障碍重赏）、Listed、公开赛与三胜级的胜马，第三批是已有子嗣登记的繁殖母马。名单同时查对最高成就和逐场胜绩。已有第一批身份的马保留原优先级，按成绩查访时也会覆盖。检索先核对 netkeiba 的马匹编号和日文名，再按每个来源的 robots、访问间隔和页数预算翻查公开新闻。队列保存在 `.github/sync/history_backfill.json`，每读完一页即保存位置。运行下列命令可续查、查看已刊记录与待审线索，或为排除的候选留下理由。
 
 ```sh
 python3 scripts/backfill_horse_news.py queue
 python3 scripts/backfill_horse_news.py scan --tier 1 --limit 5 --pages 2
+python3 scripts/backfill_horse_news.py scan --performance --limit 5 --pages 2
 python3 scripts/backfill_horse_news.py status
 python3 scripts/backfill_horse_news.py recheck
 python3 scripts/backfill_horse_news.py review-lead --help
 python3 scripts/backfill_horse_news.py ingest reviewed.json
 ```
 
-`more_pages` 表示还有更早的归档，`archive_end` 表示该来源已到末页，`source_unavailable` 会保留原因和续查页码。检索同时保留展示会、闸试名单等群体标题。`status` 中 `pending` 优先列出标题具名的候选，`awaiting_identity` 单列仅在关联新闻中出现、尚待确认报道对象的候选。`awaiting_event_date` 保留已看过原文、仍缺发生日的线索。`--stallions` 可单独复查种牡马。`article_titles` 保存去重后的文章编号及标题，`article_pages` 记录每匹马每一页的编号，词表变动后可用 `recheck` 离线重筛。`scan --capture` 会按原速率补读旧页的缺失目录。编辑需打开原文，确认谈的是这匹马，并找出事情发生的日期。核发输入为 JSON 数组，每条含 `horse_id`、`netkeiba_id`、`source_url`、`source_name`、`event_date`、`published_at`、`title`、`event_kind`、`identity_evidence` 和 `date_evidence`，可附 `supporting_sources`。核准记录按发生日进入更新履历和单马档案，超过 30 天的记录归入历史补录。
+`more_pages` 表示还有更早的归档，`archive_end` 表示该来源已到末页，`source_unavailable` 会保留原因和续查页码。检索同时保留展示会、闸试名单等群体标题。`status` 中 `pending` 优先列出标题具名的候选，`awaiting_identity` 单列仅在关联新闻中出现、尚待确认报道对象的候选。`awaiting_event_date` 保留已看过原文、仍缺发生日的线索。`--stallions` 可单独复查种牡马。`article_titles` 保存去重后的文章编号及标题，`article_pages` 记录每匹马每一页的编号，词表变动后可用 `recheck` 离线重筛。`scan --capture` 会按原速率补读旧页的缺失目录。编辑需打开原文，确认谈的是这匹马，并找出事情发生的日期。核发输入为 JSON 数组，每条含 `horse_id`、`netkeiba_id`、`source_url`、`source_name`、`event_date`、`published_at`、`title`、`event_kind`、`identity_evidence` 和 `date_evidence`，可附 `supporting_sources`。官方档案明确记载事件日期但未署发布日期时，`published_at` 留空。核准记录按发生日进入更新履历和单马档案，超过 30 天的记录归入历史补录。
 
 ## 开发与维护
 

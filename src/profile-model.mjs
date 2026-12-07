@@ -30,7 +30,7 @@ export function createProfileModel(data, siblings = [], horses = []) {
     identity: { name:h.name, english:h.name_en, chinese:h.hkjc_name_zh, sex:h.sex, color:h.color, born:h.birth_date || h.birth_year, region:h.trainer_region, trainer:h.trainer, breeder:h.breeder, owner:h.owner, birthplace:h.birthplace, netkeibaId:h.netkeiba_id, jbisId:h.jbis_id },
     pedigree: { sire:h.sire || 'ドゥラメンテ', dam:{name:h.dam, birthYear:h.dam_birth_year, age:h.dam_age_at_foaling, parity:h.dam_biological_parity, registeredOrder:h.dam_registered_foal_order, netkeibaId:h.dam_netkeiba_id, jbisId:h.dam_jbis_id}, broodmareSire:{name:h.broodmare_sire,line:h.bms_line}, family:h.female_family, crosses:h.pedigree_crosses, dp:h.dosage_profile, points:h.dosage_points, di:h.dosage_index, cd:h.center_of_distribution,
       siblings:siblings.map(s=>({...s,localId:local.get(String(s.netkeiba_id)) ?? null})) },
-    racing: { summary:h.career_summary, achievement:h.achievement_class, majorWin:h.major_win, majorWinEvidence:summary?.major_win_evidence, records:races, breakdown:racingBreakdown(races) },
+    racing: { summary:h.career_summary, achievement:h.achievement_class, majorWin:h.major_win, majorWinGrade:summary?.major_win_grade ?? summary?.major_win_evidence?.grade, records:races, breakdown:racingBreakdown(races) },
     breeding: { records:data.stud || [], role:h.breeding_role },
     sources:data.sources || [], sourceHorse:h,
   };

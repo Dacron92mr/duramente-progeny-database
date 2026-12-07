@@ -70,6 +70,19 @@ class HistoryTests(unittest.TestCase):
         )
         self.assertIn('champion_sibling:大姉', result[1]['reasons'])
 
+    def test_performance_visit_includes_local_and_exchange_wins_across_tiers(self):
+        horses = [dict(HORSE, id=i, name=f'馬{i}', breeding_role=None) for i in range(9)]
+        horses[0]['breeding_role'] = 'Stud Record'
+        grades = {0: ['JpnIII'], 1: ['地方重赏'], 2: ['J.G2'], 3: ['L'],
+                  4: ['OP'], 5: ['3胜级'], 6: ['2胜级'], 7: ['地方条件']}
+        horses[8]['achievement_class'] = 'Listed'
+        result = history.make_queue(horses, {}, {}, grades)
+        self.assertEqual([(r['horse_id'], r['tier'], r['reasons'][-1]) for r in result], [
+            (0, 1, 'graded_winner'), (1, 2, 'graded_winner'), (2, 2, 'graded_winner'),
+            (3, 2, 'listed_winner'), (4, 2, 'open_winner'), (5, 2, 'three_win_class_winner'),
+            (8, 2, 'listed_winner'),
+        ])
+
     def test_identity_and_page_shape_checked(self):
         horse = history.queue(self.root)[0]
         history.verify_archive(ARCHIVE, horse)
@@ -203,6 +216,18 @@ class HistoryTests(unittest.TestCase):
             e['event_kind']: e['category'] for e in history.read(self.data / 'updates.json')['events']
         }
         self.assertEqual(archived, {'reported_update': 'news', 'progeny_sale': 'career'})
+
+    def test_dated_official_record_can_omit_unknown_publication_date(self):
+        report = dict(horse_id=1, netkeiba_id=HORSE['netkeiba_id'], event_date='2025-09-28',
+                      event_kind='equestrian_result', source_url='https://example.org/result.pdf',
+                      source_name='赛事主办方', title='首次参加盛装舞步。', date_evidence='赛会日期见成绩表。',
+                      identity_evidence='竞赛原名与父母皆相符。')
+        self.assertEqual(history.ingest(self.root, [report], DAY), 1)
+        (entry,) = history.read(self.data / 'horse_news.json')['events']
+        self.assertNotIn('published_at', entry)
+        self.assertEqual(entry['date'], '2025-09-28')
+        with self.assertRaises(ValueError):
+            history.ingest(self.root, [dict(report, event_date='2027-09-28')], DAY)
 
     def test_public_archive_client_respects_robots_before_and_between_requests(self):
         from unittest.mock import patch

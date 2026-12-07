@@ -1,10 +1,10 @@
 /* Every chart gets a layout chosen for its comparison; original records stay attached. */
 (function(root) {
   'use strict';
-  const dots=new Set(['sireCropIndexChart','bmsLineRelativeChart','bmsSireContributionChart','bmsCategoryScaleChart','bmsLineScaleChart','femaleFamilyOverallChart','crossAncestorCountChart','crossAncestorPerformanceChart','breederMainChart','dosageProfileChart']);
-  const comparisons=new Set(['bmsSexPerformanceChart','femaleFamilySexChart','breederGradedChart','racecourseSurfaceChart','damAgeWinRateChart','damAgeGradedRateChart','damAgePerformanceChart','coverMonthChart','foalMonthChart']);
+  const dots=new Set(['sireCropIndexChart','bmsSireContributionChart','femaleFamilyOverallChart','crossAncestorCountChart','crossAncestorPerformanceChart','breederMainChart','dosageProfileChart']);
+  const comparisons=new Set(['bmsSexPerformanceChart','femaleFamilySexChart','breederGradedChart','racecourseSurfaceChart','damAgeRateChart','clubWinCompareChart','damAgePerformanceChart','coverMonthChart','foalMonthChart']);
   const split=new Set(['sireCropGradedChart','annualPerformance-starts','damFoalOrderChart','racecourseDistanceChart']);
-  const compositions=new Set(['sireConcentrationChart','bmsCropShareChart','clubSexShareChart','breederCropChart','bmsStageChart','femaleFamilyStageChart']);
+  const compositions=new Set(['sireConcentrationChart','clubSexShareChart','breederCropChart','bmsStageChart','femaleFamilyStageChart']);
   const scalar=d=>d && typeof d==='object' && !Array.isArray(d) ? d.value : d;
   const record=d=>d && typeof d==='object' && !Array.isArray(d) ? d : {value:d};
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -12,8 +12,8 @@
   const list=v=>Array.isArray(v)?v:v?[v]:[];
   const original=p=>({...p,value:p.data&&Object.hasOwn(p.data,'originalValue')?p.data.originalValue:p.value,data:{...p.data,value:p.data&&Object.hasOwn(p.data,'originalValue')?p.data.originalValue:p.value},axisValue:p.data?.category??p.axisValue,name:p.data?.category??p.name});
   const rareRate = name => /(?:重赏|G1)马?率/i.test(name || '');
-  function rareRateScale(series, axis, id, horizontal) {
-    if (!rareRate(axis?.name) && id !== 'damAgeGradedRateChart' && !(series.length && series.every(s => rareRate(s.name)))) return {};
+  function rareRateScale(series, axis, horizontal) {
+    if (!rareRate(axis?.name) && !(series.length && series.every(s => rareRate(s.name)))) return {};
     let largest = 0;
     for (const item of series) {
       for (const datum of item.data || []) {
@@ -34,7 +34,7 @@
     if(id==='nickingSireChart')return 'profile';
     if(split.has(id))return 'panels';
     if(compositions.has(id))return 'composition';
-    if(comparisons.has(id)||id.startsWith('clubWinCompare-'))return 'comparison';
+    if(comparisons.has(id))return 'comparison';
     if(dots.has(id))return 'dot';
     if(o.series?.some(s=>s.type==='sankey'))return 'flow';
     if(o.geo)return 'map';
@@ -50,7 +50,7 @@
     if(id==='racecourseSurfaceChart'){const s=r.surface?.[name.includes('芝')?'芝':'ダ'];return s?[s.wins,s.starts]:null;}
     const n=r.foals;
     if(n==null)return null;
-    const graded=id==='damAgeGradedRateChart'||name.includes('重赏')||(r.graded_winners!=null&&Math.abs(Number(d.value)-r.graded_winners/n*100)<.11&&Math.abs(Number(d.value)-r.winners/n*100)>.11);
+    const graded=name.includes('重赏')||(r.graded_winners!=null&&Math.abs(Number(d.value)-r.graded_winners/n*100)<.11&&Math.abs(Number(d.value)-r.winners/n*100)>.11);
     const k=graded?(r.graded_winners??r.graded):r.winners;
     return k==null?null:[k,n];
   }
@@ -77,7 +77,7 @@
     numericAxes.forEach((axis,i) => {
       if (axis.type !== 'value') return;
       const relevant = series.filter(s => (s[horizontal ? 'xAxisIndex' : 'yAxisIndex'] || 0) === i);
-      Object.assign(axis,rareRateScale(relevant,axis,id,horizontal));
+      Object.assign(axis,rareRateScale(relevant,axis,horizontal));
     });
     option.grid={left:8,right:22,top:56,bottom:input.dataZoom?76:56,containLabel:true};
     for(const s of series){
@@ -89,7 +89,7 @@
       const categories=(horizontal?ya:xa)?.data||[];
       const valAxis=horizontal?xa:ya;
       const rate=/%|率|比例/.test(valAxis?.name||'')||valAxis?.max===100;
-      option.xAxis=[{...valAxis,type:'value',min:rate?0:valAxis?.min,max:rate?100:valAxis?.max,...(rate?{interval:small?25:20}:{}),...rareRateScale(series,valAxis,id,horizontal),nameLocation:'middle',nameGap:30,axisLabel:{...valAxis?.axisLabel,formatter:rate?'{value}%':v=>number(v),fontSize:11,color:theme.muted},splitNumber:small?3:5}];
+      option.xAxis=[{...valAxis,type:'value',min:rate?0:valAxis?.min,max:rate?100:valAxis?.max,...(rate?{interval:small?25:20}:{}),...rareRateScale(series,valAxis,horizontal),nameLocation:'middle',nameGap:30,axisLabel:{...valAxis?.axisLabel,formatter:rate?'{value}%':v=>number(v),fontSize:11,color:theme.muted},splitNumber:small?3:5}];
       option.yAxis=[{type:'category',data:categories,inverse:true,axisLine:{show:false},axisTick:{show:false},axisLabel:{color:theme.muted,fontSize:11,interval:0,width:small?94:Math.min(175,ctx.width*.29),overflow:'truncate',margin:12}}];
       option.grid={left:8,right:small?48:64,top:56,bottom:48,containLabel:true};
       height=Math.max(210,categories.length*Math.max(30,series.length*12+10)+86);
@@ -127,7 +127,7 @@
         option.grid.push({left:48,right:18,top,height:124,containLabel:false});
         option.xAxis.push({...xa,gridIndex:i,axisLabel:{...xa?.axisLabel,rotate:0,fontSize:10,hideOverlap:true,...(id==='racecourseDistanceChart'?{interval:0,formatter:v=>String(v).replace('-', '\n–').replace('以下','\n以下').replace('以上','\n以上')}:{} )},axisLine:{show:false},axisTick:{show:false},name:'',boundaryGap:true});
         const rate=/%|率/.test(g.axis.name||'')||g.series.some(s=>/率/.test(s.name||''));
-        option.yAxis.push({...g.axis,gridIndex:i,position:'left',min:0,...(rate?{max:100,interval:25}:{}),...rareRateScale(g.series,g.axis,id,false),name:g.axis.name||g.series.map(s=>s.name).join(' / '),nameGap:13,splitNumber:3,nameTextStyle:{color:theme.muted,fontSize:11},axisLabel:{color:theme.muted,fontSize:10,formatter:rate?'{value}%':v=>number(v)},splitLine:{lineStyle:{color:theme.line,type:'dashed',opacity:.55}}});
+        option.yAxis.push({...g.axis,gridIndex:i,position:'left',min:0,...(rate?{max:100,interval:25}:{}),...rareRateScale(g.series,g.axis,false),name:g.axis.name||g.series.map(s=>s.name).join(' / '),nameGap:13,splitNumber:3,nameTextStyle:{color:theme.muted,fontSize:11},axisLabel:{color:theme.muted,fontSize:10,formatter:rate?'{value}%':v=>number(v)},splitLine:{lineStyle:{color:theme.line,type:'dashed',opacity:.55}}});
         g.series.forEach(s=>option.series.push({...s,xAxisIndex:i,yAxisIndex:i,type:rate?'bar':s.type,symbolSize:8,encode:rate?{x:0,y:1}:undefined,
           data:rate?(s.data||[]).map((datum,k)=>{const d=record(datum),v=id==='racecourseDistanceChart'&&s.name==='前三率'&&!scalar(input.series[0].data[k])?null:scalar(datum);return {...d,name:String(xa.data[k]),category:xa.data[k],originalValue:v,value:[String(xa.data[k]),v]};}):s.data,label:{show:false}}));
       });
@@ -139,7 +139,7 @@
       const categories=(horizontal?ya:xa)?.data||[];
       const normalize=id==='breederCropChart'||id.endsWith('StageChart');
       option.xAxis=[{type:'value',min:0,max:100,axisLabel:{formatter:'{value}%',color:theme.muted},splitLine:{show:false}}];
-      option.yAxis=[{type:'category',inverse:true,data:categories,axisLine:{show:false},axisTick:{show:false},axisLabel:{fontSize:11,color:theme.muted,width:small?95:170,overflow:'truncate'}}];
+      option.yAxis=[{type:'category',inverse:true,data:categories,axisLine:{show:false},axisTick:{show:false},axisLabel:{fontSize:11,color:theme.muted,width:small?99:148,overflow:'break',lineHeight:13,interval:0}}];
       height=Math.max(330,categories.length*39+110);
       option.series=series.map((s,j)=>({...s,barMaxWidth:22,data:(s.data||[]).map((datum,i)=>{
         const d=record(datum),value=scalar(datum),total=series.reduce((n,ss)=>n+Number(scalar(ss.data[i])||0),0);
@@ -152,22 +152,22 @@
       const rows=(series[0]?.data||[]).map(d=>d.raw);
       const metrics=[['胜马率','winner_foal_rate','%'],['重赏马率','graded_foal_rate','%'],['每匹奖金','avg_earnings_per_foal','万日元']];
       const all=ctx.baseline||{};
-      option.xAxis=[{type:'category',data:metrics.map(m=>m[0]),position:'top',axisLine:{show:false},axisTick:{show:false},axisLabel:{fontSize:11,color:theme.muted}}];
-      option.yAxis=[{type:'category',inverse:true,data:rows.map(r=>r.label),axisLabel:{fontSize:11,color:theme.muted,width:small?95:170,overflow:'truncate'},axisLine:{show:false},axisTick:{show:false}}];
-      option.grid={left:8,right:10,top:32,bottom:62,containLabel:true};
+      option.xAxis=[{type:'category',data:metrics.map(m=>m[0]),position:'top',boundaryGap:true,axisLine:{show:false},axisTick:{show:false},axisLabel:{interval:0,align:'center',fontSize:11,color:theme.muted}}];
+      option.yAxis=[{type:'category',inverse:true,data:rows.map(r=>r.label),axisLabel:{fontSize:11,color:theme.muted,width:small?99:148,overflow:'break',lineHeight:13,interval:0},axisLine:{show:false},axisTick:{show:false}}];
+      option.grid={left:small?110:158,right:9,top:30,bottom:48,containLabel:false};
       option.legend=undefined;
       option.visualMap={min:0,max:3,dimension:2,orient:'horizontal',left:'center',bottom:0,itemWidth:10,itemHeight:120,text:['≥3倍全库','0倍'],inRange:{color:ctx.sequential||['#EBF4F5','#BBDADF','#78AEBD','#477D9C','#395E84']}};
       const data=rows.flatMap((r,y)=>metrics.map((m,x)=>({value:[x,y,all[m[1]]?r[m[1]]/all[m[1]]:null],raw:r,name:r.label,metric:m,label:{color:all[m[1]]&&r[m[1]]/all[m[1]]>2.55?'#fff':'#132837'}})));
       option.series=[{type:'heatmap',data,itemStyle:{borderColor:theme.surface,borderWidth:3,borderRadius:6},label:{show:true,fontSize:11,formatter:p=>p.value[2]==null?'—':`${number(p.value[2])}×`}}];
       option.tooltip={trigger:'item',confine:true,formatter:p=>`${esc(p.data.raw.label)} · ${p.data.raw.foals}匹<br>${p.data.metric[0]}：${number(p.data.raw[p.data.metric[1]]*(p.data.metric[2]==='%'?100:1))}${p.data.metric[2]}<br>相对全库 ${p.value[2]==null?'无基线':number(p.value[2])+'倍'}`};
-      height=Math.max(420,rows.length*34+100);
+      height=rows.length*(small?36:34)+84;
       note='比较各项指标相对全库的倍数；颜色越深，倍数越高。点选查看数值。';
     } else {
       if(horizontal&&ya){ya.axisLabel={...ya.axisLabel,width:small?96:Math.min(170,ctx.width*.3),overflow:'truncate',interval:0};height=Math.max(360,(ya.data?.length||0)*34+100);}
       if(type==='trend')note='沿时间或年龄观察变化；断点表示资料暂缺。';
       if(type==='stacked')note='柱高表示总量，分段表示来源；同一分类使用固定色彩，点选查看明细。';
       if(type==='distribution')note='按有序区间读取分布；柱从零开始，点选查看精确数量。';
-      if(type==='scatter'){height=430;option.series=series.map(s=>({...s,itemStyle:{...s.itemStyle,opacity:.48,borderWidth:.5},data:(s.data||[]).map(d=>({...d,symbolSize:Math.max(5,Math.min(18,Math.sqrt(d.raw?.dosage_points||1)*2))}))}));option.grid={left:40,right:28,top:input.legend?60:24,bottom:58,containLabel:true};note='每点一匹；点选查看详情。坐标与点大小各自对应标题说明中的指标。';}
+      if(type==='scatter'){height=430;option.series=series.map(s=>({...s,itemStyle:{...s.itemStyle,opacity:.48,borderWidth:.5},data:(s.data||[]).map(d=>({...d,symbolSize:Math.max(5,Math.min(18,Math.sqrt(d.raw?.dosage_points||1)*2))}))}));option.grid={left:40,right:28,top:input.legend?.show===false?28:76,bottom:58,containLabel:true};note='每点一匹；点选查看详情。坐标与点大小各自对应标题说明中的指标。';}
       if(type==='flow'){option.series=series.map(s=>({...s,label:input.series.find(x=>x.type==='sankey')?.label||s.label}));height=null;delete option.xAxis;delete option.yAxis;delete option.grid;note='连线宽度表示匹数；类别使用固定颜色，可横向滑动查看完整关系。';}
       if(type==='map'){height=null;delete option.xAxis;delete option.yAxis;delete option.grid;}
       if(type==='matrix'){height=420;option.visualMap={...input.visualMap,inRange:{color:ctx.sequential||['#EDF3FC','#AABDE8','#4B64A8']}};}

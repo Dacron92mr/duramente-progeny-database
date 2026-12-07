@@ -119,17 +119,6 @@
           markLine:safeAverageMarkLine(baseline*100,'全库均值')}]
     })?.on('click',p=>{if(p.data?.raw)applyBroodmareSireFilter(p.data.raw.label);});
   }
-  function clubs(first, second, metrics) {
-    card('clubComparisonChart',400);
-    const value=(s,key)=>s.foals ? s[key]/s.foals*100 : null;
-    const pairs=metrics.map((m,i)=>[value(first,m.key),value(second,m.key),i]).filter(d=>d[0]!=null&&d[1]!=null);
-    renderChart('clubComparisonChart',{research:true,
-      legend:{top:0,data:[first.owner,second.owner]},grid:{left:10,right:68,top:66,bottom:38,containLabel:true},
-      xAxis:{type:'value',min:0,max:100,axisLabel:{formatter:'{value}%'}},yAxis:categories(metrics.map(m=>m.label)),
-      tooltip:{trigger:'item',formatter:p=>{const m=metrics[p.dataIndex];return `${m.label}<br>${escapeHtml(first.owner)}：${first[m.key]}/${first.foals}<br>${escapeHtml(second.owner)}：${second[m.key]}/${second.foals}<br>A − B：${(value(first,m.key)-value(second,m.key)).toFixed(1)} 个百分点`;}},
-      series:[first,second].map((s,j)=>({name:s.owner,type:'bar',barMaxWidth:18,itemStyle:{color:j?COLORS.teal:COLORS.duramente},data:metrics.map(m=>value(s,m.key))}))
-    });
-  }
   function racecourses(rows, minStarts, target) {
     const node = document.getElementById(target);
     if (!node) return;
@@ -185,7 +174,7 @@
       if(/^https:\/\/db\.netkeiba\.com\/race\/\d+\/$/.test(url||''))window.open(url,'_blank','noopener,noreferrer');
     }
   }
-  const api={configure,openDatum,quantile,distribution,wilson,earnings,achievement,milestones,efficiency,clubs,racecourses,horsePhoto};
+  const api={configure,openDatum,quantile,distribution,wilson,earnings,achievement,milestones,efficiency,racecourses,horsePhoto};
   root.DuramenteAnalysis=api;
   if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

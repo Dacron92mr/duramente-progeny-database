@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 from unicodedata import normalize
 
+from catalogue import write_catalogue
 from analytics_core import canonical_racecourse
 
 # Japanese source pages use shorter names in their results than in the horse summary.
@@ -16,6 +17,8 @@ RESULT_NAMES = {
 }
 # These abbreviated local results omit the official card's condition.
 OFFICIAL_CARDS = {
+    '202344022105': ('初出赛', 'https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable'
+                      '?k_babaCode=20&k_raceDate=2023%2F02%2F21&k_raceNo=5'),
     '202042042401': ('新马', 'https://sp.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable'
                       '?k_babaCode=18&k_raceDate=2020%2F04%2F24&k_raceNo=1'),
     '202548103108': ('地方条件', 'https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable'
@@ -67,7 +70,7 @@ def race_grade(race):
         if 'JRA交流' in name:
             return '地方交流'
         if '(未出走)' in name:
-            return '未出走'
+            return '初出赛'
         age = re.search(r'(?:^|\()([234])歳', name)
         if re.search(r'(?<![A-Z])[A-C](?:[1-9]|[一二三四五六七八九]|\))', name):
             return '地方条件'
@@ -118,19 +121,23 @@ def win_evidence(horse, races):
     return evidence
 
 
-def build(data):
+def build(data, horses=None):
     path = data / 'horses.json'
-    horses = json.loads(path.read_text())
+    if horses is None:
+        horses = json.loads(path.read_text())
+    evidence = {}
     for horse in horses:
         detail = json.loads((data / 'horses' / f"{horse['id']}.json").read_text())
         if detail['horse']['id'] != horse['id'] or detail['horse'].get('netkeiba_id') != horse.get('netkeiba_id'):
             raise ValueError(f"Wrong detail for horse {horse['id']}")
         result = win_evidence(horse, detail['races'])
         if result:
-            horse['major_win_evidence'] = result
+            horse['major_win_grade'] = result['grade']
+            evidence[str(horse['id'])] = result
         else:
-            horse.pop('major_win_evidence', None)
-    path.write_text(json.dumps(horses, ensure_ascii=False, indent=2) + '\n')
+            horse.pop('major_win_grade', None)
+    write_catalogue(path, horses)
+    (data / 'major_win_evidence.json').write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + '\n')
 
 
 if __name__ == '__main__':

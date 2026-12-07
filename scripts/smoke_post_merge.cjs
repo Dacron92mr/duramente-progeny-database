@@ -29,7 +29,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   for(const scope of ['JRA','NAR','Overseas','All','JRA']){
    await page.locator(`#racecourseScope [data-scope="${scope}"]`).click();assert.equal(await page.locator('#racecourseDynamic').getAttribute('data-scope'),scope);
    if(['JRA','NAR'].includes(scope)){
-    assert.equal(await page.locator('#courseMinStarts').inputValue(),'30');
+    assert.equal(await page.locator('#courseMinStarts [aria-checked=true]').getAttribute('value'),'30');
     const option=await page.locator('#racecourseSurfaceChart').evaluate(el=>window.echarts.getInstanceByDom(el).getOption());
     assert.equal(option.xAxis[0].max,100);assert.deepEqual(option.series.map(s=>s.name),['草地','泥地']);
     const ranks=page.locator('#racecourseComparison .course-barlist');

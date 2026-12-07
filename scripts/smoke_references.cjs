@@ -17,9 +17,9 @@ const path = require('node:path');
   fs.mkdirSync(output, { recursive: true });
 
   const cases = [
-    { view: 'pedigree', topics: ['bms'] },
+    { view: 'pedigree', topics: ['bms','nicking'] },
     { view: 'pedigree', tab: '[data-pedigree-section="family"]', topics: ['family'] },
-    { view: 'pedigree', tab: '[data-pedigree-section="inbreeding"]', topics: ['cross', 'nicking'] },
+    { view: 'pedigree', tab: '[data-pedigree-section="inbreeding"]', topics: ['cross'] },
     { view: 'pedigree', tab: '[data-pedigree-section="dosage"]', topics: ['dosage'] },
     { view: 'production', topics: ['farm'] },
     {
@@ -88,8 +88,8 @@ const path = require('node:path');
   }
 
   // Exercise real internal actions while ignoring controls in inactive panels.
-  await page.goto(`${base}?view=pedigree&pedigree=family`);
-  const drill = page.locator('.family-signal-title:visible').first();
+  await page.goto(`${base}?view=pedigree&pedigree=bms`);
+  const drill = page.locator('.nicking-filter-link:visible').first();
   await drill.waitFor();
   assert.equal(await drill.getAttribute('data-link-purpose'), 'drill');
   assert.equal(await drill.locator('use[href$="#external"]').count(),0);
@@ -99,8 +99,8 @@ const path = require('node:path');
   assert.match(page.url(), /broodmare_sire|bms_line|female_family/);
 
   // Representative-card and update-history links are dynamic internal actions.
-  await page.goto(`${base}?view=pedigree&pedigree=family`);
-  const representative = page.locator('.family-signal-horses a.representative-horse-item:visible').first();
+  await page.goto(`${base}?view=pedigree&pedigree=bms`);
+  const representative = page.locator('.nicking-representatives a.representative-horse-item:visible').first();
   await representative.waitFor();
   assert.equal(await representative.getAttribute('data-link-purpose'), 'drill');
   assert.equal(await representative.locator('use[href$="#arrow-right"]').count(),1);

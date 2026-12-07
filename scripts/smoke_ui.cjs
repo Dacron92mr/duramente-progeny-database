@@ -40,7 +40,9 @@ async function check(name, run) {
   const waitIds=expected=>page.waitForFunction(ids=>JSON.stringify([...document.querySelectorAll('#horseRows [data-id]')].map(row=>row.dataset.id))===JSON.stringify(ids),expected);
   await check('initial count and deferred chart library', async()=>{
     await list();assert((await page.locator('#resultCount').innerText()).includes(String(horses.length)));assert.equal((await ids()).length,50);assert(!requests.some(url=>url.includes('echarts')));
-    assert.equal(requests.filter(url=>url.includes('/data/horses.json')).length,1);
+    const catalogueRequests = requests.filter(url=>new URL(url).pathname.endsWith('/data/horses.json'));
+    assert.equal(catalogueRequests.length,1);
+    assert.equal(catalogueRequests[0], await page.locator('link[rel="preload"][as="fetch"]').evaluate(link=>link.href));
   });
   await check('appearance radios, toolbar theme color and vector favicon',async()=>{
     const radios = page.getByRole('radiogroup',{name:'外观模式'}).getByRole('radio');
@@ -121,7 +123,7 @@ async function check(name, run) {
     await page.getByRole('button',{name:'更多列表选项'}).click();await page.click('[data-display-mode="detailed"]');await page.reload();await page.locator('#horseRows [data-id]').first().waitFor();assert.equal(await page.locator('#progenyView').getAttribute('data-display'),'detailed');
     await page.getByRole('button',{name:'更多列表选项'}).click();await page.click('[data-display-mode="compact"]');
     for(const n of [20,100,50]) {await chooseOption(page.locator('#pageSize'),String(n));await page.waitForFunction(n=>document.querySelectorAll('#horseRows [data-id]').length===n,n);}
-    await chooseOption(page.locator('#pageSize'),'20');await page.click('#next');await page.waitForFunction(()=>new URL(location.href).searchParams.get('offset')==='20');const before=await ids();await page.reload();await waitIds(before);assert.equal(await page.inputValue('#pageSize'),'20');
+    await chooseOption(page.locator('#pageSize'),'20');await page.click('#next');await page.waitForFunction(()=>new URL(location.href).searchParams.get('offset')==='20');const before=await ids();await page.reload();await waitIds(before);assert.equal(await page.locator('#pageSize [aria-checked=true]').getAttribute('value'),'20');
     await page.getByRole('button',{name:'更多列表选项'}).click();await chooseOption(page.locator('#sort'),'name');const sorted=horses.toSorted((a,b)=>a.name.localeCompare(b.name,'ja')).slice(0,20).map(h=>String(h.id));await waitIds(sorted);
   });
   await check('detail, adjacent navigation, focus trap and history',async()=>{
@@ -206,6 +208,14 @@ async function check(name, run) {
         await page.keyboard.press('Escape');assert(await zoom.evaluate(el=>el===document.activeElement));
       }
     }
+  });
+  await check('charts load from the pinned Pages runtime',async()=>{
+    await page.goto(base + '?view=sire&sire=annual');
+    await page.locator('#sireLeadingAnnualRankChart canvas').waitFor();
+    const runtime = requests.filter(url=>new URL(url).pathname.endsWith('/echarts.min.js'));
+    assert(runtime.length>0);
+    assert(runtime.every(url=>url===new URL('vendor/echarts-5.6.0/echarts.min.js', base).href));
+    assert.equal(await page.evaluate(()=>window.echarts.version),'5.6.0');
   });
   await check('no JavaScript runtime errors',async()=>assert.deepEqual(browserErrors,[]));
   fs.writeFileSync(path.join(output,'report.json'),JSON.stringify({base,passed:report.length,failures,browserErrors},null,2));

@@ -80,6 +80,14 @@
 .career-honour a svg {width:12px;height:12px}
 .farm-exhibits > [data-sankey-slot] { min-width: 0; }
 .farm-exhibits { align-items: start; }
+.farm-ranking-window { max-height: 440px; overflow: auto; }
+.farm-exhibits > .chart-card { align-self:start; }
+@media (min-width:1101px) {
+  .farm-exhibits { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .farm-exhibits > [data-sankey-slot] { grid-area:1 / 2 / span 2; }
+  .farm-exhibits > .chart-card:last-child { grid-column:1 / -1; }
+}
+
 #clubFarmExhibit .sankey-viewport { max-height: 620px; overflow: auto; }
 #clubBreederSankeyChart { min-width: 0; width: 100%; }
 #productionContent .club-sankey-scroll > .chart-card { padding-inline: clamp(12px, 2vw, 20px); }

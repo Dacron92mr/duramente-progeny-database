@@ -10,9 +10,10 @@
       "tier": 1,
       "reasons": [
         "registered_stallion",
-        "notable_sibling:メロディーレーン"
+        "notable_sibling:メロディーレーン",
+        "graded_winner"
       ],
-      "last_checked": "2026-12-07T19:04:22+09:00",
+      "last_checked": "2026-12-07T21:10:01+09:00",
       "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2018103559",
       "candidates": [
         {
@@ -32,7 +33,10 @@
           "topics": [
             "foaling"
           ],
-          "identity_match": "archive_only"
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2026-11-20 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
         },
         {
           "url": "https://news.netkeiba.com/?pid=news_view&no=348802",
@@ -40,7 +44,10 @@
           "topics": [
             "retirement"
           ],
-          "identity_match": "archive_only"
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "退役马支援拍卖中出现的是这匹马的海报。",
+          "last_reviewed": "2026-12-07"
         },
         {
           "url": "https://news.netkeiba.com/?pid=news_view&no=341582",
@@ -48,7 +55,10 @@
           "topics": [
             "planned_start"
           ],
-          "identity_match": "archive_only"
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "标题所在的报道写的是ジッピーチューン；正文形容其他冠军的措辞与马名相同。",
+          "last_reviewed": "2026-12-07"
         },
         {
           "url": "https://news.netkeiba.com/?pid=news_view&no=321466",
@@ -162,9 +172,10 @@
       ],
       "tier": 1,
       "reasons": [
-        "registered_stallion"
+        "registered_stallion",
+        "graded_winner"
       ],
-      "last_checked": "2026-12-07T19:04:33+09:00",
+      "last_checked": "2026-12-07T21:10:12+09:00",
       "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2020103626",
       "status": "more_pages",
       "candidates": [
@@ -174,7 +185,10 @@
           "topics": [
             "health_update"
           ],
-          "identity_match": "archive_only"
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "ドゥラエレーデ以同母兄身份出现在另一匹马的参赛展望中。",
+          "last_reviewed": "2026-12-07"
         }
       ],
       "checked_pages": {
@@ -251,9 +265,10 @@
       "tier": 1,
       "reasons": [
         "registered_stallion",
-        "champion_sibling:キタサンブラック"
+        "champion_sibling:キタサンブラック",
+        "graded_winner"
       ],
-      "last_checked": "2026-12-07T19:04:41+09:00",
+      "last_checked": "2026-12-07T21:15:43+09:00",
       "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2021102224",
       "candidates": [
         {
@@ -262,8 +277,10 @@
           "topics": [
             "retirement"
           ],
-          "review_note": "转述马迷对已收录退役消息的反应。",
-          "identity_match": "named"
+          "review_note": "11 月 27 日注销与转作种牡马已按 JRA 公告入档；之后确定的牧场和配种费另有牧场原文。",
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "last_reviewed": "2026-12-07"
         },
         {
           "url": "https://news.netkeiba.com/?pid=news_view&no=350182",
@@ -272,8 +289,10 @@
             "stud_arrival",
             "retirement"
           ],
-          "review_note": "退役及转为种牡马的消息已按 11 月 27 日 JRA 官方公告入档。",
-          "identity_match": "named"
+          "review_note": "11 月 27 日注销与转作种牡马已按 JRA 公告入档；之后确定的牧场和配种费另有牧场原文。",
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "last_reviewed": "2026-12-07"
         },
         {
           "url": "https://news.netkeiba.com/?pid=news_view&no=350181",
@@ -282,8 +301,10 @@
             "stud_arrival",
             "retirement"
           ],
-          "review_note": "退役已有 JRA 公告。11 月 30 日由 Arrow Stud 另行公布接收作种牡马。",
-          "identity_match": "named"
+          "review_note": "11 月 27 日注销与转作种牡马已按 JRA 公告入档；之后确定的牧场和配种费另有牧场原文。",
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "last_reviewed": "2026-12-07"
         },
         {
           "url": "https://news.netkeiba.com/?pid=news_view&no=345924",
@@ -291,8 +312,10 @@
           "topics": [
             "health_update"
           ],
-          "review_note": "报道的是富士锦标赛果，已有逐场赛绩。",
-          "identity_match": "named"
+          "review_note": "富士锦标的赛果与赛后点评，既有赛绩表已载。",
+          "identity_match": "named",
+          "review_decision": "dismissed",
+          "last_reviewed": "2026-12-07"
         },
         {
           "url": "https://news.netkeiba.com/?pid=news_view&no=342343",
@@ -593,9 +616,10 @@
       ],
       "tier": 1,
       "reasons": [
-        "champion_sibling:レガレイラ"
+        "champion_sibling:レガレイラ",
+        "open_winner"
       ],
-      "last_checked": "2026-12-07T19:01:37+09:00",
+      "last_checked": "2026-12-07T21:15:30+09:00",
       "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2019105556",
       "candidates": [
         {
@@ -806,9 +830,10 @@
       ],
       "tier": 1,
       "reasons": [
-        "champion_sibling:ジャックドール"
+        "champion_sibling:ジャックドール",
+        "graded_winner"
       ],
-      "last_checked": "2026-12-07T19:01:49+09:00",
+      "last_checked": "2026-12-07T21:15:34+09:00",
       "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2019101507",
       "candidates": [
         {
@@ -817,7 +842,10 @@
           "topics": [
             "planned_start"
           ],
-          "identity_match": "archive_only"
+          "identity_match": "archive_only",
+          "review_decision": "date_unconfirmed",
+          "review_note": "原文确认本马下一战的意向，给出的是预定比赛日，未注明决定或宣布计划的具体日。",
+          "last_reviewed": "2026-12-07"
         }
       ],
       "checked_pages": {
@@ -918,9 +946,10 @@
       ],
       "tier": 1,
       "reasons": [
-        "champion_sibling:エポカドーロ"
+        "champion_sibling:エポカドーロ",
+        "graded_winner"
       ],
-      "last_checked": "2026-12-07T19:02:01+09:00",
+      "last_checked": "2026-12-07T21:15:39+09:00",
       "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2018102657",
       "candidates": [
         {
@@ -1042,9 +1071,10 @@
       ],
       "tier": 1,
       "reasons": [
-        "champion_sibling:コスタノヴァ"
+        "champion_sibling:コスタノヴァ",
+        "graded_winner"
       ],
-      "last_checked": "2026-12-07T19:02:13+09:00",
+      "last_checked": "2026-12-07T21:09:44+09:00",
       "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2022104720",
       "candidates": [
         {
@@ -1154,9 +1184,10 @@
       ],
       "tier": 1,
       "reasons": [
-        "champion_sibling:リスグラシュー"
+        "champion_sibling:リスグラシュー",
+        "three_win_class_winner"
       ],
-      "last_checked": "2026-12-07T19:02:26+09:00",
+      "last_checked": "2026-12-07T21:09:49+09:00",
       "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2022105140",
       "candidates": [
         {
@@ -1165,7 +1196,10 @@
           "topics": [
             "planned_start"
           ],
-          "identity_match": "named"
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "review_note": "已查原文，2026-11-04 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
         }
       ],
       "checked_pages": {
@@ -1267,9 +1301,10 @@
       ],
       "tier": 1,
       "reasons": [
-        "champion_sibling:ドゥラエレーデ"
+        "champion_sibling:ドゥラエレーデ",
+        "graded_winner"
       ],
-      "last_checked": "2026-12-07T19:02:38+09:00",
+      "last_checked": "2026-12-07T21:09:53+09:00",
       "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2022105064",
       "candidates": [
         {
@@ -1847,9 +1882,10 @@
       ],
       "tier": 1,
       "reasons": [
-        "champion_sibling:アスコリピチェーノ"
+        "champion_sibling:アスコリピチェーノ",
+        "listed_winner"
       ],
-      "last_checked": "2026-12-07T19:03:18+09:00",
+      "last_checked": "2026-12-07T21:09:57+09:00",
       "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2018104885",
       "candidates": [
         {
@@ -1858,7 +1894,10 @@
           "topics": [
             "stud_arrival"
           ],
-          "identity_match": "archive_only"
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "文章盘点种牡马子嗣首次获胜的旧战绩。",
+          "last_reviewed": "2026-12-07"
         },
         {
           "url": "https://news.netkeiba.com/?pid=news_view&no=263192",
@@ -1866,7 +1905,10 @@
           "topics": [
             "planned_start"
           ],
-          "identity_match": "archive_only"
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2024-04-23 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
         },
         {
           "url": "https://news.netkeiba.com/?pid=news_view&no=259023",
@@ -1874,7 +1916,10 @@
           "topics": [
             "planned_start"
           ],
-          "identity_match": "archive_only"
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2024-03-12 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
         },
         {
           "url": "https://news.netkeiba.com/?pid=news_view&no=248214",
@@ -1882,7 +1927,10 @@
           "topics": [
             "planned_start"
           ],
-          "identity_match": "archive_only"
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2023-11-14 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
         },
         {
           "url": "https://news.netkeiba.com/?pid=news_view&no=243304",
@@ -1890,7 +1938,10 @@
           "topics": [
             "planned_start"
           ],
-          "identity_match": "archive_only"
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2023-09-26 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
         },
         {
           "url": "https://news.netkeiba.com/?pid=news_view&no=234838",
@@ -1898,7 +1949,10 @@
           "topics": [
             "planned_start"
           ],
-          "identity_match": "archive_only"
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2023-06-20 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
         },
         {
           "url": "https://news.netkeiba.com/?pid=news_view&no=234440",
@@ -3974,6 +4028,3248 @@
       "group_headlines_checked": {
         "1": "2026-12-07"
       }
+    },
+    "2": {
+      "identity": [
+        2,
+        "2019104740",
+        "スターズオンアース",
+        "000a013892"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:05:50+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2019104740",
+      "article_pages": {
+        "1": [
+          "350506",
+          "350149",
+          "350200",
+          "347463",
+          "347427",
+          "344960",
+          "345263",
+          "345241",
+          "345163",
+          "344989"
+        ],
+        "2": [
+          "342737",
+          "338368",
+          "338115",
+          "337316",
+          "334431",
+          "332560",
+          "331842",
+          "331823",
+          "331759",
+          "331698"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=337316",
+          "headline": "9日に重賞勝ったばかり...G1・9勝レベルスロマンスが電撃引退!　24年ドバイ・シーマCでは日本馬4頭に勝利",
+          "topics": [
+            "retirement"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "退役主角是レベルスロマンス，本马仅在往绩回顾出现。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "3": {
+      "identity": [
+        3,
+        "2022105519",
+        "マスカレードボール",
+        "2009105916"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:05:58+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2022105519",
+      "article_pages": {
+        "1": [
+          "351056",
+          "350900",
+          "350837",
+          "350838",
+          "350701",
+          "350673",
+          "350533",
+          "350525",
+          "350509"
+        ],
+        "2": [
+          "350512",
+          "350514",
+          "350495",
+          "350485",
+          "350478",
+          "350457",
+          "350450",
+          "350451",
+          "350453",
+          "350444"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=350900",
+          "headline": "ジャパンＣ４着のマスカレードボールは宮城県の山元トレーニングセンターへ放牧に",
+          "topics": [
+            "health_update"
+          ],
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "review_note": "12 月 3 日前往山元训练中心放牧已在同马档案中收录。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=350509",
+          "headline": "【ジャパンＣ】オンブズマンが有終Ｖ　賞金＆褒賞金で約１３億円ゲット　第二の馬生は血を次代へ　陣営「素晴らしい種牡馬になると確信」",
+          "topics": [
+            "stud_arrival"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "转为种牡马的是オンブズマン，马斯克大球只在比赛回顾中出现。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 9,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "4": {
+      "identity": [
+        4,
+        "2020103656",
+        "リバティアイランド",
+        "000a013bb2"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:06:02+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2020103656",
+      "article_pages": {
+        "1": [
+          "351245",
+          "350184",
+          "350252",
+          "350051",
+          "349727",
+          "349589",
+          "349672",
+          "349643",
+          "349453",
+          "349450"
+        ],
+        "2": [
+          "349307",
+          "349153",
+          "349144",
+          "349139",
+          "349057",
+          "349109",
+          "349011",
+          "349005",
+          "348964",
+          "348932"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=350051",
+          "headline": "【注目馬動向】3冠牝馬リバティアイランドを半姉に持つ超良血馬ダノンダックスの次走は来年に　始動戦で距離短縮も検討",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "named",
+          "review_decision": "dismissed",
+          "review_note": "下次出走和距离调整的对象是同母弟ダノンダックス。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "5": {
+      "identity": [
+        5,
+        "2020103650",
+        "ドゥレッツァ",
+        "000a01295d"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:06:06+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2020103650",
+      "article_pages": {
+        "1": [
+          "351273",
+          "350772",
+          "350761",
+          "350665",
+          "350534",
+          "350506",
+          "350460",
+          "350149",
+          "350200"
+        ],
+        "2": [
+          "350187",
+          "350125",
+          "350014",
+          "349899",
+          "348611",
+          "348579",
+          "348572",
+          "348550",
+          "347857"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=348550",
+          "headline": "新潟記念6着ドゥレッツァが香港C選出　招待を受諾　23年菊花賞V　3度目の海外遠征へ",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "named",
+          "review_decision": "verified",
+          "review_note": "已查原文，2026-11-04 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=350534",
+          "headline": "JRAが12月13日の香港国際競走3競走の馬券発売を発表　マイルにスターアニス、スプリントにピューロマジックなどが出走予定",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "JRA 公告的主题是开放香港赛事投注，文内名录重复已有的香港行程。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 9,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "6": {
+      "identity": [
+        6,
+        "2020106851",
+        "ルガル",
+        "000a01447f"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:06:10+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2020106851",
+      "article_pages": {
+        "1": [
+          "350131",
+          "350106",
+          "350011",
+          "349767",
+          "347879",
+          "347876",
+          "347578",
+          "347478",
+          "347426"
+        ],
+        "2": [
+          "347415",
+          "347383",
+          "347275",
+          "347046",
+          "347021",
+          "346979",
+          "346944",
+          "346929"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=350011",
+          "headline": "【注目馬動向】2024年スプリンターズS勝ち馬ルガルは連覇を狙う阪神Cで引退へ",
+          "topics": [
+            "retirement"
+          ],
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "review_note": "杉山晴纪 11 月 26 日透露准备以阪神杯作告别赛，已有该条消息。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=350106",
+          "headline": "【次走】エリカエクスプレスは武豊でターコイズSへ",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "duplicate",
+          "review_note": "杉山晴纪 11 月 26 日透露准备以阪神杯作告别赛，已有该条消息。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=347879",
+          "headline": "ブリーダーズCで米国遠征したフォーエバーヤングなどJRA所属馬8頭が帰国",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2026-11-05 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 9,
+        "2": 8
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "7": {
+      "identity": [
+        7,
+        "2022104685",
+        "エネルジコ",
+        "000a012f85"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:06:14+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2022104685",
+      "article_pages": {
+        "1": [
+          "347664",
+          "346754",
+          "346721",
+          "346707",
+          "346471",
+          "346636",
+          "346522",
+          "346454",
+          "346431",
+          "346430"
+        ],
+        "2": [
+          "346389",
+          "346337",
+          "346295",
+          "345488",
+          "345069",
+          "344092",
+          "340962",
+          "340902",
+          "340643",
+          "340689"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=345069",
+          "headline": "「クロワやマスボとの…」「楽しみ延びた」「待ってる」来年復帰目指す25年有馬記念馬にSNSエール　G1・2勝馬ミュージアムマイル",
+          "topics": [
+            "health_update"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "休养主体是ミュージアムマイル，评论者提及希望看到其他马同场。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "8": {
+      "identity": [
+        8,
+        "2018104240",
+        "アイコンテーラー",
+        "2011102321"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:06:18+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2018104240",
+      "article_pages": {
+        "1": [
+          "347198",
+          "339676",
+          "339564",
+          "315259",
+          "314420",
+          "308313",
+          "290625",
+          "290633",
+          "290296",
+          "290039"
+        ],
+        "2": [
+          "288671",
+          "287932",
+          "288280",
+          "288271",
+          "286211",
+          "282262",
+          "281415",
+          "281026",
+          "281019"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=281026",
+          "headline": "23年JBCレディスC覇者アイコンテーラーが抹消 今後は北海道で繁殖牝馬に",
+          "topics": [
+            "broodmare_arrival_report"
+          ],
+          "identity_match": "named",
+          "review_decision": "verified",
+          "review_note": "已查原文，2024-11-15 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=281019",
+          "headline": "23年JBCレディスクラシックを制したアイコンテーラーが引退　畠山牧場で繁殖入り",
+          "topics": [
+            "broodmare_arrival_report",
+            "retirement"
+          ],
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "review_note": "11 月 15 日注销登记、前往畠山牧场繁殖，采用当日公布的同一事件。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=314420",
+          "headline": "24年川崎記念覇者ライトウォーリアは12・3勝島王冠がラストラン…種牡馬入り　12・17川崎で引退式",
+          "topics": [
+            "stud_arrival",
+            "retirement"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "引退仪式的对象是ライトウォーリア。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=290633",
+          "headline": "「競馬人生は楽しかった」引退の河内洋調教師が小倉11Rで有終V　チューリップ賞2着の武豊騎手には「50点やな(笑)」",
+          "topics": [
+            "retirement"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "退役的是练马师河内洋；报道回顾其已往重赏成绩。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=288671",
+          "headline": "【東京新聞杯】ウォーターリヒト重賞初V!　3月引退の河内師へ1年3カ月ぶりタイトル贈った",
+          "topics": [
+            "retirement"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "退役的是练马师河内洋；报道回顾其已往重赏成绩。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "13": {
+      "identity": [
+        13,
+        "2020103075",
+        "シャンパンカラー",
+        "2015110048"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:06:22+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2020103075",
+      "article_pages": {
+        "1": [
+          "350271",
+          "348859",
+          "347582",
+          "347521",
+          "347515",
+          "347441",
+          "347409",
+          "347364",
+          "347359",
+          "347256"
+        ],
+        "2": [
+          "347147",
+          "347144",
+          "347127",
+          "347122",
+          "347117",
+          "347096",
+          "347077",
+          "347075"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 10,
+        "2": 8
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "14": {
+      "identity": [
+        14,
+        "2018104919",
+        "フォーヴィスム",
+        "000a011e14"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:06:26+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2018104919",
+      "article_pages": {
+        "1": [
+          "317320",
+          "301830",
+          "301831",
+          "301833",
+          "301832",
+          "301829",
+          "294997",
+          "291245",
+          "291219",
+          "291218"
+        ],
+        "2": [
+          "291217",
+          "290933",
+          "287243",
+          "286202",
+          "285291",
+          "285288",
+          "285287",
+          "285283",
+          "285284",
+          "285276"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 10,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "15": {
+      "identity": [
+        15,
+        "2018104951",
+        "バーデンヴァイラー",
+        "2002100843"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:06:30+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2018104951",
+      "article_pages": {
+        "1": [
+          "325935",
+          "321353",
+          "319066",
+          "317623",
+          "309771",
+          "307268",
+          "293888",
+          "293927",
+          "286828",
+          "276587"
+        ],
+        "2": [
+          "276407",
+          "275396",
+          "275341",
+          "274684",
+          "273541",
+          "273348",
+          "271136",
+          "269794",
+          "268259",
+          "267712"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=269794",
+          "headline": "ダート重賞2勝バーデンヴァイラーが屈腱炎で引退",
+          "topics": [
+            "retirement"
+          ],
+          "identity_match": "named",
+          "review_decision": "verified",
+          "review_note": "已查原文，2024-07-12 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=325935",
+          "headline": "名牝マルシュロレーヌの初仔 マルシュボヌールが初勝利なるか",
+          "topics": [
+            "foaling"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "正文在介绍亲族血缘，当前出走或退役消息属于别的马。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=319066",
+          "headline": "名牝マルシュロレーヌの初仔 マルシュボヌールが古川奈穂騎手で初勝利なるか",
+          "topics": [
+            "foaling"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "正文在介绍亲族血缘，当前出走或退役消息属于别的马。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=317623",
+          "headline": "名牝マルシュロレーヌの初仔 マルシュボヌールが要注目のデビュー戦だ",
+          "topics": [
+            "foaling"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "正文在介绍亲族血缘，当前出走或退役消息属于别的马。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=309771",
+          "headline": "重賞2勝＆24年エリザベス女王杯で2着のラヴェルが登録抹消 ノーザンファームで繁殖馬になる予定",
+          "topics": [
+            "retirement"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "正文在介绍亲族血缘，当前出走或退役消息属于别的马。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=271136",
+          "headline": "引退馬と地域活性!角居勝彦さんの競馬界への“恩返し”",
+          "topics": [
+            "retirement"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "duplicate",
+          "review_note": "采访回顾在石川与同伴生活的地点，7 月 27 日到达珠洲的细节已有牧场原文。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "16": {
+      "identity": [
+        16,
+        "2019101741",
+        "イグザルト",
+        "000a013e1e"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:06:35+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2019101741",
+      "article_pages": {
+        "1": [
+          "347691",
+          "347207",
+          "347192",
+          "347191",
+          "346116",
+          "343545",
+          "342975",
+          "343272",
+          "343269",
+          "338047"
+        ],
+        "2": [
+          "335210",
+          "335232",
+          "335206",
+          "335197",
+          "335195",
+          "335194",
+          "335190",
+          "335191",
+          "335182",
+          "335045"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 10,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "17": {
+      "identity": [
+        17,
+        "2018104960",
+        "アリーヴォ",
+        "2011110078"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:14:20+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2018104960",
+      "status": "more_pages",
+      "article_pages": {
+        "1": [
+          "346308",
+          "346187",
+          "326299",
+          "308311",
+          "306853",
+          "306689",
+          "302235",
+          "293269",
+          "289095",
+          "274492"
+        ],
+        "2": [
+          "272347",
+          "271063",
+          "270305",
+          "270233",
+          "270117",
+          "270067",
+          "270034",
+          "269829",
+          "269739",
+          "268831"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=308311",
+          "headline": "G1・10勝ゴールデンシックスティが馬場馬術に挑戦 28日の「引退競走馬杯」にて",
+          "topics": [
+            "retirement",
+            "riding_club_arrival"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "duplicate",
+          "review_note": "9 月 28 日北海道退役马马术大会的出赛、骑手及评分已据主办方成绩单收录。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=274492",
+          "headline": "ブラストワンピース、ノンコノユメらGI馬も 引退競走馬多数の馬術大会が開催",
+          "topics": [
+            "retirement",
+            "riding_club_arrival"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "date_unconfirmed",
+          "review_note": "参加 2024 年退役马马术赛事的预告未载实际出场日或成绩；待核该届官方成绩单。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=270034",
+          "headline": "GI・2勝で種牡馬としても活躍中スワーヴリチャードの姪 セレーネアステールが小倉で初陣へ/関西馬メイクデビュー情報",
+          "topics": [
+            "stud_arrival"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "出走新马战的是半弟グレインワーク。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3
+    },
+    "18": {
+      "identity": [
+        18,
+        "2019105273",
+        "ヴァレーデラルナ",
+        "000a012e7c"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:14:28+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2019105273",
+      "status": "more_pages",
+      "article_pages": {
+        "1": [
+          "347326",
+          "347198",
+          "347131",
+          "347101",
+          "346832",
+          "336829",
+          "336827",
+          "320913",
+          "320847",
+          "301455"
+        ],
+        "2": [
+          "299632",
+          "299545",
+          "293687",
+          "283661",
+          "283592",
+          "283589",
+          "283586",
+          "283580",
+          "283581",
+          "283563"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 10,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3
+    },
+    "19": {
+      "identity": [
+        19,
+        "2020106435",
+        "ドゥーラ",
+        "2012100041"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:14:32+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2020106435",
+      "status": "more_pages",
+      "article_pages": {
+        "1": [
+          "343350",
+          "342992",
+          "338135",
+          "331887",
+          "331791",
+          "331814",
+          "331480",
+          "305618",
+          "305458",
+          "305448"
+        ],
+        "2": [
+          "304071",
+          "303941",
+          "303603",
+          "297948",
+          "297617",
+          "292896",
+          "292502",
+          "292472",
+          "292384"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=292502",
+          "headline": "ドゥーラで重賞2勝の斎藤新騎手が引退した愛馬に感謝「G1を勝てるかもと、夢を見させてくれた」",
+          "topics": [
+            "retirement"
+          ],
+          "identity_match": "named",
+          "review_decision": "verified",
+          "review_note": "已查原文，2025-03-26 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=292472",
+          "headline": "23年秋華賞4着ドゥーラが引退 今後は繁殖入りへ",
+          "topics": [
+            "broodmare_arrival_report",
+            "retirement"
+          ],
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "review_note": "3 月 25 日注销、转作繁殖母马的档案已经采用官方公告。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=292384",
+          "headline": "23年クイーンSなど重賞2勝のドゥーラが引退、繁殖入り　秋華賞4着後に屈腱炎を発症",
+          "topics": [
+            "broodmare_arrival_report",
+            "retirement"
+          ],
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "review_note": "3 月 25 日注销、转作繁殖母马的档案已经采用官方公告。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3
+    },
+    "20": {
+      "identity": [
+        20,
+        "2020102660",
+        "シングザットソング",
+        "000a013cf1"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:14:36+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2020102660",
+      "status": "more_pages",
+      "article_pages": {
+        "1": [
+          "319483",
+          "319131",
+          "319054",
+          "317165",
+          "317144",
+          "317107",
+          "317025",
+          "317020",
+          "316944"
+        ],
+        "2": [
+          "316876",
+          "316766",
+          "316646",
+          "316539",
+          "316277",
+          "312202",
+          "312117",
+          "310333",
+          "304082"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=319131",
+          "headline": "23年フィリーズレビュー覇者シングザットソングが登録抹消 白老ファームで繁殖入りの予定",
+          "topics": [
+            "broodmare_arrival_report",
+            "retirement"
+          ],
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "review_note": "1 月 7 日注销、预定前往白老牧场繁殖的事件已有档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=319054",
+          "headline": "2023年報知杯FR覇者シングザットソングが引退　白老ファームで繁殖入りへ",
+          "topics": [
+            "broodmare_arrival_report",
+            "retirement"
+          ],
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "review_note": "1 月 7 日注销、预定前往白老牧场繁殖的事件已有档案。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 9,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3
+    },
+    "21": {
+      "identity": [
+        21,
+        "2018104910",
+        "アヴェラーレ",
+        "2012110102"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:06:56+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2018104910",
+      "article_pages": {
+        "1": [
+          "338090",
+          "338035",
+          "338018",
+          "337513",
+          "327529",
+          "311908",
+          "311667",
+          "311806",
+          "311808",
+          "303551"
+        ],
+        "2": [
+          "302955",
+          "293916",
+          "292252",
+          "288216",
+          "287933",
+          "287648",
+          "285829",
+          "272160",
+          "271784",
+          "271789"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=338018",
+          "headline": "【関屋記念】岩田望来騎手が復帰ウィークに決めた!　アンパドゥを重賞初挑戦Vに「ルメール騎手が乗っているだけある」",
+          "topics": [
+            "health_update"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "正文提及アヴェラーレ，用来回顾木村练马师历届关屋纪念胜绩。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "23": {
+      "identity": [
+        23,
+        "2020102870",
+        "ブレイヴロッカー",
+        "000a01446f"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:07:05+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2020102870",
+      "article_pages": {
+        "1": [
+          "351113",
+          "351076",
+          "350973",
+          "350929",
+          "350926",
+          "350921",
+          "350899",
+          "350843",
+          "350781",
+          "350754"
+        ],
+        "2": [
+          "350638",
+          "350604",
+          "350543",
+          "349900",
+          "345345",
+          "344114",
+          "344002",
+          "343989"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 10,
+        "2": 8
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "24": {
+      "identity": [
+        24,
+        "2021100244",
+        "ニシノティアモ",
+        "2014102696"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:07:09+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2021100244",
+      "article_pages": {
+        "1": [
+          "350655",
+          "350539",
+          "350240",
+          "349557",
+          "349477",
+          "348973",
+          "348945",
+          "348930",
+          "348877"
+        ],
+        "2": [
+          "348834",
+          "348799",
+          "348714",
+          "348620",
+          "348617",
+          "348603",
+          "348598",
+          "348600",
+          "348584"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=350539",
+          "headline": "25年福島記念を制したニシノティアモが引退　今後は西山牧場で繁殖牝馬に",
+          "topics": [
+            "broodmare_arrival_report",
+            "retirement"
+          ],
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "review_note": "11 月 29 日注销与转往西山牧场的 JRA 公告已收录。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=350240",
+          "headline": "【注目馬動向】2025年福島記念Vのニシノティアモが引退　初年度はセイウンハーデスと配合プラン　西山茂行オーナーが公式ブログで明かす",
+          "topics": [
+            "retirement"
+          ],
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "review_note": "11 月 27 日马主关于初年度配合的文字已直接收录。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 9,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "25": {
+      "identity": [
+        25,
+        "2021105808",
+        "ガイアメンテ",
+        "000a01205d"
+      ],
+      "tier": 2,
+      "reasons": [
+        "listed_winner"
+      ],
+      "last_checked": "2026-12-07T21:07:13+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2021105808",
+      "article_pages": {
+        "1": [
+          "351244",
+          "351102",
+          "351081",
+          "351049",
+          "351045",
+          "350972",
+          "351011",
+          "350866",
+          "350846",
+          "350927"
+        ],
+        "2": [
+          "350923",
+          "350844",
+          "350784",
+          "350749",
+          "350639",
+          "350607",
+          "350544",
+          "349931",
+          "349015"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=350927",
+          "headline": "【鳴尾記念・枠順確定】約1年半ぶり復帰戦のロードデルレイは7枠14番　佐賀の飛田愛斗騎手がJRA重賞騎乗のゴンバデカーブースは8枠17番",
+          "topics": [
+            "health_update"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "报道列本场排档，复出的是ロードデルレイ。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "26": {
+      "identity": [
+        26,
+        "2019104057",
+        "サウンドビバーチェ",
+        "000a011535"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:07:17+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2019104057",
+      "article_pages": {
+        "1": [
+          "346277",
+          "327783",
+          "327528",
+          "310029",
+          "309797",
+          "298215",
+          "283927",
+          "280687",
+          "277067",
+          "276795"
+        ],
+        "2": [
+          "276780",
+          "276747",
+          "276743",
+          "272678",
+          "272616",
+          "272589",
+          "272433",
+          "272549"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=276795",
+          "headline": "23年阪神牝馬Sを制したサウンドビバーチェが登録抹消 三嶋牧場で繁殖入り",
+          "topics": [
+            "broodmare_arrival_report",
+            "retirement"
+          ],
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "review_note": "10 月 4 日注销登记、在三嶋牧场入繁殖的同一件事。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=276747",
+          "headline": "オークスでは放馬→競走除外　23年阪神牝馬S覇者サウンドビバーチェが引退し三嶋牧場で繁殖入り",
+          "topics": [
+            "broodmare_arrival_report",
+            "retirement"
+          ],
+          "identity_match": "named",
+          "review_decision": "verified",
+          "review_note": "已查原文，2024-10-04 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=276743",
+          "headline": "昨年の阪神牝馬S覇者サウンドビバーチェが引退、繁殖入り",
+          "topics": [
+            "broodmare_arrival_report",
+            "retirement"
+          ],
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "review_note": "10 月 4 日注销登记、在三嶋牧场入繁殖的同一件事。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 8
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "27": {
+      "identity": [
+        27,
+        "2018105478",
+        "ヴァリアメンテ",
+        "2009106431"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:07:22+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2018105478",
+      "article_pages": {
+        "1": [
+          "296971",
+          "275511",
+          "275486",
+          "264288",
+          "264272",
+          "264113",
+          "264211",
+          "264165",
+          "264095",
+          "263923"
+        ],
+        "2": [
+          "263805",
+          "263698",
+          "256383",
+          "245826",
+          "243057",
+          "243038",
+          "237874",
+          "237179",
+          "237142"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 10,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "28": {
+      "identity": [
+        28,
+        "2018105078",
+        "ドゥラモンド",
+        "000a01116d"
+      ],
+      "tier": 2,
+      "reasons": [
+        "open_winner"
+      ],
+      "last_checked": "2026-12-07T21:07:26+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2018105078",
+      "article_pages": {
+        "1": [
+          "305889",
+          "304991",
+          "304933",
+          "304881",
+          "304740",
+          "304642",
+          "304562",
+          "289128",
+          "289049"
+        ],
+        "2": [
+          "288997",
+          "288786",
+          "288772",
+          "288581",
+          "287850",
+          "286285",
+          "278670",
+          "270116",
+          "260220"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 9,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "29": {
+      "identity": [
+        29,
+        "2022102296",
+        "ケリフレッドアスク",
+        "2008106602"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:07:30+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2022102296",
+      "article_pages": {
+        "1": [
+          "348973",
+          "348945",
+          "348930",
+          "348877",
+          "348823",
+          "348799",
+          "348706",
+          "348620",
+          "348617"
+        ],
+        "2": [
+          "348598",
+          "348584",
+          "348549",
+          "348509",
+          "347635",
+          "348479",
+          "348326",
+          "348291",
+          "348201"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 9,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "30": {
+      "identity": [
+        30,
+        "2020100142",
+        "ロードアヴニール",
+        "2012102313"
+      ],
+      "tier": 2,
+      "reasons": [
+        "listed_winner"
+      ],
+      "last_checked": "2026-12-07T21:07:34+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2020100142",
+      "article_pages": {
+        "1": [
+          "330792",
+          "312545",
+          "287067",
+          "283627",
+          "283569",
+          "283553",
+          "283532",
+          "283411",
+          "282441"
+        ],
+        "2": [
+          "282278",
+          "280237",
+          "279876",
+          "279836",
+          "279810",
+          "279811",
+          "279807",
+          "279804",
+          "279800",
+          "279799"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 9,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "31": {
+      "identity": [
+        31,
+        "2019102044",
+        "エルゲルージ",
+        "000a013e82"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:07:38+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2019102044",
+      "article_pages": {
+        "1": [
+          "312272",
+          "311372",
+          "309351",
+          "309324",
+          "309347",
+          "309277",
+          "309133",
+          "309008",
+          "308918"
+        ],
+        "2": [
+          "308863",
+          "308510",
+          "308455",
+          "307791",
+          "301600",
+          "301560",
+          "298683",
+          "298659",
+          "286320",
+          "280455"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 9,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "32": {
+      "identity": [
+        32,
+        "2022104207",
+        "キングスコール",
+        "000a01456b"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:07:42+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2022104207",
+      "article_pages": {
+        "1": [
+          "351292",
+          "351176",
+          "350933",
+          "348505",
+          "348414",
+          "348203",
+          "348163",
+          "348118",
+          "347962"
+        ],
+        "2": [
+          "348063",
+          "347959",
+          "347951",
+          "347880",
+          "347840",
+          "347813",
+          "347671",
+          "347537",
+          "347469"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 9,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "33": {
+      "identity": [
+        33,
+        "2019103594",
+        "レッドアヴァンティ",
+        "000a013db9"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:07:46+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2019103594",
+      "article_pages": {
+        "1": [
+          "351096",
+          "340543",
+          "340470",
+          "340467",
+          "340412",
+          "340271",
+          "340265",
+          "340260",
+          "340209",
+          "340027"
+        ],
+        "2": [
+          "339939",
+          "339921",
+          "339858",
+          "339659",
+          "339450",
+          "336649",
+          "336592",
+          "336553",
+          "329262"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=340260",
+          "headline": "【岩田康誠の熱血!!競馬道】アスクエジンバラが栗東に帰厩　「手綱がいらないのでは…」セントライト記念へ調教初日から落ち着き十分",
+          "topics": [
+            "health_update"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "date_unconfirmed",
+          "review_note": "岩田康诚在专栏确认得到首次骑乘这匹马的委托，未交代收到委托的日期。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "34": {
+      "identity": [
+        34,
+        "2021105801",
+        "ミアネーロ",
+        "000a0124cc"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:07:50+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2021105801",
+      "article_pages": {
+        "1": [
+          "350254",
+          "345319",
+          "345298",
+          "345294",
+          "345252",
+          "345187",
+          "345065",
+          "345058",
+          "344972",
+          "344927"
+        ],
+        "2": [
+          "344752",
+          "344761",
+          "344725",
+          "344703",
+          "344683",
+          "344585",
+          "344426",
+          "344233",
+          "344084"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 10,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "35": {
+      "identity": [
+        35,
+        "2019105040",
+        "セントカメリア",
+        "2000101626"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:07:54+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2019105040",
+      "article_pages": {
+        "1": [
+          "288175",
+          "287417",
+          "287351",
+          "287332",
+          "287301",
+          "287265",
+          "287146",
+          "287056",
+          "286998"
+        ],
+        "2": [
+          "286882",
+          "286688",
+          "284141",
+          "284109",
+          "284077",
+          "283982",
+          "283980",
+          "283914",
+          "283854",
+          "283773"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=286688",
+          "headline": "ドンフランキーなど、先週の入厩情報/栗東トレセンニュース",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2025-01-10 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 9,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "36": {
+      "identity": [
+        36,
+        "2020102688",
+        "サーマルソアリング",
+        "2011110003"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:07:58+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2020102688",
+      "article_pages": {
+        "1": [
+          "315886",
+          "314062",
+          "311372",
+          "310048",
+          "309994",
+          "308344",
+          "302095",
+          "302063",
+          "300903",
+          "300192"
+        ],
+        "2": [
+          "292012",
+          "290702",
+          "288117",
+          "288050",
+          "286688",
+          "284414",
+          "282058",
+          "282010"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=308344",
+          "headline": "バルセシートなど、先週の入厩情報/栗東トレセンニュース",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2025-09-17 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=300903",
+          "headline": "【次走】テンカジョウは松山とコンビ継続でスパーキングレディーCへ",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "date_unconfirmed",
+          "review_note": "原文确认本马下一战的意向，给出的是预定比赛日，未注明决定或宣布计划的具体日。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=300192",
+          "headline": "チェルヴァーラなど、先週の入厩情報/栗東トレセンニュース",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2025-06-10 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=290702",
+          "headline": "ビッグシーザーなど、先週の入厩情報/栗東トレセンニュース",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2025-02-27 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=286688",
+          "headline": "ドンフランキーなど、先週の入厩情報/栗東トレセンニュース",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2025-01-10 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=284414",
+          "headline": "シャッセロールの2022(ランヴェルスマン)など、先週の入厩情報/栗東トレセンニュース",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2024-12-10 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 8
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "38": {
+      "identity": [
+        38,
+        "2018105573",
+        "レインフロムヘヴン",
+        "000a011565"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:08:02+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2018105573",
+      "article_pages": {
+        "1": [
+          "334679",
+          "286628",
+          "277632",
+          "272563",
+          "267121",
+          "264892",
+          "254562",
+          "246124",
+          "244410",
+          "244256"
+        ],
+        "2": [
+          "241429",
+          "236378",
+          "236129",
+          "235887",
+          "235831",
+          "235807",
+          "235624",
+          "235470",
+          "235416"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 10,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "39": {
+      "identity": [
+        39,
+        "2019105139",
+        "スコールユニバンス",
+        "000a013eb4"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:08:09+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2019105139",
+      "article_pages": {
+        "1": [
+          "284336",
+          "283365",
+          "281894",
+          "281509",
+          "281410",
+          "281228",
+          "281047",
+          "280961",
+          "280548"
+        ],
+        "2": [
+          "280054",
+          "277748",
+          "276811",
+          "276456",
+          "275927",
+          "273058",
+          "272616",
+          "272589",
+          "272530",
+          "272417"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=280961",
+          "headline": "【次走】グロリアムンディは引き続き北村宏でチャンピオンズC",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "date_unconfirmed",
+          "review_note": "原文确认本马下一战的意向，给出的是预定比赛日，未注明决定或宣布计划的具体日。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=280054",
+          "headline": "レッドラディエンスなど、先週の入厩情報/栗東トレセンニュース",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2024-10-29 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=276456",
+          "headline": "ショウナンザナドゥなど、先週の入厩情報/栗東トレセンニュース",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2024-09-24 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=275927",
+          "headline": "京都大賞典に出走予定だったテーオーロイヤル　左前橈骨に腫れが認められたため回避",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "date_unconfirmed",
+          "review_note": "原文确认本马下一战的意向，给出的是预定比赛日，未注明决定或宣布计划的具体日。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 9,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "42": {
+      "identity": [
+        42,
+        "2019100824",
+        "ゴールドエクリプス",
+        "2012100760"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:08:12+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2019100824",
+      "article_pages": {
+        "1": [
+          "322881",
+          "288175",
+          "287502",
+          "287482",
+          "287478",
+          "287417",
+          "287351",
+          "287332",
+          "287301",
+          "287265"
+        ],
+        "2": [
+          "287146",
+          "287056",
+          "286998",
+          "286882",
+          "283280",
+          "280658",
+          "280634",
+          "280587",
+          "280549"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 10,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "44": {
+      "identity": [
+        44,
+        "2020105517",
+        "ヒビキ",
+        "2009106052"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:08:16+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2020105517",
+      "article_pages": {
+        "1": [
+          "335979",
+          "333339",
+          "330186",
+          "317501",
+          "317176",
+          "311649",
+          "305226",
+          "304698",
+          "304669",
+          "304311"
+        ],
+        "2": [
+          "304389",
+          "299340",
+          "296259",
+          "296222",
+          "291560",
+          "286358",
+          "286308"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=330186",
+          "headline": "インカーヴィルの2024(ホウオウモノポリー)など、先週のゲート試験/栗東トレセンニュース",
+          "topics": [
+            "reported_update"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "闸试名单写的是ナミオトノヒビキ，马名片段重合。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 7
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "48": {
+      "identity": [
+        48,
+        "2019103586",
+        "ギャラクシーナイト",
+        "2011105685"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:08:21+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2019103586",
+      "article_pages": {
+        "1": [
+          "348165",
+          "320761",
+          "320606",
+          "313609",
+          "312876",
+          "312820",
+          "312757",
+          "312755",
+          "312707",
+          "312586"
+        ],
+        "2": [
+          "312574",
+          "312563",
+          "312512",
+          "312502",
+          "312488",
+          "312351",
+          "312221",
+          "312143",
+          "311912"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=313609",
+          "headline": "【先週のJRA抹消馬】ダート重賞3勝のオーサムリザルト、2戦2勝で引退のフィロステファニなど",
+          "topics": [
+            "retirement"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "support",
+          "review_note": "JRA 周抹消名单把本马列在 11 月 12 日，未给出后续去向；保留这条来源继续追查。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=312563",
+          "headline": "大野拓弥　調教中に落馬し骨折で全治３カ月　京王杯２歳Ｓは石橋脩、アルゼンチン共和国杯は菅原明が騎乗へ",
+          "topics": [
+            "health_update"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "duplicate",
+          "review_note": "报道骑手受伤后的临时替换，与已入档的 11 月 6 日消息相同。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=312502",
+          "headline": "ＪＲＡの大野騎手が胸部などを骨折、全治３カ月で休養へ",
+          "topics": [
+            "health_update"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2025-11-06 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "50": {
+      "identity": [
+        50,
+        "2020102845",
+        "ドゥラレジリエント",
+        "2007102818"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:08:25+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2020102845",
+      "article_pages": {
+        "1": [
+          "306413",
+          "302160",
+          "302095",
+          "301853",
+          "301391",
+          "301370",
+          "295453",
+          "294071",
+          "294002",
+          "274622"
+        ],
+        "2": [
+          "271958",
+          "271906",
+          "271098",
+          "271007",
+          "271008",
+          "271001",
+          "270934",
+          "270815",
+          "270675"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=301370",
+          "headline": "【次走】府中S1着アスクカムオンモアは新潟記念",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "date_unconfirmed",
+          "review_note": "原文确认本马下一战的意向，给出的是预定比赛日，未注明决定或宣布计划的具体日。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=274622",
+          "headline": "【次走】ママコチャは川田との再コンビでスプリンターズS",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "date_unconfirmed",
+          "review_note": "原文确认本马下一战的意向，给出的是预定比赛日，未注明决定或宣布计划的具体日。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3,
+      "status": "more_pages"
+    },
+    "51": {
+      "identity": [
+        51,
+        "2022100161",
+        "アスクシュタイン",
+        "000a011ddb"
+      ],
+      "tier": 2,
+      "reasons": [
+        "open_winner"
+      ],
+      "last_checked": "2026-12-07T21:14:40+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2022100161",
+      "status": "more_pages",
+      "article_pages": {
+        "1": [
+          "336277",
+          "320408",
+          "320322",
+          "311296",
+          "294378",
+          "294383",
+          "294273",
+          "294269",
+          "293693"
+        ],
+        "2": [
+          "293530",
+          "292726",
+          "292703",
+          "292674",
+          "292644",
+          "292551",
+          "292550",
+          "292522",
+          "292490"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 9,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3
+    },
+    "54": {
+      "identity": [
+        54,
+        "2022104813",
+        "ジュタ",
+        "000a015605"
+      ],
+      "tier": 2,
+      "reasons": [
+        "listed_winner"
+      ],
+      "last_checked": "2026-12-07T21:14:44+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2022104813",
+      "status": "more_pages",
+      "article_pages": {
+        "1": [
+          "345690",
+          "345345",
+          "342343",
+          "342289",
+          "341918",
+          "341294",
+          "338107",
+          "338080",
+          "338036",
+          "337978"
+        ],
+        "2": [
+          "337975",
+          "337928",
+          "337802",
+          "337800",
+          "337734",
+          "337690",
+          "337568",
+          "337208",
+          "337475"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=342343",
+          "headline": "クイーンズウォークはアイルランドＴへ　ディープモンスターは浜中と再コンビを組み京都大賞典で復帰",
+          "topics": [
+            "health_update"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "date_unconfirmed",
+          "review_note": "原文确认本马下一战的意向，给出的是预定比赛日，未注明决定或宣布计划的具体日。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=342289",
+          "headline": "【注目馬動向】ママコチャは武豊騎手とコンビ継続でスプリンターズSへ...栗東所属馬の次走報まとめ",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "date_unconfirmed",
+          "review_note": "原文确认本马下一战的意向，给出的是预定比赛日，未注明决定或宣布计划的具体日。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=341294",
+          "headline": "兄は若駒S覇者 ヴェトロテンペスタがルメール騎手で始動/関東馬メイクデビュー情報",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "正文在写同母亲族出道，ジュタ仅用来介绍家系。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3
+    },
+    "57": {
+      "identity": [
+        57,
+        "2020103132",
+        "オクタヴィアヌス",
+        "000a013799"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:14:48+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2020103132",
+      "status": "more_pages",
+      "article_pages": {
+        "1": [
+          "334962",
+          "331471",
+          "330598",
+          "330567",
+          "330425",
+          "330459",
+          "330436",
+          "330402",
+          "330359",
+          "330170"
+        ],
+        "2": [
+          "330057",
+          "329977",
+          "329777",
+          "310090",
+          "310041",
+          "309659",
+          "304602",
+          "304551",
+          "282096"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 10,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3
+    },
+    "58": {
+      "identity": [
+        58,
+        "2021105856",
+        "ミスタージーティー",
+        "000a011aa0"
+      ],
+      "tier": 2,
+      "reasons": [
+        "listed_winner"
+      ],
+      "last_checked": "2026-12-07T21:14:52+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2021105856",
+      "status": "more_pages",
+      "article_pages": {
+        "1": [
+          "343029",
+          "329259",
+          "328894",
+          "311580",
+          "299911",
+          "297297",
+          "297439",
+          "295574",
+          "295488",
+          "295455"
+        ],
+        "2": [
+          "295452",
+          "295427",
+          "295299",
+          "295402",
+          "295393",
+          "295329",
+          "295265",
+          "295263",
+          "295260",
+          "295195"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=311580",
+          "headline": "マンビアの2023(バステール)など、先週の入厩情報/栗東トレセンニュース",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2025-10-25 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3
+    },
+    "59": {
+      "identity": [
+        59,
+        "2019102609",
+        "サクセスシュート",
+        "2011103187"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:14:56+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2019102609",
+      "status": "more_pages",
+      "article_pages": {
+        "1": [
+          "310850",
+          "310090",
+          "299859",
+          "243264",
+          "243285",
+          "243280",
+          "243255",
+          "243201",
+          "243009",
+          "243075"
+        ],
+        "2": [
+          "242807",
+          "242073",
+          "242058",
+          "242002",
+          "241991",
+          "241412",
+          "233398",
+          "233380",
+          "233373"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 10,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3
+    },
+    "61": {
+      "identity": [
+        61,
+        "2019105571",
+        "エンパイアウエスト",
+        "000a012940"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:15:00+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2019105571",
+      "status": "more_pages",
+      "article_pages": {
+        "1": [
+          "342114",
+          "288175",
+          "287417",
+          "287413",
+          "287351",
+          "287332",
+          "287301",
+          "287265",
+          "287146",
+          "287056"
+        ],
+        "2": [
+          "286998",
+          "286882",
+          "280619",
+          "280597",
+          "280576",
+          "280547",
+          "280304",
+          "280445",
+          "280247"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 10,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3
+    },
+    "69": {
+      "identity": [
+        69,
+        "2020103275",
+        "シーズンリッチ",
+        "2012104891"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:15:04+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2020103275",
+      "status": "more_pages",
+      "article_pages": {
+        "1": [
+          "347293",
+          "347161",
+          "302724",
+          "302582",
+          "297297",
+          "294818",
+          "294717",
+          "294715",
+          "294259"
+        ],
+        "2": [
+          "294188",
+          "293658",
+          "291433",
+          "291057",
+          "286528",
+          "286293",
+          "285727",
+          "285728",
+          "285605"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=294818",
+          "headline": "シーズンリッチ右橈側手根骨骨折が判明　３カ月以上の休養要する",
+          "topics": [
+            "health_update"
+          ],
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "review_note": "已按 JRA 4 月 19 日的公告记录右前腿腕骨骨折与休养期。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=294717",
+          "headline": "23年毎日杯を制したシーズンリッチが骨折 3か月以上の休養を要する見込み",
+          "topics": [
+            "health_update"
+          ],
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "review_note": "已按 JRA 4 月 19 日的公告记录右前腿腕骨骨折与休养期。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=294715",
+          "headline": "23年の毎日杯を制したシーズンリッチが骨折　3か月以上の休養見込み",
+          "topics": [
+            "health_update"
+          ],
+          "identity_match": "named",
+          "review_decision": "duplicate",
+          "review_note": "已按 JRA 4 月 19 日的公告记录右前腿腕骨骨折与休养期。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=293658",
+          "headline": "【大阪―ハンブルクC】桜花賞の1つ前のレースも注目!　菊花賞3着馬が武豊騎手を背に始動　ハンデ決定",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "本场的负磅名单，无休养、转场或其他马匹近况。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 9,
+        "2": 9
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3
+    },
+    "76": {
+      "identity": [
+        76,
+        "2019105400",
+        "アスクドゥラメンテ",
+        "000a0124bd"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:15:08+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2019105400",
+      "status": "more_pages",
+      "article_pages": {
+        "1": [
+          "347907",
+          "333041",
+          "331940",
+          "330185",
+          "315963",
+          "311983",
+          "310357",
+          "310291",
+          "305565",
+          "305096"
+        ],
+        "2": [
+          "304827",
+          "302961",
+          "297991",
+          "297032",
+          "293363",
+          "291740",
+          "288110",
+          "288050",
+          "287889",
+          "266209"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=330185",
+          "headline": "ヒロシゲハートの2024など、先週の入厩情報/栗東トレセンニュース",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2026-05-02 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=315963",
+          "headline": "ララファキュルテなど、先週の入厩情報/栗東トレセンニュース",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2025-12-03 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=310291",
+          "headline": "ラムジェットなど、先週の入厩情報/栗東トレセンニュース",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2025-10-09 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=302961",
+          "headline": "メリーウィドウの2023(ヴィリアズソング)など、先週の入厩情報/栗東トレセンニュース",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2025-07-18 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=297032",
+          "headline": "クロワデュノールなど、先週の入厩情報/栗東トレセンニュース",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2025-05-07 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=291740",
+          "headline": "クロワデュノールなど、先週の入厩情報/栗東トレセンニュース",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2025-03-12 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3
+    },
+    "82": {
+      "identity": [
+        82,
+        "2019102146",
+        "ジョンソンテソーロ",
+        "2013110099"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:15:13+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2019102146",
+      "status": "archive_end",
+      "article_pages": {
+        "1": [
+          "309809",
+          "309223",
+          "309572",
+          "258330",
+          "258205",
+          "258159",
+          "248805",
+          "248605"
+        ],
+        "2": [
+          "241283",
+          "207743",
+          "196236",
+          "196128",
+          "196084",
+          "196069"
+        ]
+      },
+      "candidates": [],
+      "checked_pages": {
+        "1": 8,
+        "2": 6
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3
+    },
+    "90": {
+      "identity": [
+        90,
+        "2020105998",
+        "タッチウッド",
+        "2010106120"
+      ],
+      "tier": 2,
+      "reasons": [
+        "three_win_class_winner"
+      ],
+      "last_checked": "2026-12-07T21:15:18+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2020105998",
+      "status": "more_pages",
+      "article_pages": {
+        "1": [
+          "329531",
+          "322171",
+          "310274",
+          "309265",
+          "303568",
+          "299858",
+          "296902",
+          "296871",
+          "296783",
+          "295026"
+        ],
+        "2": [
+          "294583",
+          "289098",
+          "289016",
+          "287075",
+          "287037",
+          "287031",
+          "287019",
+          "286993",
+          "286991",
+          "287001"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=295026",
+          "headline": "ブチコの2023(マルガ)など、先週の入厩情報/栗東トレセンニュース",
+          "topics": [
+            "planned_start"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "verified",
+          "review_note": "已查原文，2025-04-15 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3
+    },
+    "162": {
+      "identity": [
+        162,
+        "2022104682",
+        "アロヒアリイ",
+        "2016104514"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:15:22+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2022104682",
+      "status": "more_pages",
+      "article_pages": {
+        "1": [
+          "345114",
+          "344532",
+          "344091",
+          "344081",
+          "340364",
+          "340128",
+          "340213",
+          "340035",
+          "339952",
+          "339865"
+        ],
+        "2": [
+          "339631",
+          "339387",
+          "336584",
+          "336527",
+          "336477",
+          "336470",
+          "336439",
+          "336444",
+          "336197",
+          "336385"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=336444",
+          "headline": "【五稜郭S】仏G2制覇し凱旋門賞出走したのに…　オープン・巴賞除外対象のアロヒアリイが3勝クラスで国内復帰",
+          "topics": [
+            "health_update"
+          ],
+          "identity_match": "named",
+          "review_decision": "verified",
+          "review_note": "已查原文，2026-07-08 的记录见马匹档案。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=345114",
+          "headline": "48年ぶりに牡馬で凱旋門賞連覇のダリズが電撃引退!　アガ・カーンスタッズで種牡馬入りへ",
+          "topics": [
+            "stud_arrival",
+            "retirement"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "退役或复出属于他马或骑手，本马在往绩比较中出现。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=339952",
+          "headline": "ルメール　仏G3で勝利　今週末からJRA復帰",
+          "topics": [
+            "health_update"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "退役或复出属于他马或骑手，本马在往绩比较中出现。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 10
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3
+    },
+    "270": {
+      "identity": [
+        270,
+        "2020104961",
+        "ダット",
+        "2013106110"
+      ],
+      "tier": 2,
+      "reasons": [
+        "graded_winner"
+      ],
+      "last_checked": "2026-12-07T21:15:26+09:00",
+      "archive_url": "https://db.sp.netkeiba.com/horse/horse_news.html?id=2020104961",
+      "status": "archive_end",
+      "article_pages": {
+        "1": [
+          "347950",
+          "313291",
+          "290873",
+          "278721",
+          "244616",
+          "244588",
+          "142522",
+          "141173",
+          "10442",
+          "10267"
+        ],
+        "2": [
+          "10100",
+          "9898",
+          "9881"
+        ]
+      },
+      "candidates": [
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=142522",
+          "headline": "【豪・ダットタンチンナムS】アンビシャス復帰戦は6着、9歳マジックコンソルが重賞初挑戦初制覇/海外競馬レース結果",
+          "topics": [
+            "health_update"
+          ],
+          "identity_match": "named",
+          "review_decision": "dismissed",
+          "review_note": "旧文中的相似名称来自赛事，报道早于本马出生。",
+          "last_reviewed": "2026-12-07"
+        },
+        {
+          "url": "https://news.netkeiba.com/?pid=news_view&no=141173",
+          "headline": "【海外競馬】豪州移籍のアンビシャス　コーフィールドC目指し来月復帰戦の予定",
+          "topics": [
+            "health_update"
+          ],
+          "identity_match": "archive_only",
+          "review_decision": "dismissed",
+          "review_note": "旧文中的相似名称来自赛事，报道早于本马出生。",
+          "last_reviewed": "2026-12-07"
+        }
+      ],
+      "checked_pages": {
+        "1": 10,
+        "2": 3
+      },
+      "group_headlines_checked": {
+        "1": "2026-12-07",
+        "2": "2026-12-07"
+      },
+      "next_page": 3
     }
   },
   "article_titles": {
@@ -4973,6 +8269,813 @@
     "232587": "土曜阪神4Rでバトルハーデンが初陣 きょうだいにラヴズオンリーユー＆リアルスティール",
     "232630": "【土曜阪神4R】上昇気配のメイショウオオミネ 条件替わりで勝機だ",
     "231100": "アドマイヤリードの2021(キャプテンシー)など、先週の入厩情報/栗東トレセンニュース",
-    "211829": "マンオブグリットなど、先週のゲート試験/栗東トレセンニュース"
+    "211829": "マンオブグリットなど、先週のゲート試験/栗東トレセンニュース",
+    "350506": "【ジャパンC】オンブズマン　衝撃のラストランV　ビュイック完璧騎乗「今日のレースが一番印象に残る」",
+    "350149": "【ジャパンC予想】強豪外国勢迎える国際GI 東京2400mでスピードと持久力試される",
+    "350200": "ジャパンCウェルカムパーティー　オンブズマン騎乗のビュイック「参加できることが光栄」",
+    "347463": "【東京3R・2歳未勝利】良血馬対決はスターアニスの妹ハートノートに軍配　Cデムーロ騎手「完勝でした」",
+    "347427": "【1日の注目・東京3R】G1馬を姉に持つ超良血馬同士が激突!　スターアニス半妹ハートノートVS2・7億円馬ラニアケア",
+    "344960": "【秋華賞】歴代最多4勝のC.ルメール騎手 ドリームコアで史上初の3連覇なるか",
+    "345263": "【東京5R・2歳新馬】2・7億円のラニアケアはインで詰まったまま終戦の6着　姉は2冠牝馬スターズオンアース",
+    "345241": "【11日の注目・東京5R】良血ぞろいの一戦　ブレイディヴェーグ半弟のアインザッツが初陣Vへ　宮田調教師「奥手そうな芝の中距離型」",
+    "345163": "【今日の注目ポイント】東京でエリザベス女王杯の前哨戦アイルランドT",
+    "344989": "【JRA新馬戦】スターズオンアースの半弟ラニアケアなどがデビュー",
+    "342737": "ルメール騎手が秋も記録ラッシュへ　唯一勝っていない秋G1は?　有馬記念を勝てば武豊騎手、池添謙一騎手に並ぶ4勝目",
+    "338368": "【新馬戦】シェーンリヒト　好調エフフォーリア産駒の良血馬が初陣Ｖへ　津村「追えば追うほど伸びそうです」",
+    "338115": "日本ダービー3着馬の半妹 ピュアレストにジョッキーも好感触/関東馬メイクデビュー情報",
+    "337316": "9日に重賞勝ったばかり...G1・9勝レベルスロマンスが電撃引退!　24年ドバイ・シーマCでは日本馬4頭に勝利",
+    "334431": "【顕彰馬選定】ドウデュース、ブエナビスタはともに得票率41.4%で殿堂入りならず",
+    "332560": "ジュウリョクピエロのオークスVはレーティング112ポンド　JRA発表",
+    "331842": "【オークス】ラフターラインズは後入れの8枠18番　小笠調教師は前向き「大外は極端ですが、偶数なのでよかった」",
+    "331823": "【オークス】ラフターラインズ　大外８枠１８番も偶数枠は歓迎　ゲート課題で後入れ有利に　小笠師は順調強調「いつもと変らず」",
+    "331759": "【オークス】フローラSからの連勝狙うラフターラインズは大外8枠18番　小笠調教師「偶数なのでよかったです」",
+    "331698": "【オークス】ドリームコア騎乗のルメール、勝てば歴代最多タイの5勝目",
+    "351056": "【鳴尾記念】2番人気サトノシャイニングは7着で輝き取り戻せずも西村淳也騎手「今なら距離が延びた方がいい」",
+    "350900": "ジャパンＣ４着のマスカレードボールは宮城県の山元トレーニングセンターへ放牧に",
+    "350837": "オンブズマンのジャパンC制覇、レーティング128ポンド　JRA発表",
+    "350838": "【有馬記念】ファン投票第2回中間発表、ダノンデサイルが44万9116票で1位　2位ロブチェン",
+    "350701": "【鳴尾記念】サトノシャイニング　復活期す　前走は消化不良も小川厩務員「能力的には重賞でもう一つ二つは」課題はテンションのみ",
+    "350673": "【鳴尾記念】毎日王冠6着から巻き返し期す4歳世代の実力馬サトノシャイニング　陣営「先週の追い切りも良かった」",
+    "350533": "「競馬ファンすごい」ジャパンC初の1→2→3→4→5番人気決着も「泣いた…」関連ワードがXでトレンド入り",
+    "350525": "【ジャパンC】オンブズマンが世界最強証明でラストラン飾る　優勝賞金5億円と褒賞金で約13億円ゲット",
+    "350509": "【ジャパンＣ】オンブズマンが有終Ｖ　賞金＆褒賞金で約１３億円ゲット　第二の馬生は血を次代へ　陣営「素晴らしい種牡馬になると確信」",
+    "350512": "【南井克巳元調教師　豪腕の視点】オンブズマンはまさに欧州最強馬にふさわしい走り　全馬が力を出し切った",
+    "350514": "【ジャパンＣ】マスカレードボール４着　ルメール「悔いはないです」　前走からプラス４キロで重め残り響いた",
+    "350495": "【ジャパンC】4着マスカレードボール　復活へ光明差す　手塚久師「まだ良化の余地がある」",
+    "350457": "【ジャパンC】アンカツさん　日本勢に辛口「ここまでやられたら凱旋門賞なんて勝てんわけや」",
+    "350450": "【ジャパンC】マスカレードボール伸びきれず4着　ルメール「もう一段加速ができなかった」",
+    "350451": "【ジャパンC】“欧州最強馬”オンブズマン完勝!ネットトレンド独占「鳥肌立った!」「強すぎた」",
+    "350453": "「凱旋門賞なんて勝てんわけや」安藤勝己氏もジャパンC制覇のオンブズマンに脱帽　「日本馬3強は互角」と指摘",
+    "350444": "安藤勝己氏「日本勢はアウェーでここまでやられたら凱旋門賞なんて勝てんわけや」ジャパンカップ総括　オンブズマンには「追ってから抜け出すまでが最強馬の脚」",
+    "351245": "【阪神JF展望】東西無敗の重賞ウイナーが2歳ヒロイン候補",
+    "350184": "【ジャパンC予想】鉄板パターンは今年も継続する？ 過去データで探るGIジャパンC",
+    "350252": "「今年のJCに…」「ボコボコにする未来」G1馬12頭の超豪華決戦に競馬ファン夢想　23年圧勝イクイノックスなら…",
+    "350051": "【注目馬動向】3冠牝馬リバティアイランドを半姉に持つ超良血馬ダノンダックスの次走は来年に　始動戦で距離短縮も検討",
+    "349727": "【東京スポーツ杯2歳S】「まだまだ勉強が必要」ルメール騎手がダノンダックスの敗因に言及　3冠牝馬リバティアイランドの半弟は10着",
+    "349589": "【今日の注目ポイント】東スポ杯2歳Sにショウナンガレオンら素質馬集結",
+    "349672": "【東スポ杯2歳S】ミスターX　未勝利Vで弾みをつけて重賞へ…軌道に乗った良血ダノンダックスが連勝期す",
+    "349643": "【東京スポーツ杯2歳S】さすが“怪物候補”ショウナンガレオンが1・9倍の断然1番人気　武豊騎手のオンユアマークスまで5頭が単勝10倍以下",
+    "349453": "【東京スポーツ杯2歳S】無敗のショウナンガレオンは7枠10番に決定　良血馬ダノンダックスは1枠1番　枠順確定",
+    "349450": "【東スポ杯2歳S枠順確定】ショウナンガレオンは7枠10番、ダノンダックスは1枠1番",
+    "349307": "【東京スポーツ杯2歳S】リバティアイランドの半弟ダノンダックスが単走で83秒4　田中博調教師「ポテンシャルは相当高い」",
+    "349153": "【東京スポーツ杯2歳S】3冠牝馬リバティアイランドの半弟が「前回よりもちょっとガチッとした」陣営が進化実感するダノンダックス",
+    "349144": "【東スポ杯２歳Ｓ】ダノンダックス　将来考え重賞挑戦　山崎助手「今が旬ではなく、今後どうなるかが大事」の最善策",
+    "349139": "【東スポ杯2歳S】ダノンダックス　山崎助手「回転数が上がってきた」　精神面で課題も",
+    "349057": "【東スポ杯2歳S予想オッズ】ショウナンガレオンが予想1番人気",
+    "349109": "【東京スポーツ杯2歳S】3冠牝馬の半弟ダノンダックスは1戦ごとに大きく変化　陣営「どんな走りをするか非常に興味深い」",
+    "349011": "【東京スポーツ杯2歳ステークス展望】出世レースで素質馬が激突　怪物ショウナンガレオンに期待",
+    "349005": "【東京スポーツ杯2歳S・高野の特注馬】2戦連続で上がり最速を繰り出したコラリオン　瞬発力勝負なら勝機十分",
+    "348964": "【東スポ杯2歳S見どころ】良血ダノンダックスが重賞初制覇だ",
+    "351273": "【香港国際競走】フランス調教馬ゼイダン　G1初制覇を狙う",
+    "350772": "【香港国際競走】ドゥレッツァ　約3年ぶりの復活Vへ　尾関師「本数重ねて反応が良くなってきた」",
+    "350761": "【香港C】ドゥレッツァがシャープな伸び　「しまいもしっかりと動けていた」と尾関調教師は国内最終追いに好感触",
+    "350665": "ジャパンC9着ミニーホークは香港カップに参戦　日本馬は3頭が出走",
+    "350534": "JRAが12月13日の香港国際競走3競走の馬券発売を発表　マイルにスターアニス、スプリントにピューロマジックなどが出走予定",
+    "350460": "【ジャパンC】オンブズマンは約13億円ゲット!英調教馬は2005年アルカセット以来21年ぶり5頭目",
+    "350187": "【ジャパンC】「タケユタカさんが…」と不敵な笑み!?「あの作戦しかない」電撃まくりから2年、ビュイック騎手が明かす秘策",
+    "350125": "【ジャパンＣ】プーシャン　念願の舞台でアーバンシックと一発狙う　世界の強豪集結に闘志「最終的には僕が勝ちたい」",
+    "350014": "香港国際競走デーの計4レースで選出馬が決定　日本調教馬は香港マイルのスターアニスなど計9頭　ヴァーズは参戦なし",
+    "349899": "香港ジョッキークラブが香港国際競走の選出馬発表、香港マイルの日本馬はオフトレイル、スターアニス",
+    "348611": "メイショウタバルがジャパンＣの２週前追い切り　石橋師「時計は出るけど、頭の高さがね」",
+    "348579": "新旧菊花賞馬の今後が明らかに　アーバンシックのジャパンＣはプーシャンとのコンビ復活　ドゥレッツァは香港Ｃ招待受諾",
+    "348572": "【注目馬動向】ドゥレッツァは香港Cが目標　ジャパンCなど検討も3度目の海外挑戦へ",
+    "348550": "新潟記念6着ドゥレッツァが香港C選出　招待を受諾　23年菊花賞V　3度目の海外遠征へ",
+    "350131": "香港Ｃの招待を受諾したジョバンニはマクドナルドと新たにコンビを組む",
+    "350106": "【次走】エリカエクスプレスは武豊でターコイズSへ",
+    "350011": "【注目馬動向】2024年スプリンターズS勝ち馬ルガルは連覇を狙う阪神Cで引退へ",
+    "349767": "【京阪杯展望】リリージョワが快速を生かして初タイトル奪取を目指す",
+    "347879": "ブリーダーズCで米国遠征したフォーエバーヤングなどJRA所属馬8頭が帰国",
+    "347876": "BC出走のテーオーエルビス、フォーエバーヤングら日本調教馬8頭が米国から帰国　JRA競馬学校で検疫へ",
+    "347578": "【BCマイル】戦い終えて",
+    "347478": "【BCマイルレース後コメント】アスクイキゴミ坂井瑠星騎手ら",
+    "347426": "【BCマイル】3歳アスクイキゴミ5着　ルガルは着外　デターミニスティックV",
+    "347415": "【BCマイル】3歳馬アスクイキゴミは健闘の5着　藤原調教師「手応えをある程度つかみました」　ルガルは11着に沈む",
+    "347383": "【米・BCマイル結果】デターミニスティックが押し切りV アスクイキゴミ5着健闘、ルガル11着",
+    "347275": "【BCマイル】陣営コメント",
+    "347046": "【ＢＣスプリント】テーオーエルビス　米Ｇ１連勝へ抜群の動き　高柳大師「本当にすごくいい」　１１番ゲートも歓迎",
+    "347021": "【BCマイル】ルガル　芝のマイル戦は初　左回りも心配なし",
+    "346979": "【BCマイル】ルガルが泉谷楓真騎手を背にダートコースで軽快　「ゴール板を過ぎてからもしっかりペースを落とさずに」",
+    "346944": "【ブリーダーズC】フォーエバーヤング、テーオーエルビス、ルガルなどが最終追い切り",
+    "346929": "【ＢＣクラシック】連覇狙うフォーエバーヤングは５番ゲート　ブリーダーズＣ諸競走の枠順確定",
+    "347664": "【アルゼンチン共和国杯】ミラージュナイト混戦断つ　重賞初制覇へ前走オープン初Ｖの勢い乗る　過去５年で４歳馬が３勝",
+    "346707": "【菊花賞】ルメール騎手「手前を替えるタイミングが…」ダノンヒストリーは3着…G1初挑戦の3・9億円馬はラスト1冠逃す",
+    "346636": "【菊花賞】ミスターX　世代屈指の素質馬　ダノンヒストリーがラスト1冠つかみ取る",
+    "346522": "【菊花賞】(14)マジョレルブルー3冠阻止　距離延長&荒れ馬場望むところ",
+    "346454": "【菊花賞予想】ロブチェンの状態は？ 調子偏差値速報！",
+    "346431": "【菊花賞】「経験豊富な豊さんに全て委ねます」仕上がった\"ダービー4着馬\"武豊騎手がラスト1冠へ導く",
+    "346389": "【菊花賞】ゴーイントゥスカイは力強い走りで武豊騎手へ万全のバトン　上原佑調教師「豊さんに全て委ねます」",
+    "346337": "武豊騎手「そういう菊花賞に持ち込みたい」歴代最多タイ5勝のレジェンドが描く2冠馬ロブチェン撃破プランは…",
+    "346295": "【菊花賞】ルメールは24年以降、芝2400メートル以上で勝率30・5%　連対率も56・8%",
+    "345069": "「クロワやマスボとの…」「楽しみ延びた」「待ってる」来年復帰目指す25年有馬記念馬にSNSエール　G1・2勝馬ミュージアムマイル",
+    "344092": "世代屈指の美麗ヴァルカモニカ、走りも非凡　レッドシーカーは「水準以上の脚力」",
+    "340962": "【新潟記念予想】人気・騎手・枠・脚質の傾向とは!? 過去データから探るGIII新潟記念",
+    "340902": "【データ埋蔵金・新潟記念】G1馬が5頭出走も斤量面は楽ではない...その牙城を崩すのは黄金タッグが送り込む4歳馬",
+    "340643": "新潟記念はルメール騎手の鬼門!? テン乗りのロデオドライブで初制覇なるか",
+    "340689": "【新潟記念】G1馬5頭集結!　3歳マイル王・ロデオドライブが初二千も初古馬対決も別定57キロも乗り越える",
+    "347198": "【JBCレディスクラシック・枠順確定】武豊騎手と初コンビのメモリアカフェは5枠5番　重賞連勝中のタガノミストは大外8枠12番",
+    "339676": "【今日の注目ポイント】新潟JSでプラチナドリームが重賞初制覇を狙う",
+    "339564": "【JRA新馬戦】レシステンシアの仔コルベータなどがデビュー",
+    "315259": "【チャンピオンズC・記録メモ2】今年のダート重賞では1番人気馬が苦戦　13競走で勝ったのは1頭のみ・・・",
+    "314420": "24年川崎記念覇者ライトウォーリアは12・3勝島王冠がラストラン…種牡馬入り　12・17川崎で引退式",
+    "308313": "【シリウスS】活躍目立つ芝での実績馬 伏兵での好走も",
+    "290625": "河内師　ラストデー小倉メインＶ　チューリップ賞は惜しくも２着　馬を愛し馬に愛された半世紀「楽しい競馬人生だった」",
+    "290633": "「競馬人生は楽しかった」引退の河内洋調教師が小倉11Rで有終V　チューリップ賞2着の武豊騎手には「50点やな(笑)」",
+    "290296": "武豊騎手とラスト重賞V狙う河内洋師ら 今週で定年迎える調教師たちの出走管理馬をチェック",
+    "290039": "【チューリップ賞】河内洋調教師のラスト重賞 ウォーターガーベラが武豊騎手で挑む",
+    "288671": "【東京新聞杯】ウォーターリヒト重賞初V!　3月引退の河内師へ1年3カ月ぶりタイトル贈った",
+    "287932": "【東京新聞杯】来月定年の河内洋調教師 ウォーターリヒトで7年ぶりのJRA重賞制覇狙う",
+    "288280": "定年迫る河内調教師ウォーターリヒト、ガーベラ兄妹で85年ぶり快挙狙う",
+    "288271": "河内洋師　“アグネス一族”と縁…騎手時代00年フライトでダービー制覇",
+    "286211": "【シンザン記念】ウォーターガーベラ福娘!河内師「よく動いている」",
+    "282262": "【地方競馬】佐賀JBC競走＆九州産GPの上がり3Fタイムに誤差　レース当日の通信環境の影響で",
+    "281415": "【先週のJRA抹消馬】無敗の皐月賞馬ジャスティンミラノ、昨年のJBCレディスC覇者アイコンテーラーなど",
+    "281026": "23年JBCレディスC覇者アイコンテーラーが抹消 今後は北海道で繁殖牝馬に",
+    "281019": "23年JBCレディスクラシックを制したアイコンテーラーが引退　畠山牧場で繁殖入り",
+    "350271": "【キャピタルS結果】GI馬カヴァレリッツォが大外一気で復活V",
+    "348859": "【15日の注目・京都7R】1勝クラスで格上挑戦の素質馬2頭が激突　テルツェットの半妹×シャンパンカラーの半妹",
+    "347582": "【天皇賞・秋】戦い終えて",
+    "347409": "【天皇賞・秋】陣営のひと言",
+    "347364": "【天皇賞・秋・土曜気配】シャンパンカラーは2日連続角馬場で調整　田中剛調教師「元気がいいです」",
+    "347256": "【天皇賞・秋】(5)シャンパンカラー　好位置で運べる　田中剛師「うまくかみ合ってくれれば」",
+    "347147": "【天皇賞・秋】宮厩舎　打倒3強の予感　シェイクユアハート&タガノデュード嵐呼ぶ",
+    "347117": "【天皇賞・秋】調教後馬体重で過去最高を計測したマスカレードボールは成長分?　5頭が2桁増をマーク",
+    "317320": "【兵庫GT】一昨年の覇者サンライズホークは7枠9番　3歳馬マテンロウコマンドは大外枠に決まる",
+    "301830": "【スパーキングLC】大井のマーブルマカロンがしぶとさ武器に4着　御神本訓史騎手「小回りは合っている」",
+    "301831": "【スパーキングLC】Jpn1馬のアンモシエラは直線伸びず5着　横山武史騎手「夏バテの影響かなと思います」",
+    "301833": "【スパーキングLC】58キロ背負った1番人気のテンカジョウは3着　松山弘平騎手「スタートからの反応が…」",
+    "301832": "【スパーキングLC】ライオットガール最後に伸びて2着　笹川翼騎手「乗りやすく川崎1600メートルもピッタリ」",
+    "301829": "【スパーキングLC】4年ぶり地方勢フェブランシェがダートグレード初制覇　吉原寛人騎手「さらに上に挑戦したい」",
+    "294997": "【船橋競馬　かしわ記念】選定馬を発表　フェブラリーS優勝馬コスタノヴァがエントリー",
+    "291245": "【船橋競馬・京成盃グランドマイラーズ(11日)】フォーヴィスムV 直線一気決めた!",
+    "291219": "【船橋競馬　京成盃グランドマイラーズ】フォーヴィスム重賞3勝目　吉原会心、大外から決め手うなった",
+    "291218": "【地方競馬】フォーヴィスムが京成盃ＧＭで重賞連続Ｖ　吉原寛は今年重賞初制覇「素晴らしい脚」",
+    "291217": "【船橋・京成盃グランドマイラーズ結果】フォーヴィスムが差し切って重賞連勝！",
+    "290933": "【船橋・京成盃グランドマイラーズ枠順】前走でダートグレード競走制覇のフォーヴィスムは8枠9番",
+    "287243": "【地方競馬】2024年ダートグレード競走の年間レーティング発表　最高値は東京大賞典の118.25",
+    "286202": "【地方競馬】ホーリーグレイルがデイリー杯ニューイヤーカップで重賞初制覇",
+    "285291": "【兵庫GTレース後コメント】フォーヴィスム吉原寛人騎手ら",
+    "285288": "【園田競馬11R　兵庫ゴールドトロフィー】川崎のフォーヴィスム　叩き合い制し地方所属馬初の戴冠",
+    "285287": "【地方競馬】川崎のフォーヴィスムが地方馬として兵庫ゴールドトロフィー初制覇",
+    "285283": "【兵庫ゴールドT】逃げたエートラックスは3着　上位2頭から5馬身差　鮫島克駿騎手「最後は止まって…」",
+    "285284": "【兵庫ゴールドT】サンライズホーク鼻差2着　連覇逃し「悔しい」Mデムーロ騎手",
+    "285276": "【園田競馬11R　兵庫ゴールドトロフィー】地方所属馬初V!　フォーヴィスム　鼻差の接戦制す",
+    "325935": "名牝マルシュロレーヌの初仔 マルシュボヌールが初勝利なるか",
+    "321353": "半姉はマイルCS覇者のナミュール ブルージュが2勝目なるか",
+    "319066": "名牝マルシュロレーヌの初仔 マルシュボヌールが古川奈穂騎手で初勝利なるか",
+    "317623": "名牝マルシュロレーヌの初仔 マルシュボヌールが要注目のデビュー戦だ",
+    "309771": "重賞2勝＆24年エリザベス女王杯で2着のラヴェルが登録抹消 ノーザンファームで繁殖馬になる予定",
+    "307268": "【新涼特別】半姉は名牝マルシュロレーヌ フィドルファドルが連勝狙う",
+    "293888": "【土曜中山5R】叔母は名牝マルシュロレーヌ リバーバレイトがモレイラ騎手で初勝利なるか",
+    "293927": "半姉はマイルCS覇者のナミュール ブルージュが初勝利なるか",
+    "286828": "【若潮S】半姉は23年マイルCS覇者のナミュール アルセナールがオープン入りなるか",
+    "276587": "半姉はマイルCS覇者のナミュール ブルージュがきょうだい4頭目の新馬勝ち狙う",
+    "276407": "近親にアエロリットやミッキーアイル 国枝師も「いいモノを持っている」と話すガルダイア/関東馬メイクデビュー情報",
+    "275396": "後の活躍馬がズラリ 中京開催のシリウスSをプレイバック",
+    "275341": "半姉はBCディスタフ覇者のマルシュロレーヌ フィドルファドルが初ダートで初勝利狙う",
+    "274684": "【納屋橋S】半姉はマイルCS覇者のナミュール アルセナールがオープン入りなるか",
+    "273541": "【JRA新馬戦】セレクトセール2億円超えのダノンミッションなどがデビュー",
+    "273348": "半姉は名牝マルシュロレーヌ フィドルファドルが芝でデビュー勝ち狙う",
+    "271136": "引退馬と地域活性!角居勝彦さんの競馬界への“恩返し”",
+    "269794": "ダート重賞2勝バーデンヴァイラーが屈腱炎で引退",
+    "268259": "【大井・帝王賞結果】キングズソードが4角先頭で押し切りV！JpnI・2勝目を挙げる",
+    "267712": "【帝王賞】地方馬14年ぶりの復権へ JpnI馬含む好メンバーがJRA勢に挑む",
+    "347691": "【金沢・JBCスプリント結果】メイショウハチローがJpnI連勝を飾る",
+    "347207": "【金沢・JBCスプリント枠順】メイショウハチローは8枠11番、ウィルソンテソーロは7枠10番",
+    "347192": "【JBCスプリント・枠順確定】南部杯制覇メイショウハチローは8枠11番　川田将雅騎手のウィルソンテソーロは7枠10番",
+    "347191": "【11.3金沢JBCスプリント　枠順確定】4回目のJpn1制覇狙うウィルソンテソーロは7枠10番",
+    "346116": "【11.3JBC競走】JBCスプリント　マテンロウコマンド、メイショウハチローなどが選定馬に",
+    "343545": "【浦和・オーバルスプリント結果】タガノミストが3連勝で重賞連勝を飾る",
+    "342975": "【浦和・オーバルスプリント】秋の短距離戦線を占うダートグレード競走 地方馬も決して侮れず",
+    "343272": "【浦和・オーバルスプリント枠順】ダノンフィーゴは1枠1番、インユアパレスは3枠3番",
+    "343269": "【オーバルスプリント】川田将雅騎手のダノンフィーゴは1枠1番　歴代最多5勝の戸崎圭太騎手のインユアパレスは3枠3番",
+    "338047": "コリアスプリントの予備登録馬を発表　日本馬は米G1を完勝のテーオーエルビスなど23頭",
+    "335210": "【さきたま杯レース後コメント】ロードフォンス横山和生騎手ら",
+    "335232": "【さきたま杯】早めに抜け出しロードフォンスJpn1初制覇　秋は海外のBCなども選択肢",
+    "335206": "【地方競馬】さきたま杯　ロードフォンスが３度目の挑戦でＪｐｎ１初制覇　安田師は「ゴール板に入った時は涙が出ました」と感無量",
+    "335197": "【さきたま杯】「涙が出ました」ロードフォンスVに胸が高鳴った安田調教師　今後は「海外も選択肢の一つ」",
+    "335195": "【さきたま杯】「ベストは1200メートルぐらいでは」武豊騎手がママコチャ敗因を分析　直線伸びず5着",
+    "335194": "【さきたま杯】ウィルソンテソーロは追い上げ届かず2着　川田将雅騎手「勝たせてあげたいところでしたけど...」",
+    "335190": "【さきたま杯】ロードフォンスが3番手から抜け出して重賞3勝目　横山和「思い入れは強い。うれしい」",
+    "335191": "【さきたま杯】ロードフォンスが初のJpn1勝利　豪快なガッツポーズの横山和生騎手「一緒に勝てたのが本当にうれしい」",
+    "335182": "【浦和・さきたま杯結果】ロードフォンスが直線半ばで抜け出しJpnI初制覇",
+    "335045": "「若い子に負けない!!」二瓶有加さんのさきたま杯注目馬とは",
+    "338090": "【関屋記念・レースメモ】岩田望来騎手は3回目の挑戦で初勝利　イフラージ産駒の重賞初V導く",
+    "338035": "【関屋記念】道悪に泣いたダノンセンチュリーは11着　戸崎圭太騎手も無念「馬場の影響が…」",
+    "338018": "【関屋記念】岩田望来騎手が復帰ウィークに決めた!　アンパドゥを重賞初挑戦Vに「ルメール騎手が乗っているだけある」",
+    "337513": "【関屋記念・三戸の特注馬】シンザン記念覇者のサンダーストラック　初の古馬相手で重賞2勝目を狙う",
+    "327529": "【ニュージーランドT予想】前走で見せた走りが割引材料!? 中山替わりで軽視したい人気の1頭",
+    "311908": "【今日の注目ポイント】京都で2歳牝馬GIII・ファンタジーS",
+    "311667": "母は重賞2勝のアルビアーノ イトシサがデビュー勝ちなるか",
+    "311806": "【JRA新馬戦】サリオスの半妹サリエンテ、エポカドーロの半弟ダノンクラウディアなどがデビュー",
+    "311808": "【POG】インディチャンプ産駒の良血イトシサが初陣　田中博調教師「ジョッキーがすごくいい感触を持ってくれた」",
+    "303551": "【関屋記念】記録アラカルト",
+    "302955": "1位は三冠牝馬の全姉による「1分31秒5」 関屋記念の勝ち時計ランキング",
+    "293916": "【ニュージーランドT予想】スピードとパワーを兼ね備えていることが重要!? 小柄な馬が苦戦している要因とは",
+    "292252": "【先週のJRA抹消馬】関屋記念覇者の半妹アルメリア、ダート短距離で3勝挙げたエメラルドビーチなど",
+    "288216": "【きさらぎ賞】エリカアンディーヴ　ワンターン合う、吉岡師「持続力ある」",
+    "287933": "【きさらぎ賞】米国生まれのエリカアンディーヴ 史上初の外国産牝馬Vなるか",
+    "287648": "日本人騎手が20連勝中のシルクロードS ルメートル騎手が2人目の外国人ジョッキーVなるか",
+    "285829": "【京都金杯】アスクコンナモンダ　好時計マーク　名手ルメートルも重賞初Ｖへ意欲「たくさん勝ちたい」",
+    "272160": "【関屋記念】売上は62億4286万3600円で昨年より約6億円増加",
+    "271784": "【関屋記念】プレサージュリフト　紅一点Ｖだ　３頭併せ真ん中で活気注入　太田助手「調教を消化できている」",
+    "271789": "【関屋記念】木村厩舎が今年もVへ　デビュー2戦目で重賞制覇の5歳牝馬が3頭併せで反応&気合申し分なし",
+    "351113": "【ステイヤーズS】戦い終えて",
+    "351076": "【ステイヤーズS・各陣営コメント】3番人気で12着大敗のミラージュナイト　丹内祐次騎手が明かした誤算「4コーナーではこれならと…」",
+    "350973": "【ステイヤーズS結果】ローシャムパークが3馬身差で快勝！ 23年オールカマー以来の重賞3勝目",
+    "350929": "【ステイヤーズS予想】平地最長の別定重賞 スタミナと操作性問われる中山3600m",
+    "350926": "【ステイヤーズS・枠順確定】前年覇者に試練の外枠か…牝馬初の連覇を狙うホーエリートは7枠13番　昨年は3枠3番から勝利",
+    "350921": "【ステイヤーズS枠順確定】ホーエリートは7枠13番、ローシャムパークは5枠9番",
+    "350899": "週末お役立ち特注ジョッキー　荻野極騎手",
+    "350843": "【ステイヤーズS出走馬・騎手確定】ホーエリート＆戸崎圭太騎手、ローシャムパーク＆C.ルメール騎手など15頭",
+    "350781": "【ステイヤーズS】追ってひと言",
+    "350754": "【ステイヤーズS・調教後談話】「前走も出来には自信」ショウナンラプンタの上昇度は?　「調教だけなら過去一番」と自信の陣営も",
+    "350638": "【ステイヤーズS予想オッズ】ホーエリートが予想1番人気",
+    "350604": "【ステイヤーズS想定騎手】ホーエリートは戸崎圭太騎手、ミラージュナイトは丹内祐次騎手",
+    "350543": "【ステイヤーズS】ローシャムパーク、ホーエリートなどが登録",
+    "349900": "【ステイヤーズS想定馬・騎手】ローシャムパーク、ホーエリートなど17頭",
+    "345345": "【オクトーバーS結果】アスクセクシーモアがイン突きで接戦制しオープン初勝利",
+    "344114": "【京都大賞典予想オッズ】ダノンシーマが予想1番人気",
+    "344002": "【京都大賞典想定騎手】ディープモンスターは浜中俊騎手、ダノンシーマは川田将雅騎手",
+    "343989": "【京都大賞典展望】復活を目指す昨年の春盾覇者ヘデントールが主役　連覇狙うディープモンスターが強敵",
+    "350539": "25年福島記念を制したニシノティアモが引退　今後は西山牧場で繁殖牝馬に",
+    "350240": "【注目馬動向】2025年福島記念Vのニシノティアモが引退　初年度はセイウンハーデスと配合プラン　西山茂行オーナーが公式ブログで明かす",
+    "348973": "【エ女王杯】戦い終えて",
+    "348945": "【エリザベス女王杯・各陣営コメント】道悪でも3着と意地を見せたアクアヴァーナル　松山弘平騎手「最後はやれると思ったんですが…」",
+    "348930": "【エリザベス女王杯レース後コメント】ラフターラインズ武豊騎手ら",
+    "348877": "【エリザベス女王杯結果】ラフターラインズが鮮やかに差し切りGI初制覇！ 武豊騎手は22年ぶりVで今年GI・4勝目！",
+    "348834": "【エ女王杯】(5)ニシノティアモ　逆襲狙う　徐々に復調実感",
+    "348799": "【エリザベス女王杯前日オッズ】ジュウリョクピエロが4.1倍で1番人気",
+    "348714": "【エ女王杯】(5)ニシノティアモ　淀で大仕事の予感　上原佑師「良い枠を引けた」",
+    "348620": "【エリザベス女王杯】今村聖奈騎手騎乗のジュウリョクピエロは6枠11番に決定　武豊騎手のラフターラインズは15番、カムニャックは7番",
+    "348617": "【エリザベス女王杯枠順確定】カムニャックは4枠7番、ジュウリョクピエロは6枠11番",
+    "348603": "【エリザベス女王杯】ニシノティアモ　ブリンカー着用で好感触　津村「気持ちが戻ってきた感じ」",
+    "348600": "【エ女王杯】ニシノティアモ　復調アピール　津村「ブリンカーを着けてフラットワークから緊張感があった」",
+    "348584": "【エリザベス女王杯・調教後談話】重賞4勝カムニャックに3歳馬ジュウリョクピエロ、ラフターラインズが挑む構図　各陣営のジャッジは…",
+    "351244": "武豊騎手の史上初JRA通算4700勝はカウントダウン残り「1」　歴史的瞬間はいつ?13日は香港で騎乗予定",
+    "351102": "【鳴尾記念】戦い終えて",
+    "351081": "【鳴尾記念・各陣営コメント】勝利まで首差の2着ホウオウビスケッツの岩田康誠騎手「出遅れた」　15番人気3着激走の要因は?",
+    "351049": "【鳴尾記念】「おじワンツー」58歳横山典がJRA重賞最年長V　57歳武豊4700勝お預けもファン興奮",
+    "351045": "【鳴尾記念】武豊騎手は重賞でのJRA通算4700勝ならず　「ゲートが悪くて...」2連勝で王手もガイアメンテは8着",
+    "350972": "【鳴尾記念結果】レディネスが重賞初V！ 横山典弘騎手はJRA最年長重賞勝利記録を更新",
+    "351011": "【5日の注目・阪神11R】武豊騎手が9年ぶりJRA重賞10勝目狙う　通算4700勝へあと3勝のレジェンド",
+    "350866": "【鳴尾記念予想】戦歴から過剰人気の恐れあり!? 過去傾向からも評価を下げたい人気の一角とは",
+    "350846": "今週の武豊騎手は11鞍 ペリエールで19年ぶりのチャンピオンズC制覇なるか",
+    "350927": "【鳴尾記念・枠順確定】約1年半ぶり復帰戦のロードデルレイは7枠14番　佐賀の飛田愛斗騎手がJRA重賞騎乗のゴンバデカーブースは8枠17番",
+    "350923": "【鳴尾記念枠順確定】ゾロアストロは7枠13番、サトノシャイニングは7枠15番",
+    "350844": "【鳴尾記念出走馬・騎手確定】ゾロアストロ＆岩田望来騎手、サトノシャイニング＆西村淳也騎手など18頭",
+    "350784": "【鳴尾記念】追ってひと言",
+    "350749": "【鳴尾記念・調教後談話】「追い切りで一段とスイッチ」ゾロアストロは重賞連勝へ万全　サトノシャイニング陣営も状態に自信",
+    "350639": "【鳴尾記念予想オッズ】サトノシャイニングが予想1番人気",
+    "350607": "【鳴尾記念想定騎手】サトノシャイニングは西村淳也騎手、レディネスは横山典弘騎手",
+    "350544": "【鳴尾記念】ゾロアストロ、サトノシャイニングなどが登録",
+    "349931": "【鳴尾記念想定馬・騎手】ゾロアストロ、サトノシャイニングなど18頭",
+    "349015": "【AI予想・マイルCS】実力馬の好走が目立つ秋のマイル王決定戦！ 人工知能は配当妙味に期待できる3頭に注目",
+    "346277": "ワンダーディーン国内外の大舞台経てJBCクラシックへ　母譲りの勝負根性で中野助手「勝ちたい」",
+    "327783": "【阪神牝馬S・レースメモ】4歳馬が4年連続25勝目!　ルメール騎手は初制覇",
+    "327528": "【阪神牝馬S予想】過去傾向や戦歴から人気でも信用ならず！ GI馬の好走を阻む消去法データ",
+    "310029": "【今日の注目ポイント】京都でマイルCSの前哨戦スワンS",
+    "309797": "【JRA新馬戦】イクイノックスの全妹イクシード、ブエナビスタの仔グランビスタなどがデビュー",
+    "298215": "【日本ダービー】ミュージアムマイル、20年コントレイル以来の2冠へ　高柳大師「いい状態。おのずといい結果に」",
+    "283927": "【POG】何と9Fから時計に 無傷2連勝中の良血マスカレードボールが意欲の攻め実施/馬三郎のつぶやき",
+    "280687": "一族には国内外の活躍馬ずらり 1.5億円馬ダノンピクチャー/関東馬メイクデビュー情報",
+    "277067": "【先週のJRA抹消馬】“幻のGI馬”ことクリノガウディー、22年浦和記念の覇者クリノドラゴンなど",
+    "276795": "23年阪神牝馬Sを制したサウンドビバーチェが登録抹消 三嶋牧場で繁殖入り",
+    "276780": "セントライト記念覇者のアーバンシックは菊花賞へ　アドマイヤテラは武豊とのコンビで参戦予定",
+    "276747": "オークスでは放馬→競走除外　23年阪神牝馬S覇者サウンドビバーチェが引退し三嶋牧場で繁殖入り",
+    "276743": "昨年の阪神牝馬S覇者サウンドビバーチェが引退、繁殖入り",
+    "272678": "【CBC賞】戦い終えて",
+    "272616": "【CBC賞】グランテスト3着「最後までしっかり走りきって」アグリ17着「この暑さにやられた印象」",
+    "272589": "【CBC賞結果】ドロップオブライトがV！ 福永祐一調教師重賞初制覇！",
+    "272433": "【CBC賞予想】芝コースは絶好コンディション 高速決着は必至のスピード勝負を制すのは？",
+    "272549": "【CBC賞】傾向と対策",
+    "296971": "【先週のJRA抹消馬】歴代賞金王ウシュバテソーロ、22年兵庫CS覇者ブリッツファングなど",
+    "275511": "【清秋ジャンプSレース後コメント】スマイルスルー高田潤騎手ら",
+    "275486": "【清秋JS結果】スマイルスルーが6馬身差V レコードタイムを3秒更新",
+    "264288": "【京都HJレース後コメント】サンデイビス上野翔騎手ら",
+    "264272": "【京都HJ結果】6番人気サンデイビスが5馬身差Vで重賞初制覇",
+    "264113": "【京都HJ予想】約4000mの距離＆18回の障害飛越 好走には先行力が欲しい",
+    "264211": "【今日の注目ポイント】東京で京王杯SCと京都で京都HJの2重賞",
+    "264165": "【京都HJ枠順確定】アサクサゲンキは2枠2番、ヴァリアメンテは3枠3番",
+    "264095": "【京都HJ出走馬・騎手確定】アサクサゲンキ&小牧加矢太騎手、ヴァリアメンテ&西谷誠騎手など10頭",
+    "263923": "【京都HJ予想オッズ】アサクサゲンキが予想1番人気",
+    "263805": "【京都HJ想定騎手】アサクサゲンキは小牧加矢太騎手、ヴァリアメンテは西谷誠騎手",
+    "263698": "【京都HJ】アサクサゲンキ、サクセッションらが登録",
+    "256383": "小倉競馬出来事&制裁",
+    "245826": "【カシオペアS結果】3番人気アルナシームが差し切り快勝",
+    "243057": "【ポートアイランドSレース後コメント】ドーブネ吉田隼人騎手ら",
+    "243038": "【ポートアイランドS結果】ドーブネが人気に応えて2番手から押し切りV！",
+    "237874": "【関屋記念想定】セルバーグ、ディヴィーナなど17頭",
+    "237179": "【中京記念】戦い終えて",
+    "237142": "【中京記念】サブライムアンセム11番人気で5着　牝馬3頭すべて掲示板",
+    "305889": "【先週のJRA抹消馬】障害重賞4勝のホッコーメヴィウス、ダート短距離で6勝挙げたアームズレインなど",
+    "304991": "【新潟JS結果】インプレスが人気に応えて重賞初V 佐々木晶三調教師はJRA全10場重賞制覇達成",
+    "304933": "【新潟JS枠順確定】ホッコーメヴィウスは6枠10番、サイードは6枠9番",
+    "304881": "【新潟JS出走馬・騎手確定】インプレス＆小牧加矢太騎手、ヒートオンビート＆石神深一騎手など14頭",
+    "304740": "【新潟JS予想オッズ】インプレスが予想1番人気",
+    "304642": "【新潟JS想定騎手】インプレスは小牧加矢太騎手、サイードは小坂忠士騎手",
+    "304562": "【新潟JS】ホッコーメヴィウス、アサクサゲンキらが登録",
+    "289128": "【小倉JS結果】スマイルスルーが逃げ切り4連勝＆重賞連勝！",
+    "289049": "【小倉JS枠順確定】アサクサゲンキは1枠1番、スマイルスルーは5枠8番",
+    "288997": "【小倉JS出走馬・騎手確定】アサクサゲンキ＆小牧加矢太騎手、スマイルスルー＆高田潤騎手など14頭",
+    "288786": "【小倉JS予想オッズ】スマイルスルーが予想1番人気",
+    "288772": "【小倉JS想定騎手】スマイルスルーは高田潤騎手、サイードは小坂忠士騎手",
+    "288581": "【小倉ジャンプS】アサクサゲンキ、スマイルスルーらが登録",
+    "287850": "障害界にスター候補続々！ 中山GJに向けて平地の活躍馬が多数勝ち上がり",
+    "286285": "【フェアリーS】レイユール　直線脚伸ばして先着　嶋田は好感触「変わりなくいい」",
+    "278670": "【アルテミスS】ブラウンラチェット　ルメールを背にWコースで併入、手塚師「重賞でもやれる」",
+    "270116": "【新馬戦】レッドベルダンス　シャープな伸び脚披露でＶ発進へ好感触　手塚師「素直な性格をしているし、二千もこなせる」",
+    "260220": "【美浦Sレース後コメント】キングズパレス松岡正海騎手ら",
+    "348823": "【エ女王杯】(17)ケリフレッドアスク　5度目のG1挑戦　藤原師「上積みある」",
+    "348706": "【エ女王杯】(17)ケリフレッドアスク　一発を狙う　陣営「条件は心配していない」",
+    "348549": "【エリザベス女王杯・調教後馬体重】カムニャックは504kg、ジュウリョクピエロは490kg",
+    "348509": "【エリザベス女王杯出走馬・騎手確定】カムニャック＆川田将雅騎手、ジュウリョクピエロ＆今村聖奈騎手など18頭",
+    "347635": "【エリザベス女王杯】C.ルメール騎手が歴代最多タイの4勝目なるか ジョスランで参戦",
+    "348479": "【エ女王杯】ケリフレッドアスク　叩いた上積み上昇ムード　田代助手「いい動き」",
+    "348291": "【エリザベス女王杯・超ブル診断ステップレース編】牡馬相手のG2叩いた5歳馬のレース選択、レースぶりを高評価",
+    "330792": "【先週のJRA抹消馬】芝マイルで活躍のセッション、ダ1800mで5勝のロードアヴニールなど",
+    "312545": "【みやこS予想】前走の好走は様々な面で恵まれたことが要因!? 過去の傾向からも強くは推せない人気馬",
+    "287067": "【プロキオンＳ展望】実績上位のドゥラエレーデが主役張る",
+    "283627": "【師走S】ロードアヴニール 待望のオープン初勝利　横山和　成長に期待「吸収しながら頑張って」",
+    "283569": "【師走Sレース後コメント】ロードアヴニール横山和生騎手ら",
+    "283553": "【中山10R・師走S】3着続きに終止符!　ロードアヴニールがオープン初V　横山和生騎手「力をつけている最中」",
+    "283532": "【師走S結果】ロードアヴニールが人気に応えてオープン初勝利",
+    "283411": "【今日の注目ポイント】2歳女王決定戦・阪神JFと香港国際競走",
+    "282441": "【チャンピオンズC予想】前走の初角での位置取りに注意！ 前哨戦の勝利を鵜呑みにできない人気馬とは",
+    "282278": "ドウデュースは予定通り有馬記念へ向かう",
+    "280237": "【武蔵野S予想】関西馬が圧倒的な良績を残す！ 関東馬はGIでも通用する能力が必要不可欠",
+    "279876": "【みやこS】戦い終えて",
+    "279836": "【みやこSレース後コメント】サンライズジパング鮫島克駿騎手ら",
+    "279810": "【みやこS】ドゥラエレーデは3番手追走から後退11着「ベストポジションではないところで…」北村友一騎手悔やむ",
+    "279811": "【みやこS】3歳サンライズジパングが古馬撃破「ライバルのフォーエバーヤングも頑張っていたし」鮫島克駿騎手",
+    "279807": "【みやこS】11番人気アウトレンジ2着激走で3連単23万円超　半馬身差負けに「もうちょっとでした」横山和生騎手",
+    "279804": "【みやこS】オメガギネスは中団追走から10着大敗「4角を待たずしていっぱいに…」藤岡佑介騎手",
+    "279800": "【みやこＳ】サンライズジパングが重賞２勝目　鮫島駿「同世代の３歳馬が頑張っていたので」",
+    "279799": "【みやこS】1番人気オメガギネスは見せ場なく10着　重賞5度目の挑戦も掲示板も外す",
+    "312272": "【先週のJRA抹消馬】22年ニュージーランドTで3着のリューベック、芝中距離で4勝のキミノナハマリアなど",
+    "311372": "【カノープスS結果】4番人気シゲルショウグンが控える競馬でV",
+    "309351": "「いきなり?」「テンション上がる」土曜発売開始のWIN5キャリーオーバー発生にSNS興奮",
+    "309324": "【グリーンチャンネルC結果】斤量60キロのオメガギネスが4馬身差の完勝",
+    "309347": "今日から土曜日発売開始のWIN5　いきなりキャリーオーバー2億5706万3660円!　残り3票はすべて人気薄",
+    "309277": "東京ダ1600m巧者のエルゲルージ グリーンチャンネルCで好配提供だ",
+    "309133": "【毎日王冠】追ってひと言",
+    "309008": "【毎日王冠予想オッズ】サトノシャイニングが予想1番人気",
+    "308918": "【毎日王冠想定騎手】サトノシャイニングは武豊騎手、ホウオウビスケッツは岩田康誠騎手",
+    "308863": "【毎日王冠】チェルヴィニア、レーベンスティールらが登録",
+    "308510": "ミアネーロは新潟牝馬Ｓを目標に調整",
+    "308455": "【注目馬動向】新馬戦圧勝のボクマダネムイヨはもちの木賞とJBC2歳優駿の両にらみ",
+    "307791": "静内農業高校生産「ナリタトップスターの2024」は850万円で落札/セプテンバーセール",
+    "301600": "【ジュライS結果】シゲルショウグンが5馬身差圧勝でオープン初V",
+    "301560": "【今日の注目ポイント】小倉で短距離ハンデ重賞・北九州記念",
+    "298683": "【アハルテケSレース後コメント】ウェイワードアクト戸崎圭太騎手ら",
+    "298659": "【アハルテケS結果】ウェイワードアクトが逃げ切りオープン初勝利",
+    "286320": "【有力馬情報】ダノンデサイル好調維持/馬三郎のつぶやき",
+    "280455": "【武蔵野Sレース後コメント】エンペラーワケア川田将雅騎手ら",
+    "351292": "【中日新聞杯想定騎手】ライヒスアドラーはC.ルメール騎手、サヴォアフェールは松山弘平騎手",
+    "351176": "【中日新聞杯】キングスコール、ライヒスアドラーなどが登録",
+    "350933": "【中日新聞杯想定馬・騎手】キングスコール、エコロヴァルツなど21頭",
+    "348414": "【注目馬動向】天皇賞・秋で14番人気ながら4着大健闘のタガノデュードはジャパンCへ",
+    "351096": "【ラピスラズリS結果】ロードフォアエースが内から抜け出し連覇達成",
+    "340543": "【キーンランドC】丹内祐次騎手「まだまだこれからの馬」3歳馬ロジケープは重賞初挑戦も6着　連勝3でストップ",
+    "340470": "【キーンランドC結果】武豊騎手騎乗のサウンドモリアーナがGI馬2頭を退け重賞初制覇！",
+    "340467": "【キーンランドC・馬体重】パンジャタワーは494kg(+6)、ロジケープは500kg(+2)",
+    "340412": "【キーンランドC前日オッズ】パンジャタワーが2.0倍で1番人気",
+    "340271": "【キーンランドC】連覇を狙うパンジャタワーは2枠3番　ウインカーネリアンは4枠8番　枠順確定",
+    "340265": "【キーンランドC枠順確定】パンジャタワーは2枠3番、ナムラクララは1枠1番",
+    "340260": "【岩田康誠の熱血!!競馬道】アスクエジンバラが栗東に帰厩　「手綱がいらないのでは…」セントライト記念へ調教初日から落ち着き十分",
+    "340209": "【キーンランドC出走馬・騎手確定】パンジャタワー＆松山弘平騎手、ナムラクララ＆浜中俊騎手など16頭",
+    "340027": "【キーンランドC予想オッズ】パンジャタワーが予想1番人気",
+    "339939": "【キーンランドC想定騎手】パンジャタワーは松山弘平騎手、ウインカーネリアンは三浦皇成騎手",
+    "339921": "【キーンランドＣ展望】連覇を狙うパンジャタワーが中心",
+    "339858": "【キーンランドC】ウインカーネリアン、パンジャタワーなどが登録",
+    "339659": "【キーンランドC想定馬・騎手】ウインカーネリアン、パンジャタワーなど19頭",
+    "339450": "【キーンランドC想定】ウインカーネリアン、パンジャタワーなど10頭",
+    "336649": "【安達太良Sレース後コメント】マサノカナリア石川裕紀人騎手ら",
+    "336592": "【安達太良S結果】マサノカナリアが接戦を制してオープン初勝利",
+    "336553": "【今日の注目ポイント】福島でOP特別の安達太良S",
+    "329262": "【モルガナイトSレース後コメント】サウンドモリアーナ吉田隼人騎手ら",
+    "350254": "【ステイヤーズS】牝馬初の連覇なるか ホーエリートが史上6頭目の偉業に挑む",
+    "345319": "【アイルランドT】戦い終えて",
+    "345298": "【アイルランドT・陣営談話】1000メートル通過57秒9で逃げたセキトバイーストの浜中俊騎手「去年はスローペースにして...」",
+    "345294": "【アイルランドTレース後コメント】カムニャック川田将雅騎手ら",
+    "345252": "【アイルランドT結果】オークス馬カムニャックが貫禄の差し切りV！ 重賞4勝目",
+    "345187": "【アイルランドT前日オッズ】カムニャックが3.2倍で1番人気",
+    "345065": "【アイルランドT】昨年のオークス馬カムニャックは大外の8枠16番　クイーンズウォークは2枠3番",
+    "345058": "【アイルランドT枠順確定】カムニャックは8枠16番、クイーンズウォークは2枠3番",
+    "344972": "【アイルランドT出走馬・騎手確定】カムニャック＆川田将雅騎手、クイーンズウォーク＆西村淳也騎手など16頭",
+    "344927": "【アイルランドT】追ってひと言",
+    "344752": "【アイルランドT予想オッズ】カムニャックが予想1番人気",
+    "344761": "【アイルランドT】ミアネーロ　復活の重賞Vを　林師「落ち着きが出て凄くいい」",
+    "344725": "【アイルランドT】復調したミアネーロが重賞2勝目を狙う　林調教師「何とかもう一つタイトルを」",
+    "344703": "【アイルランドT想定騎手】カムニャックは川田将雅騎手、クイーンズウォークは西村淳也騎手",
+    "344683": "【アイルランドT展望】カムニャック主役任せろ　持ち前の末脚生かせる東京はベスト舞台",
+    "344585": "【アイルランドT】カムニャック、セキトバイーストなどが登録",
+    "344426": "【アイルランドT想定馬・騎手】カムニャック、セキトバイーストなど16頭",
+    "344233": "【京都大賞典】ブリンカー初装着で激変の予感!ミクニインスパイアは「いい経験になった」宝塚記念12着から反撃へ",
+    "344084": "【京都大賞典】ミクニインスパイアがオールカマーより淀を選択したワケ　林師「あれだけの馬場で走って…」",
+    "288175": "【先週のJRA抹消馬】昨年の福島牝馬S覇者コスタボニータ、22年のクラシック戦線沸かせたピースオブエイトやアスクワイルドモアなど",
+    "287417": "【小倉牝馬S結果】フェアエールング、シンティレーションの1着同着！ ともに重賞初制覇",
+    "287351": "【小倉牝馬S】川田将雅騎手騎乗のクイーンズウォークは5枠9番　トップハンデの実績馬は…　枠順決定",
+    "287332": "【小倉牝馬S枠順確定】クイーンズウォークは5枠9番、オーロラエックスは6枠12番",
+    "287301": "【小倉牝馬S出走馬・騎手確定】クイーンズウォーク＆川田将雅騎手、オーロラエックス＆松山弘平騎手など18頭",
+    "287265": "【小倉牝馬S】追ってひと言",
+    "287146": "【小倉牝馬S予想オッズ】クイーンズウォークが予想1番人気",
+    "287056": "【小倉牝馬S想定騎手】クイーンズウォークは川田将雅騎手、オーロラエックスは松山弘平騎手",
+    "286998": "【小倉牝馬S】クイーンズウォーク、アリスヴェリテらが登録",
+    "286882": "【小倉牝馬S想定馬・騎手】クイーンズウォーク、アリスヴェリテなど18頭",
+    "284141": "【ターコイズS】戦い終えて",
+    "284109": "【ターコイズS】ドゥアイズ10度目挑戦もタイトルに届かず3着　Cデムーロ騎手「コーナーで逆手前に」",
+    "284077": "【ターコイズS結果】トップハンデのアルジーヌが差し切り、2連勝で重賞初制覇",
+    "283982": "【ターコイズS】実績上位の3歳牝馬ミアネーロは4枠7番　連勝を狙うアルジーヌは3枠6番　枠順確定",
+    "283980": "【ターコイズS枠順確定】ミアネーロは4枠7番、ドゥアイズは7枠14番",
+    "283914": "【ターコイズS出走馬・騎手確定】ミアネーロ＆C.ルメール騎手、ドゥアイズ＆C.デムーロ騎手など16頭",
+    "283854": "【ターコイズS】追ってひと言",
+    "283773": "【ターコイズS予想オッズ】ミアネーロが予想1番人気",
+    "315886": "【先週のJRA抹消馬】一昨年のエリザベス女王杯覇者ブレイディヴェーグ、22年の日本ダービー1番人気馬ダノンベルーガなど",
+    "314062": "【シトリンS結果】ムルソーが断然人気に応えて2連勝",
+    "310048": "【太秦Sレース後コメント】ハピ菱田裕二騎手ら",
+    "309994": "【太秦S結果】ハピが直線一気でV 約3年5か月ぶりの勝利",
+    "308344": "バルセシートなど、先週の入厩情報/栗東トレセンニュース",
+    "302095": "【阿蘇S結果】5番人気ローズスターが競り合いを制しオープン初V",
+    "302063": "【今日の注目ポイント】七夕賞でドゥラドーレスが重賞初制覇を狙う",
+    "300903": "【次走】テンカジョウは松山とコンビ継続でスパーキングレディーCへ",
+    "300192": "チェルヴァーラなど、先週の入厩情報/栗東トレセンニュース",
+    "292012": "【レグルスS結果】マーブルロックが逃げ切り2連勝",
+    "290702": "ビッグシーザーなど、先週の入厩情報/栗東トレセンニュース",
+    "288117": "【門司Sレース後コメント】ホールシバン秋山稔樹騎手ら",
+    "288050": "【門司S結果】15番人気ホールシバンが突き抜け快勝",
+    "282058": "【カノープスSレース後コメント】ホウオウルーレット岩田康誠騎手ら",
+    "282010": "【カノープスS結果】ホウオウルーレットが差し切り快勝",
+    "334679": "【府中牝馬S予想】前走の馬体重が明暗を分ける!? 臨戦過程にも不安を感じる軽視したい人気馬",
+    "277632": "【オクトーバーS結果】ボーンディスウェイが押し切りオープン初勝利",
+    "272563": "【札幌1R・2歳未勝利】札幌記念デーは武豊騎手Vで開幕　オーケースマイルが逃げ切り「いいキャンターをする馬」",
+    "267121": "【POG】きょうだいに活躍馬多数のオーケースマイル　相沢調教師「ゲートはすごく速い」今週東京デビュー",
+    "264892": "【メイS結果】プレサージュリフトがゴール前の接戦を制す",
+    "254562": "【白富士S結果】1番人気のロードデルレイが差し切って連勝！",
+    "246124": "【POG】新馬Vからさらに上昇ジャンタルマンタル 鮫島駿騎乗で坂路をスイスイ/馬三郎のつぶやき",
+    "244410": "【オクトーバーS結果】4番人気のヤマニンサルバムが逃げ切りV！",
+    "244256": "【今日の注目ポイント】京都で3歳牝馬の最終決戦・秋華賞、東京では東京HJ",
+    "241429": "【注目馬動向】レインフロムヘヴンは毎日王冠かオクトーバーSへ",
+    "236378": "【函館記念】アルナシーム　思い出の地で成長見せる!橋口厩舎2週連続重賞Vへ",
+    "236129": "【函館記念予想オッズ】ローシャムパークが予想1番人気",
+    "235887": "【函館記念想定騎手】ローシャムパークはC.ルメール騎手、アラタは横山武史騎手",
+    "235831": "【函館記念展望】連覇を狙うハヤヤッコＶＳ充実一途の４歳馬ローシャムパーク",
+    "235807": "【函館記念】函館のオーラス重賞に連覇を狙う白毛のハヤヤッコなど21頭が登録",
+    "235624": "【函館記念想定馬・騎手】ドーブネ、ハヤヤッコなど22頭",
+    "235470": "【函館記念想定】ユニコーンライオン、マイネルウィルトスなど14頭",
+    "235416": "【七夕賞予想オッズ】フェーングロッテンが予想1番人気",
+    "284336": "【先週のJRA抹消馬】22年プロキオンS覇者ゲンパチルシファー、今年の京都牝馬Sで16番人気3着のコムストックロードなど",
+    "283365": "【リゲルS結果】シャドウフューリーが差し切りオープン初勝利",
+    "281894": "【キャピタルS結果】8番人気ウォーターリヒトが接戦を制し2連勝",
+    "281509": "【京阪杯予想オッズ】ウインカーネリアンが予想1番人気",
+    "281410": "【京阪杯想定騎手】ウインカーネリアンは三浦皇成騎手、エイシンスポッターはH.ドイル騎手",
+    "281228": "【京阪杯】ドロップオブライト、エイシンスポッターらが登録",
+    "281047": "【京阪杯想定馬・騎手】ドロップオブライト、エイシンスポッターなど23頭",
+    "280961": "【次走】グロリアムンディは引き続き北村宏でチャンピオンズC",
+    "280548": "【オーロC結果】15番人気ゴールデンシロップが大外一気で大激戦制す",
+    "277748": "【信越S結果】レイベリングが抜け出し快勝 2・3着は人気薄で3連単284万5410円の波乱",
+    "276811": "【オパールS結果】トップハンデのビッグシーザーが混戦を制す",
+    "275927": "京都大賞典に出走予定だったテーオーロイヤル　左前橈骨に腫れが認められたため回避",
+    "273058": "【朱鷺S結果】バルサムノートが競り合いを制してV",
+    "272530": "【CBC賞前日オッズ】キタノエクスプレスが4.1倍で1番人気",
+    "272417": "【CBC賞】2度目の重賞V狙うアグリは8枠16番　2連勝中キタノエクスプレスは1枠2番　枠順決定",
+    "322881": "【小倉大賞典予想】前走大敗は現状の能力!? 戦歴や過去の傾向から過剰人気な印象を受ける1頭とは",
+    "287502": "【小倉牝馬S】戦い終えて",
+    "287482": "【小倉牝馬Sレース後コメント】フェアエールング丹内祐次騎手、シンティレーション杉原誠人騎手ら",
+    "287478": "【小倉牝馬S】1番人気のクイーンズウォークは直線で踏ん張り切れず6着　川田将雅騎手「また改めてですね」",
+    "283280": "【朝日杯FS】田口貫太騎手がGI初制覇なるか デイリー杯2歳S2着のドラゴンブーストで参戦",
+    "280658": "【マイルCS】2年目の田口貫太騎手が4回目のGI参戦 自厩舎のニホンピロキーフで一発狙う",
+    "280634": "【エリザベス女王杯】戦い終えて",
+    "280587": "【エリザベス女王杯】G1初挑戦のホールネスが直線伸びて3着　初コンビの坂井瑠星騎手「いい内容で走れました」",
+    "280549": "【エリザベス女王杯結果】秋の女王はスタニングローズ！ 22年秋華賞以来の復活V！",
+    "335979": "【小倉5R新馬戦結果】ファインニードル産駒ブルーチップが初陣飾る",
+    "333339": "母が米Ｇ３勝ち馬・ロンドンガーズは松山を鞍上に１３日阪神でデビュー予定",
+    "330186": "インカーヴィルの2024(ホウオウモノポリー)など、先週のゲート試験/栗東トレセンニュース",
+    "317501": "【浦和・ゴールドC結果】ムエックスが人気に応えて差し切りV！重賞3勝目を挙げる",
+    "317176": "【浦和・ゴールドC枠順】重賞4勝目を狙うフェブランシェは6枠9番",
+    "311649": "ロイヤルファミリーさながら？ 戸崎騎手が京王杯2歳Sで魅せた人気薄での逃げ切り",
+    "305226": "【先週のJRA抹消馬】地方から再転入後に5勝を挙げたシアージスト、芝・ダート双方の短中距離戦で活躍したメイショウフンケイなど",
+    "304698": "【盛岡・クラスターC結果】1番人気サンライズアムールが逃げ切りV！重賞初制覇を飾る",
+    "304669": "【盛岡11R・クラスターC】キャプテン渡辺　サンライズアムール本命!チカッパよりオッズ妙味",
+    "304311": "【盛岡・クラスターC枠順】短距離重賞2勝のチカッパは4枠6番、GI馬ダノンスコーピオンは6枠9番",
+    "304389": "【クラスターC】重賞2勝のチカッパは4枠6番　前走快勝のサンライズアムールは3枠4番　枠順確定",
+    "299340": "【水無月S結果】4番人気サンライズアムールがゴール前で差し切りV",
+    "296259": "【越後Sレース後コメント】ブシン吉田隼人騎手ら",
+    "296222": "【越後S結果】ブシンが人気に応えて差し切り2連勝",
+    "291560": "【米子城S結果】9番人気カルチャーデイが逃げ切り、約1年4か月ぶりのV",
+    "286358": "【すばるS結果】フリームファクシが人気に応えて3馬身差V",
+    "286308": "【すばるS】ヒビキが過去2勝の中京で反撃　辻野調教師「結果が出ている」コース替わりを歓迎",
+    "348165": "【盛岡・すずらん賞結果】リケアカプチーノが断然人気に応え重賞5勝目",
+    "320761": "【大井・金盃結果】グリューヴルムが差し切って重賞初制覇",
+    "320606": "【大井・金盃枠順】トライアルVのツウカイノキズナは5枠9番",
+    "313609": "【先週のJRA抹消馬】ダート重賞3勝のオーサムリザルト、2戦2勝で引退のフィロステファニなど",
+    "312876": "【アルゼンチン共和国杯】戦い終えて",
+    "312820": "【アルゼンチン共和国杯】ボルドグフーシュは11着　横山武史騎手「ラスト50メートルで一気に疲れて…」",
+    "312757": "【AR共和国杯結果】ミステリーウェイが大逃げからの押し切りV！ 人馬ともに重賞初制覇",
+    "312755": "【AR共和国杯・馬体重】ホーエリートは482kg(+10)、スティンガーグラスは474kg(-8)",
+    "312707": "【AR共和国杯前日オッズ】スティンガーグラスが3.3倍で1番人気",
+    "312586": "【アルゼンチン共和国杯】トップハンデのローシャムパークは2枠3番　ルメール騎手のスティンガーグラスは大外に",
+    "312574": "【AR共和国杯枠順確定】ホーエリートは6枠11番、スティンガーグラスは8枠18番",
+    "312563": "大野拓弥　調教中に落馬し骨折で全治３カ月　京王杯２歳Ｓは石橋脩、アルゼンチン共和国杯は菅原明が騎乗へ",
+    "312512": "【AR共和国杯出走馬・騎手確定】スティンガーグラス＆C.ルメール騎手、ホーエリート＆戸崎圭太騎手など18頭",
+    "312502": "ＪＲＡの大野騎手が胸部などを骨折、全治３カ月で休養へ",
+    "312488": "【アルゼンチン共和国杯】追ってひと言",
+    "312351": "【AR共和国杯予想オッズ】レーベンスティールが予想1番人気",
+    "312221": "【AR共和国杯想定騎手】ホーエリートは戸崎圭太騎手、スティンガーグラスはC.ルメール騎手",
+    "312143": "【AR共和国杯】ホーエリート、スティンガーグラスらが登録",
+    "311912": "【AR共和国杯想定馬・騎手】ホーエリート、スティンガーグラスなど19頭",
+    "306413": "【先週のJRA抹消馬】22年皐月賞馬のジオグリフ、昨年のフィリーズレビューを制したエトヴプレなど",
+    "302160": "7月13日の出来事一覧/函館・福島・小倉",
+    "301853": "【阿蘇S】ドゥラレジリエント　坂路単走サッと4F53秒4　牧田師は満足げ「いい走りだった」",
+    "301391": "東京スプリント６着のダノンスコーピオンは幸との新コンビで東海Ｓへ",
+    "301370": "【次走】府中S1着アスクカムオンモアは新潟記念",
+    "295453": "【オアシスS結果】バトルクライが追い比べを制してV 約1年11か月ぶりの勝利",
+    "294071": "【吾妻小富士S結果】ダンテバローズが3馬身差快勝でオープン初勝利",
+    "294002": "【今日の注目ポイント】中山でニュージーランドTと阪神で阪神牝馬S",
+    "274622": "【次走】ママコチャは川田との再コンビでスプリンターズS",
+    "271958": "【BSN賞結果】9番人気ブレイクフォースが直線一気でV",
+    "271906": "【BSN賞】AI予想　ドゥラレジリエント最有力!能力突出",
+    "271098": "【エルムS予想オッズ】ドゥラエレーデが予想1番人気",
+    "271007": "【エルムS見どころ】実力馬ミトノオーの連勝に期待",
+    "271008": "【エルムS想定騎手】ドゥラエレーデは武豊騎手、ミトノオーは松山弘平騎手",
+    "271001": "【エルムＳ展望】秋の大舞台を見据えるドゥラエレーデが中心",
+    "270934": "【エルムS】ミトノオー、ドゥラエレーデらが登録",
+    "270815": "【エルムS想定馬・騎手】ミトノオー、ドゥラエレーデなど18頭",
+    "270675": "【有力馬動向】UAEダービー以来でも態勢OK バロンドール栗東CWで好時計記録/馬三郎のつぶやき",
+    "346308": "【菊花賞】ロブチェン　房野助手「ここを攻めないと一生の悔いが残る」　攻め直しの姿勢でこん身の仕上げで送り出す",
+    "346187": "【菊花賞】杉山晴紀師　原点の菊花賞で大輪を咲かせる「縁のあるレースなのかなと」",
+    "326299": "【大阪杯】武豊騎手が3年ぶり3勝目へ 宝塚記念覇者のメイショウタバルで参戦だ",
+    "308311": "G1・10勝ゴールデンシックスティが馬場馬術に挑戦 28日の「引退競走馬杯」にて",
+    "306853": "【今日の注目ポイント】中山で紫苑Sと阪神でセントウルS",
+    "306689": "【JRA新馬戦】クイーンズリングの半弟ビリージェイなどがデビュー",
+    "302235": "【セレクトセール】クリソベリルの牡馬が1億円!兄は22年小倉大賞典を制したアリーヴォ!",
+    "293269": "【大阪杯】毎年1頭は馬券圏内に食い込む4角5番手以下　伏兵オススメは5歳世代のG1馬",
+    "289095": "シルクレーシングの4連覇なるか 小倉大賞典に昨年覇者エピファニーが参戦",
+    "274492": "ブラストワンピース、ノンコノユメらGI馬も 引退競走馬多数の馬術大会が開催",
+    "272347": "ゴールドドリーム産駒のJRA一番星なるか 良血馬ジャナドリアが今週末初陣",
+    "271063": "近親には芝・ダート双方の活躍馬多数 武井師も期待よせるジャナドリア/関東馬メイクデビュー情報",
+    "270305": "【今日の注目ポイント】各場で3勝クラスがメイン 新馬戦でタッチングスピーチの仔などがデビュー",
+    "270233": "【JRA新馬戦】GI・2勝馬ショウナンパンドラの仔ショウナンサムデイなどがデビュー",
+    "270117": "【新馬戦】グレインワーク　２２年小倉大賞典覇者の半兄・アリーヴォの背を追う　池添師「体形＆気性的にも中距離くらいがいい」",
+    "270067": "【小倉新馬戦】グレインワーク　兄・アリーヴォに続く!水準以上の動き",
+    "270034": "GI・2勝で種牡馬としても活躍中スワーヴリチャードの姪 セレーネアステールが小倉で初陣へ/関西馬メイクデビュー情報",
+    "269829": "【ＰＯＧ】グレインワークは次週小倉デビュー　半兄はアリーヴォ（栗東発）",
+    "269739": "ダノンフェアレディは９月中山開催のサフラン賞へ向かう",
+    "268831": "【POG】ラインパシオンは大江原比呂で函館2歳Sへ/馬三郎のつぶやき",
+    "347326": "【今日の注目ポイント】秋の中距離王者決定戦・天皇賞(秋)",
+    "347131": "【POG】半姉に重賞勝ち馬がいるコールセレストは指揮官が素質を絶賛　武井亮調教師「すごくいいですね」",
+    "347101": "【JRA新馬戦】イクイノックスの全妹エクアトーレなどがデビュー",
+    "346832": "イクイノックスの全妹エクアトーレが土曜東京でデビュー/関東馬メイクデビュー情報",
+    "336829": "【セレクトセール2026】2頭目ではやくも1億円超え!牝馬G1戦線で活躍ハーパーの半弟「セレスタの2025」が1億3500万円",
+    "336827": "【セレクトセール２０２６】初日初の“億超え”はセレスタ２５で１億３５００万円　ヴァレーデラルナ＆ハーパーの弟　購買者はエムズレーシング",
+    "320913": "【今日の注目ポイント】開幕週東京の白富士Sでウィクトルウェルスが5連勝を狙う",
+    "320847": "【JRA新馬戦】ジャスティンパレスの半妹ダイヤモンドパレス、セレクトセール1億9000万円のコンティなどがデビュー",
+    "301455": "岩田望来騎手の英国初騎乗は2着　名門ハガス厩舎の管理馬　9頭立て7番人気で見せ場十分",
+    "299632": "【東京ダービー】カナルビーグルは5着　最年少Jpn1制覇がかかっていた吉村誠之助騎手「少し硬さが…」",
+    "299545": "岩田望来騎手が英国武者修行へ「ムーア騎手を尊敬」「同じところで乗りたい」昨夏フランスに続く渡欧",
+    "293687": "【桜花賞】「大きな1勝になりました」G1騎手として初クラシックの24歳が2歳女王と1冠目奪取だ",
+    "283661": "【阪神JF】JRA・G1初勝利の6年目騎手　2歳女王と「まずは桜花賞を目指していきたい」",
+    "283592": "【阪神JF】武豊騎手「最後は厳しくなった」リリーフィールドは直線失速の12着",
+    "283589": "【阪神JF】上村調教師は大喜び「桜花賞に向け、まだまだこれから成長してくれる」アルマヴェローチェが2歳女王",
+    "283586": "【阪神JF】スリールミニョンが直線で伸びて5着　永島まなみ騎手「しまいも脚を使ってくれました」",
+    "283580": "【阪神JF】7番人気のテリオスララが3着　しぶとく脚を使うもMデムーロ騎手「1600メートルだと少し忙しい」",
+    "283581": "【阪神JF】9番人気ビップデイジーが追い込んで2着　幸英明騎手「惜しかったですね。次が楽しみです」",
+    "283563": "【阪神JF】アルマヴェローチェが2歳女王　岩田望来騎手が61回目の挑戦でG1初勝利「やっと勝つことが…」",
+    "343350": "【今日の注目ポイント】中山で代替競馬 金沢では白山大賞典",
+    "342992": "【JRA新馬戦】重賞2勝馬ドゥーラの半弟メダルボーイなどがデビュー",
+    "338135": "【クイーンS】戦歴尊重　4歳エリカエクスプレスが軸　心強い武豊騎乗",
+    "331887": "【オークス予想】2ケタ人気で好走馬の共通点は？ 過去データから探るGIオークス",
+    "331791": "【オークス予想】桜花賞組は前走の着順に注意!? 現状の実力以上の人気が予想される軽視すべき一頭とは",
+    "331814": "【オークス】エンネ“エエね”デビュー72日目の最速Vへ吉兆の13番",
+    "331480": "【AI予想・オークス】牝馬クラシック二冠目は王道路線を歩む馬が強さを見せる！ 人工知能も前走桜花賞組に高評価",
+    "305618": "【今日の注目ポイント】新潟2歳Sと札幌でキーンランドC",
+    "305458": "【JRA新馬戦】ウインマリリンの半妹ウインベルチェーロなどがデビュー",
+    "305448": "【POG】重賞2勝のドゥーラの半妹　フィラーエが24日中京5Rでデビュー　永島まなみ騎手とコンビ",
+    "304071": "【クイーンS】記録アラカルト",
+    "303941": "【クイーンS】傾向と対策",
+    "303603": "【クイーンS】レーゼドラマ末脚全開　3歳&勢いに乗るキング姐さんもプラス材料",
+    "297948": "【オークス予想】2ケタ人気で好走する馬の共通点は？ 過去データから探るGIオークス",
+    "297617": "【AI予想・オークス】王道路線を歩む馬が主役!? 人工知能も桜花賞上位馬を素直に評価",
+    "292896": "【先週のJRA抹消馬】重賞2勝のドゥーラ、21年レパードS覇者メイショウムラクモなど",
+    "292502": "ドゥーラで重賞2勝の斎藤新騎手が引退した愛馬に感謝「G1を勝てるかもと、夢を見させてくれた」",
+    "292472": "23年秋華賞4着ドゥーラが引退 今後は繁殖入りへ",
+    "292384": "23年クイーンSなど重賞2勝のドゥーラが引退、繁殖入り　秋華賞4着後に屈腱炎を発症",
+    "319483": "【先週のJRA抹消馬】GI・2勝のソウルラッシュ、ダート牝馬重賞5勝のグランブリッジなど",
+    "319131": "23年フィリーズレビュー覇者シングザットソングが登録抹消 白老ファームで繁殖入りの予定",
+    "319054": "2023年報知杯FR覇者シングザットソングが引退　白老ファームで繁殖入りへ",
+    "317165": "【ターコイズSレース後コメント】ドロップオブライト松若風馬騎手ら",
+    "317144": "【ターコイズS】「追えなかった」ルメール騎手の1番人気ウンブライルは重賞12度目挑戦もまさかの大敗",
+    "317107": "【ターコイズS結果】ドロップオブライトが激戦を制し重賞2勝目 松若風馬騎手はJRA通算500勝達成",
+    "317025": "【ターコイズS】ルメール騎手のウンブライルは3枠6番　中山替わりで巻き返しを期すホウオウラスカーズは8枠15番",
+    "317020": "【ターコイズS枠順確定】チェルビアットは8枠16番、ビップデイジーは5枠9番",
+    "316944": "【ターコイズS出走馬・騎手確定】チェルビアット＆戸崎圭太騎手、ビップデイジー＆西村淳也騎手など16頭",
+    "316876": "【ターコイズS】追ってひと言",
+    "316766": "【ターコイズS予想オッズ】チェルビアットが予想1番人気",
+    "316646": "【ターコイズS想定騎手】ビップデイジーは西村淳也騎手、チェルビアットは戸崎圭太騎手",
+    "316539": "【ターコイズS】ウンブライル、ボンドガールらが登録",
+    "316277": "【ターコイズS想定馬・騎手】ウンブライル、ボンドガールなど20頭",
+    "312202": "【まほろばSレース後コメント】エアファンディタ亀田温心騎手ら",
+    "312117": "【まほろばS結果】10番人気エアファンディタがゴール前の激戦を制す",
+    "310333": "【注目馬動向】スワンS15着のアルテヴェローチェは室町S　アイルランドT10着のセキトバイーストはエリザベス女王杯",
+    "304082": "【クイーンS】戦い終えて",
+    "336277": "【函館新馬戦】トムクリオーザ　藤原厩舎2歳勢トップバッター!　初陣Vへ態勢整う「洋芝は合いそう」",
+    "320408": "【下鴨Sレース後コメント】アスクシュタイン坂井瑠星騎手ら",
+    "320322": "【今日の注目ポイント】小倉牝馬Sでジョスランが重賞初制覇を狙う",
+    "311296": "【菅名岳特別レース後コメント】アスクシュタイン松本大輝騎手ら",
+    "294378": "【皐月賞予想オッズ】クロワデュノールが予想1番人気",
+    "294383": "【皐月賞】21頭の香港馬名・馬名意味を紹介！『草地法師』『玄小駒』はどの馬？",
+    "294273": "【皐月賞想定騎手】クロワデュノールは北村友一騎手、サトノシャイニングは西村淳也騎手",
+    "294269": "【皐月賞展望】最優秀２歳牡馬クロワデュノールの１強ムード　エリキングなど多彩なメンバーが逆転狙う",
+    "293693": "【皐月賞出走馬決定順】フルゲート18頭に対して21頭が登録 収得賞金1600万円で1/2抽選に",
+    "293530": "【皐月賞】クロワデュノール、マスカレードボールらが登録",
+    "292726": "【毎日杯】戦い終えて",
+    "292703": "【毎日杯レース後コメント】ファンダム北村宏司騎手ら",
+    "292674": "【毎日杯】1番人気リラエンブレムは直線伸びず7着で初黒星　浜中俊騎手「動かないままで終わってしまった」",
+    "292644": "【毎日杯結果】ファンダムが無傷の3連勝で重賞初制覇！",
+    "292551": "【毎日杯予想】春のクラシックに向かう3歳馬にとってラストチャンス 器用さよりも総合力、決め手勝負に",
+    "292550": "【毎日杯】武豊騎手×福永祐一厩舎が重賞で2度目のコンビ　良血ネブラディスクは5枠5番　枠順決定",
+    "292522": "【毎日杯枠順確定】リラエンブレムは7枠8番、ネブラディスクは5枠5番",
+    "292490": "【毎日杯出走馬・騎手確定】リラエンブレム＆浜中俊騎手、キングノジョー＆坂井瑠星騎手など10頭",
+    "345690": "【注目馬動向】アメリカンステージはBCターフスプリント本線もマーフィー騎手との再コンビでBCスプリントへの出走濃厚",
+    "342289": "【注目馬動向】ママコチャは武豊騎手とコンビ継続でスプリンターズSへ...栗東所属馬の次走報まとめ",
+    "341918": "【新馬戦】ヴェトロテンペスタ　快逃デビュー星　今季１００勝目のルメール「楽勝でした。次も楽しみ」",
+    "341294": "兄は若駒S覇者 ヴェトロテンペスタがルメール騎手で始動/関東馬メイクデビュー情報",
+    "338107": "【アイビスSD・ヤマタケの特注馬】アメリカンステージの直千適性は高い!　初の国内重賞でスピード見せつける",
+    "338080": "【関屋記念】戦い終えて",
+    "338036": "【関屋記念】落鉄のアクシデントあったファーヴェントは3着　西塚洸二騎手「相手が悪かったです」",
+    "337978": "【関屋記念結果】アンパドゥが内から突き抜け5馬身差V 2連勝で重賞初制覇",
+    "337975": "【関屋記念・馬体重】アンパドゥは498kg(+2)、ダノンセンチュリーは462kg(+2)",
+    "337928": "【関屋記念前日オッズ】ダノンセンチュリーが4.1倍で1番人気",
+    "337802": "【関屋記念・枠順確定】宮田厩舎に転厩初戦のダノンセンチュリーは5枠8番　トップハンデのエルトンバローズは7番枠",
+    "337800": "【関屋記念枠順確定】エルトンバローズは5枠7番、ダノンセンチュリーは5枠8番",
+    "337734": "【関屋記念出走馬・騎手確定】エルトンバローズ＆J.コレット騎手、ダノンセンチュリー＆戸崎圭太騎手など14頭",
+    "337690": "【関屋記念】追ってひと言",
+    "337568": "【関屋記念予想オッズ】ダノンセンチュリーが予想1番人気",
+    "337208": "【関屋記念】セレクト3.2億円のジュタ 史上最高額のJRA重賞勝ち馬になるか",
+    "337475": "【関屋記念想定騎手】ダノンセンチュリーは戸崎圭太騎手、アンパドゥは岩田望来騎手",
+    "334962": "【ラジオNIKKEI賞】牝馬の戴冠なら34年ぶり！ コントレイル産駒のルージュボヤージュが参戦だ",
+    "331471": "【先週のJRA抹消馬】25年京成杯を制したニシノエージェント、ダート中距離で4勝のクラウンシエンタ",
+    "330598": "5月9日の出来事一覧/新潟・東京・京都",
+    "330567": "【エプソムC結果】トロヴァトーレがゴール寸前で差し切り重賞連勝",
+    "330425": "【エプソムC予想】テンから流れるレースは大型馬に不向き!? 臨戦過程も気になる有力馬とは",
+    "330459": "【エプソムC】重賞連勝狙うトロヴァトーレは6枠11番　カラマティアノスは2枠4番　枠番確定",
+    "330436": "【エプソムC枠順確定】トロヴァトーレは6枠11番、カラマティアノスは2枠4番",
+    "330402": "【エプソムC出走馬・騎手確定】トロヴァトーレ＆C.ルメール騎手、カラマティアノス＆津村明秀騎手など17頭",
+    "330359": "【エプソムC】追ってひと言",
+    "330170": "【エプソムC予想オッズ】トロヴァトーレが予想1番人気",
+    "330057": "【エプソムC想定騎手】トロヴァトーレはC.ルメール騎手、カラマティアノスは津村明秀騎手",
+    "329977": "【エプソムC】ステレンボッシュ、トロヴァトーレなどが登録",
+    "329777": "【エプソムC想定馬・騎手】ステレンボッシュ、トロヴァトーレなど17頭",
+    "310090": "【オクトーバーS結果】13番人気ニシノレヴナントが鮮やかに差し切りオープン初勝利",
+    "310041": "京都芝はまだ内＆前有利 スワンSはウインマーベルが軸に最適",
+    "309659": "【新馬戦】イクシード　兄を超えるか　Ｇ１で６勝のイクイノックス全妹　「しぐさはお兄さんに似ています」",
+    "304602": "【佐渡Sレース後コメント】オクタヴィアヌス C.ルメール騎手ら",
+    "282096": "【アーモンドアイCレース後コメント】タッチウッド C.デムーロ騎手ら",
+    "343029": "【神戸新聞杯】カフジエメンタール　重馬場で鋭伸ラスト1F12秒4「ビッシリ気合を入れました」",
+    "329259": "【センテニアルパークSレース後コメント】イガッチ浜中俊騎手ら",
+    "328894": "【青葉賞】GLAYのTERUが名付け親のテルヒコウは坂路を楽走で好気配　矢作調教師「良くはなっている」",
+    "311580": "マンビアの2023(バステール)など、先週の入厩情報/栗東トレセンニュース",
+    "299911": "【今日の注目ポイント】上半期の総決算グランプリ・宝塚記念",
+    "297297": "未だ達成馬はゼロ 日本ダービー父仔3代制覇を目指した馬たち",
+    "297439": "【六社Sレース後コメント】ラスカンブレス C.ルメール騎手ら",
+    "295574": "【マイラーズC】戦い終えて",
+    "295488": "【読売マイラーズC】4番人気ミスタージーティー早々に脱落し10着　陣営「力の差が出ちゃったかな」",
+    "295455": "【マイラーズC結果】初マイルのロングランが突き抜け重賞連勝！",
+    "295452": "【マイラーズC・馬体重】ジュンブロッサムは482kg(+4)、セオは498kg(+2)",
+    "295427": "【マイラーズC】傾向と対策",
+    "295299": "【AI予想・マイラーズC】上位人気馬に良績が集中するGI前哨戦！ 人工知能はメンバー唯一のマイル重賞ウイナーの反撃に期待",
+    "295402": "【読売マイラーズC】前日最終オッズは重賞2勝目を狙う6歳馬が1番人気",
+    "295393": "【マイラーズC前日オッズ】ジュンブロッサムが2.2倍で1番人気",
+    "295329": "ステレンボッシュが香港Ｇ１・チャンピオンズ＆チャターＣに登録",
+    "295265": "【読売マイラーズC】ミスタージーティーが金曜追いで坂路57秒1　陣営「調整程度で十分」",
+    "295263": "【読売マイラーズC】ジュンブロッサムと武豊騎手は3枠3番　ニホンピロキーフと田口貫太騎手は2枠2番に　枠順決定",
+    "295260": "【マイラーズC枠順確定】ロングランは8枠10番、ジュンブロッサムは3枠3番",
+    "295195": "【マイラーズC出走馬・騎手確定】ジュンブロッサム＆武豊騎手、セオ＆岩田望来騎手など10頭",
+    "310850": "【先週のJRA抹消馬】20年の京王杯2歳S覇者モントライゼ、昨春のアネモネSを制したキャットファイトなど",
+    "299859": "【ジューンS結果】シルトホルンが追い比べを制し2年ぶりのV",
+    "243264": "【京都大賞典】サクセスシュート注目すべきラストの爆発力 ジャパンCで“下剋上”だ/トレセン発秘話",
+    "243285": "【京都大賞典】サクセスシュート　今年も上がり馬が主役　昨年Ｖヴェラアズールと同じローテ",
+    "243280": "【京都大賞典】サクセスシュート調整順調　栗東滞在でいざ関西初参戦",
+    "243255": "【京都大賞典予想オッズ】ディープボンドが予想1番人気",
+    "243201": "【京都大賞典想定騎手】ディープボンドは和田竜二騎手、ヒートオンビートは川田将雅騎手",
+    "243009": "【京都大賞典】ヴェラアズール、ディープボンドらが登録",
+    "243075": "【京都大賞典】連覇を狙うヴェラアズール、重賞5勝目を目指すディープボンドなど15頭が登録",
+    "242807": "【京都大賞典想定馬・騎手】ヴェラアズール、ディープボンドなど15頭",
+    "242073": "【神戸新聞杯】角田大河騎手、重賞初制覇のコンビ復活!シーズンリッチ　“実りの秋”を証明する伸び脚",
+    "242058": "【神戸新聞杯】シーズンリッチ　軽快に加速!シャープな伸びでラスト11秒5",
+    "242002": "【神戸新聞杯】関東馬シーズンリッチ　栗東滞在で迫力ある動き　角田大河騎手「春より乗りやすくなっています」",
+    "241991": "【神戸新聞杯】シーズンリッチ　今が旬　輸送考慮し栗東滞在が奏功「成長力すごい」",
+    "241412": "【神戸新聞杯】シーズンリッチは再コンビの角田大河騎手を背にラスト11秒6　鞍上「思い入れがある」",
+    "233398": "【ジューンS】サクセスシュート　豪快差し切りで快勝!田辺「まだまだ上積みがありそう」",
+    "233380": "【ジューンSレース後コメント】サクセスシュート田辺裕信騎手ら",
+    "233373": "【東京11R・ジューンS】ドゥラメンテ産駒サクセスシュートがオープン入り　田辺裕信騎手「良く伸びてくれた」",
+    "342114": "6F79秒7の好時計 キリマンジェロタフが初陣へ/関西馬メイクデビュー情報",
+    "287413": "小倉牝馬S 穴なら内枠から先団-中団で運べる馬",
+    "280619": "【福島記念】戦い終えて",
+    "280597": "【福島記念レース後コメント】アラタ大野拓弥騎手ら",
+    "280576": "【福島記念】軽ハンデ52キロのフェアエールングが直線伸びて2着　丹内祐次騎手「4コーナーの手応えは良かった」",
+    "280547": "【福島記念結果】アラタが3度目の挑戦でV！ 悲願の重賞初制覇",
+    "280304": "【福島記念予想】秋の福島開催の目玉重賞 ハンデ×フルゲートで一筋縄ではいかず",
+    "280445": "【福島記念前日オッズ】ドクタードリトルが4.9倍で1番人気",
+    "280247": "【福島記念枠順確定】シリウスコルトは8枠16番、ドクタードリトルは2枠3番",
+    "347161": "週末お役立ち特注ジョッキー　荻野極騎手",
+    "302724": "【今日の注目ポイント】開催最終日に小倉記念と函館2歳S",
+    "302582": "【JRA新馬戦】クロノジェネシスの仔ベレシートなどがデビュー",
+    "294818": "シーズンリッチ右橈側手根骨骨折が判明　３カ月以上の休養要する",
+    "294717": "23年毎日杯を制したシーズンリッチが骨折 3か月以上の休養を要する見込み",
+    "294715": "23年の毎日杯を制したシーズンリッチが骨折　3か月以上の休養見込み",
+    "294259": "【大阪-ハンブルクCレース後コメント】アドマイヤテラ武豊騎手ら",
+    "294188": "【大阪―ハンブルクC結果】アドマイヤテラが人気に応えて快勝",
+    "293658": "【大阪―ハンブルクC】桜花賞の1つ前のレースも注目!　菊花賞3着馬が武豊騎手を背に始動　ハンデ決定",
+    "291433": "【金鯱賞予想】今年も狙う5つのキーワード 過去データから探るGII金鯱賞",
+    "291057": "【大阪城S結果】デビットバローズが好位から抜け出し快勝",
+    "286528": "【ニューイヤーS結果】トロヴァトーレが人気に応えてオープン初勝利",
+    "286293": "週末お役立ち特注ジョッキー　大野拓弥騎手",
+    "285727": "【中山金杯予想オッズ】ホウオウビスケッツが予想1番人気",
+    "285728": "【京都金杯予想オッズ】ドゥアイズが予想1番人気",
+    "285605": "【中山金杯想定騎手】ホウオウビスケッツはH.ドイル騎手、クリスマスパレードは石川裕紀人騎手",
+    "347907": "【みやこS予想】前走の圧勝は鵜呑みにできず!? 一気の相手強化に不安が残る人気馬",
+    "333041": "【先週のJRA抹消馬】24年のサマーマイル王者トゥードジボン、23年の札幌2歳S覇者セットアップなど",
+    "331940": "【欅S結果】ドンインザムードが59キロを背負って7馬身差圧勝",
+    "330185": "ヒロシゲハートの2024など、先週の入厩情報/栗東トレセンニュース",
+    "315963": "ララファキュルテなど、先週の入厩情報/栗東トレセンニュース",
+    "311983": "【ペルセウスS結果】8番人気ジェイパームスがレコードで圧勝",
+    "310357": "【秋華賞】ルージュソリテール　納得の1F12秒6　藤原師「雨の影響にも負けない動き」",
+    "310291": "ラムジェットなど、先週の入厩情報/栗東トレセンニュース",
+    "305565": "【BSN賞結果】ジャスパーロブストが逃げ切りオープン初勝利",
+    "305096": "【NST賞結果】クロジシジョーが人気に応えて差し切り勝ち",
+    "304827": "【NST賞】母は米G1で2勝 アスクドゥラメンテが悲願のOP勝ちなるか",
+    "302961": "メリーウィドウの2023(ヴィリアズソング)など、先週の入厩情報/栗東トレセンニュース",
+    "297991": "【欅S結果】ビダーヤがダートで無傷の4連勝",
+    "293363": "【ポラリスS結果】1番人気サンライズフレイムが差し切り勝ち",
+    "291740": "クロワデュノールなど、先週の入厩情報/栗東トレセンニュース",
+    "288110": "2月2日の出来事一覧/東京・京都・小倉",
+    "287889": "週末お役立ち特注ジョッキー　菱田裕二騎手",
+    "266209": "【アハルテケS結果】7番人気ビヨンドザファザーが激戦を制してV",
+    "309809": "【大井・東京盃結果】3歳馬ヤマニンチェルキが2馬身差完勝！重賞3連勝を飾る",
+    "309223": "【大井・東京盃枠順】重賞連勝中のヤマニンチェルキは6枠12番",
+    "309572": "【東京盃】交流重賞連勝中のヤマニンチェルキは6枠12番　クラスターCの覇者サンライズアムールは4枠7番　枠順確定",
+    "258330": "【佐賀・九州クラウン結果】ジョンソンテソーロが断然人気に応え5連勝",
+    "258205": "あす佐賀競馬「九州クラウン」ジョンソンが主役",
+    "258159": "【佐賀競馬】地方競馬初アイドルグループ「UMATENA」が報知杯・九州クラウンのイチ推しをあげる",
+    "248805": "【佐賀・ウインターチャンピオン結果】ロンドンテソーロが重賞初制覇",
+    "248605": "【今日の注目ポイント】ジャパンCでイクイノックスのGI・6連勝なるか",
+    "241283": "【先週のJRA抹消馬】21年のフローラS制したクールキャット、京都新聞杯でのちのダービー馬破ったレッドジェニアルなど",
+    "207743": "【セントライト記念】ローシャムパーク 心身成長　田中博師「強さが出てきた」",
+    "196236": "【ＰＯＧ】２歳戦独断評価（２０、２１日）　末脚一閃！ダノンベルーガにＡ＆★５つの高評価",
+    "196128": "【ＰＯＧ】ジョンソンテソーロ力強く伸びた！２馬身差完勝　戸崎圭「最後はじけてくれた」",
+    "196084": "【メイクデビュー東京4Rレース後コメント】ジョンソンテソーロ戸崎圭太騎手ら",
+    "196069": "【東京4R新馬戦結果】6番人気ジョンソンテソーロが鋭く伸びて2馬身差完勝",
+    "329531": "セレクト1.9億円のスワーヴマルス 武豊騎手と初タッグで初勝利なるか",
+    "322171": "【共同通信杯予想】今年も前走新馬戦からの一発ある？ 過去データから探るGIII共同通信杯",
+    "310274": "【菊花賞】武豊騎手＆武幸四郎調教師の兄弟タッグ マイユニバースでGI初制覇なるか",
+    "309265": "前走７馬身差Ｖのマイユニバースは武豊で菊花賞へ　武幸師とＪＲＡ・Ｇ１で８度目兄弟タッグ　横山典はヤマニンブークリエで菊花賞へ",
+    "303568": "【先週のJRA抹消馬】一昨年の函館スプリントS覇者キミワクイーン、21年の京成杯を制したグラティアスなど",
+    "299858": "【三宮S結果】ダブルハートボンドが断然人気に応え無傷の5連勝！",
+    "296902": "【平城京Sレース後コメント】サンライズアリオン藤岡佑介騎手ら",
+    "296871": "【平城京S結果】7番人気サンライズアリオンが逃げ切り勝ち",
+    "296783": "【今日の注目ポイント】東京で3歳マイル王決定戦・NHKマイルC",
+    "295026": "ブチコの2023(マルガ)など、先週の入厩情報/栗東トレセンニュース",
+    "294583": "【日曜阪神2R】半兄は重賞3勝ノースブリッジ アメージングハナビが初勝利を狙う",
+    "289098": "【共同通信杯予想】今年も前走新馬戦からの一発ある？ 過去データから探るGIII共同通信杯",
+    "289016": "【共同通信杯予想】前走4角での位置取りに注意！ ペースが遅くなる最たる理由とは",
+    "287075": "【日経新春杯】戦い終えて",
+    "287037": "【日経新春杯】ヴェローチェエラ4着で4連勝&重賞初Vならず　川田将雅騎手「今日できる精いっぱいの走り」",
+    "287031": "【日経新春杯】メイショウタバルは11着　浜中「コーナーに入ってからガッツリかかって…」",
+    "287019": "【日経新春杯】武豊騎手騎乗のタッチウッドは13着　39年連続重賞Vはお預け",
+    "286993": "【日経新春杯結果】ロードデルレイが3馬身差完勝で重賞初制覇！",
+    "286991": "【日経新春杯・馬体重】ヴェローチェエラは496kg(-4)、ショウナンラプンタは540kg(+4)",
+    "287001": "中京芝は持久力が必要 日経新春杯は長く脚を使える差し馬を狙おう",
+    "345114": "48年ぶりに牡馬で凱旋門賞連覇のダリズが電撃引退!　アガ・カーンスタッズで種牡馬入りへ",
+    "344091": "【凱旋門賞】元担当厩務員・今浪氏特別手記　産駒メイショウタバルに託したゴールドシップの雪辱",
+    "344081": "凱旋門賞の第1回登録取消　日本馬はアドマイヤテラ、メイショウタバルが登録を継続",
+    "340364": "【今日の注目ポイント】キーンランドCと新潟2歳S 米パシフィッククラシックSにフィンガー出走",
+    "340128": "福永祐一厩舎の億超えコントレイル産駒 ドミナントが新馬勝ち狙う",
+    "340213": "【JRA新馬戦】セレクトセール1億3500万円のドミナントなどがデビュー",
+    "340035": "WASJで激突!　ルメール騎手が今週から日本で騎乗再開　先週逆転トップの岩田望来騎手とのリーディング争いに注目",
+    "339952": "ルメール　仏G3で勝利　今週末からJRA復帰",
+    "339865": "【リューレ賞・仏G3】ルメール騎手がフランスで364日ぶりのV　アロヒアリイ以来の快勝に地元紙「勝利のカムバック」",
+    "339631": "ファンビッチャンはＪＢＣ２歳優駿を本線に、もちの木賞も視野に入れる",
+    "339387": "ルメール騎手がフランスで8着　昨年の凱旋門賞以来10か月ぶりに母国でのレース　来週からは日本に戻りWASJで騎乗",
+    "336584": "【11日の注目・函館11R】アロヒアリイ回避も…　良血馬ぞろいの好メンバーで混戦模様",
+    "336527": "タガノミストはＪＢＣレディスクラシックを目標にプラン組む",
+    "336477": "仏G2勝ち馬アロヒアリイは脚部不安で五稜郭Sを回避　田中博調教師「脚元に不安が出ました」",
+    "336470": "アロヒアリイは脚部不安で五稜郭Ｓを回避　田中博師「ひと息入れて立て直します」",
+    "336439": "ジーティーサクラは引き続き北村友とのコンビで野路菊Ｓへ",
+    "336444": "【五稜郭S】仏G2制覇し凱旋門賞出走したのに…　オープン・巴賞除外対象のアロヒアリイが3勝クラスで国内復帰",
+    "336197": "【五稜郭S】25年凱旋門賞参戦のアロヒアリイ 約1年3カ月ぶりの国内戦だ",
+    "336385": "レーティングは世界53位の119!海外重賞を圧勝...それでも巴賞で除外対象のアロヒアリイが3勝クラスに出走",
+    "347950": "【阪神アーバン競馬・人気ジョッキーは語る】マテンロウタイム(園田10R)に自信を見せる小牧太騎手「好勝負を見込んでいる」",
+    "313291": "【LJS笠松ラウンド】第1戦は佐々木世麗騎手がV　名古屋の新人・小笠原羚騎手が2、1着でトップ発進",
+    "290873": "【笠松・ジュニアグローリー結果】ミランミランが重賞初制覇",
+    "278721": "【笠松・ネクストスター笠松結果】5番人気のブリスタイムが重賞初制覇",
+    "244616": "【盛岡・サファイア賞結果】ダットが大差の逃げ切りで重賞初制覇",
+    "244588": "パドックでの応援は横断幕がお薦め",
+    "142522": "【豪・ダットタンチンナムS】アンビシャス復帰戦は6着、9歳マジックコンソルが重賞初挑戦初制覇/海外競馬レース結果",
+    "141173": "【海外競馬】豪州移籍のアンビシャス　コーフィールドC目指し来月復帰戦の予定",
+    "10442": "トーセンダンディ、豪4戦目に出走",
+    "10267": "トーセンダンディ、11着に終わる",
+    "10100": "トーセンダンディ、キングオブサンデーが豪2走目",
+    "9898": "トーセンダンディ、キングオブサンデー共に着外",
+    "9881": "トーセンダンディ、キングオブサンデーが豪重賞出走"
   }
 }

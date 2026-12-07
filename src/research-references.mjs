@@ -406,7 +406,7 @@ export const researchTopics = createTopics({
   nicking: {
     sources: ['nicks', 'record'],
     refs: ['truenicks'],
-    context: '把同一位父亲与不同母父搭配，哪些组合已经跑出过赢家？先看这组有几匹马，再读它们的成绩。',
+    context: '同一母父至少跑出两匹重赏马，才入选这一组。',
     method:
       '以父马和母父组成配对，列出各组产驹数、胜马数与重赏马数。',
   },
@@ -523,16 +523,6 @@ export const researchTopics = createTopics({
     sources: ['progeny','nicks'], refs: [],
     context: '哪些母父拥有最多的外孙，哪些家族的产驹赢得奖金最多？从这里可以逐个比较。',
     method: '以每位母父所对应的产驹分组。',
-  },
-  familySex: {
-    sources: ['family'], refs: [],
-    context: '这些牝系目前的赢家都出自同一性别。顺着母系往下读，可以看见这些赢家来自哪个家族。',
-    method: '仅列已收录至少五匹产驹且已有胜马的牝系。',
-  },
-  clubPair: {
-    sources: ['progeny','record'], refs: [],
-    context: '选两家俱乐部，并排看各自的马有多少走上赛场，又有多少赢到了第二场、第三场。',
-    method: '各项比例以所属俱乐部收录产驹数为分母，按最后确认马主分组。',
   },
   racingYear: {
     sources: ['record','years'], refs: [],

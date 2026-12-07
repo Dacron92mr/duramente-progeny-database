@@ -23,7 +23,7 @@
 | `src/dialog.mjs` | 背景不可交互与 Tab 焦点约束 |
 | `src/theme.mjs`, `src/preferences.mjs` | 主题及本地偏好，存储禁用时安全降级 |
 | `src/csv.mjs` | 固定字段 UTF-8 BOM 导出与公式注入防护 |
-| `src/chart-loader.mjs` | 分析页面按需加载 ECharts 5.6.0，失败可重试 |
+| `src/chart-loader.mjs` | 分析页面从同源 vendor/ 按需加载 ECharts 5.6.0，失败可重试 |
 | `chart-colors.js` | 世代、牝系、母父系、赛事等级语义色，唯一来源 |
 | `chart-design.js`, `chart-analysis.js`, `chart-animation.js` | 图表排版、研究视图和动画工具；保留现有计算 |
 | `horse-relatives.js` | 按稳定母马标识查找同母重赏兄弟姐妹 |
@@ -71,3 +71,5 @@ URL 包含 `view`、分析子页、现有各筛选字段、`quick`、`sort`、`d
 | `data/overseas-racecourses.json` | 17 个场址逐一通过 `name` 与海外赛绩关联。每条的 `source_url` 指回地名登记、场地多边形或本地政府场址页。OpenStreetMap 多边形取外包矩形中心，Terang 采用当地政府标出的入场地址。Pakenham Synthetic 定位于 Tynong 现址，Deauville 对应 La Touques。来源和许可列在文件内的 `credits`。[OpenStreetMap 署名与许可](https://www.openstreetmap.org/copyright) · [GeoNames 使用条款](https://www.geonames.org/export/) |
 
 Profile 完整模式通过 `profile=full` 分享。地图区域与场地选择保存在当前页面。产驹筛选 URL 可分享。
+
+站点直接分发仓库中的 `style.css`。编辑 `styles/` 中的样式后运行 `python3 scripts/bundle_styles.py`，以保留层叠顺序并将公共样式合为一次请求。

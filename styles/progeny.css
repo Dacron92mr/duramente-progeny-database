@@ -61,7 +61,7 @@
 .progeny-table td.money { text-align: right; white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--ink); }
 .progeny-table .record-cell { min-width: 0; white-space: normal; font-size: 11px; overflow-wrap: anywhere; }
 .progeny-table .record-cell > .muted { display: block; }
-.major-win, .horse-card-summary { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: baseline; column-gap: 7px; }
+.major-win, .horse-card-summary { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: baseline; column-gap: 7px; }
 .win-grade .grade-pill { justify-content: center; width: 100%; padding: 2px; border-radius: 5px; font-size: 10px; line-height: 1.4; }
 .win-name { font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
 .horse-heading { display: flex; align-items: center; gap: 8px; }

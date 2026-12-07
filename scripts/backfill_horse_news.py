@@ -12,6 +12,7 @@ import re
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener
 
+from build_major_win_grades import race_grade
 from build_updates import build
 from ingest_x_news import _insert, data_lock, save_json
 from news_feeds import JST, safe_web
@@ -62,7 +63,22 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def make_queue(horses, black, notable):
+GRADED_WINS = {'G1', 'G2', 'G3', 'JpnI', 'JpnII', 'JpnIII', '地方重赏', 'J.G1', 'J.G2', 'J.G3'}
+PERFORMANCE_REASONS = ('graded_winner', 'listed_winner', 'open_winner', 'three_win_class_winner')
+
+
+def performance_reason(achievement, grades):
+    if achievement in GRADED_WINS or GRADED_WINS.intersection(grades):
+        return 'graded_winner'
+    if achievement == 'Listed' or 'L' in grades:
+        return 'listed_winner'
+    if achievement == 'Open' or 'OP' in grades:
+        return 'open_winner'
+    if achievement == '3勝クラス' or '3胜级' in grades:
+        return 'three_win_class_winner'
+
+
+def make_queue(horses, black, notable, winning_grades=None):
     entries = []
     for horse in horses:
         dam, identity = horse.get('dam_netkeiba_id'), horse.get('netkeiba_id')
@@ -85,9 +101,11 @@ def make_queue(horses, black, notable):
                     continue
                 reasons.append(('champion_sibling:' if champion else 'notable_sibling:') + sibling['name'])
         tier = 1
-        if not reasons and horse.get('achievement_class') in {'G1', 'G2', 'G3'}:
-            tier = 2
-            reasons.append('graded_winner')
+        performance = performance_reason(horse.get('achievement_class'), (winning_grades or {}).get(horse['id'], ()))
+        if performance:
+            if not reasons:
+                tier = 2
+            reasons.append(performance)
         if not reasons and horse['breeding_role'] == 'Progeny Record':
             tier = 3
             reasons.append('registered_broodmare')
@@ -108,12 +126,20 @@ def make_queue(horses, black, notable):
 
 
 def queue(root):
-    return make_queue(
-        *(
-            read(root / 'data' / f'{name}.json')
-            for name in ('horses', 'black_type_siblings', 'notable_siblings')
-        )
-    )
+    data = root / 'data'
+    horses = read(data / 'horses.json')
+    winning_grades = {}
+    for horse in horses:
+        profile = data / 'horses' / f"{horse['id']}.json"
+        if profile.exists():
+            detail = read(profile)
+            if detail['horse']['netkeiba_id'] != horse['netkeiba_id'] or detail['horse']['id'] != horse['id']:
+                raise ValueError('race archive identity differs from the catalogue')
+            winning_grades[horse['id']] = {
+                race_grade(r) for r in detail['races'] if r.get('finish') == 1 and r.get('race_name')
+            }
+    return make_queue(horses, read(data / 'black_type_siblings.json'),
+                      read(data / 'notable_siblings.json'), winning_grades)
 
 
 def archive_url(horse):
@@ -211,7 +237,7 @@ def identity(row):
     return [row['horse_id'], row['netkeiba_id'], row['name'], row['dam_netkeiba_id']]
 
 
-def scan(root, tier, limit, pages, client, restart=False, stallions_only=False, capture=False):
+def scan(root, tier, limit, pages, client, restart=False, stallions_only=False, capture=False, performance=False, retry_errors=False):
     path = root / LEDGER
     path.parent.mkdir(parents=True, exist_ok=True)
     state = read(path) if path.exists() else {'horses': {}}
@@ -219,14 +245,15 @@ def scan(root, tier, limit, pages, client, restart=False, stallions_only=False, 
     targets = [
         r
         for r in queue(root)
-        if r['tier'] == tier and (not stallions_only or 'registered_stallion' in r['reasons'])
+        if (any(reason in PERFORMANCE_REASONS for reason in r['reasons']) if performance else r['tier'] == tier)
+        and (not stallions_only or 'registered_stallion' in r['reasons'])
     ]
     for r in targets:
         key = str(r['horse_id'])
         prior = records.get(key, {})
         if prior.get('identity') != identity(r):
             prior = {}
-        records[key] = dict(prior, identity=identity(r), tier=tier, reasons=r['reasons'])
+        records[key] = dict(prior, identity=identity(r), tier=r['tier'], reasons=r['reasons'])
 
     def order(r):
         status = records[str(r['horse_id'])]
@@ -245,6 +272,9 @@ def scan(root, tier, limit, pages, client, restart=False, stallions_only=False, 
             or records[str(r['horse_id'])].get('status') not in ('archive_end', 'missing_identity')
         )
     ]
+    if retry_errors:
+        selected = [h for h in selected if records[str(h['horse_id'])].get('last_error')
+                    or records[str(h['horse_id'])].get('revisit_error')]
     for horse in selected[:limit]:
         row = records[str(horse['horse_id'])]
         row['last_checked'] = datetime.now(JST).isoformat(timespec='seconds')
@@ -385,11 +415,12 @@ def reviewed_records(root, reviewed, today):
         if not h or not h['netkeiba_id'] or h['netkeiba_id'] != item['netkeiba_id']:
             raise ValueError('review does not match catalogue identity')
         when = date.fromisoformat(item['event_date'])
-        pub = date.fromisoformat(item['published_at'])
+        pub = date.fromisoformat(item['published_at']) if item.get('published_at') is not None else None
         if (
-            not when <= pub <= today
+            when > today
+            or (pub is not None and not when <= pub <= today)
             or when.isoformat() != item['event_date']
-            or pub.isoformat() != item['published_at']
+            or (pub is not None and pub.isoformat() != item['published_at'])
         ):
             raise ValueError('check event and publication dates')
         url = item['source_url']
@@ -419,13 +450,14 @@ def reviewed_records(root, reviewed, today):
                 'source_url',
                 'source_name',
                 'event_date',
-                'published_at',
                 'title',
                 'event_kind',
                 'identity_evidence',
                 'date_evidence',
             )
         }
+        if pub is not None:
+            entry['published_at'] = pub.isoformat()
         if extra:
             entry['supporting_sources'] = list(
                 dict.fromkeys(u for u in extra if link_key(u) != link_key(url))
@@ -464,6 +496,8 @@ def main():
     reject.add_argument('note')
     run = commands.add_parser('scan')
     run.add_argument('--stallions', action='store_true', help='restrict this visit to registered stallions')
+    run.add_argument('--retry-errors', action='store_true', help='retry only unavailable archives or failed revisits')
+    run.add_argument('--performance', action='store_true', help='include graded, Listed, open and three-win class winners across tiers')
     run.add_argument('--tier', type=int, choices=(1, 2, 3), default=1)
     run.add_argument('--limit', type=int, default=5)
     run.add_argument('--pages', type=int, default=2, help='page budget per horse in this visit')
@@ -502,6 +536,8 @@ def main():
                     args.restart,
                     args.stallions,
                     args.capture,
+                    args.performance,
+                    args.retry_errors,
                 )
             )
     else:

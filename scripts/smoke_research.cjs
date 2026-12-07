@@ -2,8 +2,8 @@ const { chooseOption } = require('./browser-choice.cjs');
 const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 (async()=>{
 const browser=await (process.env.TEST_BROWSER==='webkit'?webkit:chromium).launch(process.env.TEST_BROWSER==='webkit'?{}:{executablePath:process.env.CHROME_PATH});const page=await browser.newPage();const out=process.env.TEST_OUTPUT_DIR||'test-results';fs.mkdirSync(out,{recursive:true});const base=process.env.TEST_BASE_URL||'http://127.0.0.1:8765/';const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('**/show_photo.php?**',r=>r.abort());
-// The atlas can open from the site's static assets without the external ECharts runtime.
-await page.route('**/echarts@*/**',route=>route.abort());
+// The atlas can open from the site's static assets without the ECharts runtime.
+await page.route('**/vendor/echarts-5.6.0/echarts.min.js',route=>route.abort());
 await page.goto(base+'?view=racecourse');
 await page.locator('#racecourseExplorer[data-ready]').waitFor();
 const atlas=page.locator('#racecourseExplorer');
@@ -17,7 +17,7 @@ for(const [region,countries,count] of [['europe',['UK','France'],4],['australia'
   assert.equal(await atlas.locator('.atlas-detail [data-map-horse]').count(),new Set(races.map(r=>r.horse_id)).size);
   assert.deepEqual(await atlas.locator('.atlas-detail dd').allTextContents(),[String(races.filter(r=>Number.isInteger(r.finish)&&r.finish>0).length),String(races.filter(r=>r.finish===1).length)]);
 }
-await page.unroute('**/echarts@*/**');
+await page.unroute('**/vendor/echarts-5.6.0/echarts.min.js');
 for(const width of [390,430])for(const theme of ['light','dark']){
  await page.setViewportSize({width,height:844});await page.goto(base+'?view=racecourse');await page.locator('#racecourseContent[data-loaded]').waitFor({timeout:30000});await chooseOption(page.locator('#themeMode'),theme);
  await page.locator('[data-atlas-region="japan"]').click();
