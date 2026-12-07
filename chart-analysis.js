@@ -2,11 +2,11 @@
 (function (root) {
   'use strict';
   // Rendering dependencies are supplied by the application, never ambient globals.
-  let escapeHtml, money, formatNumber, prize, formatRate, chartThemeColors, cropColor,
+  let safeAverageMarkLine, escapeHtml, money, formatNumber, prize, formatRate, chartThemeColors, cropColor,
     chartViewportWidth, renderChart, openHorse, navigateToProgeny, applyBroodmareSireFilter,
     fetchStaticData, COLORS;
   function configure(dependencies) {
-    ({ escapeHtml, money, formatNumber, prize, formatRate, chartThemeColors, cropColor,
+    ({ safeAverageMarkLine, escapeHtml, money, formatNumber, prize, formatRate, chartThemeColors, cropColor,
       chartViewportWidth, renderChart, openHorse, navigateToProgeny, applyBroodmareSireFilter,
       fetchStaticData, COLORS } = dependencies);
   }
@@ -116,7 +116,7 @@
       tooltip:{trigger:'item',formatter:p=>{const r=p.data.raw;if(!r)return '';const ci=wilson(r.winners,r.foals);return `${escapeHtml(r.label)}<br>${formatRate(r.winner_foal_rate)}（${r.winners}/${r.foals}）<br>95% Wilson区间 ${ci[0].toFixed(1)}–${ci[1].toFixed(1)}%`;}},
       series:[{type:'bar',barMaxWidth:16,itemStyle:{color:COLORS.duramente},data,
           label:{show:true,position:'right',distance:10,color:theme.text,backgroundColor:theme.surface,padding:[2,3],formatter:p=>`${p.data.raw.winners}/${p.data.raw.foals}`},
-          markLine:{silent:true,symbol:'none',label:{show:false},lineStyle:{color:COLORS.muted,type:'dashed'},data:[{xAxis:baseline*100}]}}]
+          markLine:safeAverageMarkLine(baseline*100,'全库均值')}]
     })?.on('click',p=>{if(p.data?.raw)applyBroodmareSireFilter(p.data.raw.label);});
   }
   function clubs(first, second, metrics) {

@@ -19,6 +19,6 @@ const{chromium,webkit}=require('playwright'),assert=require('node:assert/strict'
   assert(await page.locator('#drawerPanel').evaluate(e=>e.scrollWidth<=e.clientWidth));
   console.log('PASS PR3',width,theme);
  }
- await page.setViewportSize({width:1440,height:900});await page.goto(base+'?view=pedigree');await page.locator('#pedigreeContent[data-loaded]').waitFor();const appendix=page.locator('#pedigree-bms .analysis-depth').filter({has:page.locator('.representative-horse-item')});await appendix.locator(':scope > summary').click();const reps=appendix.locator('.representative-horse-item:visible');assert(await reps.count()>0);assert.equal(await reps.first().evaluate(e=>getComputedStyle(e).borderRadius),'0px');await reps.first().scrollIntoViewIfNeeded();await page.screenshot({path:out+'/representatives.png'});
+ await page.setViewportSize({width:1440,height:900});await page.goto(base+'?view=pedigree&pedigree=family');const rep=page.locator('.family-signal-horses a.representative-horse-item:visible').first();await rep.waitFor();assert(Number.parseFloat(await rep.evaluate(el=>getComputedStyle(el).borderRadius))>0);await rep.click();await page.locator('#drawer.open').waitFor();
  assert.deepEqual(errors,[]);console.log('PASS no runtime errors');await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

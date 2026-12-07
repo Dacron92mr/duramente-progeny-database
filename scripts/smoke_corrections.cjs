@@ -23,30 +23,6 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
     await page.screenshot({path:`${out}/list-${mode}.png`});
    }
   }
-  await page.goto(base+'?view=pedigree');await page.locator('.comparison-tool').click();await page.locator('[data-study-result]').waitFor();await chooseOption(page.locator('#themeMode'),theme);
-  const chartState=()=>page.evaluate(()=>window.echarts.getInstanceByDom(document.querySelector('#pedigreeInvestigationChart')).getOption());
-  const state=await chartState(),groups=state.series.find(s=>s.id==='groups').data;
-  const coincident=groups.find(d=>groups.some(other=>other.key!==d.key&&String(other.value)===String(d.value)));
-  if(coincident){
-   const other=groups.find(d=>d.key!==coincident.key&&String(d.value)===String(coincident.value));
-   await chooseOption(page.locator('[data-compare="a"]'),coincident.key);await chooseOption(page.locator('[data-compare="b"]'),other.key);
-   const pair=(await chartState()).series.filter(s=>s.id.startsWith('selection-'));
-   assert.deepEqual(pair[0].data[0].value,pair[1].data[0].value);assert.notEqual(pair[0].data[0].key,pair[1].data[0].key);
-   assert.deepEqual(pair.map(s=>s.data[0].label.formatter),['A','B']);
-  }
-  const chosen=groups[2].key;await chooseOption(page.locator('[data-compare="a"]'),chosen);
-  let updated=await chartState();assert.equal(updated.series.find(s=>s.id==='selection-a').data[0].key,chosen);assert((await page.locator('.comparison-a').innerText()).includes(chosen));
-  await chooseOption(page.locator('[data-compare="b"]'),chosen);updated=await chartState();
-  assert.deepEqual(updated.series.find(s=>s.id==='selection-a').data[0].value,updated.series.find(s=>s.id==='selection-b').data[0].value);
-  assert.equal(await page.locator('[data-selection-key] .selection-key').count(),2);
-  await chooseOption(page.locator('[data-compare="a"]'),groups[0].key);await chooseOption(page.locator('[data-compare="b"]'),groups[1].key);
-  const target=groups.find(d=>d.key!==groups[0].key&&d.key!==groups[1].key&&groups.filter(x=>String(x.value)===String(d.value)).length===1);
-  const chart=page.locator('#pedigreeInvestigationChart');await chart.scrollIntoViewIfNeeded();const box=await chart.boundingBox();
-  const pixel=await page.evaluate(value=>window.echarts.getInstanceByDom(document.querySelector('#pedigreeInvestigationChart')).convertToPixel({seriesIndex:0},value),target.value);
-  await page.mouse.click(box.x+pixel[0],box.y+pixel[1]);assert.equal(await page.locator('[data-compare="a"]').inputValue(),target.key);
-  assert.equal((await chartState()).series.find(s=>s.id==='selection-a').data[0].key,target.key);
-  await page.mouse.move(0,0);await page.evaluate(()=>window.echarts.getInstanceByDom(document.querySelector('#pedigreeInvestigationChart')).dispatchAction({type:'hideTip'}));
-  await page.setViewportSize({width,height:1400});await page.locator('[data-compare="b"]').focus();await page.evaluate(()=>window.echarts.getInstanceByDom(document.querySelector('#pedigreeInvestigationChart')).dispatchAction({type:'hideTip'}));await page.waitForTimeout(250);await page.locator('.study-evidence').screenshot({path:`${out}/comparison-${width}-${theme}.png`});
   await page.setViewportSize({width,height:1000});await page.goto(base+'?view=racecourse');await page.locator('#racecourseContent[data-loaded]').waitFor();await chooseOption(page.locator('#themeMode'),theme);
   await page.locator('[data-atlas-region="japan"]').click();
   await page.locator('.atlas-paper .atlas-status').waitFor({state:'hidden'});
@@ -62,7 +38,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   }
   await chooseOption(page.locator('#mapRegion'),'east');await page.locator('[data-course-name="東京"]').click();assert((await page.locator('.map-detail').innerText()).includes('東京'));
   await page.locator('#mapReset').click();await page.setViewportSize({width,height:1400});await page.locator('.map-stage').screenshot({path:`${out}/map-${width}-${theme}.png`});
-  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));console.log('PASS grades, A/B and circular map',width,theme);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));console.log('PASS grades and circular map',width,theme);
  }
  // Seven data cases, both list modes and profile modes, on desktop and mobile.
  for(const width of [1440,390])for(const id of [1,20,17,15,11,10,202]){

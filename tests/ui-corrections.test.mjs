@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {raceLabel,majorWinLabel} from '../src/racing-ui.mjs';
-import {selectionSeries} from '../src/research-workbench.mjs';
 import {courseBubbleSize,clusterPoints} from '../src/racecourse-map.mjs';
 import {renderProgenyRows,renderHorseCards} from '../src/progeny-renderer.mjs';
 const data=async p=>JSON.parse(await readFile(new URL('../'+p,import.meta.url),'utf8'));
@@ -24,15 +23,6 @@ test('list and mobile card render only the major-win badge, never infer grade fr
   assert(!render(h).includes('grade-pill'));assert(!render(h).includes('achievement-cell'));
   assert.equal((render({...h,major_win:'Race(G2)'}).match(/grade-pill/g)||[]).length,1);
  }
-});
-test('A/B overlays retain coincident coordinates and non-color identity',()=>{
- const rows=[{key:'one',n:10,winners:4},{key:'two',n:10,winners:4}];const original=JSON.stringify(rows);
- const selections=selectionSeries(rows,'one','two','winners',{a:'#900',b:'#009'});
- assert.deepEqual(selections.map(s=>s.data[0].value),[[10,40],[10,40]]);
- assert.deepEqual(selections.map(s=>s.data[0].label.formatter),['A','B']);
- assert.notEqual(selections[0].symbolSize,selections[1].symbolSize);
- assert.notEqual(selections[0].data[0].label.position,selections[1].data[0].label.position);
- assert.equal(JSON.stringify(rows),original);assert.equal(selectionSeries(rows,'missing','two','winners',{})[0].data.length,0);
 });
 test('bubble area has a visible zero and scales monotonically with wins on a fixed range',()=>{
  const sizes=[0,1,10,100].map(w=>courseBubbleSize(w,100));assert.equal(sizes[0],14);assert.equal(sizes[3],46);

@@ -267,12 +267,6 @@
   margin-bottom: 16px;
 }
 
-.analysis-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-}
 .pedigree-section-nav {
   display: grid;
   grid-auto-flow: column;
@@ -281,6 +275,7 @@
   flex: 1;
   min-width: 0;
   max-width: 600px;
+  margin-bottom: 20px;
   gap: 2px;
   padding: 3px;
   border-radius: 10px;
@@ -324,26 +319,14 @@
 .analysis-block-head > p,.pedigree-panel-intro > p,.section-heading > p { font-size:14px; line-height:1.7; font-weight:400; }
 .chart-card-head p,.chart-note { font-size:12px; line-height:1.6; font-weight:400; }
 @media(max-width:700px) { .chart-card-head:has(.chart-actions) h3 { min-height:44px; } }
-.analysis-depth {
-  margin: 24px 0;
-  border-top: 1px solid var(--line);
-}
-.analysis-depth > summary {
-  width: fit-content;
-  padding: 15px 0;
-  color: var(--accent);
-  cursor: pointer;
-  font-size: 14px;
-}
+
 .analysis-block.production-section {
   border: 0;
   padding: 0;
   background: transparent;
 }
 @media (max-width: 700px) {
-  .analysis-toolbar { gap: 6px; margin-bottom: 18px; }
   .pedigree-section-nav { max-width: none; }
-  .analysis-toolbar .comparison-tool { flex: none; font-size: 12px; padding-inline: 4px; }
   .pedigree-section-nav button { min-height: 40px; padding-inline: 2px; font-size: 13px; }
 }
 
@@ -826,8 +809,23 @@
   letter-spacing: 0;
 }
 
-#firstSeasonSireChart {
-  height: 420px;
+.first-season-board {min-width:0;border-spacing:0;font-variant-numeric:tabular-nums}
+.first-season-board td,.first-season-board th {padding:8px 10px;position:static;border-bottom:1px solid var(--card-border);vertical-align:middle;line-height:1.45}
+.first-season-board td,.first-season-board tbody th {font-size:13px}
+.first-season-board th {background:transparent}
+.first-season-board th:first-child,.first-season-board td:first-child {width:5.4em}
+.first-season-board td:nth-child(n+3),.first-season-board thead th:nth-child(n+3) {text-align:right}
+.first-season-board thead {color:var(--muted);background:var(--panel-soft)}
+.first-season-board tbody tr {cursor:default}
+.first-season-board .is-champion {background:color-mix(in srgb,var(--gold) 5%,var(--panel))}
+.first-season-board .board-stats {display:none}
+.first-season-board thead small {font-weight:400}
+@media (max-width:700px) {
+  .first-season-board td,.first-season-board th {padding:7px 3px}
+  .first-season-board th:first-child,.first-season-board td:first-child {width:4.5em}
+  .first-season-board .board-count {display:none}
+  .first-season-board .board-stats {display:block;color:var(--muted);font-size:10px;font-weight:450;margin-top:2px}
+  .first-season-board .champion-badge {font-size:11px;padding:3px 5px}
 }
 
 .club-analysis-grid .chart-canvas {
@@ -973,7 +971,7 @@
 }
 
 .club-summary-band, .awd-bento {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 24px}
-.awd-highlight-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.awd-highlight-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
 .awd-stat,.awd-highlight,.club-summary-band > div {
   min-width:0;padding:clamp(14px,1.6vw,21px);border-radius:var(--radius-card);
   background:var(--panel);border:1px solid var(--card-border);box-shadow:var(--card-shadow);
@@ -992,104 +990,18 @@
 .awd-highlight-head {margin:26px 0 12px}
 .awd-highlight-head h3,.awd-horse-head h4 {margin:0;color:var(--ink)}
 .awd-highlight-head p {margin:5px 0 0;color:var(--muted);font-size:13px}
-.awd-horse-head {display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.awd-horse-head button {padding:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:650;text-align:start;overflow-wrap:anywhere;cursor:pointer}
-.awd-horse-head button:hover {color:var(--accent)}
-.awd-direction {flex:none;color:color-mix(in srgb,#3b74b8 69%,var(--ink));background:color-mix(in srgb,#3b74b8 12%,var(--panel));border-radius:99px;padding:2px 8px;font-size:11px}
-.is-shorter .awd-direction {color:var(--gold);background:color-mix(in srgb,#e08e36 15%,var(--panel))}
-.awd-highlight p {margin:9px 0 4px;color:var(--ink);font-size:13px;line-height:1.6;font-variant-numeric:tabular-nums}
-.awd-highlight p strong {font-weight:600}
-.sire-crop-table-wrap {
-  overflow-x: visible;
-}
-
-.sire-crop-table {
-  width: 100%;
-  min-width: 0;
-  table-layout: fixed;
-}
-
-.sire-crop-table th,
-.sire-crop-table td {
-  padding: 8px 5px;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  font-size: 10.5px;
-  line-height: 1.35;
-}
-
-.sire-crop-table th + th,
-.sire-crop-table td + td {
-  border-left: 1px solid var(--hairline);
-}
-
-.sire-crop-table th:first-child,
-.sire-crop-table td:first-child {
-  position: static;
-  min-width: 0;
-}
-
-.sire-crop-table th:nth-child(13),
-.sire-crop-table td:nth-child(13) {
-  width: 17%;
-  text-align: left;
-}
-
-.sire-crop-table th:nth-child(1),
-.sire-crop-table td:nth-child(1) {
-  width: 6%;
-}
-
-.sire-crop-table th:nth-child(2),
-.sire-crop-table td:nth-child(2) {
-  width: 5%;
-}
-
-.sire-crop-table th:nth-child(3),
-.sire-crop-table td:nth-child(3),
-.sire-crop-table th:nth-child(4),
-.sire-crop-table td:nth-child(4),
-.sire-crop-table th:nth-child(5),
-.sire-crop-table td:nth-child(5),
-.sire-crop-table th:nth-child(6),
-.sire-crop-table td:nth-child(6) {
-  width: 7%;
-}
-
-.sire-crop-table th:nth-child(7),
-.sire-crop-table td:nth-child(7) {
-  width: 6%;
-}
-
-.sire-crop-table th:nth-child(8),
-.sire-crop-table td:nth-child(8) {
-  width: 7%;
-}
-
-.sire-crop-table th:nth-child(9),
-.sire-crop-table td:nth-child(9) {
-  width: 9%;
-}
-
-.sire-crop-table th:nth-child(10),
-.sire-crop-table td:nth-child(10) {
-  width: 8%;
-}
-
-.sire-crop-table th:nth-child(11),
-.sire-crop-table td:nth-child(11),
-.sire-crop-table th:nth-child(12),
-.sire-crop-table td:nth-child(12) {
-  width: 7%;
-}
-
-.sire-crop-table .representative-list {
-  display: grid;
-  align-items: start;
-}
-
-.sire-crop-table /* A representative horse is a text row. The grade belongs on its badge. */
-.representative-list { flex-direction: column; align-items: stretch; gap: 7px; }
+.awd-highlight header,.awd-horse-head {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.awd-highlight header h4 {margin:0;font-size:16px;color:var(--ink)}
+.awd-rank-list {padding:0;margin:8px 0 0;list-style:none}
+.awd-rank-list li {display:grid;grid-template-columns:2.25em minmax(0,1fr);align-items:baseline;gap:4px;padding:9px 0}
+.awd-rank-list li+li {border-top:1px solid var(--card-border)}
+.awd-position {color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+.awd-rank-list small {display:block;margin-top:4px;line-height:1.55}
+.awd-direction {flex:none;color:color-mix(in srgb,#3b74b8 69%,var(--ink));background:color-mix(in srgb,#3b74b8 12%,var(--panel));border-radius:99px;padding:2px 8px;font-size:11px;font-variant-numeric:tabular-nums}
+.is-shorter .awd-direction {color:color-mix(in srgb,var(--gold) 69%,var(--ink));background:color-mix(in srgb,var(--gold) 12%,var(--panel))}
+.awd-highlight summary {cursor:pointer;color:var(--accent);font-size:13px;padding:8px 0}
+.awd-highlight details:not([open]) .when-open,.awd-highlight details[open] .when-closed {display:none}
+.awd-aligned {color:var(--muted);font-size:12px}
 .representative-horse-item {
   display: flex;
   align-items: center;
@@ -1144,10 +1056,7 @@
 @media(max-width:700px) {
 }
 .milestone-timeline-card .milestone-detail span { font-weight:400; color:var(--muted); line-height:1.6; }
-.analysis-table td:has(.representative-list) { min-width:240px; }
-@media(max-width:700px) {
- .analysis-table:has(.representative-list) th:first-child,.analysis-table:has(.representative-list) td:first-child { position:static; }
-}
+
 
 .milestone-timeline-card {
   overflow: hidden;
@@ -1289,15 +1198,6 @@
   .awd-stat > strong,.club-summary-band strong {font-size:clamp(18px,5.8vw,25px)}
   .ruler-ends {font-size:8px}
 }
-.sire-crop-table-wrap {
-  overflow-x: auto;
-}
-
-.sire-crop-table {
-  min-width: 1000px;
-  table-layout: auto;
-}
-
 .graded-event {
   grid-template-columns: 44px 82px minmax(0, 1fr);
 }
@@ -1358,10 +1258,6 @@
   min-width: 0;
 }
 
-.compact-table-card .analysis-table {
-  min-width: 620px;
-}
-
 .chart-fallback {
   display: grid;
   place-content: center;
@@ -1380,86 +1276,7 @@
   font-weight: 750;
 }
 
-.analysis-table-wrap {
-  overflow: auto;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
-}
 
-.analysis-table {
-  min-width: 900px;
-}
-
-.analysis-table th,
-.analysis-table td {
-  padding: 10px 12px;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.analysis-table th:first-child,
-.analysis-table td:first-child {
-  position: sticky;
-  left: 0;
-  z-index: 2;
-  background: var(--panel);
-}
-
-.analysis-table th:first-child {
-  z-index: 3;
-  background: var(--neutral-surface);
-}
-
-.analysis-table td:first-child {
-  min-width: 180px;
-  white-space: normal;
-  word-break: keep-all;
-  line-break: strict;
-}
-
-.analysis-table .name-column,
-.analysis-table .cross-column,
-.analysis-table .entity-column {
-  min-width: 180px;
-  white-space: normal;
-  word-break: keep-all;
-  line-break: strict;
-  text-align: left;
-}
-
-.analysis-table th:not(:first-child),
-.analysis-table td:not(:first-child) {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.analysis-table th:last-child,
-.analysis-table td:last-child {
-  text-align: left;
-  white-space: normal;
-  min-width: 220px;
-}
-
-.analysis-table tr.is-hidden {
-  display: none;
-}
-
-.table-toggle-row {
-  display: flex;
-  justify-content: center;
-  margin-top: 12px;
-}
-
-.table-toggle {
-  width: auto;
-  min-height: 36px;
-  border-radius: 999px;
-  padding: 0 18px;
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 650;
-}
 
 .analysis-controls {
   display: flex;
@@ -1967,6 +1784,7 @@ details.analysis-block summary {
   height: 9px;
   border-radius: 2px;
   background: var(--sankey-color);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 24%,transparent);
 }
 
 .club-sankey-legend b {
@@ -2120,7 +1938,6 @@ a.representative-horse-item:hover .representative-horse-name {
   background: var(--panel-soft);
 }
 
-:root[data-theme="dark"] .analysis-table tr:hover,
 :root[data-theme="dark"] tbody tr:hover {
   background: var(--sidebar-hover);
 }

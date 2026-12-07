@@ -38,6 +38,16 @@ export function chartMaterials(input, theme, reduce) {
       blur:{...item.blur, itemStyle:{opacity:.3,...item.blur?.itemStyle},lineStyle:{opacity:.3,...item.blur?.lineStyle},
         areaStyle:{...item.blur?.areaStyle,opacity:.3},label:{...item.blur?.label,opacity:.3}},
     };
+    if (item.markLine) {
+      const mark = item.markLine;
+      const vertical = mark.data?.some(point => point.xAxis != null);
+      const yAxis = array(input.yAxis)[item.yAxisIndex || 0];
+      // For an inverted category axis the start of a vertical mark is at the top.
+      const position = vertical ? (yAxis?.inverse ? 'start' : 'end') : 'insideStartTop';
+      next.markLine = {...mark,lineStyle:{...mark.lineStyle,type:'dashed',opacity:.75},
+        label:{...mark.label,show:true,position,rotate:0,distance:5,color:theme.text,
+          backgroundColor:theme.surface,fontSize:10,fontWeight:600,padding:[2,4],borderRadius:4}};
+    }
     if (item.type === 'line') {
       next.triggerLineEvent = true;
       next.smooth = .28;

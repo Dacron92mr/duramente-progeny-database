@@ -66,8 +66,13 @@
   background:linear-gradient(145deg,color-mix(in srgb,var(--gold) 5%,var(--panel)),var(--panel) 66%);box-shadow:var(--card-shadow);
 }
 .career-honour time {color:var(--ink);font:600 clamp(26px,3vw,38px)/1.1 var(--font-display,serif);letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums}
-.honour-emblem {align-self:start;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--gold) 9%,var(--panel));color:var(--gold)}
-.honour-emblem svg {width:22px;height:22px}
+.champion-badge {
+  display:inline-flex;justify-self:start;align-self:start;align-items:center;gap:4px;white-space:nowrap;
+  padding:4px 9px;border-radius:99px;background:color-mix(in srgb,var(--gold) 16%,var(--panel));
+  color:color-mix(in srgb,var(--gold) 64%,var(--ink));font-size:12px;line-height:1.4;font-weight:700;
+}
+.ranking-award {display:inline-flex;align-items:center;gap:4px;margin-inline-start:4px;color:var(--muted);font-size:12px;font-weight:500}
+.champion-badge svg {width:17px;height:17px}
 .career-honour h3,.career-honour > span:not(.honour-emblem),.career-honour a {grid-column:1 / -1}
 .career-honour h3 {font-size:16px;line-height:1.4;margin:9px 0 0;color:var(--ink)}
 .career-honour > span:not(.honour-emblem),.career-honour a {color:var(--muted);font-size:12px;font-weight:400}
@@ -86,11 +91,6 @@
   #pedigree-bms .bms-family-card:hover { transform: translateY(-2px); box-shadow: var(--hover-shadow); }
 }
 
-.analysis-depth > [data-appendix-table], .analysis-depth > .research-context, .analysis-depth > .analysis-block { margin-block: 16px; }
-.analysis-depth > [data-appendix-table] > h3 { font-size: 16px; }
-.analysis-depth .detail-table-stack { grid-template-columns: minmax(0, 1fr); }
-.analysis-depth [data-appendix-table], .pedigree-explorer [data-appendix-table] { min-width: 0; max-width: 100%; }
-.analysis-depth .analysis-table-wrap, .pedigree-explorer .analysis-table-wrap { max-width: 100%; overflow-x: auto; }
 .career-honours .first-season-summary { padding: 0; font-weight: 400; }
 
 @media (max-width: 1050px) {

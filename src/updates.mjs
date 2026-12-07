@@ -73,7 +73,7 @@ export function updateRows(events) {
     const planned = syncTime(e.scheduled_for)?.day;
     const provenance = [credit, publication, planned ? `预定 · ${dateText(planned)}` : '', e.historical ? '新增历史资料' : '', e.status === 'announced' ? '已公布计划' : '', recorded].filter(Boolean).map(h).join(' · ');
     return `${heading}<article class="update-row" data-category="${h(category)}">
-      <div class="update-row-meta"><a class="update-horse" data-link-purpose="drill" href="./?horse=${encodeURIComponent(e.horse_id)}&amp;profile=full">${h(e.horse_name || '单马档案')} ${icon('arrow-right')}</a><span class="update-type">${h(categories[category] || '现况')}</span></div>
+      <div class="update-row-meta"><a class="update-horse horse-link" data-link-purpose="drill" href="./?horse=${encodeURIComponent(e.horse_id)}&amp;profile=full">${h(e.horse_name || '单马档案')} ${icon('arrow-right')}</a><span class="update-type">${h(categories[category] || '现况')}</span></div>
       <p>${raceLabel(e.title)}</p>
       <footer>${provenance ? `<span class="update-provenance">${sourceMark}${provenance}</span>` : ''}${source}</footer>
     </article>`;
@@ -96,7 +96,7 @@ function sidebarItem(e) {
   const shortCredit = social ? credit.match(/@[\w]+/)?.[0] || credit : credit;
   const reference = showCredit && source ? `<a class="sidebar-source" href="${h(source.href)}" title="${h(credit)}" aria-label="${h(credit)} · ${social ? '查看原帖' : '查看报道'}" target="_blank" rel="noopener noreferrer">${h(shortCredit)} ${icon('external')}</a>` : h(categories[category] || '现况');
   return `<li>
-    <a class="sidebar-story" data-link-purpose="drill" href="./?horse=${encodeURIComponent(e.horse_id)}&amp;profile=full"><span>${h(e.horse_name)}</span><small>${h(e.title)}</small></a>
+    <a class="sidebar-story" data-link-purpose="drill" href="./?horse=${encodeURIComponent(e.horse_id)}&amp;profile=full"><span class="horse-link">${h(e.horse_name)} ${icon('arrow-right')}</span><small>${h(e.title)}</small></a>
     <div class="sidebar-credit"><time datetime="${h(day)}">${publicationOnly(e) ? '发布 · ' : ''}${h(day.slice(5))}</time>${reference}</div>
   </li>`;
 }

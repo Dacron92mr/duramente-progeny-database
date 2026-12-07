@@ -17,7 +17,6 @@
 | `src/profile-model.mjs` | Identity / Pedigree / Racing / Breeding 纯数据模型及有效名次统计 |
 | `src/horse-profile.mjs` | 专用资料组件；从模型渲染，不按显示标签搬动 DOM |
 | `src/racecourse-map.mjs` | 区域、缩放平移、屏幕空间聚合、同步列表与场地追溯 |
-| `src/research-workbench.mjs` | 研究分组、交集、A/B 图形比较与产驹下钻 |
 | `src/research-references.mjs` | 研究来源、证据类型、桌面／移动元数据与分析主题映射；不生成 HTML |
 | `src/research-rendering.mjs` | 研究说明、桌面／移动引用行、二级深入阅读与可访问标签 |
 | `src/detail-content.mjs` | 比赛、繁殖、来源信息的内容渲染 |
@@ -28,7 +27,7 @@
 | `chart-colors.js` | 世代、牝系、母父系、赛事等级语义色，唯一来源 |
 | `chart-design.js`, `chart-analysis.js`, `chart-animation.js` | 图表排版、研究视图和动画工具；保留现有计算 |
 | `horse-relatives.js` | 按稳定母马标识查找同母重赏兄弟姐妹 |
-| `styles/` | 基础、领域语义、外壳、列表、Profile、分析及研究工作区样式 |
+| `styles/` | 基础、领域语义、外壳、列表、Profile、分析与赛场地图样式 |
 | `data/` | 人工资料、列表、详情、派生统计，具体所有权见数据文档 |
 | `scripts/`, `scripts/tests/`, `tests/` | 数据管线、数据验证、纯函数测试和浏览器回归 |
 | `.github/workflows/` | PR 验证及原有定时数据更新 |
@@ -60,7 +59,7 @@ URL 包含 `view`、分析子页、现有各筛选字段、`quick`、`sort`、`d
 
 详情 JSON → `createProfileModel` → 身份／血统／竞赛／繁殖组件。Quick View 显示赛绩摘要与关系入口，Full Profile 显示完整研究资料；隐藏内容不参与键盘焦点。关系跳转复用现有筛选、URL 与 CSV；同母关系来自已核实目录或稳定母马标识，站内身份用 netkeiba ID 对齐。
 
-研究工作区选择分组、世代、性别和最少样本，图形选择 A、选择器选择 B，再下钻到对应产驹。旧分析放入可展开补充证据，展开时重新排版；这部分不称为图表重画。
+专题图表按需要提供指标切换，世代与牝系等入口直接打开对应的产驹列表。列表支持按当前筛选导出 CSV。
 
 赛场地图从本站加载静态 GeoJSON。所有赛场使用 WGS84 经纬度，区域视图决定投影范围。日本赛场的聚合距离按屏幕像素计算，点击聚合点可以继续选择场地。地图与名录共用赛场名称，`analytics_core` 按同一名次口径重建赛场产驹索引。
 
@@ -71,4 +70,4 @@ URL 包含 `view`、分析子页、现有各筛选字段、`quick`、`sort`、`d
 | `data/atlas-regions/*.geojson` | 香港、澳大利亚、中东、英法和韩国分别裁取 Natural Earth 5.1.1、1:10m Admin 1 边界，并独立保留海湾、岛屿和地方界线。美国视图使用美国人口普查局 2024 年 1:5m 县界，覆盖列克星敦周边。各分片内的 `places` 为 Natural Earth 1:10m Populated Places 城市点。Natural Earth 为公共领域素材。[区域边界与城市点](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/) · [美国县界](https://tigerweb.geo.census.gov/arcgis/rest/services/Generalized_ACS2024/State_County/MapServer/12) · [Natural Earth 使用条款](https://www.naturalearthdata.com/about/terms-of-use/) |
 | `data/overseas-racecourses.json` | 17 个场址逐一通过 `name` 与海外赛绩关联。每条的 `source_url` 指回地名登记、场地多边形或本地政府场址页。OpenStreetMap 多边形取外包矩形中心，Terang 采用当地政府标出的入场地址。Pakenham Synthetic 定位于 Tynong 现址，Deauville 对应 La Touques。来源和许可列在文件内的 `credits`。[OpenStreetMap 署名与许可](https://www.openstreetmap.org/copyright) · [GeoNames 使用条款](https://www.geonames.org/export/) |
 
-Profile 完整模式通过 `profile=full` 分享。工作区 A/B、地图区域与场地选择是页面临时状态；产驹筛选 URL 可分享。
+Profile 完整模式通过 `profile=full` 分享。地图区域与场地选择保存在当前页面。产驹筛选 URL 可分享。

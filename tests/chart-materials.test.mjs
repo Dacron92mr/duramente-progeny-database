@@ -44,3 +44,18 @@ test('side-by-side bars use a single label policy even after theming', () => {
   assert.equal(rendered.tooltip.trigger,'axis');
   assert.deepEqual(rendered.series.map(s=>s.data),[[20],[21]]);
 });
+
+test('reference line labels keep the metric and sit above the bars after axis rotation',()=>{
+  for(const [axis,inverse,expected] of [['xAxis',true,'start'],['xAxis',false,'end'],['yAxis',false,'insideStartTop']]){
+    const vertical=axis==='xAxis';
+    const label=vertical?'全库均值 62.0%':'基准 1.00';
+    const markLine={label:{formatter:label},data:[{[axis]:vertical?62:1}]};
+    const input={xAxis:{type:vertical?'value':'category'},yAxis:{type:vertical?'category':'value',inverse},
+      series:[{type:vertical?'bar':'line',data:[20,66],markLine}]};
+    const mark=chartMaterials(input,theme,false).series[0].markLine;
+    assert.equal(mark.label.show,true);
+    assert.equal(mark.label.position,expected);
+    assert.equal(mark.label.formatter,label);
+    assert.equal(mark.lineStyle.type,'dashed');
+  }
+});

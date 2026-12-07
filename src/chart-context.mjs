@@ -1,8 +1,6 @@
 import { researchTopics, references, evidenceTypes } from './research-references.mjs';
 /** Reading guidance only: never changes the chart's source data or calculation. */
 const groups = [
-  [/sireInvestigation/, 'sire_profile.json', '同龄累计胜场除以该世代产驹数，再换算为每百匹胜场。', '只比较已完整经历所选年龄的世代。'],
-  [/(pedigree|production)Investigation/, '../horses.json', '每组胜马与重赏马分别按匹计数，分母包括该组全部收录产驹。', '可按世代、性别与最少产驹数筛选。'],
   [/IndexChart$/, 'sire_indices.json', 'AEI 的基准 1.00 是同期全部出赛马的平均奖金。', '这里采用 JBIS 中央平地赛的年度与世代记录。'],
   [/Leading|firstSeason/, 'leading_sire_history.json、leading_sire_top10.json、sire_category_rankings.json', '名次与奖金取自 JBIS 当年公布的榜单。', '前十名按所选年份与榜单分类排列。'],
   [/MaresCovered|StudFee/, 'sire_market.json', '社台与全国的平均值按当季实际配种的种牡马计算。', '排除大鸣大放时，总数与扣除值取自同一年度名册。配种费采用当年公布金额。'],
@@ -24,7 +22,7 @@ const groups = [
 ];
 export function chartContext(id) { return groups.find(([pattern]) => pattern.test(id))?.slice(1); }
 
-const topics = ['同龄世代', '分组比较', 'AEI 与 CPI', '种牡马排名', '供用与配种费', '年度表现', '重赏胜利', '世代成长', '平均胜距', '世代奖金', '世代成就', '母父系', '牝系', '近交祖先', 'Dosage', '母龄与胎次', '出生与配种月份', '生产牧场', '俱乐部', '赛马场'];
+const topics = ['AEI 与 CPI', '种牡马排名', '供用与配种费', '年度表现', '重赏胜利', '世代成长', '平均胜距', '世代奖金', '世代成就', '母父系', '牝系', '近交祖先', 'Dosage', '母龄与胎次', '出生与配种月份', '生产牧场', '俱乐部', '赛马场'];
 const fileLabels = {
   'sire_profile':'种牡马生涯', 'horses':'产驹名录', 'sire_indices':'JBIS 指数',
   'leading_sire_history':'历年排名', 'leading_sire_top10':'历年十强', 'sire_category_rankings':'分类排名',

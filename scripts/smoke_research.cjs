@@ -46,23 +46,9 @@ for(const width of [390,430])for(const theme of ['light','dark']){
  await page.locator('[data-map-mode="map"]').click();assert(await map.isVisible());
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));console.log('PASS map',width,theme);
 }
-for(const kind of ['sire','pedigree','production'])for(const width of [390,1440]){
+for(const kind of ['sire','pedigree','production','racecourse'])for(const width of [390,1440]){
  await page.setViewportSize({width,height:900});await page.goto(base+'?view='+kind);await page.locator('#'+kind+'Content[data-loaded]').waitFor({timeout:30000});
- await page.locator('.comparison-tool').click(); const work=page.locator('[data-workbench]');if(kind==='sire'){await chooseOption(work.locator('[data-study-age]'),'5');assert(!(await work.locator('[data-compare="a"] option').evaluateAll(options=>options.map(o=>o.value))).includes('2022'));}else{await chooseOption(work.locator('[data-study-year]'),'2019');await chooseOption(work.locator('[data-study-sex]'),'牝');await chooseOption(work.locator('[data-study-min]'),'1');}
- const canvas=work.locator('.study-chart');await canvas.scrollIntoViewIfNeeded();
- // convertToPixel reports final coordinates while marks may still be entering.
- await page.waitForFunction(el=>window.echarts.getInstanceByDom(el)?.getZr().animation.isFinished(),await canvas.elementHandle());
- const datum=await canvas.evaluate(el=>{
-  const chart=window.echarts.getInstanceByDom(el),series=chart.getOption().series[0];
-  const index=series.data.length-1,point=series.data[index];
-  const coordinate=series.type==='bar'?[point.value/2,index]:point.value;
-  return {key:point.key,pixel:chart.convertToPixel({seriesIndex:0},coordinate)};
- });
- const cb=await canvas.boundingBox();await page.mouse.click(cb.x+datum.pixel[0],cb.y+datum.pixel[1]);
- assert.equal(await work.locator('[data-compare="a"]').inputValue(),datum.key);
- await chooseOption(work.locator('[data-compare="a"]'),{index:0});const selected=await work.locator('[data-compare="a"]').inputValue();
- for(const theme of ['light','dark']){await chooseOption(page.locator('#themeMode'),theme);await work.screenshot({path:path.join(out,`study-${kind}-${width}-${theme}.png`)});}
- const link=work.locator('[data-open-population]').first();const n=Number((await link.innerText()).match(/\d+/)[0]);await link.click();await page.locator('#horseRows [data-id]').first().waitFor({state:'attached'});assert((await page.locator('#resultCount').innerText()).includes(String(n)));assert.equal(new URL(page.url()).searchParams.get(kind==='sire'?'year':kind==='pedigree'?'broodmare_sire':'breeder'),selected);console.log('PASS research',kind,width);
+ assert.equal(await page.locator('.comparison-tool, .research-workbench, [data-appendix-table], .analysis-depth').count(),0);
 }
 for(const id of [1,4]){
  await page.goto(base+`?horse=${id}&profile=full`);await page.locator('.profile-columns').waitFor();const total=JSON.parse(fs.readFileSync(path.join(__dirname,`../data/horses/${id}.json`))).races.length;assert.equal(await page.locator('[data-race-row]').count(),Math.min(10,total));

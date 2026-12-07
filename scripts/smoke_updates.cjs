@@ -33,8 +33,8 @@ fs.mkdirSync(out, {recursive:true});
       else {
         const gap=await page.locator('#horseRows .horse-heading').first().evaluate(heading => {
           const name=heading.querySelector('.horse-name'), badge=heading.querySelector('.region');
-          const range=document.createRange();range.selectNodeContents(name);
-          const n=range.getBoundingClientRect(),r=badge.getBoundingClientRect();
+          const n=name.getBoundingClientRect(),r=badge.getBoundingClientRect();
+          if (!name.querySelector('use[href$="#arrow-right"]')) throw Error('Horse name is missing the profile arrow');
           return { name:name.textContent,badge:badge.textContent,gap:r.left-n.right,width:r.width,height:r.height };
         });
         assert(Math.abs(gap.gap-8)<1, JSON.stringify(gap));

@@ -1,63 +1,9 @@
 .map-stage {display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start;}.map-canvas-card {min-width:0;}.map-detail {border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel);}.map-detail h3 {margin:0;font-size:18px;}.map-detail dl {display:grid;grid-template-columns:1fr 1fr;gap:14px;}.map-detail dt {font-size:12px;color:var(--muted);}.map-detail dd {margin:3px 0;font-size:20px;font-weight:650;}.map-detail dd small {font-size:11px;display:block;}.map-detail p {font-size:12px;color:var(--muted);}.map-detail button {font-size:12px;padding:8px;margin:4px;}.map-list-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;}.map-list-heading span {font-size:12px;color:var(--muted);}.map-list-rows {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px;}.map-list-rows button {display:grid;gap:4px;text-align:left;padding:10px;background:var(--panel);font-size:12px;}.map-list-rows small {color:var(--muted);}.map-list-rows [aria-pressed="true"] {border-color:var(--accent);background:var(--selection);}.map-canvas-card[hidden] {display:none;}
 @media(max-width:700px){.map-stage {display:flex;flex-direction:column;}.map-canvas-card,.map-detail {width:100%;}.map-detail dl {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}.map-detail dd {font-size:17px;}.map-list-heading {align-items:start;}.map-list-rows {grid-template-columns:1fr 1fr;}.map-list-rows button {min-width:0;}.map-list-heading h3 {font-size:16px;}}
-.research-workbench {
-  min-width:0;margin:18px 0 28px;padding:clamp(16px,2.4vw,30px);
-  background:var(--panel);border:1px solid var(--card-border);box-shadow:var(--card-shadow);border-radius:20px;
-}
-.research-workbench h2 {margin:0 0 6px;font-size:clamp(18px,2vw,23px);letter-spacing:-.02em}
-.study-scope,.study-limit,.study-source,[data-study-coverage] {font-size:12px;color:var(--muted);line-height:1.65}
-.study-controls {display:flex;align-items:flex-start;flex-wrap:wrap;gap:10px 18px;margin:18px 0 12px}
-.study-controls label,.study-pair label {display:grid;min-width:0;gap:5px;font-size:12px;color:var(--muted)}
-.study-controls select {max-width:180px}
-.study-evidence {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:clamp(12px,2vw,24px);margin-top:16px;align-items:start}
-.study-evidence .chart-card {min-width:0;background:var(--panel-soft);box-shadow:none}
-.study-chart {height:340px!important;min-height:0!important}
-.study-comparison {min-width:0;padding:16px;border-radius:14px;background:var(--panel-soft)}
-.study-comparison h3 {margin:0 0 12px;font-size:15px}
-.study-pair,.comparison-values {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.study-pair select {min-width:0;max-width:100%;width:100%}
-.comparison-values {margin:16px 0 10px}
-.comparison-values section {min-width:0;background:var(--panel);border:1px solid var(--card-border);border-radius:12px;padding:10px}
-.comparison-values h4 {margin:0 0 7px;overflow-wrap:anywhere;font-size:12px}
-.comparison-values strong {font-size:clamp(18px,2.2vw,26px);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
-.comparison-values p,.comparison-difference {font-size:12px;color:var(--muted)}
-.comparison-values button {margin-top:6px;padding:4px 0;color:var(--accent);background:transparent;border:0;font-size:12px}
-.research-evidence {border-top:1px solid var(--line);padding-top:18px}
-.research-evidence>summary {font-size:15px;font-weight:600;cursor:pointer;margin-bottom:20px}
-.study-chart .chart-fallback {padding:20px}
-@media(max-width:850px) {
-  .study-evidence {grid-template-columns:minmax(0,1fr)}
-  .study-controls {gap:10px 14px}
-  .study-controls select {max-width:100%}
-}
-@media(max-width:500px) {
-  .study-comparison {padding:12px}
-  .study-pair {grid-template-columns:minmax(0,1fr)}
-  .study-controls .choice-control {max-width:100%}
-}
-.study-evidence .chart-card-head {padding-right:0;}.study-evidence .chart-card-head .chart-actions {position:static;display:flex;justify-content:flex-end;margin:6px 0 0;}.study-evidence .chart-card-head h3 {padding-right:0;}
 .map-list-rows button {border-radius:12px;}.map-detail:focus-visible {outline:none;box-shadow:var(--focus-ring);}
 .map-canvas-card,.map-detail {scroll-margin-top:72px;}
 
-.study-selection {display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 20px 8px;font-size:12px;}
-.selection-key {overflow-wrap:anywhere;}
-.selection-key b,.compare-token {display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:50%;background:var(--compare-a);color:#fff;font-size:12px;font-weight:700;}
-.selection-b b,.comparison-b .compare-token {background:var(--compare-b);border-radius:5px;}
-
-.comparison-tool {
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  border-radius: 8px;
-  padding: 8px 10px;
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-.comparison-tool:hover, .comparison-tool[aria-expanded="true"] { background: var(--selection); }
-.research-workbench[hidden] { display: none; }
 .rank-history {padding:12px 18px;}.rank-history-row {display:grid;grid-template-columns:60px 85px 1fr;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);font-size:13px;}.rank-champion {background:var(--selection);color:var(--accent);font-weight:700;}
-#firstSeasonSireChart {height:auto!important;min-height:0!important;}.first-season-ranking-group .chart-grid {display:block;}.first-season-summary {font-weight:700;padding:12px 0;}
 .graded-mobile-tabs {display:flex!important;}.graded-dual-timelines {display:block!important;}.graded-timeline-column {display:none!important;}.graded-timeline-column.is-active {display:block!important;}.graded-events {border-left:0!important;padding-left:0!important;}.graded-event::before {display:none!important;}
 
 /* Racecourse exhibits */

@@ -1,6 +1,6 @@
 # 中文界面用语
 
-可复用文案位于 `src/ux-copy.mjs`：术语解释与参考链接、动态图表标题、A/B 结论、Profile 标签。专有马名与官方译名使用原数据，不在文案层翻译。
+可复用文案位于 `src/ux-copy.mjs`：术语解释、参考链接与马匹资料标签。专有马名与官方译名使用原数据，不在文案层翻译。
 
 | 概念 | 统一用语 |
 |---|---|
@@ -9,7 +9,7 @@
 | Racing History / Performance Breakdown | 出赛记录 / 竞技表现 |
 | Broodmare Sire / Female Family | 母父 / 牝系 |
 | Major Wins | 主要胜鞍 |
-| Compare / View Horses | 比较 / 查看产驹 |
+| View Horses | 查看产驹 |
 | Methodology / Sources | 统计说明 / 资料说明 |
 
 默认内容解释“是什么、怎样读、可做什么”；影响当前数值的缺漏或小样本紧邻结果显示；计算细节默认折叠。文件名、字段和程序状态只留在开发文档。

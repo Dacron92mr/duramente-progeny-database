@@ -9,10 +9,10 @@ export function createDetailContent({ finishBadge }) {
   function horseDamCell(horse) {
     const dam = escapeHtml(horse.dam);
     if (horse.dam_jbis_id) {
-      return `<a data-link-purpose="source" href="https://www.jbis.jp/horse/${escapeHtml(horse.dam_jbis_id)}/" target="_blank" rel="noreferrer">${dam}</a>`;
+      return `<a class="horse-link" data-link-purpose="source" href="https://www.jbis.jp/horse/${escapeHtml(horse.dam_jbis_id)}/" target="_blank" rel="noreferrer">${dam} ${icon('external')}</a>`;
     }
     if (horse.dam_netkeiba_id) {
-      return `<a data-link-purpose="source" href="https://db.netkeiba.com/horse/${escapeHtml(horse.dam_netkeiba_id)}/" target="_blank" rel="noreferrer">${dam}</a>`;
+      return `<a class="horse-link" data-link-purpose="source" href="https://db.netkeiba.com/horse/${escapeHtml(horse.dam_netkeiba_id)}/" target="_blank" rel="noreferrer">${dam} ${icon('external')}</a>`;
     }
     return dam;
   }

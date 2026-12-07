@@ -110,7 +110,7 @@ export function mountRacecourseMap(root,{data,coordinates,canonicalName,load,ope
     const title=cluster?'相邻赛马场':selected?.name||(japan?'日本 · '+MAP_REGIONS[area].label:region==='world'?(worldwide?'全球足迹':'海外远征'):regions[region].label);
     panel.innerHTML=`<h3>${html(title)}</h3><p class="atlas-subtitle">${selected?html(selected.row.jurisdiction==='Overseas'?regions[selected.coord.region].label:selected.row.jurisdiction):num(pts.length)+' 个赛场'} · 正式赛绩</p>
       <dl><div><dt>出赛</dt><dd>${num(sums[0])}</dd></div><div><dt>胜场</dt><dd>${num(sums[1])}</dd></div>${selected?`<div><dt>胜率</dt><dd>${ratio(sums[1],sums[0])}</dd></div><div><dt>前三率</dt><dd>${ratio(sums[2],sums[0])}</dd></div>`:''}</dl>
-      ${!japan?`<h4>远征马 · ${horses.length} 匹</h4><div class="atlas-horses">${horses.map(h=>`<button type="button" data-map-horse="${html(h.horse_id)}">${html(h.name)}</button>`).join('')}</div>`:''}
+      ${!japan?`<h4>远征马 · ${horses.length} 匹</h4><div class="atlas-horses">${horses.map(h=>`<button type="button" class="horse-link" data-link-purpose="drill" data-map-horse="${html(h.horse_id)}">${html(h.name)} ${icon('arrow-right')}</button>`).join('')}</div>`:''}
       ${cluster?cluster.map(p=>`<button type="button" data-cluster-course="${html(p.name)}">${html(p.name)}</button>`).join(''):''}
       ${selected?`<div class="atlas-links"><button type="button" data-course-list>在产驹列表中查看 ${icon('arrow-right')}</button>${japan?`<button type="button" data-course-population>查看对应产驹</button><button type="button" data-course-analysis>查看场地与距离表现</button>`:''}</div><div data-course-horses></div>`:''}
       ${!selected&&region!=='world'&&!cluster&&mode!=='list'?`<div class="atlas-links">${pts.map(p=>`<button type="button" data-course-name="${html(japan?p.name:p.row.label)}">${html(p.name)}</button>`).join('')}</div>`:''}`;
@@ -124,7 +124,7 @@ export function mountRacecourseMap(root,{data,coordinates,canonicalName,load,ope
         const list=await getPopulation(selected.row.label);
         if(detailVersion!==version)return;
         button.textContent=`${list.length} 匹独立产驹`;
-        query('[data-course-horses]').innerHTML=`<div class="atlas-horses">${list.map(h=>`<button type="button" data-map-horse="${html(h.id)}">${html(h.name)}</button>`).join('')}</div>`;
+        query('[data-course-horses]').innerHTML=`<div class="atlas-horses">${list.map(h=>`<button type="button" class="horse-link" data-link-purpose="drill" data-map-horse="${html(h.id)}">${html(h.name)} ${icon('arrow-right')}</button>`).join('')}</div>`;
       }catch{if(version===detailVersion){button.disabled=false;button.textContent='重试载入产驹';}}
     };
   }

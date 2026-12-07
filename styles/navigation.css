@@ -30,3 +30,49 @@
 .return-view { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; font-size: 12px; border-radius: 16px; padding: 3px 10px; white-space: nowrap; }
 .return-view[hidden] { display: none; }
 @media(max-width:550px) { .return-view { font-size: 11px; padding-inline: 6px; } }
+
+/* A horse name can lead to another profile or an external stud-book entry. */
+:is(a, button, strong, span).horse-link,
+.horse-link[data-link-purpose] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .32em;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: .22em .6em;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 6%, var(--panel));
+  color: var(--ink);
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: start;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color .18s, background .18s;
+}
+
+:is(a, button, [role="option"]):is(:hover, :focus-visible, [aria-selected="true"]) .horse-link,
+:is(a, button).horse-link:is(:hover, :focus-visible) {
+  color: var(--accent);
+  background: var(--selection);
+  text-decoration: none;
+}
+
+.horse-link .ui-icon {
+  flex: none;
+  width: .88em;
+  height: .88em;
+  opacity: .75;
+}
+
+.atlas-detail .atlas-horses {gap: 5px;}
+.representative-horse-item.horse-link {border-radius: 12px;}
+a.horse-link:hover .representative-horse-name {text-decoration: none;}
+.sidebar-story > .horse-link {display: inline-flex;}
+@media (prefers-reduced-motion: reduce) {
+  .horse-link, .horse-link[data-link-purpose] {transition: none;}
+}

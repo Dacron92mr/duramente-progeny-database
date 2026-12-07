@@ -69,7 +69,7 @@ Adding a study requires one source record and its topic reference ID. Adding a t
 - 生产牧场与俱乐部：`farm`；NIST 仅用于比例区间和小样本解释。
 - AEI／CPI、AWD、同龄世代与赛马场：`indices`、`awd`、`cohort`、`racecourse`，保留于对应分析页。
 
-母父说明直接位于主分析；A/B 比较工具不再复制同一说明。每篇文献在与其研究对象相符的专题中展开。
+母父说明直接位于母父专题标题下。每篇文献在与其研究对象相符的专题中展开。
 
 ## Representative views
 
@@ -88,7 +88,7 @@ Verified against the local static site on October 28, 2026:
 - `node --check app.js`, every `src/*.mjs`, and `git diff --check` pass.
 - 46 Node tests and 55 Python tests pass, along with the existing chart colour, Sankey, chart-design, horse-relative, research-chart and chart-insight checks.
 - `npm run test:references` covers all 14 topics at 390, 430, 768 and 1440 px in light and dark themes. Mobile rows are capped at two visual lines and 48–64 px; desktop rows retain summaries and limits. Every disclosure starts closed, opens and closes, has no horizontal overflow and reports no page errors.
-- The same browser test opens the secondary mobile research detail, expands the A/B tool, follows a real population drill-down, verifies representative-horse and update-history links as internal actions, checks source styling and the dynamic Full Profile drawer, and detects duplicate external-arrow indicators.
+- The same browser test opens the secondary mobile research detail, follows a female-family population drill-down, verifies representative-horse and update-history links as internal actions, checks source styling and the dynamic Full Profile drawer, and detects duplicate external-arrow indicators.
 - In a fixed Production → Broodmare → Farm → Full Profile scenario, removing the global link observer reduced measured observer work from 12 callbacks, 2,353 changed nodes and about 5.6 ms to zero callbacks. This measures only the removed observer callback, not total page load time.
 - Existing UI, Profile, research, content/photo, post-merge, discovery, career and mobile smoke suites remain the final cross-feature regression layer before PR review.
 

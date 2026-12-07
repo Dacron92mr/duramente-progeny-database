@@ -59,17 +59,23 @@ def jbis_cycle(day):
     return day.strftime('%Y-%m')
 
 class Client:
-    def __init__(self, min_interval=4): self.rules={};self.next_request={};self.blocked=set();self.min_interval=max(1,min_interval)
+    def __init__(self, min_interval=4, opener=None):
+        self.rules = {}
+        self.next_request = {}
+        self.blocked = set()
+        self.min_interval = max(1, min_interval)
+        self.opener = opener
     def get_bytes(self,url):
         return self.get(url, binary=True)
 
     def get(self,url,binary=False):
         host=urlsplit(url).netloc
         if host in self.blocked: raise SourceUnavailable('source stopped after access restriction')
-        if host not in self.rules:
+        first_request = host not in self.rules
+        if first_request:
             rules=RobotFileParser();rules.set_url(f'https://{host}/robots.txt')
             try:
-                response=urlopen(Request(rules.url,headers={'User-Agent':AGENT}),timeout=30)
+                response=(self.opener or urlopen)(Request(rules.url,headers={'User-Agent':AGENT}),timeout=30)
                 rules.parse(response.read().decode('utf-8').splitlines())
             except HTTPError as exc:
                 if exc.code==404: rules.parse(['User-agent: *','Disallow:'])
@@ -77,16 +83,19 @@ class Client:
             except OSError as exc:
                 self.blocked.add(host);raise SourceUnavailable('robots unavailable; skipped source') from exc
             self.rules[host]=rules
-            if host=='www.jbis.or.jp': self.next_request[host]=time.monotonic()+max(rules.crawl_delay(AGENT) or 0,600)
         rules=self.rules[host]
         if not rules.can_fetch(AGENT,url):
             self.blocked.add(host);raise SourceUnavailable('robots disallow this endpoint')
-        delay=max(rules.crawl_delay(AGENT) or 0,600 if host=='www.jbis.or.jp' else self.min_interval)
+        rate = rules.request_rate(AGENT)
+        spacing = rate.seconds / rate.requests if rate and rate.requests > 0 else 0
+        delay=max(spacing, rules.crawl_delay(AGENT) or 0,600 if host=='www.jbis.or.jp' else self.min_interval)
+        if first_request:
+            self.next_request[host] = time.monotonic() + delay
         wait=self.next_request.get(host,0)-time.monotonic()
         if wait>0: time.sleep(wait)
         self.next_request[host]=time.monotonic()+delay
         try:
-            response=urlopen(Request(url,headers={'User-Agent':AGENT,'Accept':'text/html,application/json','Cache-Control':'no-cache'}),timeout=35)
+            response=(self.opener or urlopen)(Request(url,headers={'User-Agent':AGENT,'Accept':'text/html,application/json','Cache-Control':'no-cache'}),timeout=35)
             if urlsplit(response.url).netloc != host: raise SourceUnavailable('unexpected redirect')
             ceiling = 6_000_000 if binary else 3_000_000
             body=response.read(ceiling+1)

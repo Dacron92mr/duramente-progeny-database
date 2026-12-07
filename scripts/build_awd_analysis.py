@@ -76,7 +76,7 @@ def main():
         ) / 2
         row["race_stamina_percentile"] = round(race_stamina, 3)
         row["pedigree_stamina_percentile"] = round(pedigree_stamina, 3)
-        row["stamina_gap"] = round(race_stamina - pedigree_stamina, 2)
+        row["stamina_gap"] = round(race_stamina - pedigree_stamina, 8)
 
     horse_rows.sort(key=lambda row: (-abs(row["stamina_gap"]), -row["wins"], row["name"]))
     output = {
@@ -100,7 +100,7 @@ def main():
             }
             for crop, values in sorted(crop_distances.items()) if crop
         ],
-        "discrepancies": horse_rows[:30],
+        "discrepancies": horse_rows,
         "method": "AWD is the arithmetic mean of recorded flat-race winning distances. The discrepancy compares percentile ranks for AWD and the inverse of DI/CD among horses with at least two wins.",
     }
     (ROOT / "data" / "analytics" / "awd.json").write_text(

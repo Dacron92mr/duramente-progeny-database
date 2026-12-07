@@ -22,8 +22,8 @@ function breedingDate(value) {
 function foalIdentity(foal) {
  const url = foal.foal_url || foal.jbis_url || foal.source_url;
  const name = h(foal.foal_name || '产驹登记');
- if (foal.horse_id) return `<a data-link-purpose="drill" href="?horse=${encodeURIComponent(foal.horse_id)}&profile=full">${name} ${icon('arrow-right')}</a>`;
- if (/^https:\/\//.test(url || '')) return `<a data-link-purpose="source" href="${h(url)}" target="_blank" rel="noreferrer">${name} ${icon('external')}</a>`;
+ if (foal.horse_id) return `<a class="horse-link" data-link-purpose="drill" href="?horse=${encodeURIComponent(foal.horse_id)}&profile=full">${name} ${icon('arrow-right')}</a>`;
+ if (/^https:\/\//.test(url || '')) return `<a class="horse-link" data-link-purpose="source" href="${h(url)}" target="_blank" rel="noreferrer">${name} ${icon('external')}</a>`;
  return foal.foal_name ? name : '';
 }
 function season(year, kind, title, details, source = '') {

@@ -50,7 +50,7 @@
 
 累计胜场的三个里程碑可横向浏览并点击查看对应比赛；生产与繁殖的马主—牧场桑基图默认展示全部马主。
 
-原有专业栏目和核心图表直接可见；出生世代优先展示同龄累计胜场与重赏表现，奖金、胜距、成长等次级图表置于「进一步探索」，完整数据表仍可展开查看。需要 A/B 比较时，再展开「比较两组」。可用下拉菜单选择 **A / B**，也可点击图中对象选择 A。血统散点图以不同颜色、外圈和字母标识两组，并同步更新比较卡片；即使坐标重合，也保留真实位置和两个标识。点击「查看产驹」可回到对应筛选结果。
+在出生世代卡片切换同龄累计、胜马率、奖金或 AWD。专题图表可下钻到对应产驹，首页「导出 CSV」可下载筛选结果。
 
 DP / DI / CD、AEI / CPI、AWD、母父、牝系、母龄、胎次与出生月份等术语，在专题标题下提供简短解说及可直达的权威出处。桌面与手机均可在出处行展开相关论文，阅读题录、核心结论和 DOI。概念参考、原始数据来源和站内下钻使用不同链接样式。
 
@@ -121,6 +121,19 @@ python3 scripts/track_news.py apply --input /tmp/duramente-news.json
 python3 scripts/track_news.py review --help
 python3 scripts/ingest_x_news.py --help
 ```
+
+**重点马匹的历史近况**　依据本地登记种牡马、同母 G1 / JpnI 冠军以及编辑收录的知名同母马建立第一批队列。后两批分别纳入其余重赏冠军、已有子嗣登记的繁殖母马。检索先核对 netkeiba 的马匹编号和日文名，再按每个来源的 robots、访问间隔和页数预算翻查公开新闻。队列保存在 `.github/sync/history_backfill.json`，每读完一页即保存位置。运行下列命令可续查、查看已刊记录与待审线索，或为排除的候选留下理由。
+
+```sh
+python3 scripts/backfill_horse_news.py queue
+python3 scripts/backfill_horse_news.py scan --tier 1 --limit 5 --pages 2
+python3 scripts/backfill_horse_news.py status
+python3 scripts/backfill_horse_news.py recheck
+python3 scripts/backfill_horse_news.py review-lead --help
+python3 scripts/backfill_horse_news.py ingest reviewed.json
+```
+
+`more_pages` 表示还有更早的归档，`archive_end` 表示该来源已到末页，`source_unavailable` 会保留原因和续查页码。检索同时保留展示会、闸试名单等群体标题。`status` 中 `pending` 优先列出标题具名的候选，`awaiting_identity` 单列仅在关联新闻中出现、尚待确认报道对象的候选。`awaiting_event_date` 保留已看过原文、仍缺发生日的线索。`--stallions` 可单独复查种牡马。`article_titles` 保存去重后的文章编号及标题，`article_pages` 记录每匹马每一页的编号，词表变动后可用 `recheck` 离线重筛。`scan --capture` 会按原速率补读旧页的缺失目录。编辑需打开原文，确认谈的是这匹马，并找出事情发生的日期。核发输入为 JSON 数组，每条含 `horse_id`、`netkeiba_id`、`source_url`、`source_name`、`event_date`、`published_at`、`title`、`event_kind`、`identity_evidence` 和 `date_evidence`，可附 `supporting_sources`。核准记录按发生日进入更新履历和单马档案，超过 30 天的记录归入历史补录。
 
 ## 开发与维护
 

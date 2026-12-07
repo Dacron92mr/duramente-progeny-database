@@ -1,2 +1,2 @@
 window.STATIC_DATA_BASE = "data";
-window.STATIC_DATA_VERSION = "20261207-round2";
+window.STATIC_DATA_VERSION = "20261207-archive";

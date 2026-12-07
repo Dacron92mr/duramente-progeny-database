@@ -41,15 +41,9 @@ function overseasHistory(records) {
       <span class="race-result">${Number.isInteger(race.finish) && race.finish > 0 ? `第 ${race.finish} 名` : '无正式名次'}</span>
       ${race.race_url ? `<a data-link-purpose="source" href="${html(race.race_url)}" target="_blank" rel="noopener noreferrer">赛果 ${icon('external')}</a>` : ''}
     </li>`);
-    return `<article class="overseas-horse"><h3><button type="button" class="profile-explore" data-link-purpose="drill" data-overseas-horse="${html(id)}">${html(horse.name)}${horse.hkjc_name_zh ? ` · ${html(horse.hkjc_name_zh)}` : ''} ${icon('arrow-right')}</button></h3><ol>${items.join('')}</ol></article>`;
+    return `<article class="overseas-horse"><h3><button type="button" class="profile-explore horse-link" data-link-purpose="drill" data-overseas-horse="${html(id)}">${html(horse.name)}${horse.hkjc_name_zh ? ` · ${html(horse.hkjc_name_zh)}` : ''} ${icon('arrow-right')}</button></h3><ol>${items.join('')}</ol></article>`;
   });
   return `<section class="overseas-history"><h2>海外出赛历程</h2><p>${groups.size} 匹远征马 · 按最近一次海外出赛排列</p>${horses.join('')}</section>`;
-}
-
-function recordsTable(rows) {
-  const body = rows.map(row => `<tr><th scope="row">${html(row.label)}</th><td>${row.starts}</td><td>${row.wins_starts}</td><td>${rate(row.wins_starts, row.starts)}</td><td>${rate(row.top3, row.starts)}</td></tr>`).join('');
-  return `<details class="analysis-depth course-all-records"><summary>展开完整赛马场数据表 · ${rows.length} 场地</summary>
-    <div class="table-wrap"><table class="analysis-table"><thead><tr><th>赛马场</th><th>出赛</th><th>胜场</th><th>胜率</th><th>前三率</th></tr></thead><tbody>${body}</tbody></table></div></details>`;
 }
 
 function surfaceOption(plotRows, surfaces, minimum) {
@@ -103,9 +97,9 @@ export function mountCourseAnalysis(root, { appendix, data, renderChart, loadCha
     onScope?.(scope);
     const rows = scopeRows(data.table, scope).sort((a, b) => b.starts - a.starts);
     const overseas = scope === 'Overseas';
-    appendix.innerHTML = recordsTable(rows) + (overseas
+    appendix.innerHTML = overseas
       ? `<details class="study-method"><summary>海外场地与记录说明</summary><p>合成跑道独立于草地和泥地。Pakenham Synthetic、Ballarat Synthetic 依据 Racing Australia 场地目录分类。</p><a data-link-purpose="source" href="https://racingaustralia.horse/FAQ/Track-Information.aspx" target="_blank" rel="noopener noreferrer">Racing Australia 场地目录 ${icon('external')}</a></details>`
-      : '');
+      : '';
     mountChartSources(appendix, ['racecourse']);
 
     if (scope === 'All') {

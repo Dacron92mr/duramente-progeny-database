@@ -89,8 +89,7 @@ const path = require('node:path');
 
   // Exercise real internal actions while ignoring controls in inactive panels.
   await page.goto(`${base}?view=pedigree&pedigree=family`);
-  await page.locator('.comparison-tool').click();
-  const drill = page.locator('[data-open-population]:visible').first();
+  const drill = page.locator('.family-signal-title:visible').first();
   await drill.waitFor();
   assert.equal(await drill.getAttribute('data-link-purpose'), 'drill');
   assert.equal(await drill.locator('use[href$="#external"]').count(),0);
@@ -100,10 +99,8 @@ const path = require('node:path');
   assert.match(page.url(), /broodmare_sire|bms_line|female_family/);
 
   // Representative-card and update-history links are dynamic internal actions.
-  await page.goto(`${base}?view=pedigree`);
-  const representatives = page.locator('#pedigree-bms .analysis-depth').filter({has: page.locator('.representative-horse-item')});
-  await representatives.locator(':scope > summary').click();
-  const representative = representatives.locator('.representative-horse-item:visible').first();
+  await page.goto(`${base}?view=pedigree&pedigree=family`);
+  const representative = page.locator('.family-signal-horses a.representative-horse-item:visible').first();
   await representative.waitFor();
   assert.equal(await representative.getAttribute('data-link-purpose'), 'drill');
   assert.equal(await representative.locator('use[href$="#arrow-right"]').count(),1);

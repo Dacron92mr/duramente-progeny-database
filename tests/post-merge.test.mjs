@@ -18,6 +18,22 @@ test('four synthetic starts and one win are corrected without changing source re
  for(const [meeting,surface] of Object.entries(read('surface_classifications.json').courses))assert.equal(classifiedRace({meeting,surface:'芝'}).surface,surface);
  const turf={meeting:'東京',surface:'芝'};assert.equal(classifiedRace(turf),turf);
 });
+test('AWD discrepancy ranks include every qualifying horse and preserve both directions',()=>{
+  const eligible=read('horses.json').filter(horse=>{
+    if(horse.dosage_index==null || horse.center_of_distribution==null) return false;
+    const wins=read(`horses/${horse.id}.json`).races.filter(r=>r.finish===1 && r.distance_m>0
+      && ['芝','ダ','合成'].includes(classifiedRace(r).surface));
+    return wins.length>=2;
+  });
+  const ranked=read('analytics/awd.json').discrepancies;
+  assert.equal(ranked.length,eligible.length);
+  assert.deepEqual(new Set(ranked.map(row=>row.horse_id)),new Set(eligible.map(horse=>horse.id)));
+  for(const sign of [1,-1]) {
+    const gaps=ranked.filter(row=>row.stamina_gap*sign>0).map(row=>Math.abs(row.stamina_gap));
+    assert(gaps.length>7);
+    assert(gaps.every((gap,i)=>i===0 || gap<=gaps[i-1]));
+  }
+});
 test('jurisdiction counts reconcile and each surface has its own minimum sample',()=>{
  const data=read('analytics/racecourses.json');
  const groups=['JRA','NAR','Overseas'].map(s=>scopeRows(data.table,s));

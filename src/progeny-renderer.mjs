@@ -1,9 +1,10 @@
+import { icon } from './icons.mjs';
 import { affiliationBadge, majorWinLabel } from './racing-ui.mjs';
 import { escapeHtml as html, uiValue, careerSummaryText, formatNumber, prize } from './format.mjs';
 
 export function horseName(horse, showAffiliation = false) {
   const secondary = [horse.name_en, horse.hkjc_name_zh].filter(Boolean);
-  const name = `<span class="horse-name" lang="ja">${html(horse.name)}${horse.status === '現役' ? '<i class="active-horse-dot" title="现役" role="img" aria-label="现役"></i>' : ''}</span>`;
+  const name = `<span class="horse-name horse-link" lang="ja">${html(horse.name)}${horse.status === '現役' ? '<i class="active-horse-dot" title="现役" role="img" aria-label="现役"></i>' : ''} ${icon('arrow-right')}</span>`;
   const heading = showAffiliation ? `<span class="horse-heading">${name}<span class="compact-affiliation">${affiliationBadge(horse.trainer_region)}</span></span>` : name;
   return `${heading}${secondary.length ? `<span class="horse-name-secondary">${secondary.map(html).join(' · ')}</span>` : ''}`;
 }

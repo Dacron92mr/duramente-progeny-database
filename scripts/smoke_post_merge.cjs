@@ -9,7 +9,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
  const snap=async name=>page.screenshot({path:path.join(out,name+'.png')});
  for(const view of ['sire','pedigree','production']){
   await page.setViewportSize({width:1440,height:900});await page.goto(base+'?view='+view);await page.locator('#'+view+'Content[data-loaded]').waitFor();
-  assert.equal(await page.locator('.research-evidence').count(),0);assert.equal(await page.locator('.comparison-tool').getAttribute('aria-expanded'),'false');
+  assert.equal(await page.locator('.research-evidence').count(),0);assert.equal(await page.locator('.comparison-tool').count(),0);
   const buttons=page.locator(`[data-${view}-section]`);assert.equal(await buttons.count(),view==='production'?3:4);
   for(const b of await buttons.all()){assert(await b.isVisible());await b.click();await page.locator('#'+view+'Content canvas:visible, #'+view+'Content .graded-timeline-list:visible').first().waitFor();}
   await buttons.first().click();if(view==='sire'){

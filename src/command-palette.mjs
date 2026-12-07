@@ -63,7 +63,7 @@ export function commandResults(query, index) {
 
 function resultMarkup(item,index) {
   const meta = item.horse ? `<small class="command-meta"><span>${escapeHtml(item.year || '出生年未详')}</span><span>${item.status==='现役'?'<i class="active-horse-dot" aria-hidden="true"></i> ':''}${escapeHtml(item.status)}</span>${item.grade?`<b class="command-grade">${item.grade} · 重赏</b>`:''}</small>` : '';
-  return `<div id="command-${index}" data-index="${index}" role="option"><div><strong>${escapeHtml(item.label)}</strong>${meta}${item.detail?`<small class="command-alias">${escapeHtml(item.detail)}</small>`:''}</div><span class="command-kind">${item.kind}</span></div>`;
+  return `<div id="command-${index}" data-index="${index}" role="option"><div><strong${item.horse ? ' class="horse-link"' : ''}>${escapeHtml(item.label)}${item.horse ? icon('arrow-right') : ''}</strong>${meta}${item.detail?`<small class="command-alias">${escapeHtml(item.detail)}</small>`:''}</div><span class="command-kind">${item.kind}</span></div>`;
 }
 
 export function mountCommandPalette({ getHorses, getCourses, select }) {

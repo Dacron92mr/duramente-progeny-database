@@ -46,12 +46,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
    const figures=panel.locator('.chart-canvas:visible');
    const sizes=await figures.evaluateAll(es=>es.map(e=>({id:e.id,width:e.clientWidth,drawn:!!e.querySelector('canvas, table, svg, [data-milestone-index], .graded-timeline-list')})));
    assert(sizes.every(s=>s.width>100&&s.drawn),JSON.stringify(sizes));
-   for(const d of await panel.locator('.analysis-depth:visible').all()){
-    assert.equal(await d.getAttribute('open'),null);
-    assert.equal(await d.locator('.chart-canvas, .career-honours, .bms-family-grid').count(),0);
-    await d.locator(':scope > summary').click();
-    assert(await d.evaluate(el=>el.open));await d.locator(':scope > summary').click();
-   }
+   assert.equal(await panel.locator('.analysis-depth, [data-appendix-table]').count(),0);
   }
  }
  for(const width of [390,1440])for(const theme of ['light','dark']){

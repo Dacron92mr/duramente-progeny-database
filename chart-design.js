@@ -11,6 +11,24 @@
   const number=v=>v==null?'—':Number(v).toLocaleString('zh-CN',{maximumFractionDigits:1});
   const list=v=>Array.isArray(v)?v:v?[v]:[];
   const original=p=>({...p,value:p.data&&Object.hasOwn(p.data,'originalValue')?p.data.originalValue:p.value,data:{...p.data,value:p.data&&Object.hasOwn(p.data,'originalValue')?p.data.originalValue:p.value},axisValue:p.data?.category??p.axisValue,name:p.data?.category??p.name});
+  const rareRate = name => /(?:重赏|G1)马?率/i.test(name || '');
+  function rareRateScale(series, axis, id, horizontal) {
+    if (!rareRate(axis?.name) && id !== 'damAgeGradedRateChart' && !(series.length && series.every(s => rareRate(s.name)))) return {};
+    let largest = 0;
+    for (const item of series) {
+      for (const datum of item.data || []) {
+        const raw = scalar(datum);
+        const value = Array.isArray(raw) ? raw[horizontal ? 0 : 1] : raw;
+        if (Number.isFinite(value)) largest = Math.max(largest, value);
+      }
+      for (const mark of item.markLine?.data || []) {
+        const value = horizontal ? mark.xAxis : mark.yAxis;
+        if (Number.isFinite(value)) largest = Math.max(largest, value);
+      }
+    }
+    const max = Math.min(100,Math.max(15,Math.ceil(largest * 1.35 / 5) * 5));
+    return {min:0,max,interval:max <= 25 ? 5 : undefined};
+  }
   function kind(id,o) {
     if(o.research)return 'pilot';
     if(id==='nickingSireChart')return 'profile';
@@ -55,6 +73,12 @@
     option.xAxis=axes(input.xAxis);option.yAxis=axes(input.yAxis);
     let xa=option.xAxis[0],ya=option.yAxis[0];
     const horizontal=ya?.type==='category';
+    const numericAxes = horizontal ? option.xAxis : option.yAxis;
+    numericAxes.forEach((axis,i) => {
+      if (axis.type !== 'value') return;
+      const relevant = series.filter(s => (s[horizontal ? 'xAxisIndex' : 'yAxisIndex'] || 0) === i);
+      Object.assign(axis,rareRateScale(relevant,axis,id,horizontal));
+    });
     option.grid={left:8,right:22,top:56,bottom:input.dataZoom?76:56,containLabel:true};
     for(const s of series){
       s.animationDuration=220;
@@ -65,7 +89,7 @@
       const categories=(horizontal?ya:xa)?.data||[];
       const valAxis=horizontal?xa:ya;
       const rate=/%|率|比例/.test(valAxis?.name||'')||valAxis?.max===100;
-      option.xAxis=[{...valAxis,type:'value',min:rate?0:valAxis?.min,max:rate?100:valAxis?.max,...(rate?{interval:small?25:20}:{}),nameLocation:'middle',nameGap:30,axisLabel:{...valAxis?.axisLabel,formatter:rate?'{value}%':v=>number(v),fontSize:11,color:theme.muted},splitNumber:small?3:5}];
+      option.xAxis=[{...valAxis,type:'value',min:rate?0:valAxis?.min,max:rate?100:valAxis?.max,...(rate?{interval:small?25:20}:{}),...rareRateScale(series,valAxis,id,horizontal),nameLocation:'middle',nameGap:30,axisLabel:{...valAxis?.axisLabel,formatter:rate?'{value}%':v=>number(v),fontSize:11,color:theme.muted},splitNumber:small?3:5}];
       option.yAxis=[{type:'category',data:categories,inverse:true,axisLine:{show:false},axisTick:{show:false},axisLabel:{color:theme.muted,fontSize:11,interval:0,width:small?94:Math.min(175,ctx.width*.29),overflow:'truncate',margin:12}}];
       option.grid={left:8,right:small?48:64,top:56,bottom:48,containLabel:true};
       height=Math.max(210,categories.length*Math.max(30,series.length*12+10)+86);
@@ -103,7 +127,7 @@
         option.grid.push({left:48,right:18,top,height:124,containLabel:false});
         option.xAxis.push({...xa,gridIndex:i,axisLabel:{...xa?.axisLabel,rotate:0,fontSize:10,hideOverlap:true,...(id==='racecourseDistanceChart'?{interval:0,formatter:v=>String(v).replace('-', '\n–').replace('以下','\n以下').replace('以上','\n以上')}:{} )},axisLine:{show:false},axisTick:{show:false},name:'',boundaryGap:true});
         const rate=/%|率/.test(g.axis.name||'')||g.series.some(s=>/率/.test(s.name||''));
-        option.yAxis.push({...g.axis,gridIndex:i,position:'left',min:0,...(rate?{max:100,interval:25}:{}),name:g.axis.name||g.series.map(s=>s.name).join(' / '),nameGap:13,splitNumber:3,nameTextStyle:{color:theme.muted,fontSize:11},axisLabel:{color:theme.muted,fontSize:10,formatter:rate?'{value}%':v=>number(v)},splitLine:{lineStyle:{color:theme.line,type:'dashed',opacity:.55}}});
+        option.yAxis.push({...g.axis,gridIndex:i,position:'left',min:0,...(rate?{max:100,interval:25}:{}),...rareRateScale(g.series,g.axis,id,false),name:g.axis.name||g.series.map(s=>s.name).join(' / '),nameGap:13,splitNumber:3,nameTextStyle:{color:theme.muted,fontSize:11},axisLabel:{color:theme.muted,fontSize:10,formatter:rate?'{value}%':v=>number(v)},splitLine:{lineStyle:{color:theme.line,type:'dashed',opacity:.55}}});
         g.series.forEach(s=>option.series.push({...s,xAxisIndex:i,yAxisIndex:i,type:rate?'bar':s.type,symbolSize:8,encode:rate?{x:0,y:1}:undefined,
           data:rate?(s.data||[]).map((datum,k)=>{const d=record(datum),v=id==='racecourseDistanceChart'&&s.name==='前三率'&&!scalar(input.series[0].data[k])?null:scalar(datum);return {...d,name:String(xa.data[k]),category:xa.data[k],originalValue:v,value:[String(xa.data[k]),v]};}):s.data,label:{show:false}}));
       });
