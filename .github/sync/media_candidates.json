@@ -1,6 +1,20 @@
 {
   "items": [
     {
+      "id": "media-0d5d82c7de2760a5a3ad0fee",
+      "source_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1pZ1h6Z0llRDlueEEwbGxJb3pmWnNHU1hFNjJ5V0xUSTZ1LXprQ0owYnlKWWZWUHlDajhNOWR3bEI0NFpIdHRkZ19oZVZKa0JhTGRyMWE3VGhFeTU1b3JlSXpEUTFVYjBJWXc?oc=5",
+      "title": "【香港国際競走】ドゥレッツァ 約3年ぶりの復活Vへ 尾関師「本数重ねて反応が良くなってきた」 - スポニチ競馬Web",
+      "source_name": "スポニチ競馬Web",
+      "published_at": "2026-12-03",
+      "horse_ids": [
+        5
+      ],
+      "topics": [
+        "health"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
       "id": "media-3623bc8374b57bc2774be884",
       "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39242.html",
       "title": "【中日新聞杯】（中京）セキトバイースト、サクラファレル、ライヒスアドラーなど21頭が登録",
@@ -39,6 +53,20 @@
       ],
       "topics": [
         "plans"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
+      "id": "media-b9a86c598c52a507ed4b07b1",
+      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNRFJTck1zQnFnMWVlM2RxWWd0TE9iRFRBOVZBaTh2R3NVN080U3pVTG5scWRLRWx0ZVZfTmdCTXBDT3lyR0MxNGpKdEMtM080Wk84V1ZWWWZERlhwbngyWUpjT3BJQzRVanB3QkZQQTZUT2tqTzJKal81VXhYMmVrOWY3cmp1Nk9ZYWZ2Qg?oc=5",
+      "title": "6日早朝、香港に到着したドゥレッツァ（C）The Hong Kong Jockey Club - スポニチ Sponichi Annex",
+      "source_name": "スポニチ Sponichi Annex",
+      "published_at": "2026-12-07",
+      "horse_ids": [
+        5
+      ],
+      "topics": [
+        "health"
       ],
       "discovered_via": "keywords"
     },
