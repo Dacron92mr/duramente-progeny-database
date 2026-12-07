@@ -591,23 +591,8 @@ def finalize_sire_crop(row: dict[str, Any]) -> dict[str, Any]:
 
 
 def sire_market_history() -> dict[str, Any]:
-    rows = [
-        {"year": 2017, "season_label": "第1年", "mares_covered": 284, "shadai_avg_mares_covered": 197, "stud_fee": 400, "shadai_avg_stud_fee": 343},
-        {"year": 2018, "season_label": "第2年", "mares_covered": 294, "shadai_avg_mares_covered": 180, "stud_fee": 400, "shadai_avg_stud_fee": 341},
-        {"year": 2019, "season_label": "第3年", "mares_covered": 184, "shadai_avg_mares_covered": 155, "stud_fee": 600, "shadai_avg_stud_fee": 358},
-        {"year": 2020, "season_label": "第4年", "mares_covered": 178, "shadai_avg_mares_covered": 153, "stud_fee": 700, "shadai_avg_stud_fee": 354},
-        {"year": 2021, "season_label": "第5年", "mares_covered": 131, "shadai_avg_mares_covered": 164, "stud_fee": 1000, "shadai_avg_stud_fee": 554},
-    ]
-    return {
-        "rows": rows,
-        "summary": {
-            "max_mares_covered": max(row["mares_covered"] for row in rows),
-            "max_stud_fee": max(row["stud_fee"] for row in rows),
-            "updated_at": date.today().isoformat(),
-        },
-        "source": "用户提供的配种数与种付费整理图；同期平均为社台种牡马前五年平均值。",
-        "retrieved_at": date.today().isoformat(),
-    }
+    """Market and fee histories are curated independently of race-derived statistics."""
+    return json.loads((ROOT / "data" / "analytics" / "sire_market.json").read_text(encoding="utf-8"))
 
 
 def graded_race_group(race_name: Any) -> tuple[str | None, str | None]:

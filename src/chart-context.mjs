@@ -1,10 +1,11 @@
+import { researchTopics, references, evidenceTypes } from './research-references.mjs';
 /** Reading guidance only: never changes the chart's source data or calculation. */
 const groups = [
   [/sireInvestigation/, 'sire_profile.json', '原有同龄累计胜场 / 该世代全部产驹 × 100；不是独立胜马率。', '仅纳入完整经历所选年龄年度的世代；点击图形或选择 A/B，再打开对应产驹。'],
   [/(pedigree|production)Investigation/, '../horses.json', '已确认胜马或重赏马 / 当前分组全部收录产驹；尚未收录的战绩不推断为未胜。', '按所选世代、性别与最低样本量分组；点击选择 A，再与 B 对照，差异不是因果效应。'],
   [/IndexChart$/, 'sire_indices.json', 'AEI 以同期全部出赛马平均收得奖金为基准（1.00）；JBIS 中央平地赛口径。', '年度或出生世代；不与地方、海外口径直接合并。'],
   [/Leading|firstSeason/, 'leading_sire_history.json、leading_sire_top10.json、sire_category_rankings.json', '排名、奖金为原榜单值，不是比率；Top 10 只显示头部种牡马。', '所选年份与榜单分类；缺失榜单不代表零。'],
-  [/MaresCovered|StudFee/, 'sire_market.json', '配种母马数或公开配种费（万日元），无比例分母。', '年度；公布费用不等于实际成交价格。'],
+  [/MaresCovered|StudFee/, 'sire_market.json', '配种规模按各年实际配种的种牡马计算。剔除大鸣大放时，总数与扣除值均取自同一份年表。', '年度；公布费用不等于实际成交价格。'],
   [/annualPerformance/, 'annual_progeny_performance.json', '胜场、出赛次数、独立出赛马或年度奖金，依当前图例区分；计数无比例分母。', '年度及 JRA／NAR／海外，或 G1／G2／G3；不同统计单位不可相加。'],
   [/gradedWins/, 'sire_profile.json', '每点一场已登记重赏胜利；无比例分母。', '日期、马匹及原赛事级别；不表示所有参赛记录。'],
   [/SameAge|Development/, 'crops.json、../horses.json、../horses/*.json', '胜场按年龄累积；每100匹指标以对应世代全部产驹为分母。', '出生世代及所选年龄；未完成年龄阶段与完整阶段不可等同。'],
@@ -64,9 +65,35 @@ export function mountChartSources(root, chartIds) {
     link.rel = 'noopener noreferrer';
     sources.append(link);
   }
-  if (files.size) details.append(sources);
+  if (files.size) {
+    const raw = document.createElement('details');
+    raw.className = 'chart-raw-data';
+    const toggle = document.createElement('summary');
+    toggle.textContent = '原始 JSON 数据 · 下载核对或再分析';
+    raw.append(toggle, sources);
+    details.append(raw);
+  }
+  const topicsOnPage = new Set([...root.querySelectorAll('[data-research-topic]')].map(el => el.dataset.researchTopic));
+  for (const id of topicsOnPage) {
+    const topic = researchTopics[id];
+    const entry = document.createElement('p');
+    entry.textContent = topic.method;
+    details.append(entry);
+    // Supplemental guides retain their original provenance even when the two inline links are full.
+    for (const key of topic.refs) {
+      const ref = references[key];
+      if (ref.type === evidenceTypes.peerReviewed || topic.sources.some(([,url]) => url === ref.url)) continue;
+      const link = document.createElement('a');
+      link.href = ref.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.dataset.linkPurpose = 'source';
+      link.textContent = ref.mobile.authors + ' · ' + ref.mobile.title;
+      entry.append(' ',link);
+    }
+  }
   const seen = new Set();
-  for (const node of root.querySelectorAll('.source-note:not([id]), .research-context, .study-method')) {
+  for (const node of root.querySelectorAll('.source-note:not([id]), .study-method')) {
     const key = node.dataset.researchTopic || node.textContent.trim();
     if (seen.has(key)) node.remove();
     else {

@@ -62,6 +62,13 @@ URL 包含 `view`、分析子页、现有各筛选字段、`quick`、`sort`、`d
 
 研究工作区选择分组、世代、性别和最少样本，图形选择 A、选择器选择 B，再下钻到对应产驹。旧分析放入可展开补充证据，展开时重新排版；这部分不称为图表重画。
 
-地图保留原 GeoJSON 与经纬度，在投影后按像素距离聚合。地图与列表共用选择，连接场地指标、距离证据和独立产驹。聚合点代表一组位置，不能解释为单个赛场地址。赛场产驹索引使用 `analytics_core` 的同一归一化与有效名次定义生成，并接入同步重建流程。
+赛场地图从本站加载静态 GeoJSON。所有赛场使用 WGS84 经纬度，区域视图决定投影范围。日本赛场的聚合距离按屏幕像素计算，点击聚合点可以继续选择场地。地图与名录共用赛场名称，`analytics_core` 按同一名次口径重建赛场产驹索引。
+
+| 资源 | 出处与处理 |
+| --- | --- |
+| `data/japan-prefectures.geojson` | 以提交 `ddf0940` 收录的 47 都道府县面为底，保留县代码及中日文显示所需的原名称。Mapshaper 0.6.113 联合构建共享弧段，以 weighted Visvalingam、11.5% 保点率及 `keep-shapes` 抽稀，输出经纬度精度 0.001°。 |
+| `data/world-racecourses.geojson` | Natural Earth 5.1.1、1:50m Admin 0 Countries。省去南极面，联合抽稀到 6%，经纬度精度 0.01°。[Natural Earth 国家边界](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/) |
+| `data/atlas-regions/*.geojson` | 香港、澳大利亚、中东、英法和韩国分别裁取 Natural Earth 5.1.1、1:10m Admin 1 边界，并独立保留海湾、岛屿和地方界线。美国视图使用美国人口普查局 2024 年 1:5m 县界，覆盖列克星敦周边。各分片内的 `places` 为 Natural Earth 1:10m Populated Places 城市点。Natural Earth 为公共领域素材。[区域边界与城市点](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/) · [美国县界](https://tigerweb.geo.census.gov/arcgis/rest/services/Generalized_ACS2024/State_County/MapServer/12) · [Natural Earth 使用条款](https://www.naturalearthdata.com/about/terms-of-use/) |
+| `data/overseas-racecourses.json` | 17 个场址逐一通过 `name` 与海外赛绩关联。每条的 `source_url` 指回地名登记、场地多边形或本地政府场址页。OpenStreetMap 多边形取外包矩形中心，Terang 采用当地政府标出的入场地址。Pakenham Synthetic 定位于 Tynong 现址，Deauville 对应 La Touques。来源和许可列在文件内的 `credits`。[OpenStreetMap 署名与许可](https://www.openstreetmap.org/copyright) · [GeoNames 使用条款](https://www.geonames.org/export/) |
 
 Profile 完整模式通过 `profile=full` 分享。工作区 A/B、地图区域与场地选择是页面临时状态；产驹筛选 URL 可分享。

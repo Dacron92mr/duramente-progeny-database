@@ -9,30 +9,36 @@
 }
 .chart-sources {
   clear: both;
+  box-sizing:border-box;
+  min-width:0;max-width:100%;overflow-wrap:anywhere;
   margin-block: 28px 12px;
   border-top: 1px solid var(--hairline,var(--line));
   color: var(--muted);
   font-size: 13px;
 }
 .chart-sources > summary { cursor: pointer; padding-block: 13px; font-weight: 500; }
-.chart-methods { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:9px 16px; margin:12px 0; line-height:1.65; }
+.chart-methods { display:grid; grid-template-columns:fit-content(11em) minmax(0,1fr); gap:9px 16px; margin:12px 0; line-height:1.65; }
 .chart-methods dt, .chart-sources h3 { color:var(--ink); font-weight:600; }
 .chart-methods dd { margin:0; }
+.chart-methods, .chart-methods > *, .chart-source-links, .chart-sources > * {min-width:0;max-width:100%;overflow-wrap:anywhere}
+.chart-raw-data {margin:12px 0}
+.chart-raw-data summary {width:fit-content;cursor:pointer;font-size:12px}
 .chart-source-links { display:flex; flex-wrap:wrap; gap:7px 15px; padding-block:8px 15px; }
 .chart-source-links a { color:var(--accent); text-underline-offset:3px; }
-.chart-sources .research-context { margin-block:16px; }
-#racecourseComparison .table-bar { height:31px; }
-#racecourseComparison .table-bar i {
-  height:4px;
-  border-radius:999px;
-  background:linear-gradient(90deg,color-mix(in srgb,var(--bar-ink) 52%,transparent),var(--bar-ink));
-  opacity:1;
-}
-#racecourseComparison td { --bar-ink:#3B74B8; }
-#racecourseComparison td:nth-child(3) { --bar-ink:#2E9E7A; }
-#racecourseComparison td:nth-child(4) { --bar-ink:var(--accent); }
-#racecourseComparison td:nth-child(5) { --bar-ink:#8468CA; }
-#racecourseComparison .table-bar b { font-variant-numeric:tabular-nums; font-weight:550; }
+
+.course-comparison > .chart-card-head {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.course-comparison .course-ranking-options {display:inline-flex;flex-wrap:wrap}
+.ranking-caption {margin:8px 0 14px;font-size:12px;color:var(--muted)}
+.course-barlist {list-style:none;margin:0;padding:0;--rank-ink:#3B74B8}
+.course-barlist[data-metric="wins"] {--rank-ink:#2E9E7A}
+.course-barlist[data-metric="winRate"] {--rank-ink:var(--accent)}
+.course-barlist[data-metric="top3Rate"] {--rank-ink:#8468CA}
+.course-barlist li {display:grid;grid-template-columns:2ch minmax(3em,6em) minmax(20px,1fr) minmax(5em,auto);align-items:center;gap:clamp(6px,1.3vw,18px);min-height:34px;font-size:13px}
+.course-rank {color:var(--muted);font-size:11px;text-align:end;font-variant-numeric:tabular-nums}
+.course-track {height:7px;background:var(--neutral-track);border-radius:999px;overflow:hidden}
+.course-track i {display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,color-mix(in srgb,var(--rank-ink) 60%,var(--panel)),var(--rank-ink))}
+.course-value {text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.course-value small {display:block;color:var(--muted);font-size:10px}
 .lineage[style*="--lineage-color"] { background:color-mix(in srgb,var(--lineage-color) 17%,var(--panel)); color:var(--ink); }
 #pedigree-bms .bms-family-card {
   background:linear-gradient(125deg,color-mix(in srgb,var(--lineage-color) 11%,var(--panel)),var(--panel) 90%);

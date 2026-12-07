@@ -28,6 +28,7 @@ const { chromium } = require('playwright');
     await input.fill('赛马场');
     await page.keyboard.press('Enter');
     await page.waitForURL(url => url.searchParams.get('view') === 'racecourse');
+    await page.locator('[data-atlas-region="japan"]').click();
     await page.locator('[data-course-name="東京"]').click();
     await page.locator('[data-course-list]').click();
     const indices = JSON.parse(fs.readFileSync(path.join(__dirname,'../data/analytics/racecourse_population.json')));

@@ -31,11 +31,3 @@ library-segments[data-thumb] > button:is(.active,[aria-selected="true"],[aria-pr
   box-shadow: var(--focus-ring);
 }
 library-segments > button { transition: color 180ms var(--easing); }
-.map-tools library-segments {
-  display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 10px;
-  background: var(--neutral-chip);
-}
-.map-tools library-segments > button { margin: 0; border: 0; background: transparent; }

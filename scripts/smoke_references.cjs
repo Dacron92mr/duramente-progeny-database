@@ -29,6 +29,8 @@ const path = require('node:path');
     { view: 'sire', tab: '[data-sire-section="crop"]', topics: ['cohort', 'awd'] },
     { view: 'sire', tab: '[data-sire-section="annual"]', topics: ['indices'] },
     { view: 'racecourse', topics: ['racecourse'] },
+    { view: 'sire', tab: '[data-sire-section="market"]', topics: ['market'] },
+    { view: 'production', tab: '[data-production-section="club"]', topics: ['club'] },
   ];
 
   for (const width of [390, 430, 768, 1440]) {
@@ -41,63 +43,44 @@ const path = require('node:path');
         if (testCase.tab) await page.locator(testCase.tab).click();
 
         for (const topic of testCase.topics) {
-          const target = page.locator(`[data-research-topic="${topic}"]`).first();
-          const appendix = target.locator('xpath=ancestor::details[contains(@class,"chart-sources")]').first();
-          if (await appendix.count() && !await appendix.evaluate(el => el.open)) await appendix.locator(':scope > summary').click();
-          const section = page.locator(`[data-research-topic="${topic}"]:visible`).first();
+          const section = page.locator(`[data-research-topic="${topic}"]:visible`);
           await section.waitFor();
-          const disclosure = section.locator('.research-disclosure');
-          assert.equal(await disclosure.getAttribute('open'), null, `${topic} should start closed`);
-          assert.match(await section.locator(':scope > p').first().innerText(), /\S/, `${topic} caveat`);
-          await disclosure.locator(':scope > summary').click();
-          assert(await disclosure.locator('.reference-list').isVisible(), `${topic} references should open`);
-          const linkCount = await disclosure.locator('.reference-list > li').count();
-          const mobile = width < 600;
-          const detailDisclosure = section.locator('.research-details');
-          if (mobile) {
-            assert.equal(await disclosure.locator('.reference-desktop:visible').count(), 0, `${topic} desktop rows`);
-            assert.equal(await disclosure.locator('.reference-summary:visible').count(), 0, `${topic} summaries`);
-            assert.equal(await disclosure.locator('.reference-limit:visible').count(), 0, `${topic} limits`);
-            assert.equal(await disclosure.locator('.reference-mobile-link:visible').count(), linkCount, `${topic} mobile rows`);
-            assert.equal(await detailDisclosure.getAttribute('open'), null);
-            assert(await detailDisclosure.locator('summary').isVisible(), `${topic} deeper reading entry`);
-            for (const row of await disclosure.locator('.reference-mobile-link:visible').all()) {
-              const box = await row.boundingBox();
-              assert(box.height >= 48 && box.height <= 64, `${topic} compact row height ${box.height}`);
-              assert.match(await row.getAttribute('aria-label'), /在新窗口打开/);
-            }
-          } else {
-            assert.equal(await disclosure.locator('.reference-mobile-link:visible').count(), 0, `${topic} compact rows`);
-            assert.equal(await disclosure.locator('.reference-desktop:visible').count(), linkCount, `${topic} desktop rows`);
-            assert.equal(await disclosure.locator('.reference-summary:visible').count(), linkCount, `${topic} summaries`);
-            assert.equal(await disclosure.locator('.reference-limit:visible').count(), linkCount, `${topic} limits`);
-            assert(!(await detailDisclosure.isVisible()), `${topic} secondary reading link`);
+          assert.equal(await section.locator('xpath=ancestor::details').count(),0,topic+' hidden in appendix');
+          assert.match(await section.locator(':scope > p').innerText(),/\S/);
+          const guides = section.locator('.topic-source:visible');
+          assert(await guides.count() >= 1 && await guides.count() <= 2,topic);
+          for (const link of await guides.all()) {
+            assert.match(await link.getAttribute('href'),/^https:/);
+            assert.equal(await link.getAttribute('target'),'_blank');
+            assert.equal(await link.locator('use[href$="#external"]').count(),1);
           }
-          for (const link of await disclosure.locator('a.research-citation:visible').all()) {
-            assert.match(await link.getAttribute('href'), /^https:\/\//);
-            assert.equal(await link.getAttribute('target'), '_blank');
-            assert.match(await link.getAttribute('rel'), /noopener/);
-            assert.equal(await link.getAttribute('data-link-purpose'), 'research');
-            assert.equal(await link.locator('use[href$="#external"]').count(), 1, `${topic} single external arrow`);
+          const papers = section.locator('.research-disclosure');
+          if (await papers.count()) {
+            assert.equal(await papers.getAttribute('open'),null);
+            const summary = papers.locator('summary');
+            const count = Number((await summary.innerText()).match(/\d+/)[0]);
+            await summary.click();
+            assert.equal(await papers.locator('li:visible').count(),count);
+            assert.equal(await papers.locator('a[href^="https://doi.org/"]:visible').count(),count);
+            await summary.press('Enter');
+            assert.equal(await papers.getAttribute('open'),null);
           }
-          if (mobile) {
-            await detailDisclosure.locator(':scope > summary').click();
-            assert(await detailDisclosure.getAttribute('open') !== null);
-            assert.equal(await detailDisclosure.locator('.reference-detail-item:visible').count(), linkCount);
-            assert.match(await detailDisclosure.locator('.reference-detail-item').first().innerText(), /研究发现[\s\S]*研究局限/);
-            await detailDisclosure.locator(':scope > summary').click();
+          assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),topic+' overflow');
+          if ((width === 390 || width === 1440) && ['maternalAge','bms','dosage','indices'].includes(topic)) {
+            await section.evaluate(el=>el.querySelector('summary')?.blur());
+            await section.scrollIntoViewIfNeeded();
+            await page.screenshot({path:path.join(output,`${topic}-${width}-${theme}.png`)});
           }
-          await section.scrollIntoViewIfNeeded();
-          assert(
-            await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-            `${testCase.view}/${topic} overflow at ${width}px`,
-          );
-          if ((width === 390 || width === 1440) && ['maternalAge', 'dosage', 'indices'].includes(topic)) {
-            await page.screenshot({ path: path.join(output, `${topic}-${width}-${theme}.png`) });
-          }
-          await disclosure.locator(':scope > summary').click();
-          assert.equal(await disclosure.getAttribute('open'), null, `${topic} references should close`);
         }
+        const footer = page.locator('#'+testCase.view+'Content > .chart-sources, #'+testCase.view+'Content #racecourseAppendix .chart-sources');
+        const toggle = footer.locator(':scope > summary');
+        assert.equal(await footer.locator('.research-context').count(),0);
+        await toggle.click();
+        assert.equal(await footer.locator('.chart-source-links a:visible').count(),0);
+        await footer.locator('.chart-raw-data > summary').click();
+        assert(await footer.locator('.chart-source-links a:visible').count()>0);
+        const fits = await footer.evaluate(el=>[el,...el.querySelectorAll('dd,p,a')].filter(e=>e.offsetWidth).every(e=>e.getBoundingClientRect().right <= el.getBoundingClientRect().right+1));
+        assert(fits,testCase.view+' appendix clips text at '+width);
       }
       console.log('PASS references', width, theme);
     }

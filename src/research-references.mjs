@@ -390,7 +390,28 @@ function indexReferences(sourceRecords) {
 
 export const references = indexReferences(sourceList);
 
-function createTopic({ id, refs, context, method }) {
+// Reading links stay visible. Refereed papers retain their complete records below each topic.
+const jbisHorse = 'https://www.jbis.or.jp/horse/0001151936/';
+const guides = {
+  progeny: ['JBIS · 产驹名录', jbisHorse+'sire/progeny/'],
+  record: ['JBIS · 产驹实绩', jbisHorse+'sire/record/'],
+  pedigree: ['JBIS · 五代血统表', jbisHorse+'pedigree/'],
+  family: ['JBIS · 牝系档案', jbisHorse+'pedigree/broodmare/'],
+  years: ['JBIS · 世代与年次', jbisHorse+'sire/generation/thorough_s/'],
+  indices: ['JBIS · 指数说明', references['jbis-indices'].url],
+  central: ['JBIS · 中央平地指数', jbisHorse+'sire/generation/thorough_c/'],
+  ranking: ['JBIS · 种牡马排行榜', 'https://www.jbis.or.jp/ranking/'],
+  nicks: ['TrueNicks', references.truenicks.url],
+  dosage: ['BRISnet · Dosage 说明', references.dosage.url],
+  awd: ['BRISnet · 平均胜距', 'https://www.brisnet.com/cgi-bin/static.cgi?page=urexpl'],
+  registration: ['JAIRS · 繁殖与血统登记', 'https://www.jairs.jp/contents/procedure/gaiyo.html'],
+  mares: ['JAIRS · 母马繁殖记录', references.jairs2017.url],
+  national: ['JAIRS · 全国配种统计', 'https://www.jairs.jp/contents/archives/2018/52.html'],
+  going: ['JRA · 跑道与场地', references['jra-going'].url],
+  morioka: ['Japan Racing · 盛冈赛马场', references.morioka.url],
+};
+
+function createTopic({ id, refs, sources, context, method }) {
   for (const referenceId of refs) {
     if (!references[referenceId]) {
       throw new Error(`Unknown reference ${referenceId} in topic ${id}`);
@@ -400,6 +421,7 @@ function createTopic({ id, refs, context, method }) {
   return Object.freeze({
     id,
     refs: Object.freeze([...refs]),
+    sources: Object.freeze(sources.map(key => guides[key])),
     context,
     method,
   });
@@ -418,99 +440,150 @@ function createTopics(definitions) {
 
 export const researchTopics = createTopics({
   nicking: {
+    sources: ['nicks', 'record'],
     refs: ['truenicks', 'inoue2022'],
-    context:
-      '配合相性比较种牡马与特定母父或母父系组合的产驹表现。先看样本规模，再看成绩差异。',
+    context: '把同一位父亲与不同母父搭配，哪些组合已经跑出过赢家？先看这组有几匹马，再读它们的成绩。',
     method:
       '本站展示描述性统计，不计算 TrueNicks 评分。母马质量、配种选择和样本组成也可能造成组间差异，不能仅凭高胜率认定遗传相性。',
   },
   dosage: {
+    sources: ['dosage'],
     refs: ['dosage'],
-    context:
-      'DP 将血统倾向分为速度至耐力五类，DI 与 CD 概括其平衡位置。它们描述祖先构成，不是基因检测结果。',
+    context: '把祖先留下的血统点数从速度到耐力排开，就得到 DP。DI 和 CD 帮你看这匹马的家谱更偏向哪一端。',
     method:
       '传统 DI＝(B＋I＋C/2) ÷ (C/2＋S＋P)；CD＝(2B＋I−S−2P) ÷ 总点数。分母为零时不能给出有限 DI。这里只解释模型，保留本站已有来源与计算口径。',
   },
   cross: {
+    sources: ['pedigree'],
     refs: ['ishige2026', 'hill2022', 'todd2018'],
-    context:
-      '3×4 表示同一祖先出现在第三代和第四代。血统重复可以比较，但不等于已经测得的基因组近交。',
+    context: '同一位祖先有时会出现在家谱的两处。比如 3×4，指的就是第三代和第四代各遇到一次。',
     method:
       'SNP 是 DNA 位点变异，ROH 是连续纯合片段。本站五代 Cross 不提供这两类检测，也不能证明某个重复祖先提高能力。',
   },
   family: {
+    sources: ['family'],
     refs: ['hill2002'],
-    context:
-      '牝系沿母亲、外祖母这一条母系追溯，编号与字母用于区分历史家族及分支。',
+    context: '从母亲一路向外祖母追溯，就是一条牝系。数字和字母能帮你认出同一家族的不同分支。',
     method:
       '传统编号不是遗传表现评分。线粒体 DNA 可帮助核对母系，但历史分类不等于已验证的单一遗传谱系。',
   },
   bms: {
+    sources: ['record', 'nicks'],
     refs: ['truenicks', 'inoue2022'],
-    context:
-      '母父是母马的父亲。按母父或母父系分组，可以观察不同配合背景下的产驹表现。',
+    context: '母父就是一匹马的外祖父。把产驹按母父家族放在一起，可以看出哪些母系带来了更多赢家。',
     method:
       '这些分组并未控制全部母马质量、配种决策、牧场和世代差异；本页比较不是母父遗传贡献的独立估计。',
   },
   maternalAge: {
+    sources: ['registration', 'progeny'],
     refs: ['inoue2022', 'sharman2022'],
-    context:
-      '母龄研究的结果会随地区、成绩指标和控制因素而变化。这里先观察各母龄组的实际分布。',
+    context: '母马几岁时生下这匹小马？按母龄把产驹分开，可以看到各年龄段的出赛和夺胜情况。',
     method:
       '一项日本研究控制种牡马等因素后发现母龄效应减弱；英国速度研究仍观察到亲本年龄关联。本站分组不据此指定统一的最佳母龄。',
   },
   parity: {
+    sources: ['mares', 'registration'],
     refs: ['jairs2017', 'fawcett2021'],
-    context:
-      '生产胎次描述母马实际生产顺序；登记产驹序次只反映已登记记录，两者需要分开阅读。',
+    context: '同一匹母马的第一胎和后来几胎，会留下怎样的赛场记录？切换口径，也能看到它们在血统登记册上的顺序。',
     method:
       '母龄与繁殖经历相互关联。JAIRS 报道还涉及雌驹日后的繁殖表现，不能直接用来解释本马胜率；未知胎次不作推定。',
   },
   reproduction: {
+    sources: ['registration', 'family'],
     refs: ['fawcett2021'],
-    context:
-      '繁殖记录关注配种及生产结果，与产驹日后的竞技成绩分开观察。',
+    context: '从母马的繁殖履历出发，看她何时产驹，又有哪些孩子走上了赛场。',
     method:
       '研究涉及活产率及留种选择。本站既有产驹目录不能作为全部配种尝试的分母，不据此新增受孕率或活产率估计。',
   },
   birthMonth: {
+    sources: ['registration', 'progeny'],
     refs: ['onoda2014'],
-    context:
-      '同一出生年的幼驹，实际月龄和经历的生长季节仍可能不同。出生月份适合与成长及参赛机会一起观察。',
+    context: '同年出生的小马，到了初次出赛时也有月龄差。这里按配种和出生月份看看它们后来的成绩。',
     method:
       '日本研究支持将生日与季节纳入生长曲线，研究并未证明某个月出生必然更容易获胜；本站月份图展示关联，不是季节的因果效应。',
   },
   farm: {
+    sources: ['progeny'],
     refs: ['nist-proportions'],
-    context: '比较牧场和俱乐部时，把产驹规模与成绩比例放在一起看。',
+    context: '这些产驹在哪里出生？沿着牧场看下去，还能看到哪些马后来穿上了同一家俱乐部的彩衣。',
     method:
       '小样本比例更易波动，繁殖母群、采购与送训选择也不相同。统计参考只解释比例不确定性，不证明某个牧场或俱乐部的因果优势。',
   },
   indices: {
+    sources: ['central', 'indices'],
     refs: ['jbis-indices'],
-    context:
-      'AEI 比较每匹出赛产驹的平均奖金，1.00 为基准。CPI 提供配种母群的成绩背景，帮助阅读 AEI。',
+    context: 'AEI 以同期出赛马的平均奖金为 1，读出子嗣整体的赢奖表现。CPI 再带你看看，这些母马与其他种牡马所生的子嗣表现如何。',
     method:
       'AEI＝产驹平均奖金÷同期整体平均奖金；CPI 使用 JBIS 所定义的相关同母兄弟姐妹平均奖金与同一基准比较。本站展示来源指数，不重新计算，也不把两者之比当作遗传改良的因果量。',
   },
   awd: {
+    sources: ['awd'],
     refs: ['hill2010', 'takahashi2015'],
-    context:
-      'AWD 是获胜比赛距离的平均值，反映胜场集中在哪些距离。',
+    context: '把每一场胜利的距离放在一起取平均，就得到平均胜距（AWD）。草地与泥地分开看，更容易看出子嗣在哪段距离赢得多。',
     method:
       '本站按既有胜场口径求平均：胜场距离合计÷胜场数。年龄、场地与赛事安排影响可赢的距离；MSTN 研究提供背景，不能从本站 AWD 推定个体基因型。',
   },
   cohort: {
+    sources: ['years'],
     refs: ['takahashi2015'],
-    context:
-      '同龄比较让不同世代拥有更接近的成长阶段和观察时间。',
+    context: '让五个世代在同样的年龄碰面，再比较它们走过的赛程、赢下的比赛和累积的奖金。',
     method:
       '同龄累计取已完整经历所选年龄年度的世代，按每百匹产驹计算胜场。胜马率的分母是全世代产驹数。奖金以亿日元显示世代总额。AWD 取已知距离胜场的平均值，单位为米。胜马率细条的满格为 100%，其余指标以当前可比较世代的最高值为满格。各世代的观察年限和参赛机会会影响比较。',
   },
+  market: {
+    sources: ['years','national'], refs: [],
+    context: '每年有多少母马来到社台与ドゥラメンテ配种？把它和社台、全日本的平均规模放在同一张图上，也能对照当年公布的配种费。',
+    method: '全国与社台以该年有配种记录的种牡马为分母，按对应年度名册计算。',
+  },
+  club: {
+    sources: ['progeny','record'], refs: [],
+    context: '同一批产驹分散到了哪些俱乐部？从牧场追到彩衣，再看看它们的出赛与胜场。',
+    method: '依最后确认的马主归类。',
+  },
+  milestones: {
+    sources: ['record'], refs: [],
+    context: '第一百胜、第二百胜，分别是在哪里跑出来的？点一个胜场节点，就能看到把家族带过这一站的马。',
+    method: '按比赛日期累计胜场，中央、地方和总胜场各自计数。',
+  },
+  leading: {
+    sources: ['ranking'], refs: [],
+    context: '沿着年份看大鸣大放在榜上的位置，也可以翻到两岁马榜，看看早早崭露头角的子嗣。',
+    method: '榜单沿用 JBIS 各年及分类的原始名次。',
+  },
+  growth: {
+    sources: ['years','central'], refs: [],
+    context: '有的世代早早赢下重赏，有的在年长后继续积累胜场。把年龄、奖金和获胜距离放在一起读，就能看见它们各自的成长节奏。',
+    method: '按出生年分组，年龄阶段依已有赛绩统计。',
+  },
+  damsires: {
+    sources: ['progeny','nicks'], refs: [],
+    context: '哪些母父拥有最多的外孙，哪些家族的产驹赢得奖金最多？从这里可以逐个比较。',
+    method: '以每位母父所对应的产驹分组。',
+  },
+  familySex: {
+    sources: ['family'], refs: [],
+    context: '这些牝系目前的赢家都出自同一性别。顺着母系往下读，可以看见这些赢家来自哪个家族。',
+    method: '仅列已收录至少五匹产驹且已有胜马的牝系。',
+  },
+  clubPair: {
+    sources: ['progeny','record'], refs: [],
+    context: '选两家俱乐部，并排看各自的马有多少走上赛场，又有多少赢到了第二场、第三场。',
+    method: '各项比例以所属俱乐部收录产驹数为分母，按最后确认马主分组。',
+  },
+  racingYear: {
+    sources: ['record','years'], refs: [],
+    context: '沿着赛季往下读，可以看见第一批子嗣登场，也能找到整个家族收获最多胜利的年份。',
+    method: '按比赛发生年份汇总。',
+  },
+  graded: {
+    sources: ['record'], refs: [],
+    context: '每一站重赏胜利都有自己的名字和日期。顺着时间轴，可以找到这些赛场高光属于哪一匹马。',
+    method: '同一匹马可以赢得多场重赏。',
+  },
   racecourse: {
+    sources: ['going', 'morioka'],
     refs: ['jra-going', 'morioka', 'nist-proportions'],
-    context:
-      '先区分中央、地方与海外，再比较场地、距离和出赛数量。相同胜率可能来自很不一样的样本。',
+    context: '从日本的主场出发，沿着远征足迹去看这些马在哪里起跑、在哪里赢过。点选赛场，就能找到亲历那场比赛的马。',
     method:
       'JRA 分草地与泥地，NAR 以泥地为主并单列盛冈草地，海外保留具体出赛历程。赛程、跑道和参赛选择影响观测成绩；小样本胜率不代表稳定适性。',
   },

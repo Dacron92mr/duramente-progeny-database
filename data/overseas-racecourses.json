@@ -1,0 +1,163 @@
+{
+  "crs": "WGS84",
+  "description": "赛场级地点。OpenStreetMap 场地多边形取外包矩形中心。Terang 为当地政府标记的入场地址，其他地点取地名登记坐标。合成跑道以所在赛场为定位单位。",
+  "credits": [
+    {
+      "name": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0"
+    },
+    {
+      "name": "GeoNames",
+      "url": "https://www.geonames.org/",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "license": "CC0"
+    },
+    {
+      "name": "Corangamite Shire",
+      "url": "https://www.corangamite.vic.gov.au/Community/Community-Directory/Terang-Racecourse-Reserve"
+    }
+  ],
+  "courses": [
+    {
+      "name": "Meydan",
+      "label": "Meydan",
+      "region": "middle-east",
+      "lon": 55.30364,
+      "lat": 25.15757,
+      "source_url": "https://www.geonames.org/8379005/"
+    },
+    {
+      "name": "Sha Tin",
+      "label": "Sha Tin",
+      "region": "hong-kong",
+      "lon": 114.2067,
+      "lat": 22.3994,
+      "source_url": "https://www.geonames.org/8378740/"
+    },
+    {
+      "name": "Ascot",
+      "label": "Ascot",
+      "region": "europe",
+      "lon": -0.67849,
+      "lat": 51.4143,
+      "source_url": "https://www.geonames.org/8224080/"
+    },
+    {
+      "name": "York",
+      "label": "York",
+      "region": "europe",
+      "lon": -1.0975,
+      "lat": 53.9386,
+      "source_url": "https://www.geonames.org/8378663/"
+    },
+    {
+      "name": "ParisLongchamp",
+      "label": "ParisLongchamp",
+      "region": "europe",
+      "lon": 2.23328,
+      "lat": 48.85774,
+      "source_url": "https://www.openstreetmap.org/way/313849377"
+    },
+    {
+      "name": "Deauville",
+      "label": "Deauville",
+      "region": "europe",
+      "lon": 0.07811,
+      "lat": 49.3529,
+      "source_url": "https://www.geonames.org/8378937/"
+    },
+    {
+      "name": "Flemington",
+      "label": "Flemington",
+      "region": "australia",
+      "lon": 144.91245,
+      "lat": -37.78901,
+      "source_url": "https://www.openstreetmap.org/way/25759709"
+    },
+    {
+      "name": "Pakenham Synthetic",
+      "label": "Pakenham Synthetic",
+      "region": "australia",
+      "lon": 145.61263,
+      "lat": -38.09247,
+      "source_url": "https://www.geonames.org/10346835/"
+    },
+    {
+      "name": "Ballarat Synthetic",
+      "label": "Ballarat Synthetic",
+      "region": "australia",
+      "lon": 143.81489,
+      "lat": -37.47121,
+      "source_url": "https://www.openstreetmap.org/way/174134553"
+    },
+    {
+      "name": "Bendigo",
+      "label": "Bendigo",
+      "region": "australia",
+      "lon": 144.31897,
+      "lat": -36.72291,
+      "source_url": "https://www.openstreetmap.org/way/352041222"
+    },
+    {
+      "name": "Cranbourne",
+      "label": "Cranbourne",
+      "region": "australia",
+      "lon": 145.27848,
+      "lat": -38.12048,
+      "source_url": "https://www.openstreetmap.org/way/22760417"
+    },
+    {
+      "name": "Sandown-Lakeside",
+      "label": "Sandown-Lakeside",
+      "region": "australia",
+      "lon": 145.16673,
+      "lat": -37.95103,
+      "source_url": "https://www.geonames.org/8379047/"
+    },
+    {
+      "name": "Seymour",
+      "label": "Seymour",
+      "region": "australia",
+      "lon": 145.16907,
+      "lat": -37.03385,
+      "source_url": "https://www.openstreetmap.org/way/57898962"
+    },
+    {
+      "name": "Terang",
+      "label": "Terang",
+      "region": "australia",
+      "lon": 142.88883,
+      "lat": -38.2344,
+      "source_url": "https://www.corangamite.vic.gov.au/Community/Community-Directory/Terang-Racecourse-Reserve"
+    },
+    {
+      "name": "Keeneland",
+      "label": "Keeneland",
+      "region": "usa",
+      "lon": -84.61056,
+      "lat": 38.04556,
+      "source_url": "https://www.wikidata.org/wiki/Q6382907"
+    },
+    {
+      "name": "King Abdulaziz",
+      "label": "King Abdulaziz",
+      "region": "middle-east",
+      "lon": 46.78593,
+      "lat": 24.9841,
+      "source_url": "https://www.openstreetmap.org/way/1254619542"
+    },
+    {
+      "name": "Seoul",
+      "label": "Seoul",
+      "region": "korea",
+      "lon": 127.01489,
+      "lat": 37.44595,
+      "source_url": "https://www.openstreetmap.org/way/835263258"
+    }
+  ]
+}

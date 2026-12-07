@@ -909,56 +909,8 @@
   height: 360px;
 }
 
-#racecourseJapanMap {
-  height: 680px;
-}
-
 #breederGradedChart {
   height: 500px;
-}
-
-.race-map-block .compact-control {
-  justify-content: flex-start;
-  margin-bottom: 14px;
-}
-
-.race-map-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 292px;
-  gap: 16px;
-  align-items: stretch;
-}
-
-.race-map-card {
-  min-width: 0;
-}
-
-.race-map-panel {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 16px;
-}
-
-.race-map-panel-section + .race-map-panel-section {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(122, 104, 91, 0.16);
-}
-
-.race-map-panel strong {
-  display: block;
-  margin-top: 4px;
-  color: var(--ink);
-  font-size: 24px;
-  line-height: 1.1;
-}
-
-.race-map-panel p {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.45;
 }
 
 .mini-label {
@@ -1023,44 +975,6 @@
 .nar-dot {
   width: 16px;
   height: 16px;
-}
-
-.race-map-ranking {
-  display: grid;
-  gap: 8px;
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.race-map-ranking li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 8px;
-  align-items: baseline;
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.race-map-ranking li span {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.race-map-ranking li strong {
-  display: inline;
-  margin: 0;
-  color: var(--accent);
-  font-size: 13px;
-}
-
-.race-map-ranking li small {
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 650;
 }
 
 .cohort-grid .chart-canvas {
@@ -2003,7 +1917,6 @@ details.analysis-block summary {
 .chart-grid,
 .mini-chart-grid,
 .cross-detail-grid,
-.race-map-layout,
 .method-list {
   grid-template-columns: 1fr;
 }
@@ -2015,10 +1928,6 @@ details.analysis-block summary {
 .club-analysis-grid,
 .milestone-grid {
   grid-template-columns: 1fr;
-}
-
-#racecourseJapanMap {
-  height: 560px;
 }
 
 .chart-card-head.with-controls {
@@ -2095,17 +2004,10 @@ details.analysis-block summary {
   width: 100%;
 }
 
-#racecourseJapanMap {
-  height: 460px;
-}
-
 #breederGradedChart {
   height: 560px;
 }
 
-.race-map-panel {
-  padding: 14px;
-}
 }
 
 .load-error {
@@ -2716,72 +2618,6 @@ a.representative-horse-item:hover .representative-horse-name {
   margin: 5px 0;
 }
 
-.course-plot-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin: 18px 0;
-  font-size: 13px;
-}
-
-.course-plot-controls label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.course-plot-controls select {
-  width: auto;
-  min-width: 130px;
-}
-
-.course-plot-scroll {
-  overflow-x: auto;
-}
-
-.course-plot-table {
-  width: 100%;
-  min-width: 680px;
-  table-layout: fixed;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-
-.course-plot-table th,
-.course-plot-table td {
-  padding: 15px 18px;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-}
-
-.course-plot-table th:first-child {
-  width: 120px;
-}
-
-.course-plot-table tbody th {
-  position: sticky;
-  left: 0;
-  background: var(--panel);
-  z-index: 1;
-}
-
-.course-plot-table small {
-  display: block;
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 400;
-  margin-top: 3px;
-}
-
-.course-plot-table .plot-scale th {
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 400;
-  padding-top: 0;
-}
-
 .table-bar,
 .table-dot {
   display: block;
@@ -2853,10 +2689,7 @@ a.representative-horse-item:hover .representative-horse-name {
   position: static;
 }
 
-.course-plot-table th,
-.course-plot-table td {
-  padding: 12px;
-}
+
 }
 
 .family-signal-card {
@@ -3019,15 +2852,6 @@ a.representative-horse-item:hover .representative-horse-name {
 }
 
 .bms-family-card {
-  border-color: var(--line);
-}
-
-.race-map-panel {
-  background: var(--panel-soft);
-  box-shadow: none;
-}
-
-.race-map-panel-section + .race-map-panel-section {
   border-color: var(--line);
 }
 

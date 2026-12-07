@@ -131,18 +131,46 @@
     });
   }
   function racecourses(rows, minStarts, target) {
-    const node=document.getElementById(target);if(!node)return;
-    const main=rows.filter(r=>r.starts>=minStarts);
-    const maxStarts=Math.max(1,...main.map(r=>r.starts)),maxWins=Math.max(1,...main.map(r=>r.wins_starts));
-    node.innerHTML=`<div class="course-plot-controls"><label>排列 <select aria-label="赛马场比较排序"><option value="starts">出赛次数</option><option value="wins_starts">胜场</option><option value="win_start_rate">胜率</option><option value="top3_rate">前三率</option></select></label><span>至少 ${minStarts} 次出赛 · ${main.length} 个赛马场</span></div><div class="course-plot-scroll"><table class="course-plot-table"><thead><tr><th>赛马场</th><th>出赛次数</th><th>胜场</th><th>胜率</th><th>前三率</th></tr><tr class="plot-scale"><th></th><th>0 — ${formatNumber(maxStarts)}</th><th>0 — ${maxWins}</th><th>0 — 100%</th><th>0 — 100%</th></tr></thead><tbody></tbody></table></div><p class="research-note">每列独立标尺；比例按有效出赛次数计算。横向滑动查看完整比较。</p>`;
-    const draw=key=>{
-      node.querySelector('tbody').innerHTML=[...main].sort((a,b)=>b[key]-a[key]||b.starts-a.starts).map(r=>{
-        const bar=(v,max)=>`<span class="table-bar"><i style="width:${v/max*100}%"></i><b>${formatNumber(v)}</b></span>`;
-        const dot=(hits,total)=>{const rate=total?hits/total*100:null;return `<span class="table-bar" title="${hits}/${total}"><i style="width:${rate??0}%"></i><b>${rate==null?'—':rate.toFixed(1)+'%'} <small>(${hits}/${total})</small></b></span>`;};
-        return `<tr><th>${escapeHtml(r.label)}<small>${escapeHtml(r.jurisdiction)}</small></th><td>${bar(r.starts,maxStarts)}</td><td>${bar(r.wins_starts,maxWins)}</td><td>${dot(r.wins_starts,r.starts)}</td><td>${dot(r.top3,r.starts)}</td></tr>`;
+    const node = document.getElementById(target);
+    if (!node) return;
+    const courses = rows.filter(row => row.starts >= minStarts);
+    const metrics = [
+      {key:'starts', label:'出赛', unit:'场', value:row => row.starts},
+      {key:'wins', label:'胜场', unit:'胜', value:row => row.wins_starts},
+      {key:'winRate', label:'胜率', hits:row => row.wins_starts},
+      {key:'top3Rate', label:'前三率', hits:row => row.top3},
+    ];
+    const panel = node.closest('.course-comparison');
+    const controls = panel.querySelector('.course-ranking-options');
+    const owner = node.closest('#racecourseDynamic');
+    const selected = owner?.dataset.rankMetric || 'starts';
+    controls.innerHTML = metrics.map(({key,label}) =>
+      `<button type="button" data-rank-metric="${key}" aria-pressed="${key === selected}">${label}</button>`
+    ).join('');
+    node.innerHTML = `<p class="ranking-caption">至少 ${minStarts} 次出赛 · ${courses.length} 个赛场 · 条长以组内最高值为准</p><ol class="course-barlist"></ol>`;
+    const list = node.querySelector('ol');
+    function draw(metric) {
+      const value = metric.value || (row => 100 * metric.hits(row) / row.starts);
+      const ranked = [...courses].sort((a,b) => value(b)-value(a) || b.starts-a.starts || a.label.localeCompare(b.label,'ja'));
+      const max = ranked.length ? value(ranked[0]) : 0;
+      list.dataset.metric = metric.key;
+      list.setAttribute('aria-label', metric.label + '排行榜');
+      list.innerHTML = ranked.map((row,index) => {
+        const amount = value(row);
+        const number = metric.hits ? amount.toFixed(1)+'%' : formatNumber(amount)+' '+metric.unit;
+        const detail = metric.hits ? `<small>${metric.hits(row)} / ${row.starts}</small>` : '';
+        const fill = max ? 100 * amount / max : 0;
+        return `<li><span class="course-rank" aria-hidden="true">${index+1}</span><span class="course-name">${escapeHtml(row.label)}</span>
+          <span class="course-track" aria-hidden="true"><i style="width:${fill}%"></i></span><span class="course-value">${number}${detail}</span></li>`;
       }).join('');
+      if (owner) owner.dataset.rankMetric = metric.key;
+      for (const button of controls.children) button.setAttribute('aria-pressed',String(button.dataset.rankMetric === metric.key));
+    }
+    controls.onclick = event => {
+      const button = event.target.closest('button[data-rank-metric]');
+      if (button) draw(metrics.find(m => m.key === button.dataset.rankMetric));
     };
-    draw('starts');node.querySelector('select').onchange=e=>draw(e.target.value);
+    draw(metrics.find(m => m.key === selected) || metrics[0]);
   }
   async function horsePhoto(horse, container) {
     const {mountHorsePhoto} = await import('./src/horse-photo.mjs');

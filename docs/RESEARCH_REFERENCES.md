@@ -1,10 +1,8 @@
 # Research references and link semantics
 
-Verified October 28, 2026. This branch only changes explanatory and presentation layers; no data files or statistical formulas are changed. The separate profile polish remains in its original working directory.
-
 ## Reading design
 
-Each topic has a short visible context paragraph and a closed native disclosure. Desktop keeps the richer reference row with full metadata, DOI, Chinese summary, and limitations. Below 600 px, the opened list becomes compact two-line citations; the complete research explanation and limitations live in a second optional disclosure. References remain editorial rows rather than cards, with metadata at 12–14 px.
+Each topic opens with a short explanation and one or two visible primary-source links. If the topic has peer-reviewed papers, an adjacent disclosure opens their complete citations, DOI links, summaries and limitations in place. The page footer holds statistical methods and an explicitly labeled raw-data disclosure. Desktop and mobile share citation markup and keyboard behavior.
 
 - Accent/right arrow: internal horse profiles, filters, population drill-downs.
 - Neutral/underlined/external arrow: research and methodology.

@@ -47,18 +47,17 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   await page.mouse.move(0,0);await page.evaluate(()=>window.echarts.getInstanceByDom(document.querySelector('#pedigreeInvestigationChart')).dispatchAction({type:'hideTip'}));
   await page.setViewportSize({width,height:1400});await page.locator('[data-compare="b"]').focus();await page.evaluate(()=>window.echarts.getInstanceByDom(document.querySelector('#pedigreeInvestigationChart')).dispatchAction({type:'hideTip'}));await page.waitForTimeout(250);await page.locator('.study-evidence').screenshot({path:`${out}/comparison-${width}-${theme}.png`});
   await page.setViewportSize({width,height:1000});await page.goto(base+'?view=racecourse');await page.locator('#racecourseContent[data-loaded]').waitFor();await page.selectOption('#themeMode',theme);
-  await page.waitForFunction(()=>window.echarts.getInstanceByDom(document.querySelector('#racecourseJapanMap')).getOption().series[0].data.length>0);
-  const courseState=()=>page.evaluate(()=>window.echarts.getInstanceByDom(document.querySelector('#racecourseJapanMap')).getOption());
-  let map=await courseState();assert(map.series[0].data.every(d=>d.symbol==='circle'));
-  const singles=map.series[0].data.filter(d=>d.kind==='course').sort((a,b)=>a.wins-b.wins);
-  assert(singles.every((d,i)=>!i||d.symbolSize>=singles[i-1].symbolSize));
-  const cluster=map.series[0].data.find(d=>d.kind==='cluster');
-  if(cluster){
-   assert.equal(cluster.wins,null);assert.equal(cluster.courseCount,cluster.members.length);assert.equal(cluster.label.formatter,String(cluster.members.length));
-   const canvas=page.locator('#racecourseJapanMap');await canvas.scrollIntoViewIfNeeded();const r=await canvas.boundingBox();
-   const p=await page.evaluate(value=>window.echarts.getInstanceByDom(document.querySelector('#racecourseJapanMap')).convertToPixel({geoIndex:0},value),cluster.value);
-   await page.mouse.click(r.x+p[0],r.y+p[1]);await page.locator('[data-cluster-course]').first().waitFor();assert.equal(await page.locator('[data-cluster-course]').count(),cluster.members.length);
-   await page.locator('[data-cluster-course]').first().click();assert(await page.locator('[data-course-population]').isVisible());
+  await page.locator('[data-atlas-region="japan"]').click();
+  await page.locator('.atlas-paper .atlas-status').waitFor({state:'hidden'});
+  await page.selectOption('#mapRegion','all');
+  const canvas=page.locator('svg.atlas-svg');await canvas.scrollIntoViewIfNeeded();
+  const cluster=canvas.locator('.is-cluster').first();
+  if (await cluster.count()){
+    const count=Number(await cluster.locator('.pin-count').textContent());
+    await cluster.locator('.pin-dot').click();
+    await page.locator('[data-cluster-course]').first().waitFor();
+    assert.equal(await page.locator('[data-cluster-course]').count(),count);
+    await page.locator('[data-cluster-course]').first().click();assert(await page.locator('[data-course-population]').isVisible());
   }
   await page.selectOption('#mapRegion','east');await page.locator('[data-course-name="東京"]').click();assert((await page.locator('.map-detail').innerText()).includes('東京'));
   await page.locator('#mapReset').click();await page.setViewportSize({width,height:1400});await page.locator('.map-stage').screenshot({path:`${out}/map-${width}-${theme}.png`});

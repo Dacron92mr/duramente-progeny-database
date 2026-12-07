@@ -1,3 +1,4 @@
+import { renderResearchSection } from './research-rendering.mjs';
 import { escapeHtml } from './format.mjs';
 import { icon } from './icons.mjs';
 
@@ -48,6 +49,7 @@ export function renderCohortExhibit(profile, colors) {
     <div class="exhibit-heading"><h2 id="cohort-heading">五个出生世代</h2>
       <library-segments class="exhibit-choices" role="tablist" aria-label="世代指标">${choices}</library-segments>
     </div>
+    ${renderResearchSection('cohort')}
     <div class="cohort-caption"><span data-cohort-caption></span><label class="cohort-age">
       <select id="sireSameAge" aria-label="比较截至年龄"><option value="3">3 岁末</option><option value="4">4 岁末</option><option value="5">5 岁末</option></select></label></div>
     <div id="cohort-bento-grid" class="cohort-grid-cards" role="tabpanel" aria-labelledby="crop-exhibit-tab-age">${cards}</div>

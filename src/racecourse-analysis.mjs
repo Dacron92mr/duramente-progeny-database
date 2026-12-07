@@ -1,6 +1,5 @@
 import { mountChartSources } from './chart-context.mjs';
 import { icon } from './icons.mjs';
-import { renderResearchSection } from './research-rendering.mjs';
 import { escapeHtml as html } from './format.mjs';
 import { raceLabel } from './racing-ui.mjs';
 
@@ -15,7 +14,7 @@ const names = { JRA: 'JRA 中央', NAR: 'NAR 地方', Overseas: '海外' };
 const surfaceNames = { 芝: '草地', ダ: '泥地', 障: '障碍', 合成: '合成跑道' };
 const countryNames = { USA:'美国', 'South Korea':'韩国', Japan:'日本', Australia:'澳大利亚', France:'法国', UK:'英国', UAE:'阿联酋', 'Hong Kong':'中国香港', 'Saudi Arabia':'沙特阿拉伯' };
 
-function jurisdictionOverview(rows) {
+export function jurisdictionOverview(rows) {
   const cards = Object.entries(names).map(([key, name]) => {
     const courses = scopeRows(rows, key);
     const starts = courses.reduce((sum, row) => sum + row.starts, 0);
@@ -88,7 +87,7 @@ function distanceOption(course) {
   };
 }
 
-export function mountCourseAnalysis(root, { appendix, data, renderChart, openHorse, onScope }) {
+export function mountCourseAnalysis(root, { appendix, data, renderChart, loadCharts, openHorse, onScope }) {
   let scope = 'All';
   let minimum = 30;
   let surfaceChart;
@@ -106,12 +105,11 @@ export function mountCourseAnalysis(root, { appendix, data, renderChart, openHor
     const overseas = scope === 'Overseas';
     appendix.innerHTML = recordsTable(rows) + (overseas
       ? `<details class="study-method"><summary>海外场地与记录说明</summary><p>合成跑道独立于草地和泥地。Pakenham Synthetic、Ballarat Synthetic 依据 Racing Australia 场地目录分类。</p><a data-link-purpose="source" href="https://racingaustralia.horse/FAQ/Track-Information.aspx" target="_blank" rel="noopener noreferrer">Racing Australia 场地目录 ${icon('external')}</a></details>`
-      : '') + renderResearchSection('racecourse');
+      : '');
     mountChartSources(appendix, ['racecourse']);
 
     if (scope === 'All') {
-      root.innerHTML = jurisdictionOverview(rows);
-      for (const button of root.querySelectorAll('[data-jurisdiction]')) button.onclick = () => render(button.dataset.jurisdiction);
+      root.replaceChildren();
       return;
     }
     if (overseas) {
@@ -120,12 +118,21 @@ export function mountCourseAnalysis(root, { appendix, data, renderChart, openHor
       return;
     }
 
+    if(!window.echarts) {
+      root.innerHTML='<p role="status">正在展开对比图…</p>';
+      const requested=scope;
+      return loadCharts().then(()=>{if(scope===requested)render(scope);}).catch(()=>{
+        if(scope!==requested)return;
+        root.innerHTML='<button type="button">重新加载对比图</button>';
+        root.firstElementChild.onclick=()=>render(requested);
+      });
+    }
     const surfaces = ['芝', 'ダ'].filter(surface => rows.some(row => surfaceSample(row, surface, minimum)));
     const plotRows = rows.filter(row => surfaces.some(surface => surfaceSample(row, surface, minimum)));
     const morioka = scope === 'NAR' && rows.find(row => row.label === '盛岡')?.surface?.芝;
     root.innerHTML = `<div class="course-analysis-heading"><h2>${names[scope]}赛马场</h2>
       <label>排行最低出赛 <select id="courseMinStarts">${[1, 10, 30, 100].map(n => `<option value="${n}"${minimum === n ? ' selected' : ''}>${n} 场</option>`).join('')}</select></label></div>
-      <article class="chart-card course-comparison"><div class="chart-card-head"><h3>赛场规模与效率</h3></div><div id="racecourseComparison"></div></article>
+      <article class="chart-card course-comparison"><div class="chart-card-head"><h3>赛场规模与效率</h3><library-segments class="course-ranking-options exhibit-choices" role="group" aria-label="赛马场排行指标"></library-segments></div><div id="racecourseComparison"></div></article>
       <article class="chart-card"><div class="chart-card-head"><h3>草地与泥地胜率</h3><p>每一条标出胜场与出赛数，仅比较同一场地类型满 ${minimum} 场的样本。</p></div>
         ${plotRows.length ? '<div id="racecourseSurfaceChart" class="chart"></div>' : '<p class="empty-note">这个门槛下的样本不足，可以调低最低出赛数。</p>'}
         ${morioka ? `<p class="morioka-turf">盛冈草地 · ${morioka.starts} 场 ${morioka.wins} 胜，胜率 ${rate(morioka.wins, morioka.starts)}。</p>` : ''}</article>

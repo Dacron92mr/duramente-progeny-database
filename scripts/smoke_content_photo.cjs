@@ -46,9 +46,8 @@ const fs=require('node:fs');
   await page.screenshot({path:`${out}/comparison-${view}.png`});
   if(view==='pedigree'){
    await page.locator('[data-pedigree-section="dosage"]').click();await page.locator('#pedigree-dosage').evaluate(el=>el.scrollIntoView({block:'start'}));
-   await page.locator('#pedigreeContent .chart-sources > summary').click();
-   await page.locator('#pedigreeContent [data-research-topic="dosage"] .research-disclosure > summary').click();
-   assert(await page.locator('#pedigreeContent [data-research-topic="dosage"] .reference-desktop a[href="https://www.brisnet.com/cgi-bin/static.cgi?page=expdosage"]').isVisible());assert.match(await page.locator('#pedigreeContent').innerText(),/Brilliant.*Professional/s);await page.screenshot({path:`${out}/dosage.png`});
+   assert(await page.locator('[data-research-topic="dosage"] .topic-source[href="https://www.brisnet.com/cgi-bin/static.cgi?page=expdosage"]').isVisible());
+   assert.match(await page.locator('#pedigreeContent').innerText(),/Brilliant.*Professional/s);await page.screenshot({path:`${out}/dosage.png`});
   }
  }
  await page.route('**/horses.json*',async route=>{const response=await route.fetch();const horses=await response.json();horses[0].career_summary=null;await route.fulfill({json:horses});});

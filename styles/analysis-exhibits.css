@@ -127,3 +127,24 @@
   #pedigree-bms .bms-family-card small { line-height: 1.4; font-size: 11px; }
   #pedigree-bms .bms-family-card .card-action { display: none; }
 }
+
+.market-charts { display:grid; gap:16px; min-width:0; }
+.market-charts .chart-card-head.with-controls { flex-wrap:wrap; }
+.market-charts .analysis-controls { min-width:0; }
+.market-switch { max-width:100%; }
+.market-switch button { font-size:12px; padding-inline:7px; }
+.market-charts #sireMaresCoveredChart { height:clamp(250px,32vw,320px); }
+.market-records { min-width:0; color:var(--muted); font-size:13px; }
+.market-records summary { cursor:pointer; padding:6px 0; }
+.market-table-scroll { max-width:100%; overflow-x:auto; }
+.market-table-scroll table { font-variant-numeric:tabular-nums; width:100%; border-collapse:collapse; }
+.market-table-scroll :is(td,th) { text-align:right; white-space:nowrap; padding:7px 6px; }
+.market-table-scroll td { color:var(--ink); }
+.market-records p { line-height:1.65; overflow-wrap:anywhere; }
+.market-fee-source { font-size:12px; color:var(--muted); text-underline-offset:3px; }
+.market-fee-source .ui-icon, .market-records .ui-icon { width:.85em; height:.85em; }
+@media (max-width:480px) {
+  .market-charts .chart-card-head.with-controls { display:block; }
+  .market-charts .analysis-controls { margin-top:8px; }
+  .market-switch button { white-space:normal; }
+}

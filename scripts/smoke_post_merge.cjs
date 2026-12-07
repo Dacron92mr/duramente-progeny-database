@@ -31,14 +31,21 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
     assert.equal(await page.locator('#courseMinStarts').inputValue(),'30');
     const option=await page.locator('#racecourseSurfaceChart').evaluate(el=>window.echarts.getInstanceByDom(el).getOption());
     assert.equal(option.xAxis[0].max,100);assert.deepEqual(option.series.map(s=>s.name),['草地','泥地']);
-    assert(await page.locator('#racecourseComparison tbody tr:visible').count()>0);
+    const ranks=page.locator('#racecourseComparison .course-barlist');
+    assert(await ranks.locator('li:visible').count()>0);
+    for (const metric of ['wins','winRate','top3Rate','starts']) {
+      await page.locator('[data-rank-metric="'+metric+'"]').click();
+      assert.equal(await ranks.getAttribute('data-metric'),metric);
+      const values=await ranks.locator('.course-value').evaluateAll(nodes=>nodes.map(el=>parseFloat(el.firstChild.textContent.replaceAll(',',''))));
+      assert.deepEqual(values,[...values].sort((a,b)=>b-a));
+    }
     assert(await page.locator('#racecourseDistanceChart canvas').isVisible());
     assert(option.series.flatMap(s=>s.data).filter(Boolean).every(d=>d.starts>=30));
     await page.selectOption('#courseMinStarts','1');await page.selectOption('#courseMinStarts','30');
     if(scope==='NAR')assert(await page.locator('.morioka-turf').isVisible());
    }else if(scope==='Overseas'){
     assert.equal(await page.locator('.overseas-horse li:visible').count(),overseas.length);assert.equal(await page.locator('#racecourseSurfaceChart').count(),0);
-    assert(!(await page.locator('.race-map-block').isVisible()));await page.locator('#racecourseAppendix .chart-sources > summary').click();assert.match(await page.locator('#racecourseAppendix .chart-sources').innerText(),/合成跑道/);
+    assert(await page.locator('.race-map-block').isVisible());await page.locator('#racecourseAppendix .chart-sources > summary').click();assert.match(await page.locator('#racecourseAppendix .chart-sources').innerText(),/合成跑道/);
    }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }

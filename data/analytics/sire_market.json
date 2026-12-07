@@ -4,58 +4,164 @@
       "year": 2017,
       "season_label": "第1年",
       "mares_covered": 284,
-      "shadai_avg_mares_covered": 132,
+      "shadai_avg_mares_covered": 131.72,
       "stud_fee": 400,
       "shadai_avg_stud_fee": 371,
       "peer_stallions": 29,
-      "public_fee_peer_stallions": 29
+      "public_fee_peer_stallions": 29,
+      "foals": 191,
+      "registered_foals": 189,
+      "shadai": {
+        "active_stallions": 30,
+        "total_coverings": 4104,
+        "duramente_in_report": 284,
+        "avg_including": 136.8,
+        "avg_excluding": 131.72
+      },
+      "japan": {
+        "active_stallions": 245,
+        "total_coverings": 11056,
+        "duramente_in_report": 284,
+        "avg_including": 45.13,
+        "avg_excluding": 44.15
+      },
+      "jairs_source": "https://www.jairs.jp/contents/archives/2017/49.html",
+      "shadai_source": "https://sunzeus.net/news/?p=10554",
+      "shadai_source_label": "社台 SS 当季记录（重刊）"
     },
     {
       "year": 2018,
       "season_label": "第2年",
-      "mares_covered": 290,
-      "shadai_avg_mares_covered": 137,
+      "mares_covered": 294,
+      "shadai_avg_mares_covered": 136.71,
       "stud_fee": 400,
       "shadai_avg_stud_fee": 451,
       "peer_stallions": 28,
-      "public_fee_peer_stallions": 28
+      "public_fee_peer_stallions": 28,
+      "foals": 203,
+      "registered_foals": 201,
+      "shadai": {
+        "active_stallions": 29,
+        "total_coverings": 4118,
+        "duramente_in_report": 290,
+        "avg_including": 142.0,
+        "avg_excluding": 136.71
+      },
+      "japan": {
+        "active_stallions": 236,
+        "total_coverings": 11433,
+        "duramente_in_report": 290,
+        "avg_including": 48.44,
+        "avg_excluding": 47.42
+      },
+      "jairs_source": "https://www.jairs.jp/contents/archives/2018/52.html",
+      "shadai_source": "https://sunzeus.net/news/?p=13245",
+      "shadai_source_label": "社台 SS 当季记录（重刊）"
     },
     {
       "year": 2019,
       "season_label": "第3年",
       "mares_covered": 184,
-      "shadai_avg_mares_covered": 134,
+      "shadai_avg_mares_covered": 144.26,
       "stud_fee": 600,
       "shadai_avg_stud_fee": 470,
-      "peer_stallions": 29,
-      "public_fee_peer_stallions": 26
+      "peer_stallions": 27,
+      "public_fee_peer_stallions": 26,
+      "foals": 122,
+      "registered_foals": 122,
+      "shadai": {
+        "active_stallions": 28,
+        "total_coverings": 4079,
+        "duramente_in_report": 184,
+        "avg_including": 145.68,
+        "avg_excluding": 144.26
+      },
+      "japan": {
+        "active_stallions": 241,
+        "total_coverings": 11585,
+        "duramente_in_report": 184,
+        "avg_including": 48.07,
+        "avg_excluding": 47.5
+      },
+      "jairs_source": "https://www.jairs.jp/contents/archives/2019/52.html",
+      "shadai_source": "https://sunzeus.net/news/?p=17111",
+      "shadai_source_label": "社台 SS 当季记录（重刊）"
     },
     {
       "year": 2020,
       "season_label": "第4年",
       "mares_covered": 178,
-      "shadai_avg_mares_covered": 127,
+      "shadai_avg_mares_covered": 132.79,
       "stud_fee": 700,
       "shadai_avg_stud_fee": 400,
       "peer_stallions": 29,
-      "public_fee_peer_stallions": 28
+      "public_fee_peer_stallions": 28,
+      "foals": 120,
+      "registered_foals": 118,
+      "shadai": {
+        "active_stallions": 30,
+        "total_coverings": 4029,
+        "duramente_in_report": 178,
+        "avg_including": 134.3,
+        "avg_excluding": 132.79
+      },
+      "japan": {
+        "active_stallions": 264,
+        "total_coverings": 11766,
+        "duramente_in_report": 178,
+        "avg_including": 44.57,
+        "avg_excluding": 44.06
+      },
+      "jairs_source": "https://www.jairs.jp/contents/archives/2020/47.html",
+      "shadai_source": "https://sunzeus.net/news/?p=21006",
+      "shadai_source_label": "社台 SS 当季记录（重刊）"
     },
     {
       "year": 2021,
       "season_label": "第5年",
       "mares_covered": 131,
-      "shadai_avg_mares_covered": 131,
+      "shadai_avg_mares_covered": 131.07,
       "stud_fee": 1000,
       "shadai_avg_stud_fee": 404,
       "peer_stallions": 29,
-      "public_fee_peer_stallions": 28
+      "public_fee_peer_stallions": 28,
+      "foals": 96,
+      "registered_foals": 95,
+      "shadai": {
+        "active_stallions": 30,
+        "total_coverings": 3932,
+        "duramente_in_report": 131,
+        "avg_including": 131.07,
+        "avg_excluding": 131.07
+      },
+      "japan": {
+        "active_stallions": 254,
+        "total_coverings": 11876,
+        "duramente_in_report": 131,
+        "avg_including": 46.76,
+        "avg_excluding": 46.42
+      },
+      "jairs_source": "https://www.jairs.jp/contents/archives/2021/41.html",
+      "shadai_source": "https://shadai-ss.com/info/3414/",
+      "shadai_source_label": "社台 SS 公告"
     }
   ],
   "summary": {
-    "max_mares_covered": 290,
+    "max_mares_covered": 294,
     "max_stud_fee": 1000,
-    "updated_at": "2026-09-09"
+    "updated_at": "2026-12-07",
+    "total_mares_covered": 1071,
+    "total_foals": 732,
+    "total_registered_foals": 725
   },
-  "source": "2017–2021 年社台种牡马配种费与配种母马数表。比较均值不含ドゥラメンテ；Private 配种费不计入配种费均值。",
-  "retrieved_at": "2026-09-07"
+  "source": "配种母马数按配种年度，产驹与血统登记按其下一出生世代。社台与全国平均值以当年实际配种的种牡马为分母。JAIRS 全国总数为配种母马延べ头数，同一母马更换配种对象可以重复计入。配种费为万日元，社台同场价格平均只纳入公布报价的其他种牡马。",
+  "retrieved_at": "2026-12-07",
+  "source_note_2018": "2018 年曾有 290 匹初报，本站个体档案采用 JBIS 与 netkeiba 终版的 294 匹。社台当季名册和 JAIRS 同年统计均记为 290 匹，因此从各自总数剔除同版的 290 匹；其余种牡马平均分别为 136.71 和 47.42 匹。JAIRS 于 12 月 6 日补入スウィフトカレント，当年总数修订为 236 匹种牡马、11,433 匹次。",
+  "sources": {
+    "jbis": "https://www.jbis.or.jp/horse/0001151936/sire/generation/thorough_c/",
+    "netkeiba": "https://own.netkeiba.com/db/db_sire_fee.html?id=2012104511",
+    "jairs_2018_table": "https://www.jairs.jp/contents/archives/2018/2018-052-01.jpg",
+    "jrha_2018": "https://www.jrha.or.jp/news/hidaka/1140",
+    "shadai_2018_roster": "https://sunzeus.net/KDB/03/00/2018/KDB0300001_2018_B001.php"
+  }
 }

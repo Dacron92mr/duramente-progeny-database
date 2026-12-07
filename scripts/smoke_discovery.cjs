@@ -86,5 +86,14 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   await page.locator('.return-view').click();await page.waitForURL(url=>url.searchParams.get('sire')==='crop');
 
  }
+ await page.locator('[data-sire-section="market"]').click();
+ const scale = page.locator('#sireMaresCoveredChart');
+ await scale.locator('canvas').waitFor();
+ for (const [mode,values] of [['excluding',[294,136.71,47.42]],['including',[294,142,48.44]]]) {
+  const button = page.locator('[data-market-mode="'+mode+'"]');
+  if(mode==='including')await button.click();
+  assert.equal(await button.getAttribute('aria-pressed'),'true');
+  assert.deepEqual(await scale.evaluate(el=>window.echarts.getInstanceByDom(el).getOption().series.map(series=>series.data[1])),values);
+ }
  assert.deepEqual(errors,[]);console.log('PASS overview, navigation, themes, density controls and every secondary chart');await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
