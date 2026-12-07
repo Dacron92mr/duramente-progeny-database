@@ -57,11 +57,39 @@
       "discovered_via": "keywords"
     },
     {
+      "id": "media-a04b306bfe16705e7941a190",
+      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAxaWNWamllRGxSRVJBeEhIUXc2ZzJNSXg5UGM4LXBsbWFQdUxDMUM4U1BBSk16dF9MQXhBbDNaTlZYZ1lfbFU1ZWxQdWwwSFluZ2w4NHVTZDF2bVBUZlhJ?oc=5",
+      "title": "【香港国際競走】JRAが3競走の馬券発売を発表…スターアニス、ドゥレッツァなど日本馬9頭が参戦予定 - ライブドアニュース",
+      "source_name": "ライブドアニュース",
+      "published_at": "2026-12-03",
+      "horse_ids": [
+        5
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
       "id": "media-b9a86c598c52a507ed4b07b1",
       "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNRFJTck1zQnFnMWVlM2RxWWd0TE9iRFRBOVZBaTh2R3NVN080U3pVTG5scWRLRWx0ZVZfTmdCTXBDT3lyR0MxNGpKdEMtM080Wk84V1ZWWWZERlhwbngyWUpjT3BJQzRVanB3QkZQQTZUT2tqTzJKal81VXhYMmVrOWY3cmp1Nk9ZYWZ2Qg?oc=5",
       "title": "6日早朝、香港に到着したドゥレッツァ（C）The Hong Kong Jockey Club - スポニチ Sponichi Annex",
       "source_name": "スポニチ Sponichi Annex",
       "published_at": "2026-12-07",
+      "horse_ids": [
+        5
+      ],
+      "topics": [
+        "health"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
+      "id": "media-cba173335f57315f724415d8",
+      "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1VNWN4cjg2amEtZWl0T2ZKek9EZWdHRUxHMmx2Z0dIMWZHTHAwdGMzV3Atcjl2THA3Qk9xdnluWVdkcXBRT0dTNGlUcndCejdOUEtXZFpHNDNLODVmeEE?oc=5",
+      "title": "【香港国際競走】ドゥレッツァ 約3年ぶりの復活Vへ 尾関師「本数重ねて反応が良くなってきた」 (2026年12月3日掲載) - ライブドアニュース",
+      "source_name": "ライブドアニュース",
+      "published_at": "2026-12-03",
       "horse_ids": [
         5
       ],
