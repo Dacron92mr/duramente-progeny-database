@@ -2,7 +2,7 @@ import { researchTopics, references, evidenceTypes } from './research-references
 /** Reading guidance only: never changes the chart's source data or calculation. */
 const groups = [
   [/IndexChart$/, 'sire_indices.json', 'AEI 的基准 1.00 是同期全部出赛马的平均奖金。', '这里采用 JBIS 中央平地赛的年度与世代记录。'],
-  [/Leading|firstSeason/, 'leading_sire_history.json、leading_sire_top10.json、sire_category_rankings.json', '名次与奖金取自 JBIS 当年公布的榜单。', '前十名按所选年份与榜单分类排列。'],
+  [/Leading|firstSeason/, 'leading_sire_history.json、leading_sire_top10.json、sire_category_rankings.json', '综合榜与两岁、首季榜取自 JBIS，中央年度榜取自 netkeiba。', '前十名按所选年份与榜单分类排列。'],
   [/MaresCovered|StudFee/, 'sire_market.json', '社台与全国的平均值按当季实际配种的种牡马计算。', '排除大鸣大放时，总数与扣除值取自同一年度名册。配种费采用当年公布金额。'],
   [/annualPerformance/, 'annual_progeny_performance.json', '每个赛季分别列出胜场、出赛次数、出赛马数与奖金。', '胜场可按赛事体系或重赏级别查看。'],
   [/gradedWins/, 'sire_profile.json', '时间轴的一个点是一场重赏胜利。', '日期、获胜马与级别均取自该场赛果。'],

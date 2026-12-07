@@ -5,12 +5,25 @@ const{chromium,webkit}=require('playwright'),assert=require('node:assert/strict'
  const base=process.env.TEST_BASE_URL||'http://127.0.0.1:8767/duramente-progeny-database/',out=process.env.TEST_OUTPUT_DIR||'/private/tmp/duramente-pr3/final';fs.mkdirSync(out,{recursive:true});await page.route('**/show_photo.php?**',r=>r.abort());
  for(const width of [390,430,768,1440])for(const theme of ['light','dark']){
   await page.setViewportSize({width,height:900});await page.goto(base+'?view=sire');await page.locator('#sireContent[data-loaded]').waitFor();await chooseOption(page.locator('#themeMode'),theme);assert.equal(await page.locator('.career-honour').count(),3);
-  assert(await page.locator('.career-honours').isVisible());await page.waitForFunction(()=>document.querySelector('#sireLeadingJuvenileYear')?.options.length>0);assert.equal(await page.locator('#sireLeadingJuvenileYear').inputValue(),'2022');await page.locator('.career-honours').scrollIntoViewIfNeeded();if([390,1440].includes(width))await page.screenshot({path:`${out}/honours-${width}-${theme}.png`});
-  await chooseOption(page.locator('#sireLeadingJuvenileYear'),'2023');assert.equal(await page.locator('#sireLeadingJuvenileYear').inputValue(),'2023');await chooseOption(page.locator('#sireLeadingJuvenileYear'),'2022');
-  for(const id of ['jraMilestoneTimeline','narMilestoneTimeline','cumulativeMilestoneTimeline']){
-   const target=page.locator('#'+id);await target.locator('[data-milestone-index]').first().click();assert.match(await target.locator('.milestone-detail').innerText(),/第100胜/);await target.locator('[data-milestone-index]').last().click();assert.equal(await target.locator('[aria-pressed="true"]').count(),1);
+  assert(await page.locator('.career-honours').isVisible());await page.locator('.career-honours').scrollIntoViewIfNeeded();if([390,1440].includes(width))await page.screenshot({path:`${out}/honours-${width}-${theme}.png`});
+  assert.deepEqual(await page.locator('[data-rank-group]').evaluateAll(nodes=>nodes.map(n=>n.dataset.rankGroup)),['Annual','Juvenile','First']);
+  const juvenile=page.locator('[data-rank-group="Juvenile"]');
+  assert.equal(await juvenile.locator('[data-rank-year][aria-pressed=true]').getAttribute('data-rank-year'),'2022');
+  const verifiedYears=require('../data/analytics/leading_sire_top10.json').rows.filter(r=>r.category==='two_year_all').map(r=>String(r.year));
+  assert.deepEqual(await juvenile.locator('[data-rank-year]').evaluateAll(buttons=>buttons.map(b=>b.dataset.rankYear)),[...new Set(verifiedYears)].sort());
+  await juvenile.locator('[data-rank-year="2026"]').click();
+  assert.equal(await juvenile.locator('tbody tr').count(),10);
+  await juvenile.locator('[data-rank-year="2022"]').click();
+  assert.match(await juvenile.locator('tbody tr').first().innerText(),/ドゥラメンテ.*冠军/s);
+  const first=page.locator('[data-rank-group="First"]');
+  await first.locator('[data-rank-category="first_crop_jra"]').click();
+  await first.locator('[data-rank-metric="ei"]').click();
+  assert.equal(await first.locator('.rank-value').first().innerText(),'1.45');
+  for(const scope of ['all','JRA','NAR']){
+   await page.locator('#sireMilestoneScope button[value="'+scope+'"]').click();
+   const target=page.locator('#cumulativeMilestoneTimeline');assert.equal(await target.getAttribute('data-scope'),scope);await target.locator('[data-milestone-index]').first().click();assert.match(await target.locator('.milestone-detail').innerText(),/第100胜/);await target.locator('[data-milestone-index]').last().click();assert.equal(await target.locator('[aria-pressed="true"]').count(),1);
   }
-  if(width===1440){await page.locator('#jraMilestoneTimeline').scrollIntoViewIfNeeded();await page.screenshot({path:`${out}/milestones-${theme}.png`});}
+  if(width===1440){await page.locator('#cumulativeMilestoneTimeline').scrollIntoViewIfNeeded();await page.screenshot({path:`${out}/milestones-${theme}.png`});}
   await page.goto(base+'?view=production&production=club');await page.locator('#productionContent[data-loaded]').waitFor();assert.equal(await page.locator('#clubSankeyOwner').inputValue(),'all');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.goto(base+'?horse=8&profile=full');await page.locator('.profile-columns').waitFor();assert.match(await page.locator('.profile-highlight .grade-pill').innerText(),/JpnI/);await page.locator('[data-race-records] .race-open').first().waitFor();assert.match(await page.locator('#profile-racing .race-table').textContent(),/JpnI/);

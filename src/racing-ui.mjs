@@ -39,12 +39,16 @@ const horseWinAnnotations = new Map([
   ["10:25'小倉日経賞()", "25'小倉日経賞(OP)"], // JRA 202510010611
 ]);
 
-export function majorWinLabel(value, horse = {}, { leadingGrade = false } = {}) {
+export function majorWinLabel(value, horse = {}, { leadingGrade = false, evidence = horse.major_win_evidence } = {}) {
   const annotated = horseWinAnnotations.get(`${horse.id}:${value}`) || majorWinAnnotations.get(value) || value;
-  if (!leadingGrade) return raceLabel(annotated);
+  const verified = value === horse.major_win ? evidence?.grade : null;
+  if (!leadingGrade && !verified) return raceLabel(annotated);
   const text = String(annotated || '—').replace(/[（(]\s*[）)]/g, '');
   const [level] = text.matchAll(levelPattern);
-  const name = level ? text.replace(level[0], '').trim() : text;
-  return `<span class="win-grade">${level ? gradePill(level[1]) : ''}</span><span class="win-name">${html(name)}</span>`;
-
+  const grade = verified || level?.[1];
+  let name = level ? text.replace(level[0], '').trim() : text;
+  if (verified) name = name.replace(/[（(]G[）)]$/i, '').trim();
+  const badge = grade ? gradePill(grade) : '';
+  if (!leadingGrade) return `${html(name)} ${badge}`;
+  return `<span class="win-grade">${badge}</span><span class="win-name">${html(name)}</span>`;
 }

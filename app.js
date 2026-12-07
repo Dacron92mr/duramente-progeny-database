@@ -1,3 +1,4 @@
+import { championBadge, mountSireRankings, rankingExhibits } from './src/sire-rankings.mjs';
 import { syncChoice } from './src/choice-controls.mjs';
 import { bindSidebar, renderLibraryShell, syncSidebarButton } from './src/library-shell.mjs';
 import { icon } from './src/icons.mjs';
@@ -22,7 +23,7 @@ import { createHorseDrawer } from "./src/horse-drawer.mjs";
 import { createDetailContent } from "./src/detail-content.mjs";
 import { readPreference, savePreference } from "./src/preferences.mjs";
 import { filterAndSortHorses, QUICK_FILTER_LABELS } from "./src/filtering.mjs";
-import { renderProgenyRows, renderHorseCards } from "./src/progeny-renderer.mjs";
+import { renderProgenyRows, renderHorseCards } from "./src/progeny-renderer.mjs?v=20261207-list-rankings";
 import { exportHorsesCsv } from "./src/csv.mjs";
 import { loadChartLibrary } from "./src/chart-loader.mjs";
 import { setBackgroundInert, trapFocus } from "./src/dialog.mjs";
@@ -140,70 +141,6 @@ const RACECOURSE_ALIAS_TO_CANONICAL = Object.fromEntries(
     ...((info.aliases || []).map((alias) => [alias, name])),
   ]),
 );
-
-const LEADING_CATEGORY_CATALOG = [
-  {
-    category: "jra_overall",
-    label: "年度中央（JRA）",
-    source_url: "https://db.netkeiba.com/horse/sire_leading_jra.html",
-  },
-  {
-    category: "jra_nar_overall",
-    label: "年度综合（JRA+NAR）",
-    source_url: "https://www.jbis.or.jp/ranking/result/?ranking=1&kind=1&division=1&racetype1=1&racetype2=1&condition=1&horse=&match=prefix",
-  },
-  {
-    category: "two_year_all",
-    label: "两岁马综合",
-    source_url: "https://www.jbis.or.jp/ranking/result/?ranking=2&racetype1=1&racetype2=1",
-  },
-  {
-    category: "two_year_jra",
-    label: "两岁马中央",
-    source_url: "https://www.jbis.or.jp/ranking/result/?ranking=2&kind=1&division=2&racetype1=1&racetype2=1&condition=1&horse=&match=prefix",
-  },
-  {
-    category: "first_crop_all",
-    label: "初年度种牡马（First Season Sire）",
-    source_url: "https://www.jbis.or.jp/ranking/result/?ranking=3&kind=1&division=1&racetype1=1&racetype2=1&condition=1&horse=&match=prefix",
-  },
-  {
-    category: "first_crop_jra",
-    label: "首批产驹中央",
-    source_url: "https://www.jbis.or.jp/ranking/result/?ranking=3&kind=1&division=2&racetype1=1&racetype2=1&condition=1&horse=&match=prefix",
-  },
-];
-const ANNUAL_LEADING_CATEGORIES = new Set(["jra_overall", "jra_nar_overall"]);
-const JUVENILE_LEADING_CATEGORIES = new Set(["two_year_all", "two_year_jra"]);
-
-function leadingCategoryLabel(category, fallback = "") {
-  return LEADING_CATEGORY_CATALOG.find((item) => item.category === category)?.label || fallback || category;
-}
-
-function normalizeLeadingCategories(payload) {
-  const existing = new Map((payload.categories || []).map((row) => [row.category, row]));
-  return {
-    ...payload,
-    categories: LEADING_CATEGORY_CATALOG.map((item) => {
-      const current = existing.get(item.category);
-      return {
-        ...item,
-        ...current,
-        label: item.label,
-        source_url: current?.source_url || item.source_url,
-        status: current?.status || (item.category === "jra_overall" ? "available" : "missing"),
-        note: current?.note || (item.category === "jra_overall" ? "" : "该分类暂缺可靠公开榜单。"),
-      };
-    }),
-  };
-}
-
-function isLeadingYearVisible(category, year) {
-  const numericYear = Number(year);
-  if (category === "jra_overall") return numericYear >= 2020 && numericYear <= 2025;
-  if (category === "two_year_all" || category === "two_year_jra") return numericYear <= 2024;
-  return true;
-}
 
 function cropColor(crop) {
   return CROP_COLORS[String(crop)] || COLORS.gray;
@@ -873,7 +810,7 @@ function renderChart(id, option) {
       grid: singleGrid ? { ...grid, left: 8, right: horizontal ? 62 : 12, containLabel: true } : grid,
       legend: option.legend ? { ...option.legend, type: "scroll", left: 0, right: 0, textStyle: { fontSize: 11 } } : undefined,
       xAxis: xAxes.filter(Boolean).map(axis => ({ ...axis, axisLabel: { ...axis.axisLabel, fontSize: 10, hideOverlap: true } })),
-      yAxis: yAxes.filter(Boolean).map(axis => ({ ...axis, nameTextStyle: { fontSize: 10 }, axisLabel: {
+      yAxis: yAxes.filter(Boolean).map(axis => ({ ...axis, nameTextStyle: { ...axis.nameTextStyle, fontSize: 10 }, axisLabel: {
         ...axis.axisLabel, fontSize: 10,
         ...(axis.type === "category" ? { width: series.some(item => item.type === "heatmap") ? 46 : 108, overflow: "break", lineHeight: 14 } : {}),
       } })),
@@ -1126,14 +1063,9 @@ function setSelectValue(select, value) {
 }
 
 function closeFilters({ restoreFocus = true } = {}) {
-  const wasOpen = !els.filtersPanel.hidden;
-  els.filtersPanel.classList.remove('open');
-  els.filtersPanel.hidden = true;
-  els.filterBackdrop.hidden = true;
-  els.filterOpen.setAttribute('aria-expanded', 'false');
-  document.body.classList.remove('filters-open');
-  setBackgroundInert(els.filtersPanel, false);
-  if (wasOpen && restoreFocus) els.filterOpen.focus();
+  if (!els.filtersPanel.matches(':popover-open')) return;
+  els.filtersPanel.hidePopover();
+  if (restoreFocus) els.filterOpen.focus({preventScroll:true});
 }
 
 const returnButton = document.createElement('button');
@@ -1464,10 +1396,42 @@ function renderMilestoneTimeline(targetId, inputPoints) {
 }
 
 function renderAnnualMilestoneTimeline(annualPerformance) {
+  const target = document.getElementById("cumulativeMilestoneTimeline");
+  if (!target) return;
+  const scope = document.querySelector("#sireMilestoneScope [aria-pressed=true]")?.value || "all";
+  if (target.dataset.scope === scope) return;
+  target.dataset.scope = scope;
+  delete target.dataset.selectedIndex;
   const events = annualPerformance?.win_events || [];
-  renderMilestoneTimeline("jraMilestoneTimeline", milestonePoints(events, "JRA"));
-  renderMilestoneTimeline("narMilestoneTimeline", milestonePoints(events, "NAR"));
-  renderMilestoneTimeline("cumulativeMilestoneTimeline", annualPerformance?.milestones || milestonePoints(events));
+  const points = scope === "all"
+    ? annualPerformance?.milestones || milestonePoints(events)
+    : milestonePoints(events, scope);
+  renderMilestoneTimeline(target.id, points);
+}
+
+function sireSwitch(id, label, choices) {
+  return `<library-segments id="${id}" class="exhibit-choices" role="group" aria-label="${label}">${choices.map(([value, name], index) =>
+    `<button type="button" value="${value}" aria-pressed="${index === 0}">${name}</button>`).join("")}</library-segments>`;
+}
+
+function bindSireSwitch(id, render) {
+  const group = document.getElementById(id);
+  group.addEventListener("click", event => {
+    const button = event.target.closest("button");
+    if (!button || button.getAttribute("aria-pressed") === "true") return;
+    for (const peer of group.querySelectorAll("button")) peer.setAttribute("aria-pressed", String(peer === button));
+    render();
+  });
+  group.addEventListener("keydown", event => {
+    const buttons = [...group.querySelectorAll("button")];
+    const index = buttons.indexOf(event.target);
+    const next = {ArrowLeft:(index + buttons.length - 1) % buttons.length,
+      ArrowRight:(index + 1) % buttons.length, Home:0, End:buttons.length - 1}[event.key];
+    if (index < 0 || next === undefined) return;
+    event.preventDefault();
+    buttons[next].focus();
+    buttons[next].click();
+  });
 }
 
 function annualSeriesForMetric(metric, rows) {
@@ -1559,10 +1523,6 @@ function renderAnnualPerformanceCharts(annualPerformance) {
   renderAnnualMilestoneTimeline(annualPerformance);
 }
 
-function championBadge() {
-  return `<span class="champion-badge honour-emblem">${icon('medal')}冠军</span>`;
-}
-
 function championMarkPoint(history) {
   const champions = history.filter(row => Number(row.rank) === 1);
   if (!champions.length) return undefined;
@@ -1574,150 +1534,25 @@ function championMarkPoint(history) {
   };
 }
 
-function showRankingChampion(id, year) {
-  const heading = document.getElementById(id)?.closest('.chart-card')?.querySelector('h3');
-  if (!heading) return;
-  heading.querySelector('.ranking-award')?.remove();
-  if (year) heading.insertAdjacentHTML('beforeend',` <span class="ranking-award">${escapeHtml(year)} ${championBadge()}</span>`);
-}
+let redrawSireRankings;
 
-function leadingRankLabel(row) {
-  return row.rank === 1 && row.sire === 'ドゥラメンテ' ? `冠军 · ${row.sire}` : `${row.rank}. ${row.sire}`;
-}
-
-function renderLeadingRankingGroup({
-  allowedCategories,
-  fallbackCategory,
-  categorySelectId,
-  yearSelectId,
-  messageId,
-  rankChartId,
-  topChartId,
-  categories,
-  leadingHistory,
-  leadingTop10,
-}) {
-  const selectedCategory = document.querySelector(`#${categorySelectId}`)?.value || fallbackCategory;
-  const activeCategory = allowedCategories.has(selectedCategory) ? selectedCategory : fallbackCategory;
-  const categoryInfo = (categories.categories || []).find((item) => item.category === activeCategory);
-  const history = (leadingHistory.history || [])
-    .filter((row) => row.category === activeCategory && isLeadingYearVisible(activeCategory, row.year))
-    .sort((a, b) => Number(a.year) - Number(b.year));
-  const availableYears = [...new Set([
-    ...(leadingTop10.rows || [])
-      .filter((row) => row.category === activeCategory)
-      .map((row) => Number(row.year)),
-    ...history.map((row) => Number(row.year)),
-  ])]
-    .filter((year) => !Number.isNaN(year) && isLeadingYearVisible(activeCategory, year))
-    .sort((a, b) => b - a);
-  const rankYears = [...availableYears].sort((a, b) => a - b);
-  const historyByYear = new Map(history.map((row) => [Number(row.year), row]));
-  const yearSelect = document.querySelector(`#${yearSelectId}`);
-  const championYear = [...history].reverse().find(row => row.rank === 1)?.year;
-  const preferredYear = availableYears.includes(championYear) ? championYear : availableYears[0];
-  const previousYear = Number(yearSelect?.value || preferredYear);
-  const selectedYear = availableYears.includes(previousYear) ? previousYear : preferredYear;
-  const selectedRank = historyByYear.get(selectedYear)?.rank;
-  if (yearSelect) {
-    const nextOptions = availableYears.map((year) => `<option value="${year}" ${year === selectedYear ? "selected" : ""}>${year}</option>`).join("");
-    if (yearSelect.dataset.category !== activeCategory || yearSelect.innerHTML !== nextOptions) {
-      yearSelect.innerHTML = nextOptions;
-      yearSelect.dataset.category = activeCategory;
-    }
-    if (selectedYear) yearSelect.value = String(selectedYear);
-  }
-
-  const missing = categoryInfo && categoryInfo.status !== "available";
-  const missingBox = document.querySelector(`#${messageId}`);
-  if (missingBox) {
-    const messages = [];
-    if (missing) messages.push("该分类暂缺可靠公开榜单。");
-    if (availableYears.includes(2026)) messages.push("2026年赛季仍在进行，排名会继续变化。");
-    if (rankYears.length === 1) messages.push("该分类目前只有单年资料。");
-    missingBox.textContent = messages.join(" ");
-  }
-
-  showRankingChampion(rankChartId,championYear);
-  showRankingChampion(topChartId,selectedRank === 1 ? selectedYear : null);
-  const rankEmptyTitle = missing ? "该分类暂缺公开榜单" : "ドゥラメンテ未进入该分类排行";
-  renderChart(rankChartId, missing || !rankYears.length ? {
-    title:{text:rankEmptyTitle,left:'center',top:'middle'},
-  } : {
-    color:[COLORS.plum],
-    xAxis:{type:'category',data:rankYears}, yAxis:{type:'value',inverse:true,min:1,minInterval:1,name:'名次'},
-    tooltip:{trigger:'axis',formatter:([point]) => {
-      const row = historyByYear.get(Number(point.axisValue));
-      return row ? `${row.year} 年 · 第 ${row.rank} 名<br>${formatNumber(row.winners)} 匹胜马 · ${formatNumber(row.wins)} 胜` : '当年无排名记录';
+function drawSireRankTrend(key, years, history, selectedYear) {
+  const rankByYear = new Map(history.map(row => [row.year, row.rank]));
+  const selectedRank = rankByYear.get(selectedYear);
+  renderChart('sireLeading' + key + 'RankChart', {
+    color:[COLORS.duramente], grid:{left:5,right:10,top:36,bottom:7,containLabel:true},
+    tooltip:{trigger:'axis',formatter:items=>{
+      const year = Number(items[0]?.axisValue);
+      return year+' 年 · '+(rankByYear.has(year) ? '第 '+rankByYear.get(year)+' 名' : '当年无排名记录');
     }},
-    series:[{name:'两岁马排名',type:'line',markPoint:championMarkPoint(history),data:rankYears.map(year => historyByYear.get(year)?.rank ?? null)}],
+    xAxis:{type:'category',data:years}, yAxis:{type:'value',inverse:true,min:1,minInterval:1},
+    series:[
+      {name:'ドゥラメンテ排名',type:'line',symbolSize:7,data:years.map(year=>rankByYear.get(year) ?? null),markPoint:championMarkPoint(history)},
+      ...(selectedRank == null ? [] : [{name:'所选年份',type:'scatter',symbolSize:11,
+        itemStyle:{color:COLORS.duramente,borderColor:chartThemeColors().surface,borderWidth:2},
+        data:[[String(selectedYear),selectedRank]]}]),
+    ],
   });
-
-  const topRows = (leadingTop10.rows || []).filter((row) => row.category === activeCategory && Number(row.year) === selectedYear);
-  const durRow = history.find((row) => Number(row.year) === selectedYear);
-  const sortedTopRows = [...topRows]
-    .sort((a, b) => Number(a.rank || 999) - Number(b.rank || 999))
-    .slice(0, 10);
-  const chartRows = durRow && !sortedTopRows.some((row) => row.sire === "ドゥラメンテ")
-    ? [...sortedTopRows, durRow].sort((a, b) => Number(a.rank || 999) - Number(b.rank || 999))
-    : sortedTopRows;
-  const topMetric = chartRows.some((row) => row.earnings != null)
-    ? { key: "earnings", label: "奖金", unit: "万日元" }
-    : chartRows.some((row) => row.wins != null)
-      ? { key: "wins", label: "胜场", unit: "场" }
-      : { key: "runners", label: "出赛马", unit: "匹" };
-  renderChart(topChartId, (missing || !chartRows.length) ? { title: { text: missing ? "该分类暂缺公开榜单" : "该年份暂缺榜单资料", left: "center", top: "middle" } } : {
-    color: [COLORS.muted],
-    tooltip: {
-      trigger: "axis",
-      axisPointer: { type: "shadow" },
-      formatter: (items) => {
-        const row = items[0].data.raw;
-        return [
-          `${row.year} ${leadingCategoryLabel(row.category, row.category_label)}`,
-          `第${row.rank}名 ${escapeHtml(row.sire)}`,
-          `${topMetric.label}：${formatNumber(row[topMetric.key], 1)} ${topMetric.unit}`,
-          `出赛马：${formatNumber(row.runners || 0)}匹`,
-          `胜马：${formatNumber(row.winners || 0)}匹 / 胜场：${formatNumber(row.wins || 0)}场`,
-          `重赏胜马：${formatNumber(row.graded_winners || 0)}`,
-          `代表产驹：${escapeHtml(row.representative || "—")}`,
-        ].join("<br>");
-      },
-    },
-    grid: horizontalGrid(22, 26, 40),
-    xAxis: { type: "value", name: topMetric.unit },
-    yAxis: longCategoryAxis(chartRows.map(leadingRankLabel)),
-    series: [{
-      name: topMetric.label,
-      type: "bar",
-      data: chartRows.map((row) => ({
-        value: row[topMetric.key] || 0,
-        raw: row,
-        itemStyle: row.sire === "ドゥラメンテ"
-          ? { color: Number(row.rank) === 1 ? COLORS.gold : COLORS.rose }
-          : { color: COLORS.muted },
-      })),
-      label: safeHorizontalBarLabel((params) => formatNumber(params.value, 1)),
-    }],
-  });
-}
-
-function renderFirstSeasonSireChart(leadingTop10) {
-  const chartRows = (leadingTop10.rows || [])
-    .filter((row) => row.category === "first_crop_all")
-    .sort((a, b) => Number(a.rank || 999) - Number(b.rank || 999))
-    .slice(0, 10);
-  const target=document.getElementById('firstSeasonSireChart');
-  if (!target) return;
-  target.innerHTML = `<table class="first-season-board" aria-label="2020 首季种牡马前十名">
-    <thead><tr><th>名次</th><th>种牡马</th><th class="board-count">胜马 / 出赛马</th><th class="board-count">胜场</th><th>奖金 <small>万日元</small></th></tr></thead>
-    <tbody>${chartRows.map(row => {
-      const champion = row.rank === 1 && row.sire === 'ドゥラメンテ';
-      return `<tr${champion ? ' class="is-champion"' : ''}><td>${champion ? championBadge() : escapeHtml(row.rank)}</td>
-        <th scope="row">${escapeHtml(row.sire)}<small class="board-stats">胜马 ${row.winners} / ${row.runners} 匹 · ${row.wins} 胜</small></th>
-        <td class="board-count">${row.winners} / ${row.runners}</td><td class="board-count">${row.wins}</td><td>${formatNumber(row.earnings,1)}</td></tr>`;
-    }).join('')}</tbody></table>`;
-
 }
 
 function renderSireIndexCharts(indices) {
@@ -1746,7 +1581,41 @@ function renderSireIndexCharts(indices) {
   });
 }
 
-function renderSireCharts(profile, market, leadingHistory, leadingTop10, categories, annualPerformance, sireIndices) {
+function renderDevelopmentCurve(profile) {
+  const ages = ["2", "3", "4", "5", "6+"];
+  const cropSet = [...new Set(profile.crop_development.map((row) => String(row.crop)))].sort();
+  const developmentMetric = document.querySelector("#sireDevelopmentMetric [aria-pressed=true]")?.value || "cumulative_wins";
+  const developmentLabels = {
+    cumulative_wins: "累计胜场",
+    cumulative_wins_per_100_foals: "每100匹产驹累计胜场",
+    cumulative_wins_per_100_runners: "每100匹出赛马累计胜场",
+  };
+  renderChart("sireDevelopmentChart", {
+    color: cropSet.map(cropColor),
+    tooltip: { trigger: "axis" },
+    legend: { top: 0, type: "scroll" },
+    grid: { left: 42, right: 22, top: 52, bottom: 40 },
+    xAxis: { type: "category", name: "年龄", data: ages },
+    yAxis: { type: "value", name: developmentLabels[developmentMetric], nameTextStyle: { align: "left" } },
+    series: cropSet.map((crop) => ({
+      name: crop,
+      type: "line",
+      smooth: false,
+      connectNulls: false,
+      itemStyle: { color: cropColor(crop) },
+      lineStyle: { color: cropColor(crop), width: crop === "2022" ? 3 : 2 },
+      data: ages.map((age) => {
+        const row = profile.crop_development.find((item) => String(item.crop) === crop && String(item.age) === age);
+        if (!row) return null;
+        const cutoffYear = Number(String(staticData.analytics.get("methodology")?.last_updated).slice(0,4));
+        const partial = age === "6+" || Number(crop) + Number(age) >= cutoffYear;
+        return { value: row[developmentMetric], symbol: partial ? "emptyCircle" : "circle", symbolSize: partial ? 11 : 7 };
+      }),
+    })),
+  });
+}
+
+function renderSireCharts(profile, market, annualPerformance, sireIndices) {
   const crops = [...profile.crops].sort((a, b) => Number(a.label) - Number(b.label));
   const marketRows = market.rows || [];
   renderAnnualPerformanceCharts(annualPerformance);
@@ -1790,37 +1659,7 @@ function renderSireCharts(profile, market, leadingHistory, leadingTop10, categor
   renderCohortInsights();
   renderCropAchievementChart(crops);
 
-  const ages = ["2", "3", "4", "5", "6+"];
-  const cropSet = [...new Set(profile.crop_development.map((row) => String(row.crop)))].sort();
-  const developmentMetric = document.querySelector("#sireDevelopmentMetric")?.value || "cumulative_wins";
-  const developmentLabels = {
-    cumulative_wins: "累计胜场",
-    cumulative_wins_per_100_foals: "每100匹产驹累计胜场",
-    cumulative_wins_per_100_runners: "每100匹出赛马累计胜场",
-  };
-  renderChart("sireDevelopmentChart", {
-    color: cropSet.map(cropColor),
-    tooltip: { trigger: "axis" },
-    legend: { top: 0, type: "scroll" },
-    grid: { left: 42, right: 22, top: 52, bottom: 40 },
-    xAxis: { type: "category", name: "年龄", data: ages },
-    yAxis: { type: "value", name: developmentLabels[developmentMetric] },
-    series: cropSet.map((crop) => ({
-      name: crop,
-      type: "line",
-      smooth: false,
-      connectNulls: false,
-      itemStyle: { color: cropColor(crop) },
-      lineStyle: { color: cropColor(crop), width: crop === "2022" ? 3 : 2 },
-      data: ages.map((age) => {
-        const row = profile.crop_development.find((item) => String(item.crop) === crop && String(item.age) === age);
-        if (!row) return null;
-        const cutoffYear = Number(String(staticData.analytics.get("methodology")?.last_updated).slice(0,4));
-        const partial = age === "6+" || Number(crop) + Number(age) >= cutoffYear;
-        return { value: row[developmentMetric], symbol: partial ? "emptyCircle" : "circle", symbolSize: partial ? 11 : 7 };
-      }),
-    })),
-  });
+  renderDevelopmentCurve(profile);
 
   const timelineRows = profile.graded_wins_timeline || [];
 
@@ -1843,157 +1682,7 @@ function renderSireCharts(profile, market, leadingHistory, leadingTop10, categor
     }
   }
 
-  const category = document.querySelector("#sireLeadingAnnualCategory")?.value || "jra_overall";
-  const activeCategory = ANNUAL_LEADING_CATEGORIES.has(category) ? category : "jra_overall";
-  const categoryInfo = (categories.categories || []).find((item) => item.category === activeCategory);
-  const leadingRowsForCategory = (leadingHistory.history || []).filter((row) => (
-    row.category === activeCategory && isLeadingYearVisible(activeCategory, row.year)
-  ));
-  const history = leadingRowsForCategory
-    .sort((a, b) => Number(a.year) - Number(b.year));
-  const availableYears = [...new Set([
-    ...((leadingTop10.rows || [])
-      .filter((row) => row.category === activeCategory)
-      .map((row) => Number(row.year))),
-    ...history.map((row) => Number(row.year)),
-  ])]
-    .filter((year) => !Number.isNaN(year) && isLeadingYearVisible(activeCategory, year))
-    .sort((a, b) => b - a);
-  const rankYears = [...availableYears].sort((a, b) => a - b);
-  const historyByYear = new Map(history.map((row) => [Number(row.year), row]));
-  const yearSelect = document.querySelector("#sireLeadingAnnualYear");
-  const defaultYear = activeCategory === "jra_overall" && availableYears.includes(2023) ? 2023 : availableYears[0];
-  const previousYear = Number(yearSelect?.value || defaultYear);
-  const selectedYear = availableYears.includes(previousYear) ? previousYear : defaultYear;
-  const selectedRank = historyByYear.get(selectedYear)?.rank;
-  if (yearSelect) {
-    const nextOptions = availableYears.map((year) => `<option value="${year}" ${year === selectedYear ? "selected" : ""}>${year}</option>`).join("");
-    if (yearSelect.dataset.category !== activeCategory || yearSelect.innerHTML !== nextOptions) {
-      yearSelect.innerHTML = nextOptions;
-      yearSelect.dataset.category = activeCategory;
-    }
-    if (selectedYear) yearSelect.value = String(selectedYear);
-  }
-  const missing = categoryInfo && categoryInfo.status !== "available";
-  const missingBox = document.querySelector("#leadingAnnualMessage");
-  if (missingBox) {
-    const messages = [];
-    if (missing) messages.push("该分类暂缺可靠公开榜单。");
-    if (availableYears.includes(2026)) messages.push("2026年赛季仍在进行，排名会继续变化。");
-    if (rankYears.length === 1) messages.push("该分类目前只有单年资料。");
-    missingBox.textContent = messages.join(" ");
-  }
-  showRankingChampion('sireLeadingAnnualRankChart',history.find(row => row.rank === 1)?.year);
-  showRankingChampion('sireLeadingAnnualTop10Chart',selectedRank === 1 ? selectedYear : null);
-  const rankEmptyTitle = missing ? "该分类暂缺公开榜单" : "ドゥラメンテ未进入该分类排行";
-  renderChart("sireLeadingAnnualRankChart", (missing || !rankYears.length) ? { title: { text: rankEmptyTitle, left: "center", top: "middle" } } : {
-    color: [COLORS.duramente],
-    tooltip: {
-      trigger: "axis",
-      formatter: (items) => {
-        const item = items.find((entry) => entry.seriesName === "ドゥラメンテ排名") || items[0];
-        return `${item.axisValue}<br>ドゥラメンテ排名：${item.value == null ? "—" : item.value}`;
-      },
-    },
-    grid: { left: 44, right: 24, top: 68, bottom: 36, containLabel: true },
-    xAxis: { type: "category", name: "年份", data: rankYears },
-    yAxis: { type: "value", name: "排名", inverse: true, min: 1 },
-    series: [
-      {
-        name: "ドゥラメンテ排名",
-        type: "line",
-        smooth: true,
-        symbolSize: 7,
-        connectNulls: false,
-        data: rankYears.map((year) => historyByYear.get(year)?.rank ?? null),
-        markPoint: championMarkPoint(history),
-      },
-      ...(selectedRank == null ? [] : [{
-        name: "当前选择年份",
-        type: "scatter",
-        symbol: "diamond",
-        symbolSize: 12,
-        symbolOffset: [0, 10],
-        silent: true,
-        z: 8,
-        itemStyle: { color: COLORS.coral, borderColor: chartThemeColors().pointBorder, borderWidth: 2 },
-        label: {
-          show: true,
-          formatter: `${selectedYear} 已选择`,
-          position: "bottom",
-          distance: 6,
-          color: COLORS.coral,
-          fontSize: 11,
-          fontWeight: 900,
-          backgroundColor: chartThemeColors().surface,
-          padding: [3, 6],
-          borderRadius: 8,
-        },
-        data: [[String(selectedYear), selectedRank]],
-      }]),
-    ],
-  });
-  const topRows = (leadingTop10.rows || []).filter((row) => row.category === activeCategory && Number(row.year) === selectedYear);
-  const durRow = history.find((row) => Number(row.year) === selectedYear);
-  const sortedTopRows = [...topRows]
-    .sort((a, b) => Number(a.rank || 999) - Number(b.rank || 999))
-    .slice(0, 10);
-  const chartRows = durRow && !sortedTopRows.some((row) => row.sire === "ドゥラメンテ")
-    ? [...sortedTopRows, durRow].sort((a, b) => Number(a.rank || 999) - Number(b.rank || 999))
-    : sortedTopRows;
-  const topMetric = chartRows.some((row) => row.earnings != null)
-    ? { key: "earnings", label: "奖金", unit: "万日元" }
-    : chartRows.some((row) => row.wins != null)
-      ? { key: "wins", label: "胜场", unit: "场" }
-      : { key: "runners", label: "出赛马", unit: "匹" };
-  renderChart("sireLeadingAnnualTop10Chart", (missing || !chartRows.length) ? { title: { text: missing ? "该分类暂缺公开榜单" : "该年份暂缺榜单资料", left: "center", top: "middle" } } : {
-    color: [COLORS.muted],
-    tooltip: {
-      trigger: "axis",
-      axisPointer: { type: "shadow" },
-      formatter: (items) => {
-        const item = items[0];
-        const row = item.data.raw;
-        return [
-          `${row.year} ${leadingCategoryLabel(row.category, row.category_label)}`,
-          `第${row.rank}名 ${escapeHtml(row.sire)}`,
-          `${topMetric.label}：${formatNumber(row[topMetric.key], 1)} ${topMetric.unit}`,
-          `出赛马：${formatNumber(row.runners || 0)}匹`,
-          `胜马：${formatNumber(row.winners || 0)}匹 / 胜场：${formatNumber(row.wins || 0)}场`,
-          `重赏胜马：${formatNumber(row.graded_winners || 0)}`,
-          `代表产驹：${escapeHtml(row.representative || "—")}`,
-        ].join("<br>");
-      },
-    },
-    grid: horizontalGrid(22, 26, 40),
-    xAxis: { type: "value", name: topMetric.unit },
-    yAxis: longCategoryAxis(chartRows.map(leadingRankLabel)),
-    series: [{
-      name: topMetric.label,
-      type: "bar",
-      data: chartRows.map((row) => ({
-        value: row[topMetric.key] || 0,
-        raw: row,
-        itemStyle: row.sire === "ドゥラメンテ"
-          ? { color: Number(row.rank) === 1 ? COLORS.gold : COLORS.rose }
-          : { color: COLORS.muted },
-      })),
-      label: safeHorizontalBarLabel((params) => formatNumber(params.value, 1)),
-    }],
-  });
-  renderLeadingRankingGroup({
-    allowedCategories: JUVENILE_LEADING_CATEGORIES,
-    fallbackCategory: "two_year_all",
-    categorySelectId: "sireLeadingJuvenileCategory",
-    yearSelectId: "sireLeadingJuvenileYear",
-    messageId: "leadingJuvenileMessage",
-    rankChartId: "sireLeadingJuvenileRankChart",
-    topChartId: "sireLeadingJuvenileTop10Chart",
-    categories,
-    leadingHistory,
-    leadingTop10,
-  });
-  renderFirstSeasonSireChart(leadingTop10);
+  redrawSireRankings?.();
 }
 
 function activateSireSection(section, { updateHistory = true } = {}) {
@@ -2013,20 +1702,18 @@ function activateSireSection(section, { updateHistory = true } = {}) {
 
 async function renderSireAnalysis() {
   if (els.sireContent.dataset.loaded) return;
-  const [overview, sireProfile, annualPerformance, market, leadingHistory, leadingTop10, rawCategories, awd, sireIndices] = await Promise.all([
+  const [overview, sireProfile, annualPerformance, market, leadingHistory, leadingTop10, awd, sireIndices] = await Promise.all([
     getAnalytics("overview"),
     getAnalytics("sire_profile"),
     getAnalytics("annual_progeny_performance"),
     getAnalytics("sire_market"),
     getAnalytics("leading_sire_history"),
     getAnalytics("leading_sire_top10"),
-    getAnalytics("sire_category_rankings"),
     getAnalytics("awd"),
     getAnalytics("sire_indices"),
     getAnalytics("chart_insights"),
     getStaticHorses(),
   ]);
-  const categories = normalizeLeadingCategories(rawCategories);
   const profile = sireProfile.summary;
 
   const firstChampion=leadingTop10.rows.find(r=>r.category==='first_crop_all'&&r.rank===1);
@@ -2071,62 +1758,19 @@ async function renderSireAnalysis() {
           <div><span>年次 AEI</span><strong>${Number(sireIndices.summary?.annual_aei).toFixed(2)}</strong><small>生涯合计</small></div>
         </div>
         ${chartBlock("年度 AEI 走势", "虚线 1.00 为同期平均值。", "sireAnnualIndexChart")}
-        <p class="source-note">中央平地赛 · ${escapeHtml(sireIndices.source?.updated_at || "—")} · <a data-link-purpose="source" href="${escapeHtml(sireIndices.source?.url || "https://www.jbis.or.jp/")}" target="_blank" rel="noreferrer">JBIS 指数 ${icon('external')}</a></p>
+        <p id="sireIndexSource" class="source-note">${Number(sireIndices.summary.aei_cpi_ratio).toFixed(2)} = 世代 AEI ÷ CPI · <a data-link-purpose="source" href="${escapeHtml(sireIndices.source?.url || "https://www.jbis.or.jp/")}" target="_blank" rel="noreferrer">JBIS 更新于 ${escapeHtml(sireIndices.source.updated_at)} ${icon('external')}</a> · 中央平地赛</p>
       </section>
     </div>
-    <section class="win-history" aria-label="累计胜场里程碑"><h2>累计胜场里程碑</h2>
-      ${renderResearchSection('milestones')}
-      <div class="milestone-grid annual-milestone-grid">
-        <article class="chart-card milestone-timeline-card milestone-compact-card">
-          <div class="chart-card-head"><h3>JRA 累计胜场</h3><p>每100胜的代表节点。</p></div>
-          <div id="jraMilestoneTimeline"></div>
-        </article>
-        <article class="chart-card milestone-timeline-card milestone-compact-card">
-          <div class="chart-card-head"><h3>NAR 累计胜场</h3><p>每100胜的代表节点。</p></div>
-          <div id="narMilestoneTimeline"></div>
-        </article>
-        <article class="chart-card milestone-timeline-card annual-milestone-wide">
-          <div class="chart-card-head"><h3>全部累计胜场</h3><p>JRA、NAR及海外合计，每100胜的代表节点。</p></div>
-          <div id="cumulativeMilestoneTimeline"></div>
-        </article>
+    <section class="chart-exhibit win-history milestone-timeline-card" aria-labelledby="win-history-heading">
+      <div class="exhibit-heading"><h2 id="win-history-heading">累计胜场里程碑</h2>
+        ${sireSwitch("sireMilestoneScope", "胜场范围", [["all","全部"],["JRA","JRA"],["NAR","NAR"]])}
       </div>
+      ${renderResearchSection('milestones')}
+      <div id="cumulativeMilestoneTimeline"></div>
     </section>
     ${sectionBlock("年度种牡马排名", "",
       `${renderResearchSection('leading')}
-      <article class="leading-ranking-group first-season-ranking-group">
-        <div class="chart-card-head leading-section-title"><h3>First Season Sire</h3><p>2020 年初年度综合榜单，仅展示同年 Top 10。</p></div>
-        <div class="chart-grid single-chart">
-          <div id="firstSeasonSireChart"></div>
-        </div>
-      </article>
-      <article class="leading-ranking-group">
-        <div class="chart-card-head leading-section-title"><h3>年度排名</h3></div>
-        <div class="analysis-controls leading-ranking-controls">
-        <label><span>分类</span><select id="sireLeadingAnnualCategory">
-          ${(categories.categories || []).filter((row) => ANNUAL_LEADING_CATEGORIES.has(row.category)).map((row) => `<option value="${escapeHtml(row.category)}">${escapeHtml(row.label)}${row.status === "available" ? "" : "（暂无）"}</option>`).join("")}
-        </select></label>
-        <label><span>Top 10 年份</span><select id="sireLeadingAnnualYear"></select></label>
-        </div>
-        <p class="source-note" id="leadingAnnualMessage"></p>
-        <div class="chart-grid">
-          ${chartBlock("年度名次走势", "排名数字越小表示位置越高。", "sireLeadingAnnualRankChart")}
-          ${chartBlock("同年 Top 10", "比较同一分类中的头部种牡马。", "sireLeadingAnnualTop10Chart")}
-        </div>
-      </article>
-      <article class="leading-ranking-group">
-        <div class="chart-card-head leading-section-title"><h3>两岁马排名</h3></div>
-        <div class="analysis-controls leading-ranking-controls">
-          <label><span>分类</span><select id="sireLeadingJuvenileCategory">
-            ${(categories.categories || []).filter((row) => JUVENILE_LEADING_CATEGORIES.has(row.category)).map((row) => `<option value="${escapeHtml(row.category)}">${escapeHtml(row.label)}${row.status === "available" ? "" : "（暂无）"}</option>`).join("")}
-          </select></label>
-          <label><span>Top 10 年份</span><select id="sireLeadingJuvenileYear"></select></label>
-        </div>
-        <p class="source-note" id="leadingJuvenileMessage"></p>
-        <div class="chart-grid">
-          <article class="chart-card"><div class="chart-card-head"><h3>两岁马历年排名</h3></div><div class="chart-canvas" id="sireLeadingJuvenileRankChart"></div></article>
-          ${chartBlock("同年 Top 10", "比较同一分类中的头部种牡马。", "sireLeadingJuvenileTop10Chart")}
-        </div>
-      </article>
+      ${rankingExhibits(leadingHistory,leadingTop10)}
 `
     )}
     </div>
@@ -2134,21 +1778,20 @@ async function renderSireAnalysis() {
     ${renderCohortExhibit(sireProfile, CROP_COLORS)}
     ${sectionBlock("世代的成绩与成长", "",
       `${renderResearchSection('growth')}<div class="chart-grid cohort-grid">
-        ${chartBlock("重赏表现", "观察重赏马在各世代中的分布。", "sireCropGradedChart")}
+        ${chartExhibit("crop-grades", "各世代的重赏表现", [
+          ["count","重赏马数",chartBlock("重赏马数与占比","每个世代有多少匹赢过重赏，它们占同年产驹的多少。","sireCropGradedChart")],
+          ["distribution","G1·G2·G3 分布",chartBlock("各级重赏冠军","每匹马只计入赢得的最高等级。点选色块可查看该世代的产驹。","sireAchievementStepChart")],
+        ])}
         ${chartBlock("各世代 AEI", "按出生世代比较产驹平均收得奖金相对同期全部出赛马的水平；虚线 1.00 为平均。", "sireCropIndexChart")}
         ${chartExhibit("crop-prize", "世代奖金分布", [
           ["share", "集中度", chartBlock("奖金份额", "依次为最高 1 匹、第 2–3 匹与其余产驹。", "sireConcentrationChart")],
           ["horses", "个体分布", chartBlock("每匹产驹的奖金", "箱体覆盖中间一半产驹；点选高奖金产驹可查看档案。横轴为对数刻度。", "sireCropEarningsChart")],
         ])}
         ${chartBlock("获胜距离分布", "草地、泥地分别统计实际获胜距离；不含障碍赛及距离缺失的记录。", "sireDistanceDistributionChart")}
-        ${chartBlock("世代成就 · 等级分布", "按原库最高成就分类，G1、G2、G3 分段互斥；点击查看该世代。具体赛事等级见单马赛绩。", "sireAchievementStepChart")}
-        ${controlledChartBlock("产驹成长曲线", "按年龄观察胜场积累；空心点为尚未结束的年龄年度，6+为开放区间；缺失阶段不连线。", "sireDevelopmentChart", `
-          <label><span>标准化</span><select id="sireDevelopmentMetric">
-            <option value="cumulative_wins">累计胜场</option>
-            <option value="cumulative_wins_per_100_foals">每100匹产驹</option>
-            <option value="cumulative_wins_per_100_runners">每100匹出赛马</option>
-          </select></label>
-        `)}
+        ${controlledChartBlock("产驹成长曲线", "按年龄看胜场怎样累积。空心点表示仍在进行的年龄段，6 岁及以上合计。", "sireDevelopmentChart",
+          sireSwitch("sireDevelopmentMetric","成长曲线计量方式",[
+            ["cumulative_wins","累计胜场"],["cumulative_wins_per_100_foals","每100匹产驹"],["cumulative_wins_per_100_runners","每100匹出赛马"],
+          ]))}
       </div>`
     )}
     ${sectionBlock("平均胜距（AWD）", "", `${conceptIntro('awd',{heading:false})}
@@ -2188,6 +1831,8 @@ async function renderSireAnalysis() {
     </div>
 
   `;
+  bindSireSwitch("sireMilestoneScope", () => renderAnnualMilestoneTimeline(annualPerformance));
+  bindSireSwitch("sireDevelopmentMetric", () => renderDevelopmentCurve(sireProfile));
   mountCohortExhibit(els.sireContent.querySelector("#crop-exhibit"), sireProfile, awd, Number(String(staticData.analytics.get("methodology")?.last_updated).slice(0,4)));
   const marketButtons = els.sireContent.querySelectorAll('[data-market-mode]');
   for (const button of marketButtons) {
@@ -2198,11 +1843,9 @@ async function renderSireAnalysis() {
     });
   }
   wireAnalysisFilters(els.sireContent);
-  sireRuntime = [sireProfile, market, leadingHistory, leadingTop10, categories, annualPerformance, sireIndices];
+  redrawSireRankings = mountSireRankings(els.sireContent, leadingHistory, leadingTop10, drawSireRankTrend);
+  sireRuntime = [sireProfile, market, annualPerformance, sireIndices];
   const rerender = () => renderSireCharts(...sireRuntime);
-  for (const id of ["sireDevelopmentMetric", "sireLeadingAnnualCategory", "sireLeadingAnnualYear", "sireLeadingJuvenileCategory", "sireLeadingJuvenileYear"]) {
-    els.sireContent.querySelector(`#${id}`)?.addEventListener("change", rerender);
-  }
   for (const button of els.sireContent.querySelectorAll("[data-sire-section]")) button.addEventListener("click", () => activateSireSection(button.dataset.sireSection));
   for (const button of els.sireContent.querySelectorAll("[data-awd-horse]")) button.onclick = () => {
     state.profile = "full";
@@ -4033,6 +3676,7 @@ async function loadHorses() {
       state.offset = lastOffset; writeUrlState('replace'); return loadHorses();
     }
     els.resultCount.textContent = `${Number(data.total).toLocaleString('zh-CN')} 匹`;
+    document.querySelector('#filterMatchCount').textContent = els.resultCount.textContent;
     updateWorkspaceTitle();
     renderActiveFilters();
     const empty = '<div class="empty-state"><strong>没有符合条件的产驹</strong><p>试试其他名称，或移除部分筛选条件。</p><button type="button" data-clear-filters>清除全部筛选</button></div>';
@@ -4049,6 +3693,7 @@ async function loadHorses() {
     if (request !== listRequest) return;
     console.error('List load failed', error);
     els.resultCount.textContent = '资料暂时无法载入';
+    document.querySelector('#filterMatchCount').textContent = els.resultCount.textContent;
     const message = '<div class="load-error" role="alert">资料暂时无法载入。<button type="button" data-retry-list>重新载入</button></div>';
     els.horseRows.innerHTML = `<tr><td colspan="12">${message}</td></tr>`;
     els.horseCards.innerHTML = message;
@@ -4080,6 +3725,54 @@ function updateWorkspaceTitle() {
   title.textContent = section ? `${label} / ${(section.querySelector('strong') || section).textContent.trim()}` : label;
   els.resultCount.hidden = state.view !== 'progeny';
   document.querySelector('.context-separator').hidden = els.resultCount.hidden;
+}
+
+function bindFilterPopover() {
+  const panel = els.filtersPanel;
+  const phone = matchMedia('(max-width: 640px)');
+  let sheetOpen = false;
+  const position = () => {
+    if (phone.matches) return;
+    const trigger = els.filterOpen.getBoundingClientRect();
+    const below = innerHeight - trigger.bottom - 20;
+    const above = below < 220 && trigger.top - 20 > below;
+    const left = Math.min(trigger.left, innerWidth - Math.min(410, innerWidth - 24) - 12);
+    panel.toggleAttribute('data-above', above);
+    panel.style.setProperty('--filter-top', `${above ? trigger.top - 8 : trigger.bottom + 8}px`);
+    panel.style.setProperty('--filter-left', `${Math.max(12, left)}px`);
+    panel.style.setProperty('--filter-space', `${Math.max(100, above ? trigger.top - 20 : below)}px`);
+  };
+  const reposition = () => {
+    if (panel.matches(':popover-open')) position();
+  };
+  panel.addEventListener('beforetoggle', event => {
+    const open = event.newState === 'open';
+    els.filterOpen.setAttribute('aria-expanded', String(open));
+    if (open) {
+      panel.removeAttribute('data-above');
+      position();
+      const status = panel.querySelector('[data-history-loading]');
+      status.hidden = false;
+      status.textContent = '正在载入历任马主和练马师…';
+      loadHistoryFacets().then(() => { status.hidden = true; }).catch(() => {
+        status.textContent = '当前显示最近登记的所属。重新打开可载入历任记录。';
+      });
+    }
+    const modal = open && phone.matches;
+    panel.setAttribute('aria-modal', String(modal));
+    els.filterBackdrop.hidden = !modal;
+    document.body.classList.toggle('filters-open', modal);
+    if (modal !== sheetOpen) {
+      setBackgroundInert(panel, modal);
+      sheetOpen = modal;
+    }
+  });
+  els.filterClose.addEventListener('click', () => closeFilters());
+  els.filterBackdrop.addEventListener('click', () => closeFilters());
+  phone.addEventListener('change', () => closeFilters());
+  window.addEventListener('resize', reposition);
+  window.addEventListener('scroll', reposition, {passive:true});
+  new ResizeObserver(reposition).observe(document.querySelector('#discoveryOverview'));
 }
 
 function bindListToolbar() {
@@ -4315,23 +4008,7 @@ function bindControls() {
     if (remove) removeFilter(remove.dataset.removeFilter);
     if (event.target.closest("[data-clear-filters]")) resetFilters();
   });
-  els.filterOpen.addEventListener('click', () => {
-    const status = els.filtersPanel.querySelector('[data-history-loading]');
-    status.hidden = false;
-    status.textContent = '正在载入历任马主和练马师…';
-    loadHistoryFacets().then(() => { status.hidden = true; }).catch(() => {
-      status.textContent = '当前显示最近登记的所属。重新打开可载入历任记录。';
-    });
-    els.filtersPanel.hidden = false;
-    els.filtersPanel.classList.add('open');
-    els.filterBackdrop.hidden = false;
-    els.filterOpen.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('filters-open');
-    setBackgroundInert(els.filtersPanel, true);
-    els.filterClose.focus();
-  });
-  els.filterClose.addEventListener("click", closeFilters);
-  els.filterBackdrop.addEventListener("click", closeFilters);
+  bindFilterPopover();
   els.closeDrawer.addEventListener("click", () => closeDrawer());
   els.closeBackdrop.addEventListener("click", () => closeDrawer());
   els.previousHorse.addEventListener("click", () => openAdjacentHorse(-1));
@@ -4354,15 +4031,15 @@ function bindControls() {
         : (tabs.indexOf(tab) + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
       tabs[index].focus(); tabs[index].click(); return;
     }
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && !els.drawer.classList.contains('open') && els.filtersPanel.hidden) {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && !els.drawer.classList.contains('open') && !els.filtersPanel.matches(':popover-open')) {
       event.preventDefault();
       openCommand(); return;
     }
-    if (!els.filtersPanel.hidden) trapFocus(event, els.filtersPanel);
+    if (els.filtersPanel.getAttribute('aria-modal') === 'true') trapFocus(event, els.filtersPanel);
     if (event.key === 'Escape' && document.body.classList.contains('nav-open') && !document.querySelector(':popover-open')) { document.body.classList.remove('nav-open'); syncSidebarButton(); document.querySelector('#sidebarToggle').focus(); return; }
 
     if (event.key === "Escape") {
-      if (els.filtersPanel.classList.contains("open")) closeFilters();
+      if (els.filtersPanel.matches(":popover-open")) closeFilters();
       else if (els.drawer.classList.contains("open")) closeDrawer();
       return;
     }

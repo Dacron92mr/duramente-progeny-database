@@ -69,6 +69,31 @@ class ParserTests(unittest.TestCase):
     def test_jbis_sire_indices_reject_inconsistent_cpi(self):
         with self.assertRaisesRegex(ValueError,'CPI'):
             parse_jbis_sire_indices(jbis_index_page().replace('CPI=1.90','CPI=1.80',1))
+    def test_jbis_index_snapshot_rejects_incomplete_rows(self):
+        with self.assertRaisesRegex(ValueError, 'earnings'):
+            parse_jbis_sire_indices(jbis_index_page().replace('>600円<', '>60円<', 1))
+        with self.assertRaisesRegex(ValueError, 'Duplicate year'):
+            parse_jbis_sire_indices(jbis_index_page().replace('>2018<', '>2017<', 1))
+    def test_manual_jbis_snapshot_is_idempotent_and_keeps_newer_data(self):
+        import tempfile
+        from sync_sire_indices import apply_payload
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            version = root / 'data/static-version.js'
+            version.parent.mkdir()
+            version.write_text('window.STATIC_DATA_VERSION = "original";\n')
+            target = root / 'data/analytics/sire_indices.json'
+            payload = parse_jbis_sire_indices(jbis_index_page())
+            self.assertTrue(apply_payload(root, payload, apply=False))
+            self.assertFalse(target.exists())
+            self.assertTrue(apply_payload(root, payload, apply=True))
+            snapshot = target.read_bytes(), version.read_bytes()
+            self.assertFalse(apply_payload(root, payload, apply=True))
+            older = copy.deepcopy(payload)
+            older['source']['updated_at'] = '2020-01-01'
+            with self.assertRaisesRegex(ValueError, 'older'):
+                apply_payload(root, older, apply=True)
+            self.assertEqual((target.read_bytes(), version.read_bytes()), snapshot)
     def test_rounding_keeps_precision(self):
         updated,_=merge(HORSE,{'horse':HORSE,'races':[]},{'earnings_netkeiba':100})
         self.assertEqual(updated['earnings_netkeiba'],100.1)

@@ -1,11 +1,11 @@
 /* Shared foundations and shell, followed by their owning views. */
 @import url("styles/tokens.css");
 @import url("styles/foundations.css");
-@import url("styles/shell.css");
-@import url("styles/analysis.css");
+@import url("styles/shell.css?v=20261207-list-rankings");
+@import url("styles/analysis.css?v=20261207-list-rankings");
 @import url("styles/detail.css");
 @import url("styles/racing.css");
-@import url("styles/progeny.css");
+@import url("styles/progeny.css?v=20261207-list-rankings");
 @import url("styles/profile.css");
 @import url("styles/research-workspace.css");
 @import url("styles/analysis-exhibits.css");

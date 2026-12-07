@@ -1,4 +1,4 @@
-"""Refresh the single JBIS sire-index page; validate before replacing public data."""
+"""Validate a manually saved JBIS sire-index page before replacing public data."""
 from __future__ import annotations
 import argparse
 import json
@@ -7,7 +7,7 @@ from pathlib import Path
 
 from rebuild_synced_analytics import read, write
 from sync_sources import parse_jbis_sire_indices
-from weekly_sync import AGENT, Client, next_data_version
+from weekly_sync import next_data_version
 
 ROOT=Path(__file__).resolve().parents[1]
 URL='https://www.jbis.or.jp/horse/0001151936/sire/generation/thorough_c/'
@@ -26,9 +26,9 @@ def apply_payload(root: Path, payload: dict, apply: bool) -> bool:
     return changed
 
 def run(args):
-    root=args.root.resolve();report={'started_at':datetime.now(timezone.utc).isoformat(),'source':URL,'user_agent':AGENT,'errors':[],'applied':False}
+    root=args.root.resolve();report={'started_at':datetime.now(timezone.utc).isoformat(),'source':URL,'errors':[],'applied':False}
     try:
-        page=Path(args.page_file).read_text() if args.page_file else Client().get(URL)
+        page=Path(args.page_file).read_text()
         payload=parse_jbis_sire_indices(page)
         changed=apply_payload(root,payload,args.apply)
         report.update(source_updated_at=payload['source']['updated_at'],summary=payload['summary'],changed=changed,applied=bool(changed and args.apply),batch_acceptable=True)
@@ -39,4 +39,4 @@ def run(args):
     if not report['batch_acceptable']: raise SystemExit('Sire index refresh failed validation; existing dataset preserved.')
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--root',type=Path,default=ROOT);parser.add_argument('--page-file');parser.add_argument('--apply',action='store_true');parser.add_argument('--report',type=Path,default=Path('sire-index-report.json'));run(parser.parse_args())
+    parser=argparse.ArgumentParser();parser.add_argument('--root',type=Path,default=ROOT);parser.add_argument('--page-file',type=Path,required=True);parser.add_argument('--apply',action='store_true');parser.add_argument('--report',type=Path,default=Path('sire-index-report.json'));run(parser.parse_args())

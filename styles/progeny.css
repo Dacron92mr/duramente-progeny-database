@@ -30,8 +30,9 @@
 .classification-note summary { cursor: pointer; }
 #filterShortcuts .quick-filters, .additional-shortcuts { flex-wrap: wrap; margin-bottom: 12px; }
 @media(min-width: 641px) and (min-height: 550px) {
-  #progenyView:not([hidden]) { display: flex; height: calc(100dvh - var(--header-height)); min-height: 0; }
-  #progenyView > .content { flex: 1; display: flex; flex-direction: column; padding: 20px 28px 12px; }
+  #progenyView[data-layout="list"]:not([hidden]) { display: flex; height: calc(100dvh - var(--header-height)); min-height: 0; }
+  #progenyView > .content { padding: 20px 28px 12px; }
+  #progenyView[data-layout="list"] > .content { flex: 1; display: flex; flex-direction: column; }
   #progenyView .progeny-table-wrap { flex: 1 1 auto; }
   #progenyView .pager { flex-shrink: 0; padding-top: 10px; }
 }
@@ -60,7 +61,7 @@
 .progeny-table td.money { text-align: right; white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--ink); }
 .progeny-table .record-cell { min-width: 0; white-space: normal; font-size: 11px; overflow-wrap: anywhere; }
 .progeny-table .record-cell > .muted { display: block; }
-.major-win, .horse-card-summary { display: grid; grid-template-columns: 43px minmax(0, 1fr); align-items: baseline; column-gap: 7px; }
+.major-win, .horse-card-summary { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: baseline; column-gap: 7px; }
 .win-grade .grade-pill { justify-content: center; width: 100%; padding: 2px; border-radius: 5px; font-size: 10px; line-height: 1.4; }
 .win-name { font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
 .horse-heading { display: flex; align-items: center; gap: 8px; }
@@ -86,24 +87,31 @@
 #progenyView[data-display="detailed"] .progeny-table th { width: auto; }
 #progenyView[data-display="detailed"] .horse-column, #progenyView[data-display="detailed"] .sticky-horse-head { min-width: 250px; max-width: 300px; box-shadow: 1px 0 0 var(--line); }
 .pager { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 16px 0 0; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.pager button { width: 32px; min-height: 32px; border-radius: 6px; font-size: 20px; }
+.pager > button { width: 32px; min-height: 32px; border-radius: 6px; font-size: 20px; }
 .page-size { display: flex; align-items: center; gap: 8px; margin-right: auto; white-space: nowrap; }
 .page-size select { width: 68px; height: 32px; min-height: 32px; font-size: 12px; }
 #progenyView[data-layout="cards"] .progeny-table-wrap, .horse-cards { display: none; }
 #progenyView[data-layout="cards"] .horse-cards {
-  display: grid; align-content: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
-  gap: 10px; overflow-y: auto; min-height: 0; flex: 1;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  grid-auto-rows: max-content; align-content: start; gap: 12px;
 }
-.horse-card { display: block; width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); text-align: left; }
-.horse-card:hover { border-color: var(--muted); }
+.horse-card {
+  display: flex; flex-direction: column; align-items: stretch; gap: 8px;
+  width: 100%; min-width: 0; height: auto; padding: 16px;
+  appearance: none; white-space: normal; overflow: visible;
+  border: 1px solid var(--card-border); border-radius: var(--radius-card);
+  background: var(--panel); box-shadow: var(--card-shadow); text-align: left;
+}
+.horse-card:hover .horse-name, .horse-card:focus-visible .horse-name { color: var(--accent); }
+.horse-card:focus-visible { box-shadow: var(--focus-ring); }
 .horse-card-head { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
 .horse-card-head > span:first-child { min-width: 0; }
 .horse-card .horse-name { font-size: 14px; }
-.horse-card-meta { display: block; color: var(--muted); font-size: 11px; margin: 5px 0 8px; }
-.horse-card-footer { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+.horse-card-meta { display: block; color: var(--muted); font-size: 11px; }
+.horse-card-footer { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-top: auto; }
 .horse-card-summary { font-size: 11px; color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
 .horse-card-prize { font-size: 12px; font-weight: 550; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.horse-card-pedigree { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 12px; font-size: 12px; overflow-wrap: anywhere; }
+.horse-card-pedigree { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 12px; overflow-wrap: anywhere; }
 .horse-card-pedigree small { display: block; color: var(--muted); font-size: 10px; }
 
 .empty-state { padding: 36px 16px; text-align: center; white-space: normal; }
@@ -115,9 +123,9 @@
   .filter-chip, .clear-filter-chips { min-height: 44px; }
   #progenyView[data-layout="list"][data-display="compact"] .progeny-table { min-width: 590px; }
   #progenyView[data-layout="cards"] .horse-cards { display: block; border: 1px solid var(--card-border); border-radius: var(--radius-card); background: var(--panel); box-shadow: var(--card-shadow); overflow: hidden; }
-  .horse-cards .horse-card { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .horse-cards .horse-card { gap: 5px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; }
   .horse-cards .horse-card:last-child { border-bottom: 0; }
   .pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .page-size { flex-basis: 100%; justify-content: center; }
-  .page-size select, .pager button { min-height: 44px; }
+  .page-size select, .pager > button { min-height: 44px; }
 }

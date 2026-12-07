@@ -775,59 +775,66 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.club-analysis-grid,
-.milestone-grid {
+.club-analysis-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 18px;
 }
 
-.annual-milestone-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Published sire rankings keep their official order across metric changes. */
+.leading-ranking-group {min-width:0; margin-top:26px;}
+.ranking-head,.ranking-board > header {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.ranking-head {margin-bottom:10px;}
+.ranking-head h3 {margin:0;color:var(--ink);font:600 clamp(19px,2vw,23px)/1.3 var(--font-display);}
+.ranking-head h3 small {font:500 12px/1.4 var(--font-sans,system-ui);color:var(--muted);white-space:nowrap;}
+.rank-choices {display:inline-flex;align-items:center;flex-wrap:nowrap;}
+.rank-choices > button {font-variant-numeric:tabular-nums;white-space:nowrap;}
+.rank-year-award {display:inline-flex;margin-left:2px;color:var(--gold);}
+.rank-year-award svg {width:13px;height:13px;}
+.ranking-exhibit {display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.5fr);align-items:start;gap:14px;margin-top:10px;}
+.first-season-ranking-group {grid-template-columns:minmax(0,1fr);}
+.ranking-trend,.ranking-board {min-width:0;}
+.ranking-trend h4,.ranking-board h4 {font-size:15px;font-weight:650;margin:0;color:var(--ink);}
+.ranking-trend .chart-canvas {height:245px;min-height:0;}
+.ranking-board > header {margin-bottom:12px;}
+.ranking-board footer {display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;margin-top:12px;color:var(--muted);font-size:11px;}
+.ranking-board footer a {display:inline-flex;align-items:center;gap:3px;color:inherit;}
+.ranking-board footer svg {width:12px;height:12px;}
+.sire-board-table {width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;}
+.sire-board-table :is(td,th) {position:static;padding:7px 3px;border:0;border-bottom:1px solid var(--card-border);background:transparent;text-align:left;white-space:normal;vertical-align:middle;font-size:13px;line-height:1.4;}
+.sire-board-table thead th {padding:3px 3px 6px;color:var(--muted);font-size:11px;font-weight:500;}
+.sire-board-table th:first-child {width:3em;}
+.sire-board-table thead th:nth-child(2) {width:47%;}
+.sire-board-table tbody th {color:var(--ink);font-weight:550;overflow-wrap:anywhere;}
+.sire-board-table tbody tr {cursor:default;}
+.sire-board-table tbody td:first-child {color:var(--muted);}
+.sire-board-table :is(th,td):last-child {text-align:right;}
+.sire-board-table .champion-badge {margin-left:4px;vertical-align:middle;white-space:nowrap;font-size:10px;padding:1px 5px;}
+.sire-board-table .champion-badge svg {width:12px;height:12px;}
+.sire-board-table .is-duramente th,.sire-board-table .is-duramente td:first-child {color:var(--accent);font-weight:650;}
+.rank-measure {display:grid;grid-template-columns:minmax(0,1fr) 9ch;align-items:center;column-gap:8px;}
+.rank-bar-meter {display:block;min-width:0;height:5px;}
+.rank-bar-meter i {display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--muted) 24%,var(--panel)),var(--muted));}
+.is-duramente .rank-bar-meter i {background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 28%,var(--panel)),var(--accent));}
+.rank-value {white-space:nowrap;}
+@media (max-width:1050px) {
+  .ranking-exhibit {grid-template-columns:minmax(0,1fr);}
+  .ranking-trend .chart-canvas {height:190px;}
 }
-
-.annual-milestone-wide {
-  grid-column: 1 / -1;
+@media (max-width:600px) {
+  .rank-choices >button {padding-inline:6px;font-size:11px;}
+  .rank-choices:has([data-rank-year]) {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;}
+  .rank-choices [data-rank-year] {padding-inline:1px;}
+  .rank-year-award {margin-left:0;}
+  .rank-year-award svg {width:10px;height:10px;}
+  .ranking-trend .chart-canvas {height:165px;}
+  .ranking-board > header {gap:6px;align-items:flex-start;}
+  .ranking-board.chart-card,.ranking-trend.chart-card {padding:12px;}
+  .sire-board-table tbody :is(td,th) {font-size:12px;}
+  .sire-board-table th:first-child {width:3em;}
+  .sire-board-table thead th:nth-child(2) {width:50%;}
 }
-
-.leading-ranking-group + .leading-ranking-group {
-  margin-top: 24px;
-  border-top: 1px solid var(--line);
-  padding-top: 24px;
-}
-
-.leading-ranking-group > .chart-card-head {
-  margin-bottom: 8px;
-}
-
-.leading-section-title h3 {
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 22px;
-  font-weight: 650;
-  letter-spacing: 0;
-}
-
-.first-season-board {min-width:0;border-spacing:0;font-variant-numeric:tabular-nums}
-.first-season-board td,.first-season-board th {padding:8px 10px;position:static;border-bottom:1px solid var(--card-border);vertical-align:middle;line-height:1.45}
-.first-season-board td,.first-season-board tbody th {font-size:13px}
-.first-season-board th {background:transparent}
-.first-season-board th:first-child,.first-season-board td:first-child {width:5.4em}
-.first-season-board td:nth-child(n+3),.first-season-board thead th:nth-child(n+3) {text-align:right}
-.first-season-board thead {color:var(--muted);background:var(--panel-soft)}
-.first-season-board tbody tr {cursor:default}
-.first-season-board .is-champion {background:color-mix(in srgb,var(--gold) 5%,var(--panel))}
-.first-season-board .board-stats {display:none}
-.first-season-board thead small {font-weight:400}
-@media (max-width:700px) {
-  .first-season-board td,.first-season-board th {padding:7px 3px}
-  .first-season-board th:first-child,.first-season-board td:first-child {width:4.5em}
-  .first-season-board .board-count {display:none}
-  .first-season-board .board-stats {display:block;color:var(--muted);font-size:10px;font-weight:450;margin-top:2px}
-  .first-season-board .champion-badge {font-size:11px;padding:3px 5px}
-}
-
 .club-analysis-grid .chart-canvas {
   height: 310px;
 }
@@ -862,9 +869,9 @@
   box-shadow: var(--card-shadow);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :where(.chart-grid, .mini-chart-grid, .milestone-grid, .map-stage, #racecourseDynamic) > .chart-card,
+  :where(.chart-grid, .mini-chart-grid, .map-stage, #racecourseDynamic) > .chart-card,
   .chart-exhibit, .index-exhibit { transition: transform 260ms var(--easing), box-shadow 260ms var(--easing); }
-  :where(.chart-grid, .mini-chart-grid, .milestone-grid, .map-stage, #racecourseDynamic) > .chart-card:hover,
+  :where(.chart-grid, .mini-chart-grid, .map-stage, #racecourseDynamic) > .chart-card:hover,
   .chart-exhibit:hover, .index-exhibit:hover { transform: translateY(-2px); box-shadow: var(--hover-shadow); }
 }
 
@@ -1060,17 +1067,6 @@
 
 .milestone-timeline-card {
   overflow: hidden;
-}
-
-.milestone-compact-card .milestone-track {
-  min-width: 520px;
-  height: 164px;
-}
-
-.milestone-compact-card .milestone-detail {
-  align-items: start;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
 }
 
 .milestone-scroll {
@@ -1284,11 +1280,6 @@
   flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 12px;
-}
-
-.leading-ranking-controls {
-  justify-content: flex-start;
-  margin: 0 0 12px;
 }
 
 .inline-controls {
@@ -1607,8 +1598,7 @@ details.analysis-block summary {
   height: 320px;
 }
 
-.club-analysis-grid,
-.milestone-grid {
+.club-analysis-grid {
   grid-template-columns: 1fr;
 }
 

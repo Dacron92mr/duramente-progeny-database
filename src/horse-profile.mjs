@@ -98,7 +98,7 @@ export function renderHorseIdentity(vm, recent = latestProfileEvent(vm), archive
   const keyFigures = [
     summary ? `<div class="hero-career-stat"><dt>生涯战绩</dt><dd>${html(summary)}</dd></div>` : '',
     earnings !== '—' ? `<div class="hero-career-stat"><dt>累计奖金</dt><dd>${html(earnings)}</dd></div>` : '',
-    vm.racing.majorWin ? `<div class="profile-highlight"><dt>代表胜鞍</dt><dd>${majorWinLabel(vm.racing.majorWin,vm.sourceHorse,{leadingGrade:true})}</dd></div>` : '',
+    vm.racing.majorWin ? `<div class="profile-highlight"><dt>代表胜鞍</dt><dd>${majorWinLabel(vm.racing.majorWin,vm.sourceHorse,{leadingGrade:true, evidence:vm.racing.majorWinEvidence})}</dd></div>` : '',
   ].join('');
   return `<header class="detail-head profile-lead">
     <div class="profile-title">

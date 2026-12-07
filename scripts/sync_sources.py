@@ -110,11 +110,17 @@ def parse_jbis_sire_indices(page, sire_name='ドゥラメンテ'):
     if not cpi_values or len(set(cpi_values))!=1: raise ValueError('JBIS CPI missing or inconsistent')
     date_match=re.search(r'中央：\s*(\d{4})年(\d{1,2})月(\d{1,2})日現在',page)
     if not date_match: raise ValueError('JBIS update date missing')
-    source_date=f'{int(date_match[1]):04d}-{int(date_match[2]):02d}-{int(date_match[3]):02d}'
+    source_date=datetime(*(int(value) for value in date_match.groups())).date().isoformat()
     crop_aei=_decimal(crop_total[-1]);annual_aei=_decimal(annual_total[-2]);cpi=cpi_values[0]
     crop_earnings=_yen(crop_total[-2]);annual_earnings=_yen(annual_total[9])
     if len(crops)<5 or len(annual)<2 or crop_earnings!=annual_earnings: raise ValueError('JBIS index totals failed validation')
-    if any(not 0<=row['aei']<=20 for row in crops+annual) or not 0<cpi<=20: raise ValueError('JBIS index outside expected range')
+    for rows, year_key in ((crops, 'covering_year'), (annual, 'year')):
+        if len({row[year_key] for row in rows}) != len(rows):
+            raise ValueError('Duplicate year in JBIS index table')
+        if sum(row['earnings_yen'] for row in rows) != crop_earnings:
+            raise ValueError('JBIS earnings do not match the published total')
+    indices = [crop_aei, annual_aei, *(row['aei'] for row in crops + annual)]
+    if any(not 0<=value<=20 for value in indices) or not 0<cpi<=20: raise ValueError('JBIS index outside expected range')
     return {
         'source':{'name':'JBIS-Search','url':'https://www.jbis.or.jp/horse/0001151936/sire/generation/thorough_c/','updated_at':source_date},
         'summary':{'crop_aei':crop_aei,'annual_aei':annual_aei,'cpi':cpi,

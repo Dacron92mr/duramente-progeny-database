@@ -83,6 +83,34 @@ async function check(name, run) {
     await page.waitForFunction(()=>document.querySelectorAll('#horseRows [data-id]').length===50);
     assert.equal((await page.evaluate(()=>history.length))-beforeClear,1);
   });
+  await check('desktop cards fit their contents and filters stay anchored',async()=>{
+    await list();
+    await page.click('[data-list-layout="cards"]');
+    const cards = page.locator('#horseCards .horse-card');
+    assert.equal(await cards.count(),50);
+    const cut = await cards.evaluateAll(nodes=>nodes.filter(card=>{
+      const outer = card.getBoundingClientRect();
+      return [...card.querySelectorAll('span')].some(child=>{
+        const box = child.getBoundingClientRect();
+        return box.height && (box.top < outer.top - 1 || box.bottom > outer.bottom + 1);
+      });
+    }).length);
+    assert.equal(cut,0);
+    assert.equal(await page.locator('.horse-name.horse-link,.horse-name svg').count(),0);
+    await page.click('#filterOpen');
+    const panel = page.locator('#filtersPanel');
+    const position = await panel.boundingBox(), trigger = await page.locator('#filterOpen').boundingBox();
+    assert(Math.abs(position.y - trigger.y - trigger.height - 8) < 2);
+    assert.equal(await panel.getAttribute('aria-modal'),'false');
+    await chooseOption(page.locator('#year'),'2019');
+    const expected = horses.filter(h=>h.birth_year===2019).length;
+    await page.waitForFunction(n=>document.querySelector('#filterMatchCount').textContent === n+' 匹',expected);
+    assert.match(await cards.first().innerText(),/2019/);
+    await page.mouse.click(8,8);
+    await panel.waitFor({state:'hidden'});
+    await page.evaluate(()=>localStorage.removeItem('duramente-list-layout'));
+    await list();
+  });
   await check('combined filters, chips and quick filters',async()=>{
     await page.click('[data-quick="graded"]');await page.click('#filterOpen');await chooseOption(page.locator('#sex'),'牝');await chooseOption(page.locator('#year'),'2019');await page.keyboard.press('Escape');
     const expected=horses.filter(h=>['G1','G2','G3'].includes(h.achievement_class)&&h.sex==='牝'&&h.birth_year===2019).sort((a,b)=>b.earnings_netkeiba-a.earnings_netkeiba).map(h=>String(h.id));await waitIds(expected);

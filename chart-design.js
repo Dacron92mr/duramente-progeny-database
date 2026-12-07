@@ -1,7 +1,7 @@
 /* Every chart gets a layout chosen for its comparison; original records stay attached. */
 (function(root) {
   'use strict';
-  const dots=new Set(['sireCropIndexChart','bmsLineRelativeChart','bmsSireContributionChart','bmsCategoryScaleChart','bmsLineScaleChart','femaleFamilyOverallChart','crossAncestorCountChart','crossAncestorPerformanceChart','breederMainChart','dosageProfileChart','sireLeadingAnnualTop10Chart','sireLeadingJuvenileTop10Chart','firstSeasonSireChart']);
+  const dots=new Set(['sireCropIndexChart','bmsLineRelativeChart','bmsSireContributionChart','bmsCategoryScaleChart','bmsLineScaleChart','femaleFamilyOverallChart','crossAncestorCountChart','crossAncestorPerformanceChart','breederMainChart','dosageProfileChart']);
   const comparisons=new Set(['bmsSexPerformanceChart','femaleFamilySexChart','breederGradedChart','racecourseSurfaceChart','damAgeWinRateChart','damAgeGradedRateChart','damAgePerformanceChart','coverMonthChart','foalMonthChart']);
   const split=new Set(['sireCropGradedChart','annualPerformance-starts','damFoalOrderChart','racecourseDistanceChart']);
   const compositions=new Set(['sireConcentrationChart','bmsCropShareChart','clubSexShareChart','breederCropChart','bmsStageChart','femaleFamilyStageChart']);
@@ -69,7 +69,7 @@
     option.textStyle={fontFamily:'-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',fontSize:12,color:theme.text};
     option.legend=input.legend?{...input.legend,top:0,left:0,right:0,type:'scroll',itemWidth:12,itemHeight:8,itemGap:16,textStyle:{color:theme.text,fontSize:11}}:undefined;
     option.tooltip={confine:true,...input.tooltip};
-    const axes=v=>list(v).map(a=>({...a,...(a.type==='value'&&/匹|次数|胜场|产驹数|母马数|排名/.test(a.name||'')?{minInterval:1}:{}),axisLine:{show:false},axisTick:{show:false},splitLine:{show:a.type==='value',lineStyle:{color:theme.line,type:'dashed',opacity:.55}},axisLabel:{...a.axisLabel,color:theme.muted,fontSize:11,hideOverlap:true},nameTextStyle:{color:theme.muted,fontSize:11,fontWeight:400},nameGap:a.nameLocation==='middle'?(a.nameGap||40):(a.type==='category'?32:18),...(a.type==='category'?{nameLocation:'middle'}:{})}));
+    const axes=v=>list(v).map(a=>({...a,...(a.type==='value'&&/匹|次数|胜场|产驹数|母马数|排名/.test(a.name||'')?{minInterval:1}:{}),axisLine:{show:false},axisTick:{show:false},splitLine:{show:a.type==='value',lineStyle:{color:theme.line,type:'dashed',opacity:.55}},axisLabel:{...a.axisLabel,color:theme.muted,fontSize:11,hideOverlap:true},nameTextStyle:{...a.nameTextStyle,color:theme.muted,fontSize:11,fontWeight:400},nameGap:a.nameLocation==='middle'?(a.nameGap||40):(a.type==='category'?32:18),...(a.type==='category'?{nameLocation:'middle'}:{})}));
     option.xAxis=axes(input.xAxis);option.yAxis=axes(input.yAxis);
     let xa=option.xAxis[0],ya=option.yAxis[0];
     const horizontal=ya?.type==='category';
@@ -174,6 +174,10 @@
       if(id==='damAgeHistogramChart')series.forEach(s=>{s.barCategoryGap='8%';s.barMaxWidth=40;});
       if(id==='annualPerformance-earnings'){option.series=series.map(s=>({...s,type:'line',symbolSize:7,lineStyle:{width:2},areaStyle:{opacity:.06},connectNulls:false}));note='年度奖金走势；未完整数据保留原有状态标注，点选查看金额。';}
       if(id==='sireStudFeeChart')option.series=series.map(s=>({...s,type:'line',step:false,symbolSize:7,lineStyle:{width:2},areaStyle:undefined}));
+      if (/^sireLeading(Annual|Juvenile)RankChart$/.test(id)) {
+        height = null;
+        option.grid = {...option.grid, ...input.grid};
+      }
       if(id==='sireDistanceDistributionChart'){height=400;option.grid.bottom=76;}
     }
     return {option:{...option,research:true},height,note:series.length?note:'',type};

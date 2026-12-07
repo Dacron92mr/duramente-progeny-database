@@ -64,7 +64,13 @@
     "center_of_distribution": -0.23,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/titleholder2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G1",
+      "race_ids": [
+        "202209021211"
+      ]
+    }
   },
   {
     "id": 2,
@@ -131,7 +137,13 @@
     "center_of_distribution": 0.46,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/stars+on+earth",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G1",
+      "race_ids": [
+        "202205021011"
+      ]
+    }
   },
   {
     "id": 3,
@@ -198,7 +210,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/masquerade+ball4",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G1",
+      "race_ids": [
+        "202505041111"
+      ]
+    }
   },
   {
     "id": 4,
@@ -265,7 +283,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/liberty+island10",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G1",
+      "race_ids": [
+        "202305021011"
+      ]
+    }
   },
   {
     "id": 5,
@@ -332,7 +356,13 @@
     "center_of_distribution": 0.65,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/durezza",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G1",
+      "race_ids": [
+        "202308020711"
+      ]
+    }
   },
   {
     "id": 6,
@@ -399,7 +429,13 @@
     "center_of_distribution": -0.07,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/lugal3",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G1",
+      "race_ids": [
+        "202406040911"
+      ]
+    }
   },
   {
     "id": 7,
@@ -466,7 +502,13 @@
     "center_of_distribution": 0.06,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/energico9",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G1",
+      "race_ids": [
+        "202508030911"
+      ]
+    }
   },
   {
     "id": 8,
@@ -533,7 +575,13 @@
     "center_of_distribution": 0.56,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/icon+tailor",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "JpnI",
+      "race_ids": [
+        "202344110309"
+      ]
+    }
   },
   {
     "id": 9,
@@ -600,7 +648,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/dura+erede",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G1",
+      "race_ids": [
+        "202206050911"
+      ]
+    }
   },
   {
     "id": 10,
@@ -667,7 +721,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/douradores",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "OP",
+      "race_ids": [
+        "202510010611"
+      ]
+    }
   },
   {
     "id": 11,
@@ -734,7 +794,13 @@
     "center_of_distribution": 0.68,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/dinasta3",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "J.G2",
+      "race_ids": [
+        "202609010708"
+      ]
+    }
   },
   {
     "id": 12,
@@ -801,7 +867,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/kingston+boy2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方重赏",
+      "race_ids": [
+        "202444120411"
+      ]
+    }
   },
   {
     "id": 13,
@@ -868,7 +940,13 @@
     "center_of_distribution": 0.3,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/champagne+color",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G1",
+      "race_ids": [
+        "202305020611"
+      ]
+    }
   },
   {
     "id": 14,
@@ -935,7 +1013,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/fauvisme",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "JpnIII",
+      "race_ids": [
+        "202450122511"
+      ]
+    }
   },
   {
     "id": 15,
@@ -1002,7 +1086,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/badenweiler2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "JpnIII",
+      "race_ids": [
+        "202355020909"
+      ]
+    }
   },
   {
     "id": 16,
@@ -1069,7 +1159,13 @@
     "center_of_distribution": 0.43,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/exult7",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方重赏",
+      "race_ids": [
+        "202544031311"
+      ]
+    }
   },
   {
     "id": 17,
@@ -1136,7 +1232,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/arrivo5",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G3",
+      "race_ids": [
+        "202210020411"
+      ]
+    }
   },
   {
     "id": 18,
@@ -1203,7 +1305,13 @@
     "center_of_distribution": 0.64,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/valle+de+la+luna3",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "JpnI",
+      "race_ids": [
+        "202235110310"
+      ]
+    }
   },
   {
     "id": 19,
@@ -1270,7 +1378,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/dura4",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G3",
+      "race_ids": [
+        "202301010411"
+      ]
+    }
   },
   {
     "id": 20,
@@ -1337,7 +1451,13 @@
     "center_of_distribution": 0.61,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/sing+that+song2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G2",
+      "race_ids": [
+        "202309011011"
+      ]
+    }
   },
   {
     "id": 21,
@@ -1404,7 +1524,13 @@
     "center_of_distribution": 0.63,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/avverare",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G3",
+      "race_ids": [
+        "202304030211"
+      ]
+    }
   },
   {
     "id": 22,
@@ -1471,7 +1597,13 @@
     "center_of_distribution": 0.29,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/feiern+kranz",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G2",
+      "race_ids": [
+        "202605021212"
+      ]
+    }
   },
   {
     "id": 23,
@@ -1538,7 +1670,13 @@
     "center_of_distribution": 0.38,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/brave+rocker",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202309050409"
+      ]
+    }
   },
   {
     "id": 24,
@@ -1605,7 +1743,13 @@
     "center_of_distribution": -0.08,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/nishino+ti+amo",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G3",
+      "race_ids": [
+        "202503030511"
+      ]
+    }
   },
   {
     "id": 25,
@@ -1672,7 +1816,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/gaiamente",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "L",
+      "race_ids": [
+        "202608031011"
+      ]
+    }
   },
   {
     "id": 26,
@@ -1739,7 +1889,13 @@
     "center_of_distribution": 0.3,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/sound+vivace",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G2",
+      "race_ids": [
+        "202309020511"
+      ]
+    }
   },
   {
     "id": 27,
@@ -1806,7 +1962,13 @@
     "center_of_distribution": 0.0,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/variamente",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202209020810"
+      ]
+    }
   },
   {
     "id": 28,
@@ -1873,7 +2035,13 @@
     "center_of_distribution": 0.36,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/dura+mondo",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202006040109"
+      ]
+    }
   },
   {
     "id": 29,
@@ -1940,7 +2108,13 @@
     "center_of_distribution": 0.36,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/kelly+fled+ask",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G2",
+      "race_ids": [
+        "202506040211"
+      ]
+    }
   },
   {
     "id": 30,
@@ -2007,7 +2181,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/lord+avenir",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "L",
+      "race_ids": [
+        "202406050410"
+      ]
+    }
   },
   {
     "id": 31,
@@ -2074,7 +2254,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/el+guerrouj6",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202408031011"
+      ]
+    }
   },
   {
     "id": 32,
@@ -2141,7 +2327,13 @@
     "center_of_distribution": -0.13,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/king+squall",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202605020711"
+      ]
+    }
   },
   {
     "id": 33,
@@ -2208,7 +2400,13 @@
     "center_of_distribution": 0.3,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/red+avanti",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202403030511"
+      ]
+    }
   },
   {
     "id": 34,
@@ -2275,7 +2473,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/mi+anhelo2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G3",
+      "race_ids": [
+        "202406020711"
+      ]
+    }
   },
   {
     "id": 35,
@@ -2342,7 +2546,13 @@
     "center_of_distribution": 0.43,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/saint+camellia",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202309050810"
+      ]
+    }
   },
   {
     "id": 36,
@@ -2409,7 +2619,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/thermal+soaring",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202308020210"
+      ]
+    }
   },
   {
     "id": 37,
@@ -2476,7 +2692,13 @@
     "center_of_distribution": 0.06,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/raffa+dura",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202403030610"
+      ]
+    }
   },
   {
     "id": 38,
@@ -2543,7 +2765,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/rain+from+heaven",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202305020310"
+      ]
+    }
   },
   {
     "id": 39,
@@ -2610,7 +2838,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/squall+yunibansu",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202309050912"
+      ]
+    }
   },
   {
     "id": 40,
@@ -2677,7 +2911,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/sugar+kun",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G2",
+      "race_ids": [
+        "202605040611"
+      ]
+    }
   },
   {
     "id": 41,
@@ -2744,7 +2984,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/jun+blue+sky",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202109020405"
+      ]
+    }
   },
   {
     "id": 42,
@@ -2811,7 +3057,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/gold+eclipse5",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202308020510"
+      ]
+    }
   },
   {
     "id": 43,
@@ -2878,7 +3130,13 @@
     "center_of_distribution": 0.18,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/imperial+line2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202605030309"
+      ]
+    }
   },
   {
     "id": 44,
@@ -2945,7 +3203,13 @@
     "center_of_distribution": 0.07,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/hibiki5",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202407030210"
+      ]
+    }
   },
   {
     "id": 45,
@@ -3012,7 +3276,13 @@
     "center_of_distribution": 0.0,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/nebra+disk",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202610020311"
+      ]
+    }
   },
   {
     "id": 46,
@@ -3079,7 +3349,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/fervore2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202009060706"
+      ]
+    }
   },
   {
     "id": 47,
@@ -3146,7 +3422,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/maglia+iridata",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G3",
+      "race_ids": [
+        "202603030511"
+      ]
+    }
   },
   {
     "id": 48,
@@ -3213,7 +3495,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/galaxy+knight2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202406040410"
+      ]
+    }
   },
   {
     "id": 49,
@@ -3280,7 +3568,13 @@
     "center_of_distribution": 0.39,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/mikki+twinkle",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202507010709"
+      ]
+    }
   },
   {
     "id": 50,
@@ -3347,7 +3641,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/dura+resilient",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202405021210"
+      ]
+    }
   },
   {
     "id": 51,
@@ -3414,7 +3714,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/ask+stein",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "OP",
+      "race_ids": [
+        "202401020208"
+      ]
+    }
   },
   {
     "id": 52,
@@ -3481,7 +3787,13 @@
     "center_of_distribution": 0.21,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/heads+or+tails7",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202210040510"
+      ]
+    }
   },
   {
     "id": 53,
@@ -3548,7 +3860,13 @@
     "center_of_distribution": 0.29,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/luz17",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202209021208"
+      ]
+    }
   },
   {
     "id": 54,
@@ -3615,7 +3933,13 @@
     "center_of_distribution": 0.59,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/tjuta",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "L",
+      "race_ids": [
+        "202507010809"
+      ]
+    }
   },
   {
     "id": 55,
@@ -3682,7 +4006,13 @@
     "center_of_distribution": 0.31,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/success+drake",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202310030609"
+      ]
+    }
   },
   {
     "id": 56,
@@ -3749,7 +4079,13 @@
     "center_of_distribution": 0.44,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/not+found",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202504020208"
+      ]
+    }
   },
   {
     "id": 57,
@@ -3816,7 +4152,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/octavianus3",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202504020606"
+      ]
+    }
   },
   {
     "id": 58,
@@ -3883,7 +4225,13 @@
     "center_of_distribution": 0.29,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/mr+g+t2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "L",
+      "race_ids": [
+        "202409010711"
+      ]
+    }
   },
   {
     "id": 59,
@@ -3950,7 +4298,13 @@
     "center_of_distribution": 0.36,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/success+shoot",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202305030311"
+      ]
+    }
   },
   {
     "id": 60,
@@ -4017,7 +4371,13 @@
     "center_of_distribution": 0.56,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/belle+cresta",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202309030609"
+      ]
+    }
   },
   {
     "id": 61,
@@ -4084,7 +4444,13 @@
     "center_of_distribution": -0.13,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/empire+waist",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202408031010"
+      ]
+    }
   },
   {
     "id": 62,
@@ -4151,7 +4517,13 @@
     "center_of_distribution": 0.31,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/shining+fuji",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202209020910"
+      ]
+    }
   },
   {
     "id": 63,
@@ -4218,7 +4590,13 @@
     "center_of_distribution": 0.68,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/shonan+rapidus",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202505010708"
+      ]
+    }
   },
   {
     "id": 64,
@@ -4285,7 +4663,13 @@
     "center_of_distribution": -0.17,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/ho+o+musashi",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202406050208"
+      ]
+    }
   },
   {
     "id": 65,
@@ -4352,7 +4736,13 @@
     "center_of_distribution": 0.19,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/grand+line2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202206040107"
+      ]
+    }
   },
   {
     "id": 66,
@@ -4419,7 +4809,13 @@
     "center_of_distribution": 0.31,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/tramandare",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202404020106"
+      ]
+    }
   },
   {
     "id": 67,
@@ -4486,7 +4882,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/dark+eclipse6",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202310010711"
+      ]
+    }
   },
   {
     "id": 68,
@@ -4553,7 +4955,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/carino23",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202607020606"
+      ]
+    }
   },
   {
     "id": 69,
@@ -4620,7 +5028,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/season+rich",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G3",
+      "race_ids": [
+        "202309020111"
+      ]
+    }
   },
   {
     "id": 70,
@@ -4687,7 +5101,13 @@
     "center_of_distribution": 0.0,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/ever+happiness",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202504020506"
+      ]
+    }
   },
   {
     "id": 71,
@@ -4754,7 +5174,13 @@
     "center_of_distribution": 0.43,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/men+at+work3",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202201020610"
+      ]
+    }
   },
   {
     "id": 72,
@@ -4821,7 +5247,13 @@
     "center_of_distribution": -0.35,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/levangile4",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202205050312"
+      ]
+    }
   },
   {
     "id": 73,
@@ -4888,7 +5320,13 @@
     "center_of_distribution": 0.43,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/suave+herme",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202205050610"
+      ]
+    }
   },
   {
     "id": 74,
@@ -4955,7 +5393,13 @@
     "center_of_distribution": 0.6,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/sunrise+ace3",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202309020306"
+      ]
+    }
   },
   {
     "id": 75,
@@ -5022,7 +5466,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/teegarden",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202106050509"
+      ]
+    }
   },
   {
     "id": 76,
@@ -5089,7 +5539,13 @@
     "center_of_distribution": 0.44,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/ask+duramente",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202304020310"
+      ]
+    }
   },
   {
     "id": 77,
@@ -5156,7 +5612,13 @@
     "center_of_distribution": 0.45,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/shah+zaman",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202507030606"
+      ]
+    }
   },
   {
     "id": 78,
@@ -5223,7 +5685,13 @@
     "center_of_distribution": 0.27,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/isaac+barows",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202307030708"
+      ]
+    }
   },
   {
     "id": 79,
@@ -5290,7 +5758,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/levezza",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202109050408"
+      ]
+    }
   },
   {
     "id": 80,
@@ -5357,7 +5831,13 @@
     "center_of_distribution": 0.19,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/top+of+jealous",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202306020509"
+      ]
+    }
   },
   {
     "id": 81,
@@ -5424,7 +5904,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/raqs+baladi",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202308010409"
+      ]
+    }
   },
   {
     "id": 82,
@@ -5491,7 +5977,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/johnson+tesoro",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方重赏",
+      "race_ids": [
+        "202455031008"
+      ]
+    }
   },
   {
     "id": 83,
@@ -5558,7 +6050,13 @@
     "center_of_distribution": 0.28,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/ascoltare",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "L",
+      "race_ids": [
+        "202109010510"
+      ]
+    }
   },
   {
     "id": 84,
@@ -5625,7 +6123,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/justin+ver",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202204030709"
+      ]
+    }
   },
   {
     "id": 85,
@@ -5692,7 +6196,13 @@
     "center_of_distribution": 0.56,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202505020912"
+      ]
+    }
   },
   {
     "id": 86,
@@ -5759,7 +6269,13 @@
     "center_of_distribution": 0.43,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/logi+mambo",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202306050612"
+      ]
+    }
   },
   {
     "id": 87,
@@ -5826,7 +6342,13 @@
     "center_of_distribution": 0.64,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/lyrids2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202309040409"
+      ]
+    }
   },
   {
     "id": 88,
@@ -5893,7 +6415,13 @@
     "center_of_distribution": 0.65,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/battle+harden",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202405021110"
+      ]
+    }
   },
   {
     "id": 89,
@@ -5960,7 +6488,13 @@
     "center_of_distribution": 0.36,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/gioiello7",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202507040308"
+      ]
+    }
   },
   {
     "id": 90,
@@ -6027,7 +6561,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/touch+wood14",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3胜级",
+      "race_ids": [
+        "202405050811"
+      ]
+    }
   },
   {
     "id": 91,
@@ -6094,7 +6634,13 @@
     "center_of_distribution": 0.28,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/sankalpa5",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202306020609"
+      ]
+    }
   },
   {
     "id": 92,
@@ -6161,7 +6707,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/gempachi+musashi2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202404010110"
+      ]
+    }
   },
   {
     "id": 93,
@@ -6228,7 +6780,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/forte+fiore",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202603010109"
+      ]
+    }
   },
   {
     "id": 94,
@@ -6295,7 +6853,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202508040807"
+      ]
+    }
   },
   {
     "id": 95,
@@ -6362,7 +6926,13 @@
     "center_of_distribution": 0.19,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/plavi",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202405021112"
+      ]
+    }
   },
   {
     "id": 96,
@@ -6429,7 +6999,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/m+s2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202507020608"
+      ]
+    }
   },
   {
     "id": 97,
@@ -6496,7 +7072,13 @@
     "center_of_distribution": 0.64,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/ho+o+atman",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202610011111"
+      ]
+    }
   },
   {
     "id": 98,
@@ -6563,7 +7145,13 @@
     "center_of_distribution": 0.56,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/weep+delight",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202508010110"
+      ]
+    }
   },
   {
     "id": 99,
@@ -6630,7 +7218,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/valigia",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202608020110"
+      ]
+    }
   },
   {
     "id": 100,
@@ -6697,7 +7291,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/vitoria10",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202101020703"
+      ]
+    }
   },
   {
     "id": 101,
@@ -6764,7 +7364,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/ultra+sonic2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202408070212"
+      ]
+    }
   },
   {
     "id": 102,
@@ -6831,7 +7437,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/mia+stella4",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202509020509"
+      ]
+    }
   },
   {
     "id": 103,
@@ -6898,7 +7510,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/perfume+scent",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202607020806"
+      ]
+    }
   },
   {
     "id": 104,
@@ -6965,7 +7583,13 @@
     "center_of_distribution": 0.43,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202206010807"
+      ]
+    }
   },
   {
     "id": 105,
@@ -7032,7 +7656,13 @@
     "center_of_distribution": 0.44,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/vero+cuore",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202508030609"
+      ]
+    }
   },
   {
     "id": 106,
@@ -7099,7 +7729,13 @@
     "center_of_distribution": 0.38,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202107060609"
+      ]
+    }
   },
   {
     "id": 107,
@@ -7166,7 +7802,13 @@
     "center_of_distribution": 0.06,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/kichi+parfait",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202608010409"
+      ]
+    }
   },
   {
     "id": 108,
@@ -7233,7 +7875,13 @@
     "center_of_distribution": 0.17,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/meisho+lanakila",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202209020806"
+      ]
+    }
   },
   {
     "id": 109,
@@ -7300,7 +7948,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202504040306"
+      ]
+    }
   },
   {
     "id": 110,
@@ -7367,7 +8021,13 @@
     "center_of_distribution": 0.19,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202405020808"
+      ]
+    }
   },
   {
     "id": 111,
@@ -7434,7 +8094,13 @@
     "center_of_distribution": 0.36,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/dura+lys",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202610010310"
+      ]
+    }
   },
   {
     "id": 112,
@@ -7501,7 +8167,13 @@
     "center_of_distribution": 0.69,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202201010407"
+      ]
+    }
   },
   {
     "id": 113,
@@ -7568,7 +8240,13 @@
     "center_of_distribution": 0.23,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/admire+sage",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202210040310"
+      ]
+    }
   },
   {
     "id": 114,
@@ -7635,7 +8313,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202105050805"
+      ]
+    }
   },
   {
     "id": 115,
@@ -7702,7 +8386,13 @@
     "center_of_distribution": 0.54,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/idiom9",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202105050708"
+      ]
+    }
   },
   {
     "id": 116,
@@ -7769,7 +8459,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202205010504"
+      ]
+    }
   },
   {
     "id": 117,
@@ -7836,7 +8532,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/hidden+king2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202402010410"
+      ]
+    }
   },
   {
     "id": 118,
@@ -7903,7 +8605,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/navy+star3",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202305050207"
+      ]
+    }
   },
   {
     "id": 119,
@@ -7970,7 +8678,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/doramimon",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202006050507"
+      ]
+    }
   },
   {
     "id": 120,
@@ -8037,7 +8751,13 @@
     "center_of_distribution": 0.63,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/shonan+gachi",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202408070907"
+      ]
+    }
   },
   {
     "id": 121,
@@ -8104,7 +8824,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/sunset+view3",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202308030603"
+      ]
+    }
   },
   {
     "id": 122,
@@ -8171,7 +8897,13 @@
     "center_of_distribution": 0.64,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/stones3",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202507050107"
+      ]
+    }
   },
   {
     "id": 123,
@@ -8238,7 +8970,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/love+squall",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "新马",
+      "race_ids": [
+        "202301020305"
+      ]
+    }
   },
   {
     "id": 124,
@@ -8305,7 +9043,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/rough+stream",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202207020612"
+      ]
+    }
   },
   {
     "id": 125,
@@ -8372,7 +9116,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/ever+groove",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202509040508"
+      ]
+    }
   },
   {
     "id": 126,
@@ -8439,7 +9189,13 @@
     "center_of_distribution": 0.63,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/swimmy+yunibansu",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202402010408"
+      ]
+    }
   },
   {
     "id": 127,
@@ -8506,7 +9262,13 @@
     "center_of_distribution": 0.0,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/planisferio2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202307040212"
+      ]
+    }
   },
   {
     "id": 128,
@@ -8573,7 +9335,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/highland+lynx",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202401020406"
+      ]
+    }
   },
   {
     "id": 129,
@@ -8640,7 +9408,13 @@
     "center_of_distribution": 0.21,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202106010106"
+      ]
+    }
   },
   {
     "id": 130,
@@ -8707,7 +9481,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/bella+alba",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202201010606"
+      ]
+    }
   },
   {
     "id": 131,
@@ -8774,7 +9554,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/best+feeling",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202305020408"
+      ]
+    }
   },
   {
     "id": 132,
@@ -8841,7 +9627,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/danon+bolero",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202402010809"
+      ]
+    }
   },
   {
     "id": 133,
@@ -8908,7 +9700,13 @@
     "center_of_distribution": 0.56,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202301020604"
+      ]
+    }
   },
   {
     "id": 134,
@@ -8975,7 +9773,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/grande+fiore2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202309040512"
+      ]
+    }
   },
   {
     "id": 135,
@@ -9042,7 +9846,13 @@
     "center_of_distribution": 0.67,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202308020112"
+      ]
+    }
   },
   {
     "id": 136,
@@ -9109,7 +9919,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/clean+sweep17",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202105050712"
+      ]
+    }
   },
   {
     "id": 137,
@@ -9176,7 +9992,13 @@
     "center_of_distribution": -0.11,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/wild+brise",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202301020108"
+      ]
+    }
   },
   {
     "id": 138,
@@ -9243,7 +10065,13 @@
     "center_of_distribution": 0.44,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/seiun+galleon",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202505020407"
+      ]
+    }
   },
   {
     "id": 139,
@@ -9310,7 +10138,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/auriga+tesoro",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202305021109"
+      ]
+    }
   },
   {
     "id": 140,
@@ -9377,7 +10211,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202307020507"
+      ]
+    }
   },
   {
     "id": 141,
@@ -9444,7 +10284,13 @@
     "center_of_distribution": -0.06,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202606020808"
+      ]
+    }
   },
   {
     "id": 142,
@@ -9511,7 +10357,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202004040401"
+      ]
+    }
   },
   {
     "id": 143,
@@ -9578,7 +10430,13 @@
     "center_of_distribution": 0.35,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/evidentia2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202310010610"
+      ]
+    }
   },
   {
     "id": 144,
@@ -9645,7 +10503,13 @@
     "center_of_distribution": 0.36,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/wild+betty3",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202304040506"
+      ]
+    }
   },
   {
     "id": 145,
@@ -9712,7 +10576,13 @@
     "center_of_distribution": 0.46,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/passion+rich",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202504020408"
+      ]
+    }
   },
   {
     "id": 146,
@@ -9779,7 +10649,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/ho+o+vanilla",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202207060112"
+      ]
+    }
   },
   {
     "id": 147,
@@ -9846,7 +10722,13 @@
     "center_of_distribution": -0.29,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/purple+cloud5",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202410020809"
+      ]
+    }
   },
   {
     "id": 148,
@@ -9913,7 +10795,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202007030201"
+      ]
+    }
   },
   {
     "id": 149,
@@ -9980,7 +10868,13 @@
     "center_of_distribution": 0.61,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202604010206"
+      ]
+    }
   },
   {
     "id": 150,
@@ -10047,7 +10941,13 @@
     "center_of_distribution": 0.07,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/scallywag14",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202107040212"
+      ]
+    }
   },
   {
     "id": 151,
@@ -10114,7 +11014,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/grande+sfida",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202207060101"
+      ]
+    }
   },
   {
     "id": 152,
@@ -10181,7 +11087,13 @@
     "center_of_distribution": 0.36,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/costa+rei",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202405010606"
+      ]
+    }
   },
   {
     "id": 153,
@@ -10248,7 +11160,13 @@
     "center_of_distribution": 0.36,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/drake+passage4",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202404040509"
+      ]
+    }
   },
   {
     "id": 154,
@@ -10315,7 +11233,13 @@
     "center_of_distribution": 0.17,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202302010407"
+      ]
+    }
   },
   {
     "id": 155,
@@ -10382,7 +11306,13 @@
     "center_of_distribution": 0.3,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/lietamente",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202504040208"
+      ]
+    }
   },
   {
     "id": 156,
@@ -10449,7 +11379,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/danon+future",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202209010904"
+      ]
+    }
   },
   {
     "id": 157,
@@ -10516,7 +11452,13 @@
     "center_of_distribution": 0.44,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2胜级",
+      "race_ids": [
+        "202106040612"
+      ]
+    }
   },
   {
     "id": 158,
@@ -10583,7 +11525,13 @@
     "center_of_distribution": 0.38,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/phrasemaker",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202206030312"
+      ]
+    }
   },
   {
     "id": 159,
@@ -10650,7 +11598,13 @@
     "center_of_distribution": 0.43,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/forzando6",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202209010707"
+      ]
+    }
   },
   {
     "id": 160,
@@ -10717,7 +11671,13 @@
     "center_of_distribution": 0.0,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202307020206"
+      ]
+    }
   },
   {
     "id": 161,
@@ -10784,7 +11744,13 @@
     "center_of_distribution": -0.06,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/foteinos",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202205030208"
+      ]
+    }
   },
   {
     "id": 162,
@@ -10851,7 +11817,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/alohi+alii",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "G2",
+      "race_ids": [
+        "2025C4a00605"
+      ]
+    }
   },
   {
     "id": 163,
@@ -10918,7 +11890,13 @@
     "center_of_distribution": 0.39,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202510010506"
+      ]
+    }
   },
   {
     "id": 164,
@@ -10985,7 +11963,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202604010804"
+      ]
+    }
   },
   {
     "id": 165,
@@ -11052,7 +12036,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/pledge18",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202409010106"
+      ]
+    }
   },
   {
     "id": 166,
@@ -11119,7 +12109,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202403010108"
+      ]
+    }
   },
   {
     "id": 167,
@@ -11186,7 +12182,13 @@
     "center_of_distribution": 0.08,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/danon+picture",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202606020507"
+      ]
+    }
   },
   {
     "id": 168,
@@ -11253,7 +12255,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/ho+o+parade",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202305020606"
+      ]
+    }
   },
   {
     "id": 169,
@@ -11320,7 +12328,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202305010504"
+      ]
+    }
   },
   {
     "id": 170,
@@ -11387,7 +12401,13 @@
     "center_of_distribution": 0.59,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/mikki+lucky",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202401010406"
+      ]
+    }
   },
   {
     "id": 171,
@@ -11454,7 +12474,13 @@
     "center_of_distribution": 0.17,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/globe+amaranth",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202408030103"
+      ]
+    }
   },
   {
     "id": 172,
@@ -11521,7 +12547,13 @@
     "center_of_distribution": 0.3,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/gempachi+libero",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202106020505"
+      ]
+    }
   },
   {
     "id": 173,
@@ -11588,7 +12620,13 @@
     "center_of_distribution": 0.3,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202407010212"
+      ]
+    }
   },
   {
     "id": 174,
@@ -11655,7 +12693,13 @@
     "center_of_distribution": 0.1,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202406040307"
+      ]
+    }
   },
   {
     "id": 175,
@@ -11722,7 +12766,13 @@
     "center_of_distribution": -0.06,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/aino+senshi",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202503010112"
+      ]
+    }
   },
   {
     "id": 176,
@@ -11789,7 +12839,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202244111411"
+      ]
+    }
   },
   {
     "id": 177,
@@ -11856,7 +12912,13 @@
     "center_of_distribution": 0.69,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202207020603"
+      ]
+    }
   },
   {
     "id": 178,
@@ -11923,7 +12985,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/danon+makalu",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202406050107"
+      ]
+    }
   },
   {
     "id": 179,
@@ -11990,7 +13058,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/mikki+strike",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202408031104"
+      ]
+    }
   },
   {
     "id": 180,
@@ -12057,7 +13131,13 @@
     "center_of_distribution": 0.36,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202303020304"
+      ]
+    }
   },
   {
     "id": 181,
@@ -12124,7 +13204,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202242101905"
+      ]
+    }
   },
   {
     "id": 182,
@@ -12191,7 +13277,13 @@
     "center_of_distribution": 0.57,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/jasper+jet",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202542122507"
+      ]
+    }
   },
   {
     "id": 183,
@@ -12258,7 +13350,13 @@
     "center_of_distribution": 0.0,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202206030607"
+      ]
+    }
   },
   {
     "id": 184,
@@ -12325,7 +13423,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/molto+maestoso",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202505021007"
+      ]
+    }
   },
   {
     "id": 185,
@@ -12392,7 +13496,13 @@
     "center_of_distribution": 0.0,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202410010502"
+      ]
+    }
   },
   {
     "id": 186,
@@ -12459,7 +13569,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/intenso9",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202404010107"
+      ]
+    }
   },
   {
     "id": 187,
@@ -12526,7 +13642,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/danon+schneller",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202110040408"
+      ]
+    }
   },
   {
     "id": 188,
@@ -12593,7 +13715,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202206050307"
+      ]
+    }
   },
   {
     "id": 189,
@@ -12660,7 +13788,13 @@
     "center_of_distribution": -0.13,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/ladies+beak",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202207040206"
+      ]
+    }
   },
   {
     "id": 190,
@@ -12727,7 +13861,13 @@
     "center_of_distribution": 0.38,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202243050508"
+      ]
+    }
   },
   {
     "id": 191,
@@ -12794,7 +13934,13 @@
     "center_of_distribution": 0.63,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202102011202"
+      ]
+    }
   },
   {
     "id": 192,
@@ -12861,7 +14007,13 @@
     "center_of_distribution": -0.07,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/danon+tiara",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "新马",
+      "race_ids": [
+        "202106040905"
+      ]
+    }
   },
   {
     "id": 193,
@@ -12928,7 +14080,13 @@
     "center_of_distribution": 0.73,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202407020304"
+      ]
+    }
   },
   {
     "id": 194,
@@ -12995,7 +14153,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/chiaramente",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202506040202"
+      ]
+    }
   },
   {
     "id": 195,
@@ -13062,7 +14226,13 @@
     "center_of_distribution": 0.39,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/mary+jane16",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202404040207"
+      ]
+    }
   },
   {
     "id": 196,
@@ -13129,7 +14299,14 @@
     "center_of_distribution": 0.1,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/tosen+warrior",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "新马",
+      "race_ids": [
+        "202042042401"
+      ],
+      "source_url": "https://sp.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_babaCode=18&k_raceDate=2020%2F04%2F24&k_raceNo=1"
+    }
   },
   {
     "id": 197,
@@ -13196,7 +14373,13 @@
     "center_of_distribution": 0.18,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202206050603"
+      ]
+    }
   },
   {
     "id": 198,
@@ -13263,7 +14446,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/evening+tide6",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202505030308"
+      ]
+    }
   },
   {
     "id": 199,
@@ -13330,7 +14519,13 @@
     "center_of_distribution": 0.71,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/danon+general",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "新马",
+      "race_ids": [
+        "202009050405"
+      ]
+    }
   },
   {
     "id": 200,
@@ -13397,7 +14592,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202104010103"
+      ]
+    }
   },
   {
     "id": 201,
@@ -13464,7 +14665,13 @@
     "center_of_distribution": 0.56,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/a+shin+dueler",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202209021102"
+      ]
+    }
   },
   {
     "id": 202,
@@ -13598,7 +14805,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/clutch+player4",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202403020207"
+      ]
+    }
   },
   {
     "id": 204,
@@ -13665,7 +14878,13 @@
     "center_of_distribution": 0.29,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/the+bride12",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202407040103"
+      ]
+    }
   },
   {
     "id": 205,
@@ -13732,7 +14951,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202102010304"
+      ]
+    }
   },
   {
     "id": 206,
@@ -13799,7 +15024,13 @@
     "center_of_distribution": 0.29,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/matenrono+kaze",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202402011202"
+      ]
+    }
   },
   {
     "id": 207,
@@ -13866,7 +15097,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202308010701"
+      ]
+    }
   },
   {
     "id": 208,
@@ -13933,7 +15170,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202104050801"
+      ]
+    }
   },
   {
     "id": 209,
@@ -14000,7 +15243,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202406010707"
+      ]
+    }
   },
   {
     "id": 210,
@@ -14067,7 +15316,13 @@
     "center_of_distribution": -0.08,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/win+balius",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202209030401"
+      ]
+    }
   },
   {
     "id": 211,
@@ -14134,7 +15389,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202404020404"
+      ]
+    }
   },
   {
     "id": 212,
@@ -14201,7 +15462,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202207020501"
+      ]
+    }
   },
   {
     "id": 213,
@@ -14268,7 +15535,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202302010304"
+      ]
+    }
   },
   {
     "id": 214,
@@ -14335,7 +15608,13 @@
     "center_of_distribution": 0.17,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/couperin3",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202107010701"
+      ]
+    }
   },
   {
     "id": 215,
@@ -14402,7 +15681,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "新马",
+      "race_ids": [
+        "202209060205"
+      ]
+    }
   },
   {
     "id": 216,
@@ -14469,7 +15754,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202105030502"
+      ]
+    }
   },
   {
     "id": 217,
@@ -14536,7 +15827,13 @@
     "center_of_distribution": 0.58,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202609040708"
+      ]
+    }
   },
   {
     "id": 218,
@@ -14603,7 +15900,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202101020503"
+      ]
+    }
   },
   {
     "id": 219,
@@ -14670,7 +15973,13 @@
     "center_of_distribution": 0.58,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202505020207"
+      ]
+    }
   },
   {
     "id": 220,
@@ -14737,7 +16046,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/ferronniere3",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202408030201"
+      ]
+    }
   },
   {
     "id": 221,
@@ -14804,7 +16119,13 @@
     "center_of_distribution": 0.0,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202210030606"
+      ]
+    }
   },
   {
     "id": 222,
@@ -14871,7 +16192,13 @@
     "center_of_distribution": 0.04,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202235102309"
+      ]
+    }
   },
   {
     "id": 223,
@@ -14938,7 +16265,13 @@
     "center_of_distribution": -0.21,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/salice6",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202507020101"
+      ]
+    }
   },
   {
     "id": 224,
@@ -15005,7 +16338,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/katharina13",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202101020104"
+      ]
+    }
   },
   {
     "id": 225,
@@ -15072,7 +16411,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202105030801"
+      ]
+    }
   },
   {
     "id": 226,
@@ -15139,7 +16484,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202445072309"
+      ]
+    }
   },
   {
     "id": 227,
@@ -15206,7 +16557,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/largamente2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202505020601"
+      ]
+    }
   },
   {
     "id": 228,
@@ -15273,7 +16630,13 @@
     "center_of_distribution": -0.3,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/maximilien3",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202446061510"
+      ]
+    }
   },
   {
     "id": 229,
@@ -15340,7 +16703,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/wisteria+daddy",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202250091412"
+      ]
+    }
   },
   {
     "id": 230,
@@ -15407,7 +16776,13 @@
     "center_of_distribution": -0.04,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202603020609"
+      ]
+    }
   },
   {
     "id": 231,
@@ -15474,7 +16849,13 @@
     "center_of_distribution": 0.1,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/meisho+omine",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202307030807"
+      ]
+    }
   },
   {
     "id": 232,
@@ -15541,7 +16922,13 @@
     "center_of_distribution": 0.28,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/teneramente",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202004030402"
+      ]
+    }
   },
   {
     "id": 233,
@@ -15608,7 +16995,13 @@
     "center_of_distribution": 0.58,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/delight+barows",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202109060403"
+      ]
+    }
   },
   {
     "id": 234,
@@ -15675,7 +17068,13 @@
     "center_of_distribution": 0.38,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "新马",
+      "race_ids": [
+        "202106050505"
+      ]
+    }
   },
   {
     "id": 235,
@@ -15742,7 +17141,13 @@
     "center_of_distribution": 0.67,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202210040206"
+      ]
+    }
   },
   {
     "id": 236,
@@ -15809,7 +17214,13 @@
     "center_of_distribution": 0.83,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202207030302"
+      ]
+    }
   },
   {
     "id": 237,
@@ -15876,7 +17287,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/elegant+ruby",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "新马",
+      "race_ids": [
+        "202210030605"
+      ]
+    }
   },
   {
     "id": 238,
@@ -15943,7 +17360,13 @@
     "center_of_distribution": 0.1,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202654021503"
+      ]
+    }
   },
   {
     "id": 239,
@@ -16010,7 +17433,13 @@
     "center_of_distribution": 0.31,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202205030806"
+      ]
+    }
   },
   {
     "id": 240,
@@ -16077,7 +17506,13 @@
     "center_of_distribution": 0.69,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/aoi+shichifuku",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202006050502"
+      ]
+    }
   },
   {
     "id": 241,
@@ -16144,7 +17579,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/pioneer+square2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202609040209"
+      ]
+    }
   },
   {
     "id": 242,
@@ -16211,7 +17652,14 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202343092506",
+        "202642102307"
+      ]
+    }
   },
   {
     "id": 243,
@@ -16278,7 +17726,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202103010602"
+      ]
+    }
   },
   {
     "id": 244,
@@ -16412,7 +17866,13 @@
     "center_of_distribution": 0.13,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "新马",
+      "race_ids": [
+        "202004020205"
+      ]
+    }
   },
   {
     "id": 246,
@@ -16479,7 +17939,13 @@
     "center_of_distribution": 0.17,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202348020207"
+      ]
+    }
   },
   {
     "id": 247,
@@ -16546,7 +18012,13 @@
     "center_of_distribution": 0.69,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202501020404"
+      ]
+    }
   },
   {
     "id": 248,
@@ -16613,7 +18085,13 @@
     "center_of_distribution": 0.1,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/drammatico",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202354031506"
+      ]
+    }
   },
   {
     "id": 249,
@@ -16680,7 +18158,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202144100405"
+      ]
+    }
   },
   {
     "id": 250,
@@ -16747,7 +18231,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "新马",
+      "race_ids": [
+        "202205010604"
+      ]
+    }
   },
   {
     "id": 251,
@@ -16814,7 +18304,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/serendipity35",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202209050303"
+      ]
+    }
   },
   {
     "id": 252,
@@ -16881,7 +18377,13 @@
     "center_of_distribution": 0.3,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202248091408"
+      ]
+    }
   },
   {
     "id": 253,
@@ -16948,7 +18450,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202109060502"
+      ]
+    }
   },
   {
     "id": 254,
@@ -17015,7 +18523,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "新马",
+      "race_ids": [
+        "202106010205"
+      ]
+    }
   },
   {
     "id": 255,
@@ -17082,7 +18596,13 @@
     "center_of_distribution": 0.64,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/cumberland15",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202402010502"
+      ]
+    }
   },
   {
     "id": 256,
@@ -17149,7 +18669,13 @@
     "center_of_distribution": 0.44,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方交流",
+      "race_ids": [
+        "202450060510"
+      ]
+    }
   },
   {
     "id": 257,
@@ -17216,7 +18742,13 @@
     "center_of_distribution": 0.61,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "新马",
+      "race_ids": [
+        "202109060705"
+      ]
+    }
   },
   {
     "id": 258,
@@ -17283,7 +18815,13 @@
     "center_of_distribution": 0.27,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/tiffany+donna",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "新马",
+      "race_ids": [
+        "202206040305"
+      ]
+    }
   },
   {
     "id": 259,
@@ -17350,7 +18888,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/la+viento",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202135101908"
+      ]
+    }
   },
   {
     "id": 260,
@@ -17417,7 +18961,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202110020106"
+      ]
+    }
   },
   {
     "id": 261,
@@ -17484,7 +19034,13 @@
     "center_of_distribution": 0.21,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202206010602"
+      ]
+    }
   },
   {
     "id": 262,
@@ -17551,7 +19107,13 @@
     "center_of_distribution": 0.13,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202244081606"
+      ]
+    }
   },
   {
     "id": 263,
@@ -17685,7 +19247,13 @@
     "center_of_distribution": 0.44,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202654020108"
+      ]
+    }
   },
   {
     "id": 265,
@@ -17819,7 +19387,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202235071209"
+      ]
+    }
   },
   {
     "id": 267,
@@ -17886,7 +19460,13 @@
     "center_of_distribution": 0.0,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202345020206"
+      ]
+    }
   },
   {
     "id": 268,
@@ -17953,7 +19533,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202351011905"
+      ]
+    }
   },
   {
     "id": 269,
@@ -18020,7 +19606,13 @@
     "center_of_distribution": 0.56,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202548060512"
+      ]
+    }
   },
   {
     "id": 270,
@@ -18087,7 +19679,13 @@
     "center_of_distribution": -0.3,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/datto",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方重赏",
+      "race_ids": [
+        "202335101709"
+      ]
+    }
   },
   {
     "id": 271,
@@ -18154,7 +19752,13 @@
     "center_of_distribution": 0.58,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/fiori+kazuma",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202435081407"
+      ]
+    }
   },
   {
     "id": 272,
@@ -18221,7 +19825,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202505020904"
+      ]
+    }
   },
   {
     "id": 273,
@@ -18288,7 +19898,13 @@
     "center_of_distribution": 0.29,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202101010401"
+      ]
+    }
   },
   {
     "id": 274,
@@ -18355,7 +19971,13 @@
     "center_of_distribution": 0.58,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202003030301"
+      ]
+    }
   },
   {
     "id": 275,
@@ -18422,7 +20044,13 @@
     "center_of_distribution": 0.17,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202507010201"
+      ]
+    }
   },
   {
     "id": 276,
@@ -18489,7 +20117,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/nishino+muneo+utsu",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202105040803"
+      ]
+    }
   },
   {
     "id": 277,
@@ -18556,7 +20190,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/september22",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "新马",
+      "race_ids": [
+        "202103010505"
+      ]
+    }
   },
   {
     "id": 278,
@@ -18690,7 +20330,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202345110903"
+      ]
+    }
   },
   {
     "id": 280,
@@ -18757,7 +20403,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202403030207"
+      ]
+    }
   },
   {
     "id": 281,
@@ -18824,7 +20476,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202354011808"
+      ]
+    }
   },
   {
     "id": 282,
@@ -18891,7 +20549,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "新马",
+      "race_ids": [
+        "202109060806"
+      ]
+    }
   },
   {
     "id": 283,
@@ -18958,7 +20622,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/open+oneself",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202409020803"
+      ]
+    }
   },
   {
     "id": 284,
@@ -19025,7 +20695,13 @@
     "center_of_distribution": 0.1,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/la+mia+mente",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "1胜级",
+      "race_ids": [
+        "202602011112"
+      ]
+    }
   },
   {
     "id": 285,
@@ -19092,7 +20768,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202110030306"
+      ]
+    }
   },
   {
     "id": 286,
@@ -19159,7 +20841,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202545062012"
+      ]
+    }
   },
   {
     "id": 287,
@@ -19226,7 +20914,13 @@
     "center_of_distribution": 0.38,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/sydney+light",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202403020603"
+      ]
+    }
   },
   {
     "id": 288,
@@ -19293,7 +20987,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202508021103"
+      ]
+    }
   },
   {
     "id": 289,
@@ -19360,7 +21060,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "新马",
+      "race_ids": [
+        "202405010205"
+      ]
+    }
   },
   {
     "id": 290,
@@ -19427,7 +21133,13 @@
     "center_of_distribution": 0.38,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/thalberg5",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202544122603"
+      ]
+    }
   },
   {
     "id": 291,
@@ -19494,7 +21206,13 @@
     "center_of_distribution": 0.17,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202344071006"
+      ]
+    }
   },
   {
     "id": 292,
@@ -19561,7 +21279,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202347070507"
+      ]
+    }
   },
   {
     "id": 293,
@@ -19628,7 +21352,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202236031109"
+      ]
+    }
   },
   {
     "id": 294,
@@ -19695,7 +21425,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202245121212"
+      ]
+    }
   },
   {
     "id": 295,
@@ -19829,7 +21565,13 @@
     "center_of_distribution": 0.14,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/martius5",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202104010503"
+      ]
+    }
   },
   {
     "id": 297,
@@ -19896,7 +21638,13 @@
     "center_of_distribution": 0.35,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202408030402"
+      ]
+    }
   },
   {
     "id": 298,
@@ -19963,7 +21711,13 @@
     "center_of_distribution": 0.23,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/dolphin+through2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202403020703"
+      ]
+    }
   },
   {
     "id": 299,
@@ -20030,7 +21784,13 @@
     "center_of_distribution": 0.3,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202245091301"
+      ]
+    }
   },
   {
     "id": 300,
@@ -20097,7 +21857,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202444101802"
+      ]
+    }
   },
   {
     "id": 301,
@@ -20164,7 +21930,13 @@
     "center_of_distribution": 0.61,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202346110710"
+      ]
+    }
   },
   {
     "id": 302,
@@ -20231,7 +22003,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202447071805"
+      ]
+    }
   },
   {
     "id": 303,
@@ -20298,7 +22076,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/ask+movie+on",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202445120902"
+      ]
+    }
   },
   {
     "id": 304,
@@ -20365,7 +22149,13 @@
     "center_of_distribution": 0.64,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202442122508"
+      ]
+    }
   },
   {
     "id": 305,
@@ -20432,7 +22222,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/socrates28",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202209020902"
+      ]
+    }
   },
   {
     "id": 306,
@@ -20566,7 +22362,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202446092101"
+      ]
+    }
   },
   {
     "id": 308,
@@ -20633,7 +22435,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202555030805"
+      ]
+    }
   },
   {
     "id": 309,
@@ -20700,7 +22508,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202246091905"
+      ]
+    }
   },
   {
     "id": 310,
@@ -20834,7 +22648,13 @@
     "center_of_distribution": 0.21,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202335072405"
+      ]
+    }
   },
   {
     "id": 312,
@@ -20901,7 +22721,13 @@
     "center_of_distribution": 0.56,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202345010208"
+      ]
+    }
   },
   {
     "id": 313,
@@ -20968,7 +22794,13 @@
     "center_of_distribution": 0.57,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202548072412"
+      ]
+    }
   },
   {
     "id": 314,
@@ -21035,7 +22867,13 @@
     "center_of_distribution": 0.57,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202206010603"
+      ]
+    }
   },
   {
     "id": 315,
@@ -21102,7 +22940,13 @@
     "center_of_distribution": 0.1,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202204010403"
+      ]
+    }
   },
   {
     "id": 316,
@@ -21169,7 +23013,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202344032701"
+      ]
+    }
   },
   {
     "id": 317,
@@ -21236,7 +23086,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202536030906"
+      ]
+    }
   },
   {
     "id": 318,
@@ -21303,7 +23159,13 @@
     "center_of_distribution": 0.08,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202244100703"
+      ]
+    }
   },
   {
     "id": 319,
@@ -21370,7 +23232,14 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202454070612",
+        "202654032411"
+      ]
+    }
   },
   {
     "id": 323,
@@ -21437,7 +23306,13 @@
     "center_of_distribution": -0.07,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/schnell+laufen",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202405010706"
+      ]
+    }
   },
   {
     "id": 322,
@@ -21504,7 +23379,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202406020104"
+      ]
+    }
   },
   {
     "id": 320,
@@ -21638,7 +23519,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "202308020903"
+      ]
+    }
   },
   {
     "id": 324,
@@ -21705,7 +23592,13 @@
     "center_of_distribution": 0.6,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202548042206"
+      ]
+    }
   },
   {
     "id": 325,
@@ -21772,7 +23665,14 @@
     "center_of_distribution": 0.15,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202442112102",
+        "202442122402"
+      ]
+    }
   },
   {
     "id": 326,
@@ -21839,7 +23739,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/satono+beats",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202644041308"
+      ]
+    }
   },
   {
     "id": 327,
@@ -21906,7 +23812,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202436061007"
+      ]
+    }
   },
   {
     "id": 328,
@@ -21973,7 +23885,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202242080903"
+      ]
+    }
   },
   {
     "id": 329,
@@ -22040,7 +23958,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202550042303"
+      ]
+    }
   },
   {
     "id": 330,
@@ -22241,7 +24165,13 @@
     "center_of_distribution": 0.3,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202648082409"
+      ]
+    }
   },
   {
     "id": 333,
@@ -22308,7 +24238,13 @@
     "center_of_distribution": 0.22,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202548052304"
+      ]
+    }
   },
   {
     "id": 334,
@@ -22375,7 +24311,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202545070706"
+      ]
+    }
   },
   {
     "id": 335,
@@ -22442,7 +24384,13 @@
     "center_of_distribution": 0.38,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202330083005"
+      ]
+    }
   },
   {
     "id": 336,
@@ -22509,7 +24457,13 @@
     "center_of_distribution": 0.14,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202355081211"
+      ]
+    }
   },
   {
     "id": 337,
@@ -22576,7 +24530,13 @@
     "center_of_distribution": -0.06,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/tycoon26",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202446101509"
+      ]
+    }
   },
   {
     "id": 338,
@@ -22710,7 +24670,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202348050504"
+      ]
+    }
   },
   {
     "id": 340,
@@ -22777,7 +24743,13 @@
     "center_of_distribution": 0.3,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/new+yankee2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202548101704"
+      ]
+    }
   },
   {
     "id": 341,
@@ -22911,7 +24883,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202147111006"
+      ]
+    }
   },
   {
     "id": 344,
@@ -22978,7 +24956,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202543050908"
+      ]
+    }
   },
   {
     "id": 343,
@@ -23045,7 +25029,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202254022201"
+      ]
+    }
   },
   {
     "id": 345,
@@ -23112,7 +25102,13 @@
     "center_of_distribution": -0.08,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202244031007"
+      ]
+    }
   },
   {
     "id": 346,
@@ -23179,7 +25175,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/diamond+blue12",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202436032309"
+      ]
+    }
   },
   {
     "id": 347,
@@ -23246,7 +25248,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202347101204"
+      ]
+    }
   },
   {
     "id": 348,
@@ -23380,7 +25388,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/diadema37",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202354102904"
+      ]
+    }
   },
   {
     "id": 351,
@@ -23447,7 +25461,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202345020209"
+      ]
+    }
   },
   {
     "id": 350,
@@ -23782,7 +25802,13 @@
     "center_of_distribution": 0.28,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202330091906"
+      ]
+    }
   },
   {
     "id": 356,
@@ -23983,7 +26009,13 @@
     "center_of_distribution": 0.0,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202554041308"
+      ]
+    }
   },
   {
     "id": 359,
@@ -24184,7 +26216,13 @@
     "center_of_distribution": 0.6,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/solennita2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202335072506"
+      ]
+    }
   },
   {
     "id": 362,
@@ -24318,7 +26356,13 @@
     "center_of_distribution": 0.44,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202246041706"
+      ]
+    }
   },
   {
     "id": 364,
@@ -24385,7 +26429,13 @@
     "center_of_distribution": 0.38,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202654050905"
+      ]
+    }
   },
   {
     "id": 365,
@@ -24519,7 +26569,13 @@
     "center_of_distribution": 0.44,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202330042608"
+      ]
+    }
   },
   {
     "id": 367,
@@ -24653,7 +26709,13 @@
     "center_of_distribution": 0.72,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202243120207"
+      ]
+    }
   },
   {
     "id": 369,
@@ -24720,7 +26782,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "新马",
+      "race_ids": [
+        "202144061003"
+      ]
+    }
   },
   {
     "id": 370,
@@ -24854,7 +26922,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未出走",
+      "race_ids": [
+        "202344022105"
+      ]
+    }
   },
   {
     "id": 372,
@@ -24921,7 +26995,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202155121109"
+      ]
+    }
   },
   {
     "id": 373,
@@ -25055,7 +27135,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/fu+laile",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202250062402"
+      ]
+    }
   },
   {
     "id": 375,
@@ -25122,7 +27208,13 @@
     "center_of_distribution": 0.17,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202448082206"
+      ]
+    }
   },
   {
     "id": 376,
@@ -25189,7 +27281,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/annabelle22",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202247122706"
+      ]
+    }
   },
   {
     "id": 377,
@@ -25256,7 +27354,13 @@
     "center_of_distribution": 0.43,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/daimei+mirai",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202255122509"
+      ]
+    }
   },
   {
     "id": 378,
@@ -25323,7 +27427,14 @@
     "center_of_distribution": 0.38,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202548103108"
+      ],
+      "source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_babaCode=24&k_raceDate=2025%2F10%2F31&k_raceNo=8"
+    }
   },
   {
     "id": 379,
@@ -25390,7 +27501,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202450112804"
+      ]
+    }
   },
   {
     "id": 380,
@@ -25457,7 +27574,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202443062708"
+      ]
+    }
   },
   {
     "id": 381,
@@ -25591,7 +27714,13 @@
     "center_of_distribution": 0.44,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202348041105"
+      ]
+    }
   },
   {
     "id": 383,
@@ -25658,7 +27787,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202550010206"
+      ]
+    }
   },
   {
     "id": 384,
@@ -25725,7 +27860,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/burgundy20",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202145110901"
+      ]
+    }
   },
   {
     "id": 385,
@@ -25792,7 +27933,13 @@
     "center_of_distribution": 0.17,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202445010502"
+      ]
+    }
   },
   {
     "id": 386,
@@ -25859,7 +28006,15 @@
     "center_of_distribution": 0.4,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202350072103",
+        "202450040302",
+        "202550092501"
+      ]
+    }
   },
   {
     "id": 387,
@@ -25926,7 +28081,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202450102902"
+      ]
+    }
   },
   {
     "id": 388,
@@ -25993,7 +28154,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2岁组",
+      "race_ids": [
+        "202035092201"
+      ]
+    }
   },
   {
     "id": 389,
@@ -26060,7 +28227,13 @@
     "center_of_distribution": 0.58,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/bruce+barows2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202648073010"
+      ]
+    }
   },
   {
     "id": 390,
@@ -26127,7 +28300,13 @@
     "center_of_distribution": 0.0,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202144120901"
+      ]
+    }
   },
   {
     "id": 391,
@@ -26194,7 +28373,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/durazzo6",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202247011403"
+      ]
+    }
   },
   {
     "id": 392,
@@ -26261,7 +28446,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202455022211"
+      ]
+    }
   },
   {
     "id": 393,
@@ -26328,7 +28519,13 @@
     "center_of_distribution": 0.44,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/golden+maria3",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202244062707"
+      ]
+    }
   },
   {
     "id": 394,
@@ -26462,7 +28659,13 @@
     "center_of_distribution": -0.15,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202648090209"
+      ]
+    }
   },
   {
     "id": 396,
@@ -26529,7 +28732,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/king+of+maria",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202330082209"
+      ]
+    }
   },
   {
     "id": 397,
@@ -26596,7 +28805,13 @@
     "center_of_distribution": -0.1,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202430050903"
+      ]
+    }
   },
   {
     "id": 398,
@@ -26663,7 +28878,13 @@
     "center_of_distribution": 0.29,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202446111003"
+      ]
+    }
   },
   {
     "id": 399,
@@ -26730,7 +28951,13 @@
     "center_of_distribution": 0.21,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202630111206"
+      ]
+    }
   },
   {
     "id": 400,
@@ -26797,7 +29024,14 @@
     "center_of_distribution": 0.44,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202148041902",
+        "202148052004"
+      ]
+    }
   },
   {
     "id": 401,
@@ -26864,7 +29098,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202250052502"
+      ]
+    }
   },
   {
     "id": 2371,
@@ -26931,7 +29171,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/daiya2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "未胜利",
+      "race_ids": [
+        "breednet-daiya-20230529-9"
+      ]
+    }
   },
   {
     "id": 402,
@@ -26998,7 +29244,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/sol+de+mayo5",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202654010101"
+      ]
+    }
   },
   {
     "id": 403,
@@ -27065,7 +29317,13 @@
     "center_of_distribution": 0.42,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202255080403"
+      ]
+    }
   },
   {
     "id": 404,
@@ -27333,7 +29591,13 @@
     "center_of_distribution": 0.29,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202247012604"
+      ]
+    }
   },
   {
     "id": 408,
@@ -27467,7 +29731,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/takka+heart",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202142092304"
+      ]
+    }
   },
   {
     "id": 410,
@@ -27668,7 +29938,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/fairy+presto",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202447082801"
+      ]
+    }
   },
   {
     "id": 413,
@@ -27735,7 +30011,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202248060706"
+      ]
+    }
   },
   {
     "id": 414,
@@ -27936,7 +30218,13 @@
     "center_of_distribution": 0.1,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/nagomichan",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2岁组",
+      "race_ids": [
+        "202246090605"
+      ]
+    }
   },
   {
     "id": 418,
@@ -28003,7 +30291,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202144091802"
+      ]
+    }
   },
   {
     "id": 417,
@@ -28137,7 +30431,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202348022706"
+      ]
+    }
   },
   {
     "id": 420,
@@ -28204,7 +30504,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/sunrise+ares",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202554031801"
+      ]
+    }
   },
   {
     "id": 421,
@@ -28338,7 +30644,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202151033108"
+      ]
+    }
   },
   {
     "id": 423,
@@ -28472,7 +30784,13 @@
     "center_of_distribution": 0.0,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202343072207"
+      ]
+    }
   },
   {
     "id": 425,
@@ -28539,7 +30857,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202247081108"
+      ]
+    }
   },
   {
     "id": 426,
@@ -28807,7 +31131,13 @@
     "center_of_distribution": 0.21,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202335050809"
+      ]
+    }
   },
   {
     "id": 430,
@@ -28874,7 +31204,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202348121206"
+      ]
+    }
   },
   {
     "id": 431,
@@ -28941,7 +31277,13 @@
     "center_of_distribution": 0.6,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/longing+baby",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "2岁组",
+      "race_ids": [
+        "202035090601"
+      ]
+    }
   },
   {
     "id": 432,
@@ -29075,7 +31417,13 @@
     "center_of_distribution": -0.14,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202248012011"
+      ]
+    }
   },
   {
     "id": 434,
@@ -29209,7 +31557,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202348050207"
+      ]
+    }
   },
   {
     "id": 436,
@@ -29276,7 +31630,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202643060104"
+      ]
+    }
   },
   {
     "id": 437,
@@ -29343,7 +31703,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202454022101"
+      ]
+    }
   },
   {
     "id": 438,
@@ -29410,7 +31776,13 @@
     "center_of_distribution": 0.56,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202248041301"
+      ]
+    }
   },
   {
     "id": 439,
@@ -29477,7 +31849,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/ask+me+why7",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202145042101"
+      ]
+    }
   },
   {
     "id": 440,
@@ -29544,7 +31922,13 @@
     "center_of_distribution": -0.07,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202545121701"
+      ]
+    }
   },
   {
     "id": 441,
@@ -29611,7 +31995,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/one+more+chance21",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202646090806"
+      ]
+    }
   },
   {
     "id": 442,
@@ -29678,7 +32068,13 @@
     "center_of_distribution": 0.04,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202447022107"
+      ]
+    }
   },
   {
     "id": 444,
@@ -29812,7 +32208,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/mozu+olympic",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202150072907"
+      ]
+    }
   },
   {
     "id": 445,
@@ -29946,7 +32348,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202255020805"
+      ]
+    }
   },
   {
     "id": 447,
@@ -30147,7 +32555,13 @@
     "center_of_distribution": 0.44,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202154120502"
+      ]
+    }
   },
   {
     "id": 450,
@@ -30214,7 +32628,13 @@
     "center_of_distribution": 0.17,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202430080803"
+      ]
+    }
   },
   {
     "id": 452,
@@ -30415,7 +32835,13 @@
     "center_of_distribution": 0.17,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202454102702"
+      ]
+    }
   },
   {
     "id": 454,
@@ -30482,7 +32908,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202550081302"
+      ]
+    }
   },
   {
     "id": 455,
@@ -31018,7 +33450,13 @@
     "center_of_distribution": 0.43,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202346041106"
+      ]
+    }
   },
   {
     "id": 463,
@@ -31152,7 +33590,13 @@
     "center_of_distribution": -0.17,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202254110605"
+      ]
+    }
   },
   {
     "id": 465,
@@ -31219,7 +33663,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/takaichi+ichiro",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202235070309"
+      ]
+    }
   },
   {
     "id": 466,
@@ -31286,7 +33736,13 @@
     "center_of_distribution": 0.0,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202651012704"
+      ]
+    }
   },
   {
     "id": 467,
@@ -31420,7 +33876,13 @@
     "center_of_distribution": 0.75,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/roman+theatre3",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202448072304"
+      ]
+    }
   },
   {
     "id": 469,
@@ -31487,7 +33949,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202548060402"
+      ]
+    }
   },
   {
     "id": 470,
@@ -31621,7 +34089,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202345040701"
+      ]
+    }
   },
   {
     "id": 472,
@@ -31755,7 +34229,13 @@
     "center_of_distribution": 0.17,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202236031407"
+      ]
+    }
   },
   {
     "id": 474,
@@ -31822,7 +34302,13 @@
     "center_of_distribution": 0.0,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202247072702"
+      ]
+    }
   },
   {
     "id": 475,
@@ -31956,7 +34442,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202348081104"
+      ]
+    }
   },
   {
     "id": 477,
@@ -32023,7 +34515,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202430091205"
+      ]
+    }
   },
   {
     "id": 478,
@@ -32157,7 +34655,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202436120903"
+      ]
+    }
   },
   {
     "id": 480,
@@ -32224,7 +34728,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/frances18",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202346042503"
+      ]
+    }
   },
   {
     "id": 481,
@@ -32425,7 +34935,13 @@
     "center_of_distribution": 0.14,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202643110304"
+      ]
+    }
   },
   {
     "id": 483,
@@ -32559,7 +35075,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202448010101"
+      ]
+    }
   },
   {
     "id": 486,
@@ -32626,7 +35148,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202248050305"
+      ]
+    }
   },
   {
     "id": 487,
@@ -32760,7 +35288,14 @@
     "center_of_distribution": 0.4,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202530102303",
+        "202630102204"
+      ]
+    }
   },
   {
     "id": 489,
@@ -32827,7 +35362,13 @@
     "center_of_distribution": 0.17,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202448120305"
+      ]
+    }
   },
   {
     "id": 490,
@@ -33028,7 +35569,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202348011603"
+      ]
+    }
   },
   {
     "id": 493,
@@ -33095,7 +35642,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202246080202"
+      ]
+    }
   },
   {
     "id": 494,
@@ -33162,7 +35715,13 @@
     "center_of_distribution": 0.6,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/flower+drum5",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202148120803"
+      ]
+    }
   },
   {
     "id": 495,
@@ -33363,7 +35922,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202146083102"
+      ]
+    }
   },
   {
     "id": 498,
@@ -33430,7 +35995,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202336121707"
+      ]
+    }
   },
   {
     "id": 499,
@@ -33497,7 +36068,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202547030406"
+      ]
+    }
   },
   {
     "id": 500,
@@ -33564,7 +36141,13 @@
     "center_of_distribution": 0.29,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/trans+am3",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202254031301"
+      ]
+    }
   },
   {
     "id": 501,
@@ -33765,7 +36348,13 @@
     "center_of_distribution": 0.38,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202154073101"
+      ]
+    }
   },
   {
     "id": 504,
@@ -34100,7 +36689,13 @@
     "center_of_distribution": 0.31,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202246112009"
+      ]
+    }
   },
   {
     "id": 509,
@@ -34167,7 +36762,13 @@
     "center_of_distribution": 0.43,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202146102404"
+      ]
+    }
   },
   {
     "id": 511,
@@ -34502,7 +37103,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202330060707"
+      ]
+    }
   },
   {
     "id": 515,
@@ -34569,7 +37176,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202335080602"
+      ]
+    }
   },
   {
     "id": 516,
@@ -34636,7 +37249,13 @@
     "center_of_distribution": 0.4,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202148102001"
+      ]
+    }
   },
   {
     "id": 517,
@@ -34703,7 +37322,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202130062407"
+      ]
+    }
   },
   {
     "id": 518,
@@ -34837,7 +37462,13 @@
     "center_of_distribution": 0.79,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202447030708"
+      ]
+    }
   },
   {
     "id": 520,
@@ -34971,7 +37602,13 @@
     "center_of_distribution": 0.64,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202135090602"
+      ]
+    }
   },
   {
     "id": 522,
@@ -35038,7 +37675,13 @@
     "center_of_distribution": 0.0,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202230080902"
+      ]
+    }
   },
   {
     "id": 523,
@@ -35105,7 +37748,13 @@
     "center_of_distribution": 0.38,
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/kurino+gold2",
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202347092601"
+      ]
+    }
   },
   {
     "id": 524,
@@ -35239,7 +37888,13 @@
     "center_of_distribution": 0.54,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202248093002"
+      ]
+    }
   },
   {
     "id": 526,
@@ -35373,7 +38028,13 @@
     "center_of_distribution": -0.15,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202546092002"
+      ]
+    }
   },
   {
     "id": 528,
@@ -35507,7 +38168,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202447092702"
+      ]
+    }
   },
   {
     "id": 530,
@@ -35641,7 +38308,13 @@
     "center_of_distribution": 0.21,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202230072802"
+      ]
+    }
   },
   {
     "id": 532,
@@ -35775,7 +38448,13 @@
     "center_of_distribution": 0.25,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202455050411"
+      ]
+    }
   },
   {
     "id": 534,
@@ -35842,7 +38521,13 @@
     "center_of_distribution": 0.33,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "3岁组",
+      "race_ids": [
+        "202347092804"
+      ]
+    }
   },
   {
     "id": 535,
@@ -35909,7 +38594,13 @@
     "center_of_distribution": 0.2,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202230072605"
+      ]
+    }
   },
   {
     "id": 536,
@@ -35976,7 +38667,13 @@
     "center_of_distribution": 0.29,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202248030801"
+      ]
+    }
   },
   {
     "id": 537,
@@ -36110,7 +38807,13 @@
     "center_of_distribution": 0.5,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202230090701"
+      ]
+    }
   },
   {
     "id": 539,
@@ -36311,7 +39014,13 @@
     "center_of_distribution": 0.3,
     "dosage_status": "calculated",
     "dosage_source_url": null,
-    "dosage_chef_version": "international-2026-04"
+    "dosage_chef_version": "international-2026-04",
+    "major_win_evidence": {
+      "grade": "地方条件",
+      "race_ids": [
+        "202247122701"
+      ]
+    }
   },
   {
     "id": 542,

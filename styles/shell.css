@@ -42,21 +42,40 @@ main.view { margin-left: var(--sidebar-width); min-width: 0; }
 .sidebar-collapsed .brand { padding-inline: 6px; }
 .sidebar-collapsed .brand-copy, .sidebar-collapsed .nav-label, .sidebar-collapsed .sidebar-label, .sidebar-collapsed .sidebar-footer { display: none; }
 .sidebar-collapsed .main-nav :is(button,a) { justify-content: center; padding: 10px; }
-.filters { position: fixed; inset: 0 0 0 auto; width: min(380px, 94vw); padding: 20px; overflow-y: auto; background: var(--filter-bg); border-left: 1px solid var(--line); box-shadow: var(--shadow); z-index: 40; }
-.filters-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
-.filters-head strong { font-size: 18px; font-weight: 600; }
-.filters-head small { display: block; color: var(--muted); }
-.filter-close { width: 36px; height: 36px; }
+.filters {
+  position: fixed; inset: auto; margin: 0;
+  top: var(--filter-top); left: var(--filter-left); width: min(410px, calc(100vw - 24px));
+  max-height: var(--filter-space, 70dvh); padding: 16px 18px 12px;
+  overflow: auto; overscroll-behavior: contain; border: 1px solid var(--card-border);
+  border-radius: var(--radius-panel); background: var(--glass); color: var(--ink);
+  -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--shadow);
+}
+.filters[data-above] { transform: translateY(-100%); }
+.filters-head { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; }
+.filters-head h2 { display: flex; align-items: baseline; gap: 8px; margin-right: auto; font-size: 18px; }
+.filters-head small { font-size: 12px; color: var(--muted); font-weight: 450; font-variant-numeric: tabular-nums; }
+.filters-head button { background: transparent; border: 0; border-radius: 7px; min-height: 30px; }
+.filters-head button:hover { background: var(--neutral-chip); }
+.filter-close { width: 30px; height: 30px; }
 .filter-backdrop { position: fixed; inset: 0; z-index: 39; width: 100%; height: 100%; border: 0; border-radius: 0; background: rgba(20,20,30,.25); }
-.filter-search-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; align-items: end; margin-bottom: 16px; }
-.filters label { display: block; margin: 0 0 12px; min-width: 0; }
-.filters label > span { display: block; margin-bottom: 5px; font-size: 12px; color: var(--muted); }
-.filter-search-row label { margin: 0; }
-.reset-filters { border-radius: var(--radius); padding: 0 12px; color: var(--accent); }
-.filter-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-.filter-group { border-top: 1px solid var(--line); padding: 12px 0 4px; }
-.filter-group summary { cursor: pointer; font-size: 13px; font-weight: 600; padding-bottom: 10px; }
-.filters input, .filters select { min-height: 40px; font-size: 13px; }
+.filters label { display: block; min-width: 0; }
+.filters label > span { display: block; margin-bottom: 4px; font-size: 12px; color: var(--muted); }
+.reset-filters { padding: 0 8px; color: var(--accent); font-size: 12px; }
+.filter-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px 12px; margin-bottom: 12px; }
+.filter-row .choice-control { width: 100%; }
+.filter-group { border-top: 1px solid var(--line); }
+.filter-group > summary { cursor: pointer; font-size: 13px; font-weight: 550; padding: 9px 0; }
+.filters input, .filters select { min-height: 34px; height: 34px; font-size: 13px; }
+.filters .search { margin-bottom: 10px; }
+.filter-group [data-history-loading] { font-size: 12px; margin-bottom: 8px; }
+@media(max-width: 640px) {
+  .filters { inset: auto 0 0; width: 100%; max-width: 100%; max-height: 84dvh; padding: 12px 18px max(16px, env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; }
+  .filters::before { content: ""; display: block; margin: 0 auto 12px; width: 34px; height: 4px; border-radius: 9px; background: var(--line); }
+  .filters:popover-open { animation: filter-sheet-enter .2s var(--easing); }
+  .filters input, .filters select { height: 42px; }
+  .filters-head button, .filter-group > summary { min-height: 42px; }
+}
+@keyframes filter-sheet-enter { from { transform: translateY(18px); opacity: .4; } }
 @media(max-width: 1000px) {
   body, body.sidebar-collapsed { --sidebar-width: 0px; }
   .app-sidebar { width: 224px; top: var(--header-height); transform: translateX(-100%); visibility: hidden; box-shadow: var(--shadow); }

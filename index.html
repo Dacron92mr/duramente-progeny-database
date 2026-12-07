@@ -10,7 +10,7 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#F5F5F7">
   <script src="./src/initial-theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=20261207-collection">
+  <link rel="stylesheet" href="style.css?v=20261207-list-rankings">
   <link rel="stylesheet" href="styles/research-references.css?v=20261207-collection">
 </head>
 <body>
@@ -18,132 +18,45 @@
   <div id="libraryShell"></div>
 
   <main class="layout view active" id="progenyView" tabindex="-1" data-display="compact">
-    <button class="filter-backdrop" id="filterBackdrop" type="button" aria-label="关闭筛选面板" hidden></button>
-    <aside class="filters" id="filtersPanel" role="dialog" aria-modal="true" aria-label="产驹筛选" tabindex="-1" hidden>
+    <button class="filter-backdrop" id="filterBackdrop" type="button" tabindex="-1" aria-label="关闭筛选面板" hidden></button>
+    <aside class="filters" id="filtersPanel" popover="auto" role="dialog" aria-labelledby="filterHeading" tabindex="-1">
       <div class="filters-head">
-        <div><strong>筛选</strong><small>选择筛选条件</small></div>
-        <button class="icon-button filter-close" id="filterClose" type="button" aria-label="关闭筛选面板"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#close"></use></svg></button>
-      </div>
-      <p class="muted" data-history-loading role="status" hidden></p>
-      <div class="filter-search-row">
-        <label class="search">
-          <span>搜索</span>
-          <input id="search" type="search" placeholder="马名、母马、马主、练马师、生产牧场">
-        </label>
+        <h2 id="filterHeading">筛选 <small id="filterMatchCount" role="status"></small></h2>
         <button id="resetFilters" class="reset-filters" type="button">重置</button>
+        <button class="icon-button filter-close" id="filterClose" type="button" autofocus aria-label="关闭筛选面板"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#close"></use></svg></button>
       </div>
-
-      <div id="filterShortcuts"></div>
-      <div class="quick-filters additional-shortcuts" role="group" aria-label="更多快捷筛选">
-        <button type="button" data-quick="hkjc" aria-pressed="false"><span>香港译名</span></button>
-        <button type="button" data-quick="breeding" aria-pressed="false"><span>繁殖记录</span></button>
+      <div class="filter-row">
+          <label><span>出生年</span><select id="year"><option value="">全部</option></select></label>
+          <label><span>性别</span><select id="sex"><option value="">全部</option></select></label>
+          <label><span>最高成就</span><select id="achievement"><option value="">全部</option></select></label>
+          <label><span>所属</span><select id="region"><option value="">全部</option></select></label>
+          <label><span>母父系</span><select id="bmsLine"><option value="">全部</option></select></label>
+          <label><span>繁殖状态</span><select id="breeding"><option value="">全部</option></select></label>
       </div>
-      <details class="classification-note"><summary>关于快捷筛选</summary><p>「现役」收录来源明确标为「現役」的马匹。「重赏冠军」包括 G1、G2 和 G3 冠军，具体赛事体系见各马的赛绩。</p></details>
-
-      <details class="filter-group" open>
-        <summary>基础</summary>
+      <details class="filter-group">
+        <summary>相关人员与牧场</summary>
+        <p class="muted" data-history-loading role="status" hidden></p>
         <div class="filter-row">
-          <label>
-            <span>出生年</span>
-            <select id="year">
-              <option value="">全部</option>
-            </select>
-          </label>
-          <label>
-            <span>性别</span>
-            <select id="sex">
-              <option value="">全部</option>
-            </select>
-          </label>
-        </div>
-        <div class="filter-row">
-          <label>
-            <span>毛色</span>
-            <select id="color">
-              <option value="">全部</option>
-            </select>
-          </label>
-          <label>
-            <span>最高成就</span>
-            <select id="achievement">
-              <option value="">全部</option>
-            </select>
-          </label>
+          <label><span>练马师 · 含历史所属</span><select id="trainer"><option value="">全部</option></select></label>
+          <label><span>马主 · 含历史所属</span><select id="owner"><option value="">全部</option></select></label>
+          <label><span>生产牧场</span><select id="breeder"><option value="">全部</option></select></label>
         </div>
       </details>
-
       <details class="filter-group">
-        <summary>相关人员</summary>
+        <summary>血统与其他条件</summary>
         <div class="filter-row">
-          <label>
-            <span>所属</span>
-            <select id="region">
-              <option value="">全部</option>
-            </select>
-          </label>
-          <label>
-            <span>练马师 · 含已核实历史所属</span>
-            <select id="trainer">
-              <option value="">全部</option>
-            </select>
-          </label>
+          <label><span>母父</span><select id="broodmareSire"><option value="">全部</option></select></label>
+          <label><span>牝系</span><select id="femaleFamily"><option value="">全部</option></select></label>
+          <label><span>生产时母龄</span><select id="damAgeBucket"><option value="">全部</option></select></label>
+          <label><span>毛色</span><select id="color"><option value="">全部</option></select></label>
         </div>
-        <div class="filter-row">
-          <label>
-            <span>马主 · 含已核实历史所属</span>
-            <select id="owner">
-              <option value="">全部</option>
-            </select>
-          </label>
-          <label>
-            <span>生产牧场</span>
-            <select id="breeder">
-              <option value="">全部</option>
-            </select>
-          </label>
+        <label class="search"><span>搜索</span><input id="search" type="search" placeholder="马名、母马、马主、练马师、生产牧场"></label>
+        <div id="filterShortcuts"></div>
+        <div class="quick-filters additional-shortcuts" role="group" aria-label="更多快捷筛选">
+          <button type="button" data-quick="hkjc" aria-pressed="false">香港译名</button>
+          <button type="button" data-quick="breeding" aria-pressed="false">繁殖记录</button>
         </div>
-      </details>
-
-      <details class="filter-group">
-        <summary>血统</summary>
-        <div class="filter-row">
-          <label>
-            <span>母父系</span>
-            <select id="bmsLine">
-              <option value="">全部</option>
-            </select>
-          </label>
-          <label>
-            <span>母父</span>
-            <select id="broodmareSire">
-              <option value="">全部</option>
-            </select>
-          </label>
-        </div>
-        <div class="filter-row">
-          <label>
-            <span>牝系</span>
-            <select id="femaleFamily">
-              <option value="">全部</option>
-            </select>
-          </label>
-          <label>
-            <span>生产时母龄</span>
-            <select id="damAgeBucket">
-              <option value="">全部</option>
-            </select>
-          </label>
-        </div>
-      </details>
-
-      <details class="filter-group">
-        <summary>退役后与繁殖</summary>
-        <label>
-          <span>繁殖状态</span>
-          <select id="breeding">
-            <option value="">全部</option>
-          </select>
-        </label>
+        <details class="classification-note"><summary>关于快捷筛选</summary><p>「现役」收录标为「現役」的马匹。「重赏冠军」包括 G1、G2 和 G3 冠军。</p></details>
       </details>
     </aside>
 
@@ -156,7 +69,7 @@
           <button id="clearSearch" type="button" aria-label="清除搜索" hidden><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#close"></use></svg></button>
           <button id="commandOpen" type="button" aria-label="打开快速搜索与跳转" aria-keyshortcuts="Meta+K Control+K" title="快速搜索与跳转"><kbd>⌘ K</kbd></button>
         </div>
-        <button id="filterOpen" class="filter-open" type="button" aria-label="筛选产驹" aria-controls="filtersPanel" aria-expanded="false"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#filter"></use></svg><span>筛选</span><span id="filterCountBadge">0</span></button>
+        <button id="filterOpen" class="filter-open" type="button" aria-label="筛选产驹" popovertarget="filtersPanel" aria-haspopup="dialog" aria-controls="filtersPanel" aria-expanded="false"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#filter"></use></svg><span>筛选</span><span id="filterCountBadge">0</span></button>
       <library-segments class="quick-filters primary-shortcuts" role="group" aria-label="快捷筛选">
         <button type="button" data-quick="" aria-pressed="true"><span>全部</span></button>
         <button type="button" data-quick="active" aria-pressed="false"><span>现役</span></button>
@@ -249,9 +162,9 @@
   <script src="./data/static-version.js"></script>
   <script src="chart-colors.js?v=20261207-collection"></script>
   <script src="chart-analysis.js?v=20261207-collection"></script>
-  <script src="chart-design.js?v=20261207-collection"></script>
+  <script src="chart-design.js?v=20261207-list-rankings"></script>
   <script src="horse-relatives.js?v=20261007-semantic"></script>
-  <script type="module" src="app.js?v=20261207-collection"></script>
+  <script type="module" src="app.js?v=20261207-list-rankings"></script>
   <div id="actionStatus" class="sr-only" role="status" aria-live="polite"></div>
 </body>
 </html>

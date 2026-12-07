@@ -44,3 +44,12 @@ test('racing badges retain readable text in both themes', async()=>{
     }
   }
 });
+
+test('the selected win uses its result grade and keeps the race name readable', async () => {
+  const { majorWinLabel } = await import('../src/racing-ui.mjs');
+  const horse = { major_win:"23'オリオンS()", achievement_class:'G1', major_win_evidence:{ grade:'3胜级', race_ids:['202309050409'] } };
+  const ranked = majorWinLabel(horse.major_win, horse, {leadingGrade:true});
+  assert.match(ranked, /3胜级<\/span>[\s\S]*23&#0?39;オリオンS/);
+  assert.doesNotMatch(ranked, /\(\)|>G1</);
+  assert.doesNotMatch(majorWinLabel('别的比赛', horse), /3胜级/);
+});
