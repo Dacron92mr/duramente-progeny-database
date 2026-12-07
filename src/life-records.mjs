@@ -1,8 +1,8 @@
 import { icon } from './icons.mjs';
 import {escapeHtml as h, uiValue} from './format.mjs';
 const norm=s=>String(s||'').replace(/[\s　]/g,'').replaceAll('（','(').replaceAll('）',')');
-const recordText=v=>String(v||'').replaceAll('不受胎','未受孕').replaceAll('流産','流产').replaceAll('死産','死产').replaceAll('生後直死','出生后死亡').replaceAll('報告なし','暂无报告').replaceAll('生産予定','预计生产').replaceAll('種付せず','未配种').replaceAll('産駒は血統登録申込をされていません','该产驹尚未申请血统登记').replaceAll('ASB mare produce: foal deceased after birth.','产驹出生后死亡。').replaceAll('ASB mare produce: missed.','未受孕。').replaceAll('ASB mare produce: parentage verified.','血统关系已核验。');
-const row = (name, value) => value == null || value === '' ? '' : `<div><dt>${h(name)}</dt><dd>${h(value)}</dd></div>`;
+const recordText=v=>String(v||'').replaceAll('不受胎','未受孕').replaceAll('流産','流产').replaceAll('死産','死产').replaceAll('生後直死','出生后死亡').replaceAll('報告なし','暂无报告').replaceAll('生産予定','预计生产').replaceAll('種付せず','未配种').replaceAll('産駒は血統登録申込済ですが血統登録されていません','已提交血统登记申请，等待登记。').replaceAll('下記に輸出帰国記事があります','血统书另载有进出口记录。').replaceAll('産駒は血統登録申込をされていません','该产驹尚未申请血统登记').replaceAll('ASB mare produce: foal deceased after birth.','产驹出生后死亡。').replaceAll('ASB mare produce: missed.','未受孕。').replaceAll('ASB mare produce: parentage verified.','血统关系已核验。').replaceAll('Breednet public proof; ASB mare page is the profile link.','Breednet 繁殖记录。').replaceAll('Breednet/Racing NSW public proof; ASB mare page is the profile link.','Breednet 与 Racing NSW 繁殖记录。');
+const row = (name, value) => value == null || /^\s*[-–—―]*\s*$/.test(String(value)) ? '' : `<div><dt>${h(name)}</dt><dd>${h(value)}</dd></div>`;
 export function breedingOutcome(covering,foals=[]) {
  const matches=foals.filter(f=>Number(f.result_year)===Number(covering.cover_year)+1&&norm(f.sire_name)===norm(covering.stallion_name));
  const foal=matches.length===1?matches[0]:null;
@@ -44,7 +44,12 @@ export function renderBreedingYears(profile) {
    const stat = stats.find(record => Number(record.year) === year) || {};
    const amount = String(fee.fee_text || '').replaceAll('万円', ' 万日元');
    const source = /^https:\/\//.test(fee.source_url || '') && fee.source_name ? `<a class="season-source" data-link-purpose="source" href="${h(fee.source_url)}" target="_blank" rel="noreferrer">${h(fee.source_name)} ${icon('external')}</a>` : '';
-   const details = row('配种数',stat.bred_total ?? fee.bred_count) + row('出生',stat.births) + row('登记产驹',stat.registered_total ?? fee.registered_count);
+   const covers = stat.bred_total ?? fee.bred_count;
+   const details = row('供用年次',String(fee.service_year ?? '').replace(/^(\d+)年目$/, '第$1年')) +
+    row('配种数',covers) + row('其中纯血马',stat.bred_thoroughbred === covers ? null : stat.bred_thoroughbred) +
+    row('出生',stat.births) + row('登记产驹',stat.registered_total ?? fee.registered_count) +
+    row('无产驹等',stat.no_foal) + row('改配',stat.changed_mating) +
+    row('出赛马',fee.runners_count) + row('胜马',fee.winners_count) + row('代表产驹',fee.representative);
    seasons.push({year, html:season(year,'供用年度',amount && `配种费 · ${amount}`,details,source)});
   }
  } else {
@@ -54,7 +59,9 @@ export function renderBreedingYears(profile) {
    if (foal) paired.add(foal);
    const details = row('配种日期',breedingDate(cover.cover_date)) +
     (foal ? row(`${foal.result_year} 生产结果`,label) + foalDetails(foal) :
-      row('配种结果',label) + row('预产日期',breedingDate(cover.due_date)));
+      row('配种结果',label) + row('预产日期',breedingDate(cover.due_date))) +
+    row('饲养者',[cover.keeper_name,cover.keeper_location].filter(Boolean).join(' · ')) +
+    (foal?.note ? row('生产记录',recordText(foal.note)) : '');
    seasons.push({year:cover.cover_year, html:season(cover.cover_year,'配种年度',cover.stallion_name && `配种对象 · ${cover.stallion_name}`,details)});
   }
   // A production report may exist independently of a covering, even for the same mare and year.
@@ -97,7 +104,7 @@ export function renderAffiliations(events=[],records=[]) {
  const changes=affiliationChanges(events);
  // A single unchanged affiliation already appears under People and Breeder.
  if(changes.length<2)return '';
- return `<section class="profile-group affiliation-history"><h4>练马师与马主变更</h4><ul class="affiliation-changes">${changes.map(e=>`<li><strong>${h([e.trainer,e.affiliation].filter(Boolean).join(' · '))}</strong>${e.owner&&(changes.some(c=>c.owner&&c.owner!==e.owner))?`<span>马主：${h(e.owner)}</span>`:''}</li>`).join('')}</ul><details class="profile-method"><summary>查看资料来源</summary>${records.length?`<p>已核实的任职赛果（部分记录）：${attributionCounts(records).map(r=>`${h(r.trainer)} ${r.wins}胜 / ${r.races}场`).join('；')}。</p>`:''}<p>筛选包含已核实的历任练马师与马主。资料确认日不代表转厩日；未确认任职期间的赛果不归于最后一任。</p>${changes.map(e=>`<p>${h(e.trainer||e.owner)}：${[...new Map(e.sources.filter(s=>s.source_url).map(s=>[s.source_url,s])).values()].map(s=>`<a data-link-purpose="source" href="${h(s.source_url)}" target="_blank" rel="noreferrer">${h(s.source_name||'来源')} ${icon('external')}</a>`).join(' · ')}</p>`).join('')}</details></section>`;
+ return `<section class="profile-group affiliation-history"><h4>练马师与马主变更</h4><ul class="affiliation-changes">${changes.map(e=>`<li><strong>${h([e.trainer,e.affiliation].filter(Boolean).join(' · '))}</strong>${e.owner&&(changes.some(c=>c.owner&&c.owner!==e.owner))?`<span>马主：${h(e.owner)}</span>`:''}</li>`).join('')}</ul><details class="profile-method"><summary>查看资料来源</summary>${records.length?`<p>已核实的任职赛果（部分记录）：${attributionCounts(records).map(r=>`${h(r.trainer)} ${r.wins}胜 / ${r.races}场`).join('；')}。</p>`:''}<p>可按历任练马师与马主筛选。这里按资料核对日期排列，只汇总已确认任职期间的赛果。</p>${changes.map(e=>`<p>${h(e.trainer||e.owner)}：${[...new Map(e.sources.filter(s=>s.source_url).map(s=>[s.source_url,s])).values()].map(s=>`<a data-link-purpose="source" href="${h(s.source_url)}" target="_blank" rel="noreferrer">${h(s.source_name||'来源')} ${icon('external')}</a>`).join(' · ')}</p>`).join('')}</details></section>`;
 }
 export function renderRegistration(vm) {
  const events=(vm.registration||[]).filter(e=>!((e.status==='confirmed' && /退役/.test(e.title) && !/注销|抹消|转籍/.test(e.title)) && (vm.postRacing||[]).some(c=>c.source_url && c.source_url===e.source_url && c.date===e.date && /已退役|确认退役|公布退役/.test(c.summary)))).sort((a,b)=>b.date.localeCompare(a.date)),last=[...vm.racing.records].sort((a,b)=>String(b.race_date).localeCompare(String(a.race_date)))[0];

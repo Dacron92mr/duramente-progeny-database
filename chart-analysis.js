@@ -113,7 +113,7 @@
     renderChart('bmsSireEfficiencyChart',{research:true,
       grid:{left:12,right:94,top:30,bottom:42,containLabel:true},
       xAxis:{type:'value',min:0,max:100,name:'胜马率',axisLabel:{formatter:'{value}%'}},yAxis:categories(rows.map(r=>r.label)),
-      tooltip:{trigger:'item',formatter:p=>{const r=p.data.raw;if(!r)return '';const ci=wilson(r.winners,r.foals);return `${escapeHtml(r.label)}<br>${formatRate(r.winner_foal_rate)}（${r.winners}/${r.foals}）<br>95% Wilson区间 ${ci[0].toFixed(1)}–${ci[1].toFixed(1)}%<br>区间用于探索性比较，不表示因果关系。`;}},
+      tooltip:{trigger:'item',formatter:p=>{const r=p.data.raw;if(!r)return '';const ci=wilson(r.winners,r.foals);return `${escapeHtml(r.label)}<br>${formatRate(r.winner_foal_rate)}（${r.winners}/${r.foals}）<br>95% Wilson区间 ${ci[0].toFixed(1)}–${ci[1].toFixed(1)}%`;}},
       series:[{type:'bar',barMaxWidth:16,itemStyle:{color:COLORS.duramente},data,
           label:{show:true,position:'right',distance:10,color:theme.text,backgroundColor:theme.surface,padding:[2,3],formatter:p=>`${p.data.raw.winners}/${p.data.raw.foals}`},
           markLine:{silent:true,symbol:'none',label:{show:false},lineStyle:{color:COLORS.muted,type:'dashed'},data:[{xAxis:baseline*100}]}}]

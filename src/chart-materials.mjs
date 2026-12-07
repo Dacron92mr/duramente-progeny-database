@@ -35,7 +35,7 @@ export function chartMaterials(input, theme, reduce) {
       animationDelay:0, animationDelayUpdate:0, animationEasing:'cubicOut', animationEasingUpdate:'cubicOut',
       universalTransition:transitions && ['bar','line'].includes(item.type),
       emphasis:{focus:'series',...item.emphasis},
-      blur:{...item.blur, itemStyle:{...item.blur?.itemStyle,opacity:.3},lineStyle:{...item.blur?.lineStyle,opacity:.3},
+      blur:{...item.blur, itemStyle:{opacity:.3,...item.blur?.itemStyle},lineStyle:{opacity:.3,...item.blur?.lineStyle},
         areaStyle:{...item.blur?.areaStyle,opacity:.3},label:{...item.blur?.label,opacity:.3}},
     };
     if (item.type === 'line') {
@@ -66,7 +66,12 @@ export function chartMaterials(input, theme, reduce) {
             color:gradient(activeColor(d.itemStyle.color,theme.dark),horizontal)}};
         });
       }
-      if (!item.stack && (horizontal || input.series.length <= 2)) {
+      const grouped = !item.stack && input.series.some(other => other !== item && other.type === 'bar'
+        && !other.stack && (item.xAxisIndex || 0) === (other.xAxisIndex || 0)
+        && (item.yAxisIndex || 0) === (other.yAxisIndex || 0));
+      if (grouped) {
+        next.label = {...item.label,show:false};
+      } else if (!item.stack && (horizontal || input.series.length <= 2)) {
         const format = p => {
           const value = Array.isArray(p.value) ? p.value[horizontal?0:1] : p.value;
           return typeof value === 'number' ? compactNumber.format(value) : '';

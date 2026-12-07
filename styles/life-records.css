@@ -13,8 +13,6 @@
 .breeding-story dd { margin: 0; font-size: 13px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .season-source { display: inline-block; margin-top: 4px; text-decoration: none; }
 .season-source svg, .breeding-story dd svg { width: 12px; height: 12px; vertical-align: -.13em; }
-.breeding-original { margin-top: 14px; border-top: 1px solid var(--line); }
-.breeding-original > summary { cursor: pointer; color: var(--muted); font-size: 12px; padding: 12px 0; }
 @media (max-width: 600px) {
  .breeding-year { grid-template-columns: 66px minmax(0,1fr); gap: 8px; }
  .breeding-year h5 { padding-left: 11px; }

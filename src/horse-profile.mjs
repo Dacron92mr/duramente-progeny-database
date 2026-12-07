@@ -157,7 +157,7 @@ export function renderPostRacing(events=[]) {
 }
 export function renderBlackType(siblings=[],audit) {
   if (!siblings.length && !audit) return '';
-  const evidence = `<details class="profile-method"><summary>${siblings.length ? '收录说明与来源' : '同母马核查记录'}</summary>${audit?`<p>${audit.siblings_listed===null?'完整同母名单尚待核实。':`同母名单 ${audit.siblings_listed} 匹，已核对赛绩 ${audit.histories_checked} 匹；${audit.source_no_records||0} 匹源站暂无赛绩，${audit.histories_unavailable} 匹资料暂未取得，${audit.designation_review} 匹涉及待核定的赛事资格，仍待核对。`}${audit.note?`<br>${html(audit.note)} <a data-link-purpose="source" href="${html(audit.source_url)}" target="_blank" rel="noreferrer">核查来源 ${icon('external')}</a>`:''}</p>`:''}<p>本栏收录符合国际编目标准的平地分级赛及 Listed（含 LR）前三名；不能仅凭国内重赏或 OP 标识判断资格。本栏按具体赛事成绩核对，并非完整名录。</p><a data-link-purpose="source" href="https://www.tjcis.com/pdf/icsc24/FrontMaterial2024.pdf" target="_blank" rel="noreferrer">国际编目标准 ${icon('external')}</a></details>`;
+  const evidence = `<details class="profile-method"><summary>${siblings.length ? '收录说明与来源' : '同母马核查记录'}</summary>${audit?`<p>${audit.siblings_listed===null?'完整同母名单尚待核实。':`同母名单 ${audit.siblings_listed} 匹，已核对赛绩 ${audit.histories_checked} 匹；${audit.source_no_records||0} 匹源站暂无赛绩，${audit.histories_unavailable} 匹资料暂未取得，${audit.designation_review} 匹涉及待核定的赛事资格，仍待核对。`}${audit.note?`<br>${html(audit.note)} <a data-link-purpose="source" href="${html(audit.source_url)}" target="_blank" rel="noreferrer">核查来源 ${icon('external')}</a>`:''}</p>`:''}<p>收录同母马在国际编目平地分级赛、Listed 和 LR 的前三名赛绩，按每场比赛的编目资格核对。</p><a data-link-purpose="source" href="https://www.tjcis.com/pdf/icsc24/FrontMaterial2024.pdf" target="_blank" rel="noreferrer">国际编目标准 ${icon('external')}</a></details>`;
   if (!siblings.length) return evidence;
   return `<section class="profile-group"><h4>同母黑体马</h4><ul class="profile-siblings">${siblings.map(s=>`<li>${s.localId?`<button type="button" class="profile-explore" data-link-purpose="drill" data-related-horse="${s.localId}">${html(s.name)} ${icon('arrow-right')}</button>`:`<a data-link-purpose="source" href="${html(s.identity_source)}" target="_blank" rel="noreferrer">${html(s.name)} ${icon('external')}</a>`}<small>${s.evidence.slice(0,3).map(e=>`<a data-link-purpose="source" href="${html(e.source_url)}" target="_blank" rel="noreferrer">${html(e.date)} ${html(e.race.replace(/[（(](?:G|Jpn)(?:III|II|I|[123])[）)]$/,''))} · ${html(e.grade)} 第${e.finish}名 ${icon('external')}</a>${e.designation_source?` · <a data-link-purpose="source" href="${html(e.designation_source)}" target="_blank" rel="noreferrer">资格依据 ${html(e.catalogue_designation)} ${icon('external')}</a>`:''}`).join('<br>')}</small></li>`).join('')}</ul>${evidence}</section>`;
 }
@@ -240,7 +240,7 @@ export function renderProfile(vm,helpers) {
     links.push([`${i.owner} · 马主服色`, silk]);
   }
   for (const [name,url] of links) {
-    if (!archive.some(source => source.url === url)) archive.push({source:name,url});
+    archive.push({source:name,url});
   }
   const related = [
     ['母父','broodmare_sire',p.broodmareSire.name],
@@ -266,7 +266,7 @@ export function renderProfile(vm,helpers) {
         ${news}${registration}${career}${records ? `<div data-performance>${renderPerformance(vm)}</div>${renderRacingHistory()}` : ''}
       </section>` : ''}
       ${breeding ? `<section class="profile-section" id="profile-breeding" data-section="breeding"><h3>繁殖生涯</h3>${breeding}</section>` : ''}
-      ${helpers.detailSources(archive)}</div>
+      ${helpers.detailSources(archive, vm.breeding.records)}</div>
     </div>`};
 }
 export function bindProfile(root,panel,state,writeUrlState,vm,helpers,actions) {

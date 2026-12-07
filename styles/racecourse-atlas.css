@@ -1,5 +1,5 @@
 #racecourse-map { padding:0; margin:22px 0 26px; background:none; border:0; }
-.atlas-heading h2 { margin:0 0 10px; font:600 clamp(21px,2.5vw,28px)/1.2 var(--serif, Georgia,serif); }
+.atlas-heading h2 { margin:0 0 10px; font:600 clamp(21px,2.5vw,28px)/1.2 var(--font-display); }
 .atlas-regions,.atlas-filter library-segments { display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:10px;background:var(--neutral-chip); }
 .atlas-regions button,.atlas-filter button { border:0;background:none;padding:7px 11px;min-height:30px;font-size:12px;color:var(--muted);cursor:pointer; }
 .atlas-filter { display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px; }
@@ -47,7 +47,7 @@
 .atlas-detail h4 {font-size:12px;margin:13px 0 5px;}
 .atlas-detail h3 {font-size:18px;overflow-wrap:anywhere;}
 .atlas-detail p {margin:4px 0;}
-.atlas-detail dl {gap:10px;margin:13px 0 8px;}
+.atlas-detail dl {grid-template-columns:max-content minmax(0,1fr);column-gap:clamp(28px,3vw,46px);row-gap:12px;margin:13px 0 8px;}
 .atlas-detail dd {font-size:23px;line-height:1.25;}
 .atlas-detail button {margin:0;min-width:0;padding:4px 2px;text-align:left;border:0;background:none;color:var(--accent);font-size:12px;overflow-wrap:anywhere;}
 .atlas-detail button:hover {text-decoration:underline;}

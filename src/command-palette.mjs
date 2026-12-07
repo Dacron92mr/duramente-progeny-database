@@ -1,4 +1,6 @@
 import { escapeHtml } from './format.mjs';
+import { historyNames } from './life-records.mjs';
+import { icon } from './icons.mjs';
 
 const views = [
   ['产驹列表', 'progeny'], ['种牡马生涯', 'sire'], ['血统分析', 'pedigree'],
@@ -6,42 +8,79 @@ const views = [
 ];
 const normalize = value => String(value ?? '').normalize('NFKC').toLowerCase().trim();
 
-export function commandResults(query, horses) {
-  const term = normalize(query);
+const courseAliases = {
+  '東京':'东京 東京競馬場 Tokyo', '中山':'Nakayama', '京都':'Kyoto', '阪神':'Hanshin',
+  '中京':'Chukyo', '札幌':'Sapporo', '函館':'函馆 Hakodate', '小倉':'小仓 Kokura',
+  '福島':'福岛 Fukushima', '新潟':'Niigata', '大井':'Ohi Oi', '盛岡':'盛冈 Morioka',
+  '浦和':'Urawa', '船橋':'船桥 Funabashi', '川崎':'Kawasaki', '門別':'门别 Monbetsu',
+  '金沢':'金泽 Kanazawa', '水沢':'水泽 Mizusawa', '佐賀':'佐贺 Saga', '園田':'园田 Sonoda',
+  'Sha Tin':'沙田 香港', 'Seoul':'首尔 首爾', 'Meydan':'迈丹 美丹', 'Ascot':'雅士谷',
+  'York':'约克 約克', 'ParisLongchamp':'巴黎隆尚', 'Deauville':'多维尔 多維爾',
+  'Keeneland':'基恩兰 堅蘭', 'Flemington':'弗莱明顿 费明顿', 'King Abdulaziz':'利雅得',
+};
+
+function catalogueStatus(horse) {
+  if (horse.breeding_role === 'Stud Record') return '种牡马';
+  if (horse.breeding_role === 'Progeny Record') return '繁殖母马';
+  return ({'現役':'现役','抹消':'登记注销','中央抹消':'中央登记注销','地方抹消':'地方登记注销','現役外':'非现役登记'})[horse.status] || '状态待核';
+}
+
+export function commandIndex(horses, courses = []) {
   const pages = views.map(([label, view]) => ({ label, kind: '页面', view }));
   pages.push({ label: '更新履历', kind: '页面', url: './updates.html' });
   const years = [...new Set(horses.map(h => h.birth_year).filter(Boolean))].sort();
-  const filters = [
+  const shortcuts = [
+    ...pages,
     { label: '现役', kind: '筛选', filters: { quick: 'active' } },
     { label: '重赏冠军', kind: '筛选', filters: { quick: 'graded' } },
     { label: 'G1 冠军', kind: '筛选', filters: { quick: 'g1' } },
     ...years.map(year => ({ label: year + ' 年出生', kind: '筛选', filters: { year } })),
   ];
-  const matches = [...pages, ...filters].filter(item => normalize(item.label).includes(term));
-  if (!term) return matches;
-  for (const horse of horses) {
-    if ([horse.name, horse.name_en, horse.hkjc_name_zh, horse.search_aliases].some(value => normalize(value).includes(term))) {
-      matches.push({ label: horse.name, detail: [horse.hkjc_name_zh, horse.name_en].filter(Boolean).join(' · '), kind: '产驹', horse: horse.id });
-    }
-    if (matches.length >= 24) break;
+  const entries = horses.map(h => ({
+    label:h.name, detail:[h.hkjc_name_zh,h.name_en].filter(Boolean).join(' · '),
+    aliases:h.search_aliases, kind:'产驹', horse:h.id, year:h.birth_year, status:catalogueStatus(h),
+    grade:['G1','G2','G3'].includes(h.achievement_class) ? h.achievement_class : '',
+  }));
+  for (const [key,kind] of [['broodmare_sire','母父'],['trainer','练马师'],['breeder','生产牧场']]) {
+    const values = new Set(horses.flatMap(h => key==='trainer' ? historyNames(h,key) : [h[key]]).filter(Boolean));
+    for (const label of values) entries.push({label,kind,filters:{[key]:label}});
   }
-  return matches;
+  for (const course of courses) entries.push({label:course,kind:'赛马场',aliases:courseAliases[course],filters:{course}});
+  return [...shortcuts,...entries].map(item => ({
+    ...item, search:normalize([item.label,item.kind,item.aliases,item.detail].filter(Boolean).join(' ')),
+  }));
 }
 
-export function mountCommandPalette({ getHorses, select }) {
+export function commandResults(query, index) {
+  const term = normalize(query);
+  if (!term) return index.filter(item=>item.view || item.url || item.kind==='筛选');
+  const words = term.split(/[\s:：]+/).filter(Boolean);
+  const matches = index.filter(item => words.every(word => item.search.includes(word)));
+  // Exact names precede loose matches, with the usual navigation shortcuts first on ties.
+  const score = item => normalize(item.label) === term ? 0 : normalize(item.label).startsWith(term) ? 1 : 2;
+  return matches.sort((a,b) => score(a)-score(b)).slice(0,24);
+}
+
+function resultMarkup(item,index) {
+  const meta = item.horse ? `<small class="command-meta"><span>${escapeHtml(item.year || '出生年未详')}</span><span>${item.status==='现役'?'<i class="active-horse-dot" aria-hidden="true"></i> ':''}${escapeHtml(item.status)}</span>${item.grade?`<b class="command-grade">${item.grade} · 重赏</b>`:''}</small>` : '';
+  return `<div id="command-${index}" data-index="${index}" role="option"><div><strong>${escapeHtml(item.label)}</strong>${meta}${item.detail?`<small class="command-alias">${escapeHtml(item.detail)}</small>`:''}</div><span class="command-kind">${item.kind}</span></div>`;
+}
+
+export function mountCommandPalette({ getHorses, getCourses, select }) {
   const dialog = document.createElement('dialog');
   dialog.className = 'command-palette';
   dialog.setAttribute('aria-label', '搜索资料库');
-  dialog.innerHTML = '<label><span class="sr-only">搜索马名、页面或筛选</span><input type="search" placeholder="搜索马名、页面或筛选" role="combobox" aria-expanded="true" aria-controls="commandResults" aria-autocomplete="list" autocomplete="off"></label><div id="commandResults" role="listbox" aria-label="搜索结果"></div>';
+  dialog.innerHTML = `<label>${icon('search')}<span class="sr-only">搜索马名、页面或筛选</span><input type="search" placeholder="搜索马名、人物、牧场或赛马场" role="combobox" aria-expanded="true" aria-controls="commandResults" aria-autocomplete="list" autocomplete="off"></label><div id="commandResults" role="listbox" aria-label="搜索结果"></div><footer class="command-keys"><span><kbd>↑↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></footer>`;
   document.body.append(dialog);
   const input = dialog.querySelector('input');
   const list = dialog.querySelector('[role=listbox]');
-  let horses = [], results = [], active = 0;
+  let horses = [], courses = [], index = commandIndex([]), results = [], active = 0;
+  let horsesLoaded, coursesLoaded;
   let trigger;
   function close() {
     dialog.close();
     if (trigger?.isConnected && trigger !== document.body) trigger.focus({ preventScroll: true });
-    else document.querySelector('#commandOpen')?.focus({ preventScroll: true });
+    else document.querySelector('#commandOpen, #archiveCommand')?.focus({ preventScroll: true });
   }
   function highlight(index) {
     active = index;
@@ -51,10 +90,8 @@ export function mountCommandPalette({ getHorses, select }) {
     list.children[index].scrollIntoView({ block: 'nearest' });
   }
   function render() {
-    results = commandResults(input.value, horses);
-    list.innerHTML = results.map((r, i) =>
-      `<div id="command-${i}" data-index="${i}" role="option"><div><strong>${escapeHtml(r.label)}</strong>${r.detail ? `<small>${escapeHtml(r.detail)}</small>` : ''}</div><span>${r.kind}</span></div>`
-    ).join('') || '<p role="status">没有找到匹配项</p>';
+    results = commandResults(input.value, index);
+    list.innerHTML = results.map(resultMarkup).join('') || '<p role="status">没有找到匹配项</p>';
     highlight(0);
   }
   function choose(index) {
@@ -90,7 +127,16 @@ export function mountCommandPalette({ getHorses, select }) {
     dialog.showModal();
     input.focus();
     render();
-    try { horses = await getHorses(); } catch { return; }
-    if (dialog.open) render();
+    const refresh = () => {
+      const previous = results[active];
+      index = commandIndex(horses, courses);
+      if (dialog.open) {
+        render();
+        const retained = results.findIndex(r => r.label === previous?.label && r.kind === previous.kind);
+        if (retained > 0) highlight(retained);
+      }
+    };
+    horsesLoaded ||= getHorses().then(data => { horses = data; refresh(); }).catch(() => { horsesLoaded = null; });
+    coursesLoaded ||= getCourses().then(data => { courses = data; refresh(); }).catch(() => { coursesLoaded = null; });
   };
 }

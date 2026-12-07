@@ -148,84 +148,8 @@ body.drawer-open {
   padding: 14px;
 }
 
-.stud-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: flex-start;
-  gap: 12px;
-}
-
-.stud-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.stud-chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 30px;
-  border-radius: 999px;
-  padding: 4px 11px;
-  background: var(--panel-soft);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-
-.stud-news a {
-  color: var(--accent);
-  font-weight: 800;
-  text-decoration: none;
-}
-
 .stud-note {
   margin-top: 6px;
-  font-size: 13px;
-}
-
-.stud-profile h3 {
-  margin: 14px 0 8px;
-  font-size: 14px;
-}
-
-.stud-table-wrap {
-  max-width: 100%;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  /* The opaque local layers cover each shadow when its edge is reached. */
-  background:
-    linear-gradient(to right, var(--panel) 40%, transparent) left center / 30px 100% local,
-    linear-gradient(to left, var(--panel) 40%, transparent) right center / 30px 100% local,
-    linear-gradient(to right, var(--line), transparent) left center / 12px 100% scroll,
-    linear-gradient(to left, var(--line), transparent) right center / 12px 100% scroll;
-  background-repeat: no-repeat;
-}
-
-.stud-table {
-  min-width: 620px;
-}
-
-.stud-table th, .stud-table td { background: transparent; }
-
-.stud-table.compact-table {
-  min-width: 260px;
-}
-
-.stud-table th,
-.stud-table td {
-  padding: 8px 10px;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-.stud-news {
-  margin: 0;
-  padding-left: 18px;
   font-size: 13px;
 }
 
@@ -331,4 +255,7 @@ body.drawer-open {
 
 .source-section { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: 12px; }
 .source-section summary { cursor: pointer; min-height: 36px; }
-.source-section li { margin-bottom: 8px; }
+.source-section ul { display:flex; flex-wrap:wrap; gap:7px 10px; list-style:none; margin:4px 0 0; padding:0; }
+.source-section li { display:inline-flex; align-items:baseline; flex-wrap:wrap; gap:5px; max-width:100%; padding:3px 9px; border-radius:8px; background:var(--subtle, var(--panel)); }
+.source-section li a { overflow-wrap:anywhere; }
+.source-section time { color:var(--muted); font-size:11px; font-variant-numeric:tabular-nums; }

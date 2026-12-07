@@ -59,27 +59,20 @@
 .index-readings strong { font-size: clamp(19px,2vw,27px); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
 .win-history { margin: 24px 0; }
 .win-history > h2 { margin-bottom: 12px; }
-.career-honours {
-  gap: 0;
-  margin: 0 0 16px;
-  border-block: 1px solid var(--line);
+.career-honours {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:4px 0 22px}
+.career-honour {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:5px 8px;
+  min-width:0;padding:clamp(14px,2vw,22px);border:1px solid var(--card-border);border-radius:var(--radius-card);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--gold) 5%,var(--panel)),var(--panel) 66%);box-shadow:var(--card-shadow);
 }
-.career-honours .career-honour {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 5px 8px;
-  padding: 14px 16px;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  background: transparent;
-}
-.career-honours .career-honour + .career-honour { border-inline-start: 1px solid var(--line); }
-.career-honour time { color: var(--accent); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
-.career-honour h3 { grid-column: 1 / -1; font-size: 16px; margin: 0; }
-.career-honours .career-honour span { color: var(--muted); }
-.career-honours .career-honour a { grid-row: 1; grid-column: 2; color: var(--muted); text-decoration: none; }
-.career-honours .career-honour a svg { width: 12px; height: 12px; }
+.career-honour time {color:var(--ink);font:600 clamp(26px,3vw,38px)/1.1 var(--font-display,serif);letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums}
+.honour-emblem {align-self:start;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--gold) 9%,var(--panel));color:var(--gold)}
+.honour-emblem svg {width:22px;height:22px}
+.career-honour h3,.career-honour > span:not(.honour-emblem),.career-honour a {grid-column:1 / -1}
+.career-honour h3 {font-size:16px;line-height:1.4;margin:9px 0 0;color:var(--ink)}
+.career-honour > span:not(.honour-emblem),.career-honour a {color:var(--muted);font-size:12px;font-weight:400}
+.career-honour a {margin-top:6px;justify-self:start}
+.career-honour a svg {width:12px;height:12px}
 .farm-exhibits > [data-sankey-slot] { min-width: 0; }
 .farm-exhibits { align-items: start; }
 #clubFarmExhibit .sankey-viewport { max-height: 620px; overflow: auto; }
@@ -104,19 +97,13 @@
   .annual-exhibits { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
-  .career-honours { grid-template-columns: 1fr; }
-  .career-honours .career-honour {
-    grid-template-columns: 40px minmax(0,1fr) auto;
-    align-items: center;
-    column-gap: 9px;
-    row-gap: 2px;
-    padding: 9px 0;
-  }
-  .career-honours .career-honour + .career-honour { border-inline-start: 0; border-top: 1px solid var(--line); }
-  .career-honour time { grid-column: 1; grid-row: 1 / 3; }
-  .career-honour h3 { grid-column: 2; grid-row: 1; font-size: 15px; }
-  .career-honours .career-honour span { grid-column: 2; grid-row: 2; }
-  .career-honours .career-honour a { grid-column: 3; grid-row: 1 / 3; }
+  .career-honours {grid-template-columns:1fr;gap:8px}
+  .career-honour {grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:12px 14px}
+  .career-honour time {grid-row:1 / 3;font-size:25px}
+  .career-honour h3 {grid-area:1 / 2;margin:0;font-size:15px}
+  .career-honour > span:not(.honour-emblem) {grid-area:2 / 2}
+  .career-honour a {grid-area:3 / 2;margin:0}
+  .honour-emblem {grid-column:3;grid-row:1 / 4;align-self:center}
   .exhibit-choices { width: 100%; }
   .exhibit-choices button { min-height: 38px; padding-inline: 5px; }
   .exhibit-pane > .chart-card > .chart-canvas { height: 265px; min-height: 240px; }

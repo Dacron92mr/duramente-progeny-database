@@ -16,10 +16,10 @@ for attempt in 1 2 3; do
   python scripts/sync_meta.py --report "$report" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
   git add data/sync_meta.json
   if [[ -f .github/sync/race_refresh.json ]]; then git add .github/sync/race_refresh.json; fi
-  if [[ "$status" == 0 ]]; then git add data index.html; fi
+  if [[ "$status" == 0 ]]; then git add data; fi
   if git diff --cached --quiet; then exit "$status"; fi
   changed=false
-  if ! git diff --cached --quiet -- data index.html; then changed=true; fi
+  if ! git diff --cached --quiet -- data; then changed=true; fi
   git config user.name 'github-actions[bot]'
   git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
   base=$(git rev-parse HEAD)

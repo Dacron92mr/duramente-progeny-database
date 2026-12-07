@@ -1,5 +1,6 @@
 import { applyShellTheme, bindSidebar, renderLibraryShell, syncSidebarButton } from './library-shell.mjs';
 import { mountCommandPalette } from './command-palette.mjs';
+import { createDataClient } from './data.mjs';
 import { readPreference } from './preferences.mjs';
 import { mountRecentUpdates, mountSyncFootnote, mountUpdateHistory } from './updates.mjs';
 
@@ -18,15 +19,10 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
   if (theme.value === 'system') applyShellTheme('system', false);
 });
 
-async function fetchData(name) {
-  const response = await fetch(`./data/${name}`, { cache: 'no-cache' });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return response.json();
-}
-
-let horses;
+const { fetchStaticData: fetchData, getHorsesWithHistory, getStaticHorses } = createDataClient();
 const openCommand = mountCommandPalette({
-  getHorses: async () => horses ||= await fetchData('horses.json'),
+  getHorses: () => getHorsesWithHistory().catch(getStaticHorses),
+  getCourses: async () => Object.keys((await fetchData('analytics/racecourse_population.json')).courses),
   select(command) {
     if (command.url) { location.assign(command.url); return; }
     const query = new URLSearchParams(command.filters || (command.horse ? { horse: command.horse } : { view: command.view }));
@@ -44,7 +40,11 @@ mountRecentUpdates(document.querySelector('#sidebarUpdates'), fetchData);
 mountSyncFootnote(document.querySelector('#syncFootnote'), fetchData);
 const host = document.querySelector('#updates');
 async function load() {
-  try { mountUpdateHistory(host, await fetchData('updates.json')); }
+  try {
+    const edition = await fetchData('updates_recent.json').catch(() => ({}));
+    const revision = [window.STATIC_DATA_VERSION, edition.archive_version].filter(Boolean).join('.');
+    mountUpdateHistory(host, await fetchData('updates.json', revision));
+  }
   catch {
     host.innerHTML = '<p role="alert">暂时无法读取动态。<button type="button">重试</button></p>';
     host.querySelector('button').onclick = load;

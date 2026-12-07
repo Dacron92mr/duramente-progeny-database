@@ -94,10 +94,5 @@ export function comparisonText(
     Math.abs(difference) < 0.05
       ? `${groupA.key}与${groupB.key}的${label}相同（按显示精度）。`
       : `${leader}的${label}高出 ${displayOneDecimal(Math.abs(difference))} ${unit}。`;
-  const sampleWarning =
-    Math.min(groupA.n, groupB.n) < 5
-      ? '其中一组产驹较少，结果仅供参考。'
-      : '';
-
-  return `${summary}两组分别收录 ${groupA.n} 匹与 ${groupB.n} 匹产驹。${sampleWarning}`;
+  return `${summary}两组分别收录 ${groupA.n} 匹与 ${groupB.n} 匹产驹。`;
 }

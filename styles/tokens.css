@@ -1,6 +1,7 @@
 /* Surfaces, materials and motion shared by the archive and its reading views. */
 :root {
   color-scheme: light;
+  --font-display: "Hiragino Mincho ProN", "YuMincho", "Noto Serif JP", "Songti SC", ui-serif, serif;
   --paper: #F5F5F7;
   --panel: #FFFFFF;
   --panel-soft: #F8F8FA;

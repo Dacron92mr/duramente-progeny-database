@@ -9,17 +9,18 @@ export function createDataClient() {
   };
 
   const pending = new Map();
-  let horsesRequest;
+  let historicalHorses;
   const isLiveDigest = path => ['updates_recent.json','sync_meta.json','news_sync_meta.json'].includes(path) || path.startsWith('horse_news/');
-  function fetchStaticData(path) {
-    if (!pending.has(path)) {
-      const request = fetchUncached(path).then(data => {
-        if (isLiveDigest(path)) pending.delete(path);
+  function fetchStaticData(path, revision) {
+    const key = revision ? path + "@" + revision : path;
+    if (!pending.has(key)) {
+      const request = fetchUncached(path, revision).then(data => {
+        if (isLiveDigest(path)) pending.delete(key);
         return data;
-      }, error => { pending.delete(path); throw error; });
-      pending.set(path, request);
+      }, error => { pending.delete(key); throw error; });
+      pending.set(key, request);
     }
-    return pending.get(path);
+    return pending.get(key);
   }
   function staticBase() {
     return String(window.STATIC_DATA_BASE || "").replace(/\/$/, "");
@@ -29,8 +30,8 @@ export function createDataClient() {
     return Boolean(staticBase());
   }
 
-  async function fetchUncached(path) {
-    const version = String(window.STATIC_DATA_VERSION || "");
+  async function fetchUncached(path, revision) {
+    const version = String(revision || window.STATIC_DATA_VERSION || "");
     let lastError;
 
     for (let attempt = 0; attempt < 3; attempt += 1) {
@@ -56,16 +57,21 @@ export function createDataClient() {
   }
 
   async function getStaticHorses() {
-    if (staticData.horses) return staticData.horses;
-    horsesRequest ||= Promise.all([fetchStaticData("horses.json"),fetchStaticData('career_history.json')]).then(([horses,history])=>{
-      staticData.horses=horses.map(h=>({...h,affiliation_history:history.horses?.[String(h.id)]?.affiliations||[]}));
-      return staticData.horses;
-    }).catch(error=>{horsesRequest=null;throw error;});
-    return horsesRequest;
+    staticData.horses ||= await fetchStaticData('horses.json');
+    return staticData.horses;
+  }
+
+  function getHorsesWithHistory() {
+    historicalHorses ||= Promise.all([getStaticHorses(), fetchStaticData('career_history.json')])
+      .then(([horses, history]) => horses.map(horse => ({
+        ...horse, affiliation_history: history.horses?.[horse.id]?.affiliations || [],
+      }))).catch(error => { historicalHorses = null; throw error; });
+    return historicalHorses;
   }
 
   async function listPopulation(params) {
-    const horses = await getStaticHorses();
+    const needsHistory = ['trainer','owner','q'].some(key => params.get(key));
+    const horses = await (needsHistory ? getHorsesWithHistory() : getStaticHorses());
     const course = params.get('course');
     if (!course) return horses;
     const index = await getAnalytics('racecourse_population');
@@ -105,5 +111,5 @@ export function createDataClient() {
   }
 
 
-  return { listPopulation, staticData, isStaticMode, fetchStaticData, getStaticHorses, getJson, getAnalytics };
+  return { listPopulation, staticData, isStaticMode, fetchStaticData, getStaticHorses, getHorsesWithHistory, getJson, getAnalytics };
 }

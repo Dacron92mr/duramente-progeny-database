@@ -13,7 +13,7 @@ function paper(reference) {
   return `<li data-reference-id="${html(reference.id)}">
     <span class="reference-byline">${html(reference.authors)} · ${reference.year} · ${html(reference.publisher)}</span>
     ${outbound(reference.title, reference.url, 'research-citation')}
-    <p>${html(reference.summary)}</p><p class="reference-limit">${html(reference.limitations)}</p>${doi}
+    <p>${html(reference.summary)}</p>${doi}
   </li>`;
 }
 

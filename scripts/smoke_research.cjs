@@ -1,3 +1,4 @@
+const { chooseOption } = require('./browser-choice.cjs');
 const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 (async()=>{
 const browser=await (process.env.TEST_BROWSER==='webkit'?webkit:chromium).launch(process.env.TEST_BROWSER==='webkit'?{}:{executablePath:process.env.CHROME_PATH});const page=await browser.newPage();const out=process.env.TEST_OUTPUT_DIR||'test-results';fs.mkdirSync(out,{recursive:true});const base=process.env.TEST_BASE_URL||'http://127.0.0.1:8765/';const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('**/show_photo.php?**',r=>r.abort());
@@ -18,16 +19,16 @@ for(const [region,countries,count] of [['europe',['UK','France'],4],['australia'
 }
 await page.unroute('**/echarts@*/**');
 for(const width of [390,430])for(const theme of ['light','dark']){
- await page.setViewportSize({width,height:844});await page.goto(base+'?view=racecourse');await page.locator('#racecourseContent[data-loaded]').waitFor({timeout:30000});await page.selectOption('#themeMode',theme);
+ await page.setViewportSize({width,height:844});await page.goto(base+'?view=racecourse');await page.locator('#racecourseContent[data-loaded]').waitFor({timeout:30000});await chooseOption(page.locator('#themeMode'),theme);
  await page.locator('[data-atlas-region="japan"]').click();
  await page.locator('.atlas-paper .atlas-status').waitFor({state:'hidden'});
  const map=page.locator('svg.atlas-svg');
  const initial=Number(await map.getAttribute('data-scale'));
  await page.getByRole('button',{name:'放大地图',exact:true}).click();assert(Number(await map.getAttribute('data-scale'))>initial);
  await page.locator('#mapReset').click();assert.equal(await page.locator('#mapRegion').inputValue(),'east');
- await page.selectOption('#mapRegion','all');await page.locator('[data-map-scope="JRA"]').click();assert.equal(await page.locator('[data-course-name]').count(),10);
+ await chooseOption(page.locator('#mapRegion'),'all');await page.locator('[data-map-scope="JRA"]').click();assert.equal(await page.locator('[data-course-name]').count(),10);
  await page.locator('[data-map-scope="NAR"]').click();assert((await page.locator('[data-course-name]').count())>0);
- await page.locator('[data-map-scope="All"]').click();await page.selectOption('#mapRegion','east');
+ await page.locator('[data-map-scope="All"]').click();await chooseOption(page.locator('#mapRegion'),'east');
  await map.scrollIntoViewIfNeeded();
  const beforePan=await map.getAttribute('data-center');
  const panBox=await map.boundingBox();await page.mouse.move(panBox.x+40,panBox.y+50);await page.mouse.down();await page.mouse.move(panBox.x+100,panBox.y+95,{steps:6});await page.mouse.up();
@@ -47,7 +48,7 @@ for(const width of [390,430])for(const theme of ['light','dark']){
 }
 for(const kind of ['sire','pedigree','production'])for(const width of [390,1440]){
  await page.setViewportSize({width,height:900});await page.goto(base+'?view='+kind);await page.locator('#'+kind+'Content[data-loaded]').waitFor({timeout:30000});
- await page.locator('.comparison-tool').click(); const work=page.locator('[data-workbench]');if(kind==='sire'){await work.locator('[data-study-age]').selectOption('5');assert(!(await work.locator('[data-compare="a"] option').evaluateAll(options=>options.map(o=>o.value))).includes('2022'));}else{await work.locator('[data-study-year]').selectOption('2019');await work.locator('[data-study-sex]').selectOption('牝');await work.locator('[data-study-min]').selectOption('1');}
+ await page.locator('.comparison-tool').click(); const work=page.locator('[data-workbench]');if(kind==='sire'){await chooseOption(work.locator('[data-study-age]'),'5');assert(!(await work.locator('[data-compare="a"] option').evaluateAll(options=>options.map(o=>o.value))).includes('2022'));}else{await chooseOption(work.locator('[data-study-year]'),'2019');await chooseOption(work.locator('[data-study-sex]'),'牝');await chooseOption(work.locator('[data-study-min]'),'1');}
  const canvas=work.locator('.study-chart');await canvas.scrollIntoViewIfNeeded();
  // convertToPixel reports final coordinates while marks may still be entering.
  await page.waitForFunction(el=>window.echarts.getInstanceByDom(el)?.getZr().animation.isFinished(),await canvas.elementHandle());
@@ -59,8 +60,8 @@ for(const kind of ['sire','pedigree','production'])for(const width of [390,1440]
  });
  const cb=await canvas.boundingBox();await page.mouse.click(cb.x+datum.pixel[0],cb.y+datum.pixel[1]);
  assert.equal(await work.locator('[data-compare="a"]').inputValue(),datum.key);
- await work.locator('[data-compare="a"]').selectOption({index:0});const selected=await work.locator('[data-compare="a"]').inputValue();
- for(const theme of ['light','dark']){await page.selectOption('#themeMode',theme);await work.screenshot({path:path.join(out,`study-${kind}-${width}-${theme}.png`)});}
+ await chooseOption(work.locator('[data-compare="a"]'),{index:0});const selected=await work.locator('[data-compare="a"]').inputValue();
+ for(const theme of ['light','dark']){await chooseOption(page.locator('#themeMode'),theme);await work.screenshot({path:path.join(out,`study-${kind}-${width}-${theme}.png`)});}
  const link=work.locator('[data-open-population]').first();const n=Number((await link.innerText()).match(/\d+/)[0]);await link.click();await page.locator('#horseRows [data-id]').first().waitFor({state:'attached'});assert((await page.locator('#resultCount').innerText()).includes(String(n)));assert.equal(new URL(page.url()).searchParams.get(kind==='sire'?'year':kind==='pedigree'?'broodmare_sire':'breeder'),selected);console.log('PASS research',kind,width);
 }
 for(const id of [1,4]){

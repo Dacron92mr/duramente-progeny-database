@@ -79,8 +79,8 @@
           return {...d,name:String(categories[i]),category:categories[i],originalValue:valid?value:null,counts,value:[valid?value:null,i],itemStyle:style};
         });
 
-        return {...s,type:'bar',barMaxWidth:16,barGap:'20%',itemStyle:{...s.itemStyle,color:typeof s.itemStyle?.color==='object'?color:s.itemStyle?.color||color,opacity:.95},encode:{x:0,y:1},data,
-          markPoint:undefined,label:{show:series.length<=3,position:'right',distance:8,color:theme.text,fontSize:11,formatter:p=>p.data.originalValue==null?'':number(p.data.originalValue)+(rate?'%':'')},markLine:s.markLine?{...s.markLine,data:s.markLine.data?.map(m=>!horizontal&&m.yAxis!=null?{...m,xAxis:m.yAxis,yAxis:undefined}:m)}:undefined};
+        return {...s,type:'bar',barMaxWidth:series.length===1?24:14,barGap:'28%',itemStyle:{...s.itemStyle,color:typeof s.itemStyle?.color==='object'?color:s.itemStyle?.color||color,opacity:.95},encode:{x:0,y:1},data,
+          markPoint:undefined,label:{show:series.length===1,position:'right',distance:8,color:theme.text,fontSize:11,formatter:p=>p.data.originalValue==null?'':number(p.data.originalValue)+(rate?'%':'')},markLine:s.markLine?{...s.markLine,data:s.markLine.data?.map(m=>!horizontal&&m.yAxis!=null?{...m,xAxis:m.yAxis,yAxis:undefined}:m)}:undefined};
       });
       option.tooltip={trigger:'item',confine:true,formatter:p=>{
         if(!p.data||p.seriesType==='custom')return '';
@@ -132,9 +132,9 @@
       option.yAxis=[{type:'category',inverse:true,data:rows.map(r=>r.label),axisLabel:{fontSize:11,color:theme.muted,width:small?95:170,overflow:'truncate'},axisLine:{show:false},axisTick:{show:false}}];
       option.grid={left:8,right:10,top:32,bottom:62,containLabel:true};
       option.legend=undefined;
-      option.visualMap={min:0,max:3,dimension:2,orient:'horizontal',left:'center',bottom:0,itemWidth:10,itemHeight:120,text:['≥3倍全库','0倍'],inRange:{color:ctx.sequential||['#EDF3FC','#AABDE8','#4B64A8']}};
-      const data=rows.flatMap((r,y)=>metrics.map((m,x)=>({value:[x,y,all[m[1]]?r[m[1]]/all[m[1]]:null],raw:r,name:r.label,metric:m,label:{color:all[m[1]]&&r[m[1]]/all[m[1]]>1.8?'#fff':'#202024'}})));
-      option.series=[{type:'heatmap',data,itemStyle:{borderColor:theme.surface,borderWidth:3},label:{show:true,fontSize:11,formatter:p=>p.value[2]==null?'—':`${number(p.value[2])}×`}}];
+      option.visualMap={min:0,max:3,dimension:2,orient:'horizontal',left:'center',bottom:0,itemWidth:10,itemHeight:120,text:['≥3倍全库','0倍'],inRange:{color:ctx.sequential||['#EBF4F5','#BBDADF','#78AEBD','#477D9C','#395E84']}};
+      const data=rows.flatMap((r,y)=>metrics.map((m,x)=>({value:[x,y,all[m[1]]?r[m[1]]/all[m[1]]:null],raw:r,name:r.label,metric:m,label:{color:all[m[1]]&&r[m[1]]/all[m[1]]>2.55?'#fff':'#132837'}})));
+      option.series=[{type:'heatmap',data,itemStyle:{borderColor:theme.surface,borderWidth:3,borderRadius:6},label:{show:true,fontSize:11,formatter:p=>p.value[2]==null?'—':`${number(p.value[2])}×`}}];
       option.tooltip={trigger:'item',confine:true,formatter:p=>`${esc(p.data.raw.label)} · ${p.data.raw.foals}匹<br>${p.data.metric[0]}：${number(p.data.raw[p.data.metric[1]]*(p.data.metric[2]==='%'?100:1))}${p.data.metric[2]}<br>相对全库 ${p.value[2]==null?'无基线':number(p.value[2])+'倍'}`};
       height=Math.max(420,rows.length*34+100);
       note='比较各项指标相对全库的倍数；颜色越深，倍数越高。点选查看数值。';

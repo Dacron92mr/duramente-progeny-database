@@ -1,3 +1,4 @@
+const { chooseOption } = require('./browser-choice.cjs');
 const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 (async()=>{
  const browser=await (process.env.TEST_BROWSER==='webkit'?webkit:chromium).launch(process.env.TEST_BROWSER==='webkit'?{}:{executablePath:process.env.CHROME_PATH});
@@ -12,7 +13,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   }
  };
  for(const width of [390,430,768,1440])for(const theme of ['light','dark']){
-  await page.setViewportSize({width,height:1000});await page.goto(base);await page.locator('#horseRows [data-id]').first().waitFor({state:'attached'});await page.selectOption('#themeMode',theme);
+  await page.setViewportSize({width,height:1000});await page.goto(base);await page.locator('#horseRows [data-id]').first().waitFor({state:'attached'});await chooseOption(page.locator('#themeMode'),theme);
   assert.equal(await page.locator('.progeny-table th').filter({hasText:'最高成就'}).count(),0);
   for(const mode of ['compact','detailed']){
    await page.getByRole('button',{name:'更多列表选项'}).click();await page.locator(`button[data-display-mode="${mode}"]`).click();
@@ -22,23 +23,23 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
     await page.screenshot({path:`${out}/list-${mode}.png`});
    }
   }
-  await page.goto(base+'?view=pedigree');await page.locator('.comparison-tool').click();await page.locator('[data-study-result]').waitFor();await page.selectOption('#themeMode',theme);
+  await page.goto(base+'?view=pedigree');await page.locator('.comparison-tool').click();await page.locator('[data-study-result]').waitFor();await chooseOption(page.locator('#themeMode'),theme);
   const chartState=()=>page.evaluate(()=>window.echarts.getInstanceByDom(document.querySelector('#pedigreeInvestigationChart')).getOption());
   const state=await chartState(),groups=state.series.find(s=>s.id==='groups').data;
   const coincident=groups.find(d=>groups.some(other=>other.key!==d.key&&String(other.value)===String(d.value)));
   if(coincident){
    const other=groups.find(d=>d.key!==coincident.key&&String(d.value)===String(coincident.value));
-   await page.selectOption('[data-compare="a"]',coincident.key);await page.selectOption('[data-compare="b"]',other.key);
+   await chooseOption(page.locator('[data-compare="a"]'),coincident.key);await chooseOption(page.locator('[data-compare="b"]'),other.key);
    const pair=(await chartState()).series.filter(s=>s.id.startsWith('selection-'));
    assert.deepEqual(pair[0].data[0].value,pair[1].data[0].value);assert.notEqual(pair[0].data[0].key,pair[1].data[0].key);
    assert.deepEqual(pair.map(s=>s.data[0].label.formatter),['A','B']);
   }
-  const chosen=groups[2].key;await page.selectOption('[data-compare="a"]',chosen);
+  const chosen=groups[2].key;await chooseOption(page.locator('[data-compare="a"]'),chosen);
   let updated=await chartState();assert.equal(updated.series.find(s=>s.id==='selection-a').data[0].key,chosen);assert((await page.locator('.comparison-a').innerText()).includes(chosen));
-  await page.selectOption('[data-compare="b"]',chosen);updated=await chartState();
+  await chooseOption(page.locator('[data-compare="b"]'),chosen);updated=await chartState();
   assert.deepEqual(updated.series.find(s=>s.id==='selection-a').data[0].value,updated.series.find(s=>s.id==='selection-b').data[0].value);
   assert.equal(await page.locator('[data-selection-key] .selection-key').count(),2);
-  await page.selectOption('[data-compare="a"]',groups[0].key);await page.selectOption('[data-compare="b"]',groups[1].key);
+  await chooseOption(page.locator('[data-compare="a"]'),groups[0].key);await chooseOption(page.locator('[data-compare="b"]'),groups[1].key);
   const target=groups.find(d=>d.key!==groups[0].key&&d.key!==groups[1].key&&groups.filter(x=>String(x.value)===String(d.value)).length===1);
   const chart=page.locator('#pedigreeInvestigationChart');await chart.scrollIntoViewIfNeeded();const box=await chart.boundingBox();
   const pixel=await page.evaluate(value=>window.echarts.getInstanceByDom(document.querySelector('#pedigreeInvestigationChart')).convertToPixel({seriesIndex:0},value),target.value);
@@ -46,10 +47,10 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   assert.equal((await chartState()).series.find(s=>s.id==='selection-a').data[0].key,target.key);
   await page.mouse.move(0,0);await page.evaluate(()=>window.echarts.getInstanceByDom(document.querySelector('#pedigreeInvestigationChart')).dispatchAction({type:'hideTip'}));
   await page.setViewportSize({width,height:1400});await page.locator('[data-compare="b"]').focus();await page.evaluate(()=>window.echarts.getInstanceByDom(document.querySelector('#pedigreeInvestigationChart')).dispatchAction({type:'hideTip'}));await page.waitForTimeout(250);await page.locator('.study-evidence').screenshot({path:`${out}/comparison-${width}-${theme}.png`});
-  await page.setViewportSize({width,height:1000});await page.goto(base+'?view=racecourse');await page.locator('#racecourseContent[data-loaded]').waitFor();await page.selectOption('#themeMode',theme);
+  await page.setViewportSize({width,height:1000});await page.goto(base+'?view=racecourse');await page.locator('#racecourseContent[data-loaded]').waitFor();await chooseOption(page.locator('#themeMode'),theme);
   await page.locator('[data-atlas-region="japan"]').click();
   await page.locator('.atlas-paper .atlas-status').waitFor({state:'hidden'});
-  await page.selectOption('#mapRegion','all');
+  await chooseOption(page.locator('#mapRegion'),'all');
   const canvas=page.locator('svg.atlas-svg');await canvas.scrollIntoViewIfNeeded();
   const cluster=canvas.locator('.is-cluster').first();
   if (await cluster.count()){
@@ -59,7 +60,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
     assert.equal(await page.locator('[data-cluster-course]').count(),count);
     await page.locator('[data-cluster-course]').first().click();assert(await page.locator('[data-course-population]').isVisible());
   }
-  await page.selectOption('#mapRegion','east');await page.locator('[data-course-name="東京"]').click();assert((await page.locator('.map-detail').innerText()).includes('東京'));
+  await chooseOption(page.locator('#mapRegion'),'east');await page.locator('[data-course-name="東京"]').click();assert((await page.locator('.map-detail').innerText()).includes('東京'));
   await page.locator('#mapReset').click();await page.setViewportSize({width,height:1400});await page.locator('.map-stage').screenshot({path:`${out}/map-${width}-${theme}.png`});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));console.log('PASS grades, A/B and circular map',width,theme);
  }

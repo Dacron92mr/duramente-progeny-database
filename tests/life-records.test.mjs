@@ -1,4 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {createDetailContent} from '../src/detail-content.mjs';
 import {breedingOutcome,renderBreedingYears,historyNames,affiliationChanges,renderAffiliations,renderRegistration} from '../src/life-records.mjs';
 import {filterAndSortHorses} from '../src/filtering.mjs';
 import {raceJurisdiction,renderRaceHistory,raceSelection,isGradedRace} from '../src/race-history.mjs';
@@ -98,4 +99,20 @@ test('generic local affiliation does not create a duplicate trainer tenure',()=>
  assert.doesNotMatch(renderAffiliations(events),/马主：大黒富美子/);
  assert.equal(affiliationChanges([{trainer:'A',affiliation:'地'},{trainer:'A',affiliation:'栗東'}]).length,2);
  assert.equal(affiliationChanges([{trainer:'A',affiliation:'岩手'},{trainer:'A',affiliation:'西脇'}]).length,2);
+});
+
+test('annual stallion records include breeding outcomes and racing progeny when reported',()=>{
+ const card=renderBreedingYears({role:'stallion',fees:[{year:2025,runners_count:8,winners_count:3,representative:'Example'}],stallion_stats:[{year:2025,bred_total:10,bred_thoroughbred:10,no_foal:1,changed_mating:0}]});
+ for(const [label,value] of [['出赛马',8],['胜马',3],['代表产驹','Example'],['无产驹等',1],['改配',0]])assert(card.includes('<dt>'+label+'</dt><dd>'+value+'</dd>'));
+ assert.doesNotMatch(card,/其中纯血马|<table|<dd>—/);
+});
+test('profile citations deduplicate equivalent URLs while retaining distinct documents and the latest observed date',()=>{
+ const render=createDetailContent({}).detailSources;
+ const html=render([
+  {url:'http://www.jbis.jp/horse/1?b=2&a=1#title',source:'jbis',fetched_at:'2026-01-01'},
+  {url:'https://www.jbis.or.jp/horse/1/?a=1&b=2&utm_source=test',source:'jbis',fetched_at:'2026-05-01'},
+  {url:'https://db.netkeiba.com/horse/1/'},{url:'https://db.netkeiba.com/horse/2/'},{url:'javascript:void(0)'}
+ ],[{studbook_url:'https://www.studbook.jp/users/horse?id=1'}]);
+ assert.equal((html.match(/>JBIS /g)||[]).length,1);assert.equal((html.match(/>netkeiba /g)||[]).length,2);
+ assert.match(html,/Japan Stud Book/);assert.match(html,/2026-05-01/);assert.doesNotMatch(html,/2026-01-01|javascript:/);
 });

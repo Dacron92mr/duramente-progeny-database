@@ -15,6 +15,11 @@ const { chromium } = require('playwright');
       await page.keyboard.press('Control+k');
       await input.fill(term);
       await page.getByRole('option').filter({ hasText: expected }).first().waitFor();
+      if (term === 'Titleholder') {
+        const match = page.locator('#commandResults [role=option]').filter({hasText:expected}).first();
+        assert.match(await match.innerText(),/2018/);
+        assert.match(await match.innerText(),/G1/);
+      }
       await page.keyboard.press('Escape');
       await page.locator('dialog.command-palette').waitFor({ state: 'hidden' });
     }

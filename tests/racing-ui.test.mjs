@@ -8,7 +8,8 @@ import { state as defaults } from '../src/state.mjs';
 test('explicit race grades never turn participation or local codes into horse achievements', () => {
   assert.equal(gradeClass('GⅠ'),'grade-g1');
   for(const value of ['Jpn1','J.G1','Unknown','参加G1','Listed']) assert.equal(gradeClass(value),'grade-other');
-  assert.match(raceLabel('有馬記念(GI)'),/赛事等级；不代表本马获胜/);
+  const gradedRace=raceLabel('有馬記念(GI)');
+  assert.match(gradedRace,/class="grade-pill grade-g1" title="本场比赛的赛事等级">G1/);
   assert(!raceLabel('日本ダービー').includes('grade-g1'));
   assert.match(raceLabel('<script>(GIII)'),/&lt;script&gt;/);
   assert.match(affiliationBadge('美浦'),/miho/); assert.match(affiliationBadge('栗東'),/ritto/);
@@ -22,7 +23,7 @@ test('full profile round trips on Pages and disappears when the horse closes',()
 test('chart reading contexts distinguish race starts from independent progeny and AEI',()=>{
   assert.match(chartContext('racecourseSurfaceChart')[1],/正式名次的出赛/);
   assert.match(chartContext('sireAnnualIndexChart')[1],/同期全部出赛马/);
-  assert.match(chartContext('bmsSireEfficiencyChart')[1],/各组产驹数/);
+  assert.match(chartContext('bmsSireEfficiencyChart')[1],/母父组的胜马率.*该组产驹数/);
 });
 
 test('racing badges retain readable text in both themes', async()=>{

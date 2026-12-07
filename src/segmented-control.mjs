@@ -11,7 +11,7 @@ export function defineLibrarySegments() {
         this.positionThumb();
       });
       this.selection.observe(this, { subtree: true, childList: true, attributes: true,
-        attributeFilter: ['class', 'hidden', 'aria-selected', 'aria-pressed'] });
+        attributeFilter: ['class', 'hidden', 'aria-selected', 'aria-pressed', 'aria-checked'] });
       this.positionThumb();
     }
 
@@ -27,7 +27,7 @@ export function defineLibrarySegments() {
     }
 
     positionThumb() {
-      const selected = this.querySelector(':scope > :is([aria-pressed="true"], [aria-selected="true"], .active)');
+      const selected = this.querySelector(':scope > :is([aria-checked="true"], [aria-pressed="true"], [aria-selected="true"], .active)');
       if (!selected?.offsetWidth) {
         this.removeAttribute('data-thumb');
         return;

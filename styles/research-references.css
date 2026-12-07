@@ -17,7 +17,7 @@
 .reference-byline,.research-citation {display:block}
 .research-citation {color:var(--ink);font-size:14px}
 .reference-list p {margin:3px 0;font-size:13px;line-height:1.65}
-.reference-list .reference-limit,.reference-byline,.reference-doi {color:var(--muted);font-size:12px}
+.reference-byline,.reference-doi {color:var(--muted);font-size:12px}
 [data-link-purpose="source"] {
   color: var(--muted);
   font-size: 13px;

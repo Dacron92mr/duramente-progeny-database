@@ -1,3 +1,4 @@
+const { chooseOption } = require('./browser-choice.cjs');
 const {webkit,devices}=require('playwright');
 const assert=require('node:assert/strict');
 (async()=>{
@@ -20,7 +21,7 @@ const assert=require('node:assert/strict');
   assert.equal(await page.locator('#horsePhoto img').evaluate(e=>getComputedStyle(e).objectFit),'contain');
   await page.getByRole('button',{name:'快速查看',exact:true}).tap();assert.equal(await page.locator('#horsePhoto img').getAttribute('src'),next);
   await page.goto(base+'?view=racecourse');await page.locator('#racecourseContent[data-loaded]').waitFor();
-  await page.selectOption('#themeMode',theme);
+  await chooseOption(page.locator('#themeMode'),theme);
   await page.locator('[data-atlas-region="japan"]').tap();
   await page.locator('.atlas-paper .atlas-status').waitFor({state:'hidden'});
   const zoom=async()=>Number(await page.locator('.atlas-svg').getAttribute('data-scale'));

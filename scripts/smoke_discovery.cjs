@@ -1,10 +1,11 @@
+const { chooseOption } = require('./browser-choice.cjs');
 const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 (async()=>{
  const browser=await(process.env.TEST_BROWSER==='webkit'?webkit:chromium).launch(process.env.TEST_BROWSER==='webkit'?{}:{executablePath:process.env.CHROME_PATH});
  const page=await browser.newPage(),errors=[],base=process.env.TEST_BASE_URL||'http://127.0.0.1:8767/duramente-progeny-database/',out=process.env.TEST_OUTPUT_DIR||'/private/tmp/duramente-discovery';fs.mkdirSync(out,{recursive:true});
  page.on('pageerror',e=>errors.push(e.message));
  for(const width of [390,430,768,1440])for(const theme of ['light','dark']){
-  await page.setViewportSize({width,height:900});await page.goto(base);await page.locator('.discovery-overview').waitFor();await page.selectOption('#themeMode',theme);await page.waitForTimeout(250);
+  await page.setViewportSize({width,height:900});await page.goto(base);await page.locator('.discovery-overview').waitFor();await chooseOption(page.locator('#themeMode'),theme);await page.waitForTimeout(250);
   const guide=page.locator('.discovery-overview');
   if(await guide.getAttribute('open')===null)await guide.locator('summary').click();
   const h=(await guide.boundingBox()).height;if(width===1440)assert(h>40&&h<=150);
@@ -54,7 +55,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   }
  }
  for(const width of [390,1440])for(const theme of ['light','dark']){
-  await page.setViewportSize({width,height:900});await page.goto(base+'?view=sire&sire=crop');await page.locator('#sireContent[data-loaded]').waitFor();await page.selectOption('#themeMode',theme);await page.waitForTimeout(300);
+  await page.setViewportSize({width,height:900});await page.goto(base+'?view=sire&sire=crop');await page.locator('#sireContent[data-loaded]').waitFor();await chooseOption(page.locator('#themeMode'),theme);await page.waitForTimeout(300);
   const cards=page.locator('.cohort-card'),first=cards.first();
   assert.equal(await cards.count(),5);
   const analysis = page.locator('#sireContent');
@@ -74,13 +75,13 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   assert.equal(await page.locator('#crop-exhibit-tab-awd').getAttribute('aria-selected'),'true');
   assert.match(await page.locator('#crop-exhibit-tab-awd').evaluate(el=>getComputedStyle(el).boxShadow),/3px/);
   await page.locator('#crop-exhibit-tab-awd').press('Home');
-  await page.selectOption('#sireSameAge','5');
+  await chooseOption(page.locator('#sireSameAge'),'5');
   const cutoff=Number(require('../data/analytics/methodology.json').last_updated.slice(0,4));
   for(const card of await cards.all()){
    const year=Number(await card.getAttribute('data-progeny-filter-value'));
    if(year+5>=cutoff)assert.match(await card.innerText(),/未满比较年龄/);
   }
-  await page.selectOption('#sireSameAge','3');
+  await chooseOption(page.locator('#sireSameAge'),'3');
   await page.locator('#cohort-bento-grid').scrollIntoViewIfNeeded();await page.screenshot({path:`${out}/crop-${width}-${theme}.png`});
   await first.click();await page.waitForURL(url=>url.searchParams.get('year')==='2018');
   await page.locator('.return-view').click();await page.waitForURL(url=>url.searchParams.get('sire')==='crop');

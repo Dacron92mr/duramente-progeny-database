@@ -8,6 +8,7 @@ import { money, formatNumber } from '../src/format.mjs';
 import { horseName } from '../src/progeny-renderer.mjs';
 import { csvCell, horsesCsv, CSV_COLUMNS } from '../src/csv.mjs';
 import { createDataClient } from '../src/data.mjs';
+import { commandResults, commandIndex } from '../src/command-palette.mjs';
 
 const fixtures = [
   {id:1,name:'タイトルホルダー',name_en:'Titleholder',hkjc_name_zh:'領銜',search_aliases:'领衔',birth_year:2018,sex:'牡',achievement_class:'G1',earnings_netkeiba:100,breeding_role:'Stud Record',dam_age_at_foaling:9},
@@ -60,11 +61,11 @@ test('concurrent requests share one fetch and failed requests can retry', async 
   globalThis.fetch=async()=>{calls++;return {ok:true,json:async()=>fixtures};};
   try {
     const client=createDataClient();const [a,b]=await Promise.all([client.getStaticHorses(),client.getStaticHorses()]);
-    assert.equal(calls,2);assert.equal(a,b);
+    assert.equal(calls,1);assert.equal(a,b);
     globalThis.fetch=async()=>{calls++;throw new Error('fixture failure');};
     await assert.rejects(client.fetchStaticData('retry.json'));
     globalThis.fetch=async()=>{calls++;return {ok:true,json:async()=>({ok:true})};};
-    assert.deepEqual(await client.fetchStaticData('retry.json'),{ok:true});assert.equal(calls,6);
+    assert.deepEqual(await client.fetchStaticData('retry.json'),{ok:true});assert.equal(calls,5);
   } finally {globalThis.window=oldWindow;globalThis.fetch=oldFetch;}
 });
 test('live news data revalidates without a new HTML release and shares concurrent reads', async () => {
@@ -87,4 +88,39 @@ test('real list/detail inventory and verified names remain consistent without a 
     const detail=JSON.parse(fs.readFileSync(new URL(`../data/horses/${horse.id}.json`,import.meta.url))).horse;
     assert.equal(detail.id,horse.id);assert.equal(detail.name,horse.name);assert.equal(detail.name_en || '',horse.name_en || '');assert.equal(detail.hkjc_name_zh || '',horse.hkjc_name_zh || '');
   }
+});
+
+test('Spotlight finds catalogue names and exact drill-down filters, including former trainers', () => {
+  const horse = {...fixtures[0], trainer:'新厩舎', affiliation_history:[{trainer:'旧厩舎'}], breeder:'牧場', broodmare_sire:'母父A'};
+  const index = commandIndex([horse],['東京','Sha Tin']);
+  const first = q => commandResults(q,index)[0];
+  assert.deepEqual(first('练马师 旧厩舎').filters,{trainer:'旧厩舎'});
+  assert.deepEqual(first('沙田').filters,{course:'Sha Tin'});
+  assert.deepEqual(first('赛马场 东京').filters,{course:'東京'});
+  assert.deepEqual(first('生产牧场 牧場').filters,{breeder:'牧場'});
+  assert.deepEqual(first('母父A').filters,{broodmare_sire:'母父A'});
+  assert.equal(first('领衔').year,2018);
+  assert.equal(first('Titleholder').grade,'G1');
+  assert.equal(first('Titleholder').status,'种牡马');
+  assert.equal(commandResults('G1',index)[0].filters.quick,'g1');
+});
+
+test('plain lists load without history and former affiliations still resolve on demand', async () => {
+  const savedWindow=globalThis.window,savedFetch=globalThis.fetch,calls=[];
+  globalThis.window={STATIC_DATA_BASE:'data',STATIC_DATA_VERSION:'fixture'};
+  globalThis.fetch=async url=>{
+    calls.push(url);
+    const data=url.includes('career_history')?{horses:{1:{affiliations:[{trainer:'旧厩舎'}]}}}:fixtures;
+    return {ok:true,json:async()=>data};
+  };
+  try {
+    const client=createDataClient();
+    assert.equal((await client.listPopulation(new URLSearchParams())).length,4);
+    assert.equal(calls.length,1);
+    assert(calls[0].includes('horses.json?v=fixture'));
+    const params=new URLSearchParams({trainer:'旧厩舎'});
+    const [rows]=await Promise.all([client.listPopulation(params),client.getHorsesWithHistory()]);
+    assert.deepEqual(filterAndSortHorses(rows,params).map(h=>h.id),[1]);
+    assert.equal(calls.length,2);
+  } finally { globalThis.window=savedWindow;globalThis.fetch=savedFetch; }
 });

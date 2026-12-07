@@ -18,7 +18,7 @@
 .guide-crops strong { font-size: 18px; line-height: 1.2; letter-spacing: -.035em; }
 .guide-crops a:hover strong { color: var(--accent); }
 
-.discovery-intro h2 { font-family: ui-serif, "Songti SC", "Hiragino Mincho ProN", serif; font-size: clamp(25px, 2.2vw, 32px); font-weight: 600; line-height: 1.35; letter-spacing: .01em; }
+.discovery-intro h2 { font-family: var(--font-display); font-size: clamp(25px, 2.2vw, 32px); font-weight: 600; line-height: 1.35; letter-spacing: .01em; }
 .discovery-intro p { margin: 5px 0 0; font-size: 13px; color: var(--muted); }
 .discovery-intro a { color: var(--ink); text-decoration-color: var(--line); text-underline-offset: 3px; }
 .discovery-paths { display: flex; align-items: center; gap: 14px; margin-top: 7px; }

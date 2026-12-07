@@ -1,3 +1,4 @@
+const { chooseOption } = require('./browser-choice.cjs');
 /* Run against a local static server; never mutates research data. */
 const { chromium, webkit } = require('playwright');
 const assert = require('node:assert/strict');
@@ -28,7 +29,7 @@ async function check(name, run) {
     await page.locator('#horseRows [data-id]').first().waitFor({ state: 'attached' });
   }
   async function setTheme(theme) {
-    await page.selectOption('#themeMode', theme);
+    await chooseOption(page.locator('#themeMode'),theme);
     await page.waitForFunction(theme => {
       const body = getComputedStyle(document.body);
       return document.documentElement.dataset.theme === theme && body.backgroundColor === (theme === 'dark' ? 'rgb(22, 22, 24)' : 'rgb(245, 245, 247)') && body.color === (theme === 'dark' ? 'rgb(245, 245, 247)' : 'rgb(29, 29, 31)');
@@ -40,6 +41,19 @@ async function check(name, run) {
   await check('initial count and deferred chart library', async()=>{
     await list();assert((await page.locator('#resultCount').innerText()).includes(String(horses.length)));assert.equal((await ids()).length,50);assert(!requests.some(url=>url.includes('echarts')));
     assert.equal(requests.filter(url=>url.includes('/data/horses.json')).length,1);
+  });
+  await check('appearance radios, toolbar theme color and vector favicon',async()=>{
+    const radios = page.getByRole('radiogroup',{name:'外观模式'}).getByRole('radio');
+    assert.equal(await radios.count(),3);
+    await radios.first().focus();
+    await page.keyboard.press('End');
+    assert.equal(await radios.last().getAttribute('aria-checked'),'true');
+    assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#161618');
+    await page.keyboard.press('Home');
+    assert.equal(await radios.first().getAttribute('aria-checked'),'true');
+    const favicon = await page.locator('link[rel="icon"]').getAttribute('href');
+    const response = await context.request.get(new URL(favicon,base).href);
+    assert(response.ok() && (await response.text()).includes('<svg'));
   });
   await check('search Japanese, English, Chinese and aliases',async()=>{
     for(const query of ['タイトルホルダー','Titleholder','領銜','领衔']){
@@ -70,7 +84,7 @@ async function check(name, run) {
     assert.equal((await page.evaluate(()=>history.length))-beforeClear,1);
   });
   await check('combined filters, chips and quick filters',async()=>{
-    await page.click('[data-quick="graded"]');await page.click('#filterOpen');await page.selectOption('#sex','牝');await page.selectOption('#year','2019');await page.keyboard.press('Escape');
+    await page.click('[data-quick="graded"]');await page.click('#filterOpen');await chooseOption(page.locator('#sex'),'牝');await chooseOption(page.locator('#year'),'2019');await page.keyboard.press('Escape');
     const expected=horses.filter(h=>['G1','G2','G3'].includes(h.achievement_class)&&h.sex==='牝'&&h.birth_year===2019).sort((a,b)=>b.earnings_netkeiba-a.earnings_netkeiba).map(h=>String(h.id));await waitIds(expected);
     await page.click('[data-remove-filter="year"]');assert(!new URL(page.url()).searchParams.has('year'));
     await page.click('[data-quick=""]');await page.waitForFunction(()=>document.querySelectorAll('#horseRows [data-id]').length===50);
@@ -78,9 +92,9 @@ async function check(name, run) {
   await check('display preference, page sizes, sorting and URL restoration',async()=>{
     await page.getByRole('button',{name:'更多列表选项'}).click();await page.click('[data-display-mode="detailed"]');await page.reload();await page.locator('#horseRows [data-id]').first().waitFor();assert.equal(await page.locator('#progenyView').getAttribute('data-display'),'detailed');
     await page.getByRole('button',{name:'更多列表选项'}).click();await page.click('[data-display-mode="compact"]');
-    for(const n of [20,100,50]) {await page.selectOption('#pageSize',String(n));await page.waitForFunction(n=>document.querySelectorAll('#horseRows [data-id]').length===n,n);}
-    await page.selectOption('#pageSize','20');await page.click('#next');await page.waitForFunction(()=>new URL(location.href).searchParams.get('offset')==='20');const before=await ids();await page.reload();await waitIds(before);assert.equal(await page.inputValue('#pageSize'),'20');
-    await page.getByRole('button',{name:'更多列表选项'}).click();await page.selectOption('#sort','name');const sorted=horses.toSorted((a,b)=>a.name.localeCompare(b.name,'ja')).slice(0,20).map(h=>String(h.id));await waitIds(sorted);
+    for(const n of [20,100,50]) {await chooseOption(page.locator('#pageSize'),String(n));await page.waitForFunction(n=>document.querySelectorAll('#horseRows [data-id]').length===n,n);}
+    await chooseOption(page.locator('#pageSize'),'20');await page.click('#next');await page.waitForFunction(()=>new URL(location.href).searchParams.get('offset')==='20');const before=await ids();await page.reload();await waitIds(before);assert.equal(await page.inputValue('#pageSize'),'20');
+    await page.getByRole('button',{name:'更多列表选项'}).click();await chooseOption(page.locator('#sort'),'name');const sorted=horses.toSorted((a,b)=>a.name.localeCompare(b.name,'ja')).slice(0,20).map(h=>String(h.id));await waitIds(sorted);
   });
   await check('detail, adjacent navigation, focus trap and history',async()=>{
     await list();const opener=page.locator('#horseRows [data-id]').first();await opener.click();await page.waitForFunction(()=>document.querySelector('#drawerTitle')?.textContent==='タイトルホルダー');

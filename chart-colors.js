@@ -31,7 +31,7 @@
   }
   const bms=Object.freeze({'Northern Dancer':'#8468CA','Sunday Silence':'#3489AD','Native Dancer':'#D38A3B',Nasrullah:'#C45D92','Turn-to':'#3B9D80',Other:'#7C899B'});
   const grades=Object.freeze({G1:'#367DB9',G2:'#C42B45',G3:'#31876C'});
-  const research=Object.freeze({sequential:['#EDF3FC','#AABDE8','#4B64A8'],diverging:['#398B80','#F5F5F7','#B84A68'],grades});
+  const research=Object.freeze({sequential:['#EBF4F5','#BBDADF','#78AEBD','#477D9C','#395E84'],diverging:['#398B80','#F5F5F7','#B84A68'],grades});
   const ui=Object.freeze({duramente:'#C42B45',primary:'#C42B45',secondary:'#DF637C',plum:'#7362C4',rose:'#D14363',coral:'#D56F55',gold:'#E08E36',jra:'#C42B45',nar:'#2E9E7A',overseas:'#E08E36',raceLine:'#3B74B8',average:'#818795',blue:'#3B74B8',teal:'#2B8F93',green:'#2E9E7A',muted:'#89939F',soft:'#F5F5F7',gray:'#89939F',negative:'#7362C4'});
   const comparison=Object.freeze({a:'#C42B45',b:'#3B74B8',neutral:'#929AA6'});
   const api={bms,grades,ui,comparison,crops,tint,family,familyIdentity,ink,research};

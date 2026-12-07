@@ -12,7 +12,7 @@ test('comparison summaries handle higher, lower, tie, same, missing, empty and s
  assert.match(comparisonText(a,{...b,value:NaN}),/尚未收录/);
  assert.match(comparisonText(null,b),/不足/);
  assert.match(comparisonText(a,{...b,n:0}),/不足/);
- assert.match(comparisonText(a,{...b,n:2}),/较少/);
+ assert.match(comparisonText(a,{...b,n:2}),/10 匹与 2 匹产驹/);
  assert.match(comparisonText(a,b,{metric:'wins'}),/每100匹累计胜场高出 25 胜/);
 });
 test('titles follow both field and metric; concept references never claim to be data sources',()=>{

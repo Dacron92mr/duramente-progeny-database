@@ -1,3 +1,4 @@
+const { chooseOption } = require('./browser-choice.cjs');
 const { chromium, webkit } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -39,7 +40,7 @@ const path = require('node:path');
       for (const testCase of cases) {
         await page.goto(`${base}?view=${testCase.view}`);
         await page.locator('[data-research-topic]').first().waitFor({ state: 'attached' });
-        await page.selectOption('#themeMode', theme);
+        await chooseOption(page.locator('#themeMode'),theme);
         if (testCase.tab) await page.locator(testCase.tab).click();
 
         for (const topic of testCase.topics) {

@@ -4,11 +4,10 @@ import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-import re
 
 from rebuild_synced_analytics import read, write
 from sync_sources import parse_jbis_sire_indices
-from weekly_sync import AGENT, Client
+from weekly_sync import AGENT, Client, next_data_version
 
 ROOT=Path(__file__).resolve().parents[1]
 URL='https://www.jbis.or.jp/horse/0001151936/sire/generation/thorough_c/'
@@ -20,12 +19,10 @@ def apply_payload(root: Path, payload: dict, apply: bool) -> bool:
         raise ValueError('JBIS sire index page is older than stored data')
     changed=old!=payload
     if changed and apply:
+        version_path, version_text = next_data_version(root)
         target.parent.mkdir(parents=True,exist_ok=True)
         temporary=target.with_suffix('.json.tmp');write(temporary,payload);temporary.replace(target)
-        index=root/'index.html';html=index.read_text();stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')
-        updated=re.sub(r'window.STATIC_DATA_VERSION = "[^"]+"',f'window.STATIC_DATA_VERSION = "{stamp}"',html)
-        if updated==html: raise ValueError('STATIC_DATA_VERSION marker missing')
-        temporary=index.with_suffix('.html.tmp');temporary.write_text(updated);temporary.replace(index)
+        temporary=version_path.with_suffix('.js.tmp');temporary.write_text(version_text);temporary.replace(version_path)
     return changed
 
 def run(args):

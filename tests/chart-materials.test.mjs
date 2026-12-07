@@ -33,3 +33,14 @@ test('a year without overseas wins keeps the exposed ends of its stacked bar rou
   assert.deepEqual(series[0].data[0].itemStyle.borderRadius,[0,0,9,9]);
   assert.deepEqual(series[1].data[0].itemStyle.borderRadius,[9,9,0,0]);
 });
+
+test('side-by-side bars use a single label policy even after theming', () => {
+  const bars = [{name:'牡',value:20},{name:'牝',value:21}].map(({name,value}) => ({
+    name, type:'bar', data:[value], label:{show:true},
+  }));
+  const input = {yAxis:{type:'category'},series:bars,tooltip:{trigger:'axis'}};
+  const rendered = chartMaterials(input,theme,false);
+  assert(rendered.series.every(bar=>bar.label.show === false));
+  assert.equal(rendered.tooltip.trigger,'axis');
+  assert.deepEqual(rendered.series.map(s=>s.data),[[20],[21]]);
+});

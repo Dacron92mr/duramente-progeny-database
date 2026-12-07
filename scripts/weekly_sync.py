@@ -166,21 +166,27 @@ def validate(stage,original):
     assert after['domestic_prize_rows']>=before['domestic_prize_rows'],'domestic prize coverage decreased'
 
 def catalogue_snapshot(root):
-    files = [root/'index.html', *(root/'data').rglob('*.json')]
+    files = [root/'data/static-version.js', *(root/'data').rglob('*.json')]
     return {p.relative_to(root):hashlib.sha256(p.read_bytes()).digest() for p in files if p.exists()}
 
 
+def next_data_version(root):
+    path = root / 'data/static-version.js'
+    text = path.read_text()
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')
+    updated, count = re.subn(r'window\.STATIC_DATA_VERSION = "[^"]+"', f'window.STATIC_DATA_VERSION = "{stamp}"', text)
+    if count != 1:
+        raise ValueError('Expected one STATIC_DATA_VERSION assignment')
+    return path, updated
+
 def publish_stage(stage,root):
-    """Replace validated JSON files and update the cache-busting data version."""
-    index=root/'index.html';html=index.read_text();stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')
-    updated=re.sub(r'window\.STATIC_DATA_VERSION = "[^"]+"',f'window.STATIC_DATA_VERSION = "{stamp}"',html)
-    if not re.search(r'window\.STATIC_DATA_VERSION = "[^"]+"', html):
-        raise ValueError('STATIC_DATA_VERSION marker missing')
+    """Replace validated JSON files and update both pages' shared data version."""
+    version_path, updated = next_data_version(root)
     for path in (stage/'data').rglob('*.json'):
         target=root/path.relative_to(stage)
         if not target.exists() or path.read_bytes()!=target.read_bytes():
             temporary=target.with_suffix('.json.tmp');shutil.copyfile(path,temporary);temporary.replace(target)
-    temporary=index.with_suffix('.html.tmp');temporary.write_text(updated);temporary.replace(index)
+    temporary=version_path.with_suffix('.js.tmp');temporary.write_text(updated);temporary.replace(version_path)
 
 def select_netkeiba_candidates(horses, source, limit=0, horse_id=None):
     candidates=[h for h in horses if re.fullmatch(r'\d+',str(h.get('netkeiba_id') or ''))]

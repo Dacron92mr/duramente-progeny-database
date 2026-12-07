@@ -284,7 +284,7 @@ def display_day(row):
     return row.get('published_at') if row.get('date_kind') == 'publication' else row.get('event_date')
 
 
-def recent_edition(events, today):
+def recent_edition(events, today, archive_version=""):
     selected, horses = [], set()
     edition_day = date.fromisoformat(today)
     for row in events:
@@ -301,13 +301,13 @@ def recent_edition(events, today):
         edition = selected[:-1] if full else selected
         item = dict(row)
         item['title'] = item['title'] if len(item['title']) <= 100 else item['title'][:99].rstrip() + '…'
-        if len(compact({'events': edition + [item]}).encode()) >= RECENT_BYTES:
+        if len(compact({'archive_version': archive_version, 'events': edition + [item]}).encode()) >= RECENT_BYTES:
             continue
         selected = edition + [item]
         horses.add(row['horse_id'])
         if full:
             break
-    return {'events': selected}
+    return {'archive_version': archive_version, 'events': selected}
 
 
 def save(path, text):
@@ -447,7 +447,7 @@ def build(root, today=None, *, data_dir=None):
     entries = ',\n'.join('    ' + compact(row).rstrip('\n') for row in events)
     archive_text = '{\n  "events": [\n' + entries + '\n  ],\n  "date_note": ' + compact(feed['date_note']).rstrip('\n') + '\n}\n'
     save(data / 'updates.json', archive_text)
-    save(data / 'updates_recent.json', compact(recent_edition(events, today)))
+    save(data / 'updates_recent.json', compact(recent_edition(events, today, hashlib.sha256(archive_text.encode()).hexdigest()[:16])))
     save_profile_news(data, news)
     state_text = ',\n'.join('  ' + json.dumps(key) + ': ' + compact(value).rstrip('\n') for key,value in state.items())
     save(state_path, '{\n' + state_text + '\n}\n')

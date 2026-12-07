@@ -9,7 +9,7 @@
   },
   "definitions": {
     "biological_parity": "真实生产胎次只统计确认发生生产的记录；活产和确认死产计入，空胎、流产、未配种不计入。",
-    "registered_foal_order": "登记产驹序次只按已出生并正式登记的产驹排列，不能等同于真实生产胎次。"
+    "registered_foal_order": "登记产驹序次按血统登记册中的产驹逐匹排列。"
   },
   "biological_parity": [
     {

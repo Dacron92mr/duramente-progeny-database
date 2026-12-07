@@ -28,14 +28,6 @@ button {
   cursor: pointer;
 }
 
-.kicker {
-  margin: 0 0 6px;
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
 
 h1,
 h2,

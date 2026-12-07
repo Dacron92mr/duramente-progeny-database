@@ -18,7 +18,7 @@ function gradePill(level) {
   const raw = level.normalize('NFKC');
   const normalized = { GI: 'G1', GII: 'G2', GIII: 'G3' }[raw.toUpperCase()] || raw;
   const label = normalized.replace('勝クラス', '胜级').replace('勝級', '胜级').replace('オープン', '公开赛').replace('重賞', '重赏');
-  return `<span class="grade-pill ${gradeClass(level)}" title="赛事等级；不代表本马获胜">${html(label)}</span>`;
+  return `<span class="grade-pill ${gradeClass(level)}" title="本场比赛的赛事等级">${html(label)}</span>`;
 }
 
 export function raceLabel(value) {

@@ -31,14 +31,12 @@ input, select { height: var(--control-height); border-radius: var(--radius); }
 .workspace-title { display: flex; align-items: baseline; gap: 7px; font-size: 14px; font-weight: 620; min-width: 0; }
 .workspace-title #resultCount, .context-separator { color: var(--muted); font-size: 12px; font-weight: 450; white-space: nowrap; }
 .theme-picker { margin-left: auto; }
-.theme-picker select { width: 112px; font-size: 12px; background: transparent; height: 32px; min-height: 32px; }
 main.view { margin-left: var(--sidebar-width); min-width: 0; }
 .layout { display: block; min-height: calc(100vh - var(--header-height)); }
 .content { padding: 28px 32px 20px; min-width: 0; }
 .analysis-shell { padding: 28px 32px; }
 .analysis-title h1 { font-size: 28px; font-weight: 650; line-height: 1.25; }
-.analysis-title p:not(.kicker) { font-weight: 400; font-size: 13px; }
-.kicker { font-weight: 600; font-size: 11px; letter-spacing: .08em; }
+.analysis-title p { font-weight: 400; font-size: 13px; }
 .sidebar-collapsed { --sidebar-width: 64px; }
 .sidebar-collapsed .app-sidebar { padding-inline: 8px; }
 .sidebar-collapsed .brand { padding-inline: 6px; }
@@ -73,7 +71,6 @@ main.view { margin-left: var(--sidebar-width); min-width: 0; }
   .workspace-header { padding: 0 12px; gap: 8px; }
   .workspace-header .icon-button { width: 40px; min-height: 44px; }
   .workspace-title { font-size: 12px; }
-  .theme-picker select { width: 90px; padding: 0 5px; min-height: 44px; }
   .content, .analysis-shell { padding: 20px 16px; }
   .analysis-title h1 { font-size: 24px; }
   .main-nav :is(button,a) { min-height: 44px; }

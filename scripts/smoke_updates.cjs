@@ -1,3 +1,4 @@
+const { chooseOption } = require('./browser-choice.cjs');
 const { chromium, webkit } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -58,7 +59,7 @@ fs.mkdirSync(out, {recursive:true});
       if(width===390 && !(await page.locator('.main-nav').isVisible())) await page.locator('#sidebarToggle').click();
       await page.locator('.main-nav a[title="更新履历"]').click();
       await page.locator('[data-update-list] .update-row').first().waitFor();
-      await page.selectOption('#themeMode',theme);
+      await chooseOption(page.locator('#themeMode'),theme);
       assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
       assert.equal(await page.locator('[aria-current="page"]').getAttribute('title'),'更新履历');
       assert(await page.locator('.update-row').count()<=30);
@@ -71,13 +72,13 @@ fs.mkdirSync(out, {recursive:true});
       await page.locator('[data-stream="featured"]').click();
       assert.equal(await count(),archive.filter(e=>!e.historical&&e.featured).length);
       await page.locator('.update-filter-button').click();
-      await page.selectOption('[name="category"]','x');
+      await chooseOption(page.locator('[name="category"]'),'x');
       assert.equal(await count(),archive.filter(e=>!e.historical&&e.featured&&e.category==='x').length);
       if (await count()) {
         assert.match(await page.locator('.update-row').first().innerText(),/@[\w]+/);
         assert.match(await page.locator('.update-row .update-source').first().getAttribute('href'),/^https:\/\/(?:x|twitter)\.com\//);
       }
-      await page.selectOption('[name="category"]','');
+      await chooseOption(page.locator('[name="category"]'),'');
       await page.locator('[data-stream="all"]').click();
       await page.check('[name="history"]'); assert.equal(await count(),archive.length);
       if (archive.length>30) {
@@ -112,9 +113,10 @@ fs.mkdirSync(out, {recursive:true});
       assert.deepEqual(errors,[]); await page.close();
     }
     const page=await browser.newPage();
-    let newsReads=0;
+    let newsReads=0, newsAvailable=false;
     await page.route('**/news_sync_meta.json*',route=>{
-      if (++newsReads===1) return route.fulfill({status:503,body:''});
+      newsReads++;
+      if (!newsAvailable) return route.fulfill({status:503,body:''});
       return route.fulfill({json:{last_attempt_status:'partial',last_attempt_at:'2026-12-01T16:20:00Z',sources:[{key:'media',status:'partial'},{key:'x_rss',status:'not_configured'}]}});
     });
     await page.goto(new URL('updates.html',base).href);
@@ -140,12 +142,16 @@ fs.mkdirSync(out, {recursive:true});
     await page.locator('.news-dismiss').click();
     assert.equal(newsReads,0);
     await page.locator('.sync-footnote').click();
+    await page.locator('.sync-retry').waitFor();
+    const failedReads = newsReads;
+    assert.equal(failedReads,3); // The shared data client retries transient errors.
+    newsAvailable = true;
     await page.locator('.sync-retry').click();
     await page.locator('[data-news-sync] li').last().waitFor();
     const info=await page.locator('[data-news-sync]').innerText();
-    assert.match(info,/未配置/); assert.match(info,/部分完成/); assert.equal(newsReads,2);
+    assert.match(info,/未配置/); assert.match(info,/部分完成/); assert.equal(newsReads,failedReads+1);
     await page.keyboard.press('Escape');await page.locator('.sync-footnote').click();
-    assert.equal(newsReads,2);
+    assert.equal(newsReads,failedReads+1);
     await page.close();
     console.log('PASS sidebar payloads, sync status, themes, date pages, historical and featured filters, X credits, lazy news status and X submission');
   } finally { await browser.close(); }

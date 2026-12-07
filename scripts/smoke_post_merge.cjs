@@ -1,3 +1,4 @@
+const { chooseOption } = require('./browser-choice.cjs');
 const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 (async()=>{
  const browser=await (process.env.TEST_BROWSER==='webkit'?webkit:chromium).launch(process.env.TEST_BROWSER==='webkit'?{}:{executablePath:process.env.CHROME_PATH});
@@ -23,7 +24,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
  const density=await page.locator('#horseRows tr').evaluateAll(rows=>rows.map(r=>r.getBoundingClientRect()).filter(r=>r.top>=0&&r.bottom<=Math.min(innerHeight,document.querySelector('.progeny-table-wrap').getBoundingClientRect().bottom)).map(r=>r.height));
  assert(density.length>=10);assert(density.every(h=>h>=48&&h<=60));console.log('Compact 1440×900:',density.length,'fully visible rows;',density[0],'px');await snap('compact');
  for(const width of [390,430,768,1440])for(const theme of ['light','dark']){
-  await page.setViewportSize({width,height:900});await page.goto(base+'?view=racecourse');await page.locator('#racecourseContent[data-loaded]').waitFor();await page.selectOption('#themeMode',theme);
+  await page.setViewportSize({width,height:900});await page.goto(base+'?view=racecourse');await page.locator('#racecourseContent[data-loaded]').waitFor();await chooseOption(page.locator('#themeMode'),theme);
   assert.equal(await page.locator('.jurisdiction-cards article:visible').count(),3);
   for(const scope of ['JRA','NAR','Overseas','All','JRA']){
    await page.locator(`#racecourseScope [data-scope="${scope}"]`).click();assert.equal(await page.locator('#racecourseDynamic').getAttribute('data-scope'),scope);
@@ -41,7 +42,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
     }
     assert(await page.locator('#racecourseDistanceChart canvas').isVisible());
     assert(option.series.flatMap(s=>s.data).filter(Boolean).every(d=>d.starts>=30));
-    await page.selectOption('#courseMinStarts','1');await page.selectOption('#courseMinStarts','30');
+    await chooseOption(page.locator('#courseMinStarts'),'1');await chooseOption(page.locator('#courseMinStarts'),'30');
     if(scope==='NAR')assert(await page.locator('.morioka-turf').isVisible());
    }else if(scope==='Overseas'){
     assert.equal(await page.locator('.overseas-horse li:visible').count(),overseas.length);assert.equal(await page.locator('#racecourseSurfaceChart').count(),0);

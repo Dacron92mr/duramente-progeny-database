@@ -18,6 +18,7 @@ assert.equal(comp.series.reduce((s,row)=>s+row.data[0].value,0),100);
 assert.equal(comp.series[0].data[0].originalValue,2);
 const profile=prepare('nickingSireChart',{series:[{data:[{raw:{label:'A',foals:10,winner_foal_rate:.5,graded_foal_rate:.1,avg_earnings_per_foal:200}}]}]}, {...ctx,baseline:{winner_foal_rate:.25,graded_foal_rate:.05,avg_earnings_per_foal:100}}).option;
 assert.deepEqual(profile.series[0].data.map(d=>d.value[2]),[2,2,2]);
+assert.equal(profile.series[0].itemStyle.borderRadius,6);
 assert(rate.series[0].type==='bar');
 const graded=prepare('bmsSexPerformanceChart',{...rate,yAxis:{type:'value',name:'重赏马率'},series:[{name:'牡马',type:'bar',data:[{value:10,raw}]}]},ctx).option;
 assert.equal(graded.series[0].type,'bar');assert.deepEqual(graded.series[0].data[0].counts,[1,10]);

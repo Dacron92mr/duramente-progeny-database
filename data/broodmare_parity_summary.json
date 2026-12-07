@@ -16,6 +16,6 @@
   "definitions": {
     "biological_parity": "只统计确认发生生产的记录；空胎、流产、未配种不计入。",
     "registered_foal_order": "只按出生并登记的产驹排列；死产、未登记产驹不增加序次。",
-    "registered_only": "来自只列登记产驹的来源，不能称为真实生产胎次。"
+    "registered_only": "该来源按血统登记顺序收录产驹。"
   }
 }

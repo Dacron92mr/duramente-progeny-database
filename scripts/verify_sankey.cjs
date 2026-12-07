@@ -32,5 +32,7 @@ for (const [filter, total] of [['all',4], ['Club A',3]]) {
   assert(series.data.every(node => node.depth === (node.name.startsWith('farm:') ? 0 : 1)));
   assert.equal(series.levels[1].label.position, 'left');
   assert.equal(series.label.overflow, 'break');
+  assert.equal(series.emphasis.focus, 'adjacency');
+  assert(series.blur.lineStyle.opacity < series.lineStyle.opacity && series.lineStyle.opacity < series.emphasis.lineStyle.opacity);
 }
 console.log('Verified farm → club direction, aggregation, single-club filtering and inward wrapping labels.');

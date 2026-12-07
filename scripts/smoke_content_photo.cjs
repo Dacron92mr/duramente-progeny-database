@@ -1,3 +1,4 @@
+const { chooseOption } = require('./browser-choice.cjs');
 const { chromium, webkit }=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -42,7 +43,7 @@ const fs=require('node:fs');
  for(const view of ['sire','pedigree','production']){
   await page.setViewportSize({width:1440,height:1000});await page.goto(base+`?view=${view}`);await page.locator('.comparison-tool').click();await page.locator('[data-study-result]').waitFor();
   assert(!/\.json|战绩未解析|A − B/.test(await page.locator('.research-workbench').innerText()));
-  if(view!=='sire'){await page.locator('[data-study-metric]').selectOption('graded');assert.match(await page.locator('[data-study-title]').innerText(),/重赏马比例/);await page.locator('[data-study-metric]').selectOption('winners');}
+  if(view!=='sire'){await chooseOption(page.locator('[data-study-metric]'),'graded');assert.match(await page.locator('[data-study-title]').innerText(),/重赏马比例/);await chooseOption(page.locator('[data-study-metric]'),'winners');}
   await page.screenshot({path:`${out}/comparison-${view}.png`});
   if(view==='pedigree'){
    await page.locator('[data-pedigree-section="dosage"]').click();await page.locator('#pedigree-dosage').evaluate(el=>el.scrollIntoView({block:'start'}));
@@ -51,9 +52,9 @@ const fs=require('node:fs');
   }
  }
  await page.route('**/horses.json*',async route=>{const response=await route.fetch();const horses=await response.json();horses[0].career_summary=null;await route.fulfill({json:horses});});
- await page.goto(base+'?view=pedigree');await page.locator('.comparison-tool').click();await page.locator('[data-study-min]').selectOption('1');
+ await page.goto(base+'?view=pedigree');await page.locator('.comparison-tool').click();await chooseOption(page.locator('[data-study-min]'),'1');
  assert(await page.locator('[data-study-missing]').isVisible());assert.match(await page.locator('[data-study-title]').innerText(),/已确认胜马比例/);assert.match(await page.locator('[data-study-missing]').innerText(),/1 匹/);
- await page.locator('[data-study-metric]').selectOption('graded');assert(!await page.locator('[data-study-missing]').isVisible());
+ await chooseOption(page.locator('[data-study-metric]'),'graded');assert(!await page.locator('[data-study-missing]').isVisible());
  assert.deepEqual(errors,[]);console.log('PASS photo position, themes, responsive layout, 4 switches, mode state, external link, error, empty catalogue, dynamic copy and verified dosage reference');
  fs.writeFileSync(`${out}/photo-test-result.json`,JSON.stringify({realLoaded,success:true,switches:4,modeReloads:0,errors},null,2));await browser.close();
 })().catch(e=>{console.error(e);process.exit(1);});

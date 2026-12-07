@@ -328,8 +328,8 @@ def _fixture_root(root: Path, count: int) -> Path:
             }
         )
     )
-    (root / "index.html").write_text(
-        '<script>window.STATIC_DATA_VERSION = "fixture";</script>'
+    (root / "data/static-version.js").write_text(
+        'window.STATIC_DATA_VERSION = "fixture";'
     )
     return root
 
