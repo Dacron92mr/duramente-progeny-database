@@ -1,11 +1,11 @@
 {
-  "last_attempt_at": "2026-12-08T13:24:01.232473+00:00",
-  "run_url": "https://github.com/Dacron92mr/duramente-progeny-database/actions/runs/48069528995",
+  "last_attempt_at": "2026-12-08T19:05:39.469324+00:00",
+  "run_url": "https://github.com/Dacron92mr/duramente-progeny-database/actions/runs/48137879365",
   "sources": [
     {
       "name": "netkeiba",
-      "status": "failed",
-      "detail": "1 匹中核对成功 0 匹"
+      "status": "access_blocked",
+      "detail": "db.netkeiba.com: HTTP 403 at /robots.txt"
     },
     {
       "name": "JBIS",
@@ -16,29 +16,19 @@
       "name": "JRA",
       "status": "skipped",
       "detail": "本轮未核对官方赛果"
-    },
-    {
-      "name": "JRA results",
-      "status": "ok",
-      "detail": "官方成绩目录匹配 8 条出赛记录"
-    },
-    {
-      "name": "NAR results",
-      "status": "ok",
-      "detail": "官方成绩目录匹配 6 条出赛记录"
     }
   ],
-  "last_attempt_status": "failed",
-  "consecutive_blocked": 0,
+  "last_attempt_status": "access_blocked",
+  "consecutive_blocked": 1,
   "last_success_at": "2026-12-08T03:14:44.273017+00:00",
   "checked_horses": 48,
   "updated_horses": 8,
   "last_success_url": "https://github.com/Dacron92mr/duramente-progeny-database/actions/runs/47975812152",
   "race_review": {
-    "mode": "incremental",
+    "mode": "monthly",
     "hot": 475,
     "cold": 250,
-    "selected": 48,
+    "selected": 24,
     "deferred": 0,
     "unlinked": 1
   },
@@ -62,18 +52,20 @@
       "selected": 24,
       "deferred": 0,
       "unlinked": 1,
-      "at": "2026-12-07T20:18:41.440933+00:00",
-      "status": "success",
-      "checked": 24,
+      "at": "2026-12-08T19:05:39.469324+00:00",
+      "status": "access_blocked",
+      "checked": 1,
       "updated": 0
     }
   },
   "race_scope": {
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "hot": 475,
     "cold": 250,
     "unlinked": 1,
     "monthly_completed": 73,
     "monthly_remaining": 177
-  }
+  },
+  "last_attempt_event": "schedule",
+  "last_attempt_detail": "本轮遇 netkeiba 访问限制已暂停，保留上次核对数据。"
 }
