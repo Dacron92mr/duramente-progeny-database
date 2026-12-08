@@ -1,7 +1,7 @@
 {
-  "last_attempt_at": "2026-12-08T16:55:00.516261+09:00",
+  "last_attempt_at": "2026-12-09T05:54:52.637955+09:00",
   "last_attempt_status": "success",
-  "last_success_at": "2026-12-08T16:55:00.516261+09:00",
+  "last_success_at": "2026-12-09T05:54:52.637955+09:00",
   "sources": [
     {
       "key": "media",
@@ -17,11 +17,11 @@
       "key": "keywords",
       "name": "Google News JP",
       "status": "ok",
-      "detail": "91/91 个检索窗口返回 · 14 次匹配",
+      "detail": "91/91 个检索窗口返回 · 8 次匹配",
       "attempts": 91,
       "ok": 91,
       "entries": 196,
-      "matched": 14
+      "matched": 8
     },
     {
       "key": "x_rss",
@@ -36,5 +36,5 @@
   ],
   "scanned_horses": 726,
   "keyword_horses": 726,
-  "pending_count": 9
+  "pending_count": 11
 }

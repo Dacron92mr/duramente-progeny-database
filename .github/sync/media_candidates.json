@@ -29,6 +29,20 @@
       "discovered_via": "media"
     },
     {
+      "id": "media-3932aaa49b77994a5550c9e7",
+      "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5KeHFuMDJzREFfeTVFYzAyeUdFOVFKN0JLMWR1WE1iUlFXVE9UOXFKX2pyc29BOFBCTVFjUlY2QjJkbks2U1I5Uy1acGlzc1VXTXgzQmVuYmtIUQ?oc=5",
+      "title": "【香港カップ2026展望】ロマンチックウォリアー不在で新王者誕生へ｜ドゥレッツァ、ジョバンニ、アスクエジンバラが香港GⅠ挑戦 - note",
+      "source_name": "note",
+      "published_at": "2026-12-08",
+      "horse_ids": [
+        5
+      ],
+      "topics": [
+        "breeding"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
       "id": "media-3fbabbbf2e0eb2acf067d6ba",
       "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9jMThKTlZWV2JVRGZadkpDUnVYaFhGNjVuelRVTzVTendUOE1qdGIwWDdGWE0xNnRHWnlDRDBUMjFXQl9XMEszTzBfZEpVMDlsTFFvR3I4QzZMVFRaWUEw?oc=5",
       "title": "【香港国際競走】JRAが3競走の馬券発売を発表…スターアニス、ドゥレッツァなど日本馬9頭が参戦予定 - 千葉テレビ放送株式会社",
@@ -36,6 +50,20 @@
       "published_at": "2026-12-02",
       "horse_ids": [
         5
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
+      "id": "media-4127ae3b1f4162d10bf37d07",
+      "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5RWThBNHVxZ3FCV1c3SUNlUUgwYjBxTnNxcGc3T2w3OGNhaTJZWVBjYkxYVFV3UV9STnJPWi0tSVN2RHhqRG81UjJPRU5DX3BMXzljUmYwRkhVLXlHeXk3bzIzN3FqXzTSAWxBVV95cUxQYXdxYXh1ZDR6Wm50RnlKMmNzZTNsd3ZtUUp5VzduXzZQcjlPdm45emRWRGhiakoxcDhlQnJkbTBHNTQtSERsVDRlLUNoRlJFR05HOEJGcUpsRDYxVEFVS09PVWRZSFYtaEx0N0o?oc=5",
+      "title": "【クイーンエリザベス2世カップ2026枠順発表】全14頭 ロマンチックウォリアー・マスカレードボール・ジューンテイク・ジョバンニが出走予定など最新情報【4月26日(日)17時55分】 | 競馬まとめ - netkeiba - netkeiba",
+      "source_name": "netkeiba",
+      "published_at": "2026-12-08",
+      "horse_ids": [
+        3
       ],
       "topics": [
         "plans"
