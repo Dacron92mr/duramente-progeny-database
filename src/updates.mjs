@@ -115,15 +115,28 @@ export async function mountRecentUpdates(host, fetchData) {
 const syncLabels = {
   ok: '正常', success: '正常', healthy: '正常', failed: '失败', error: '失败', partial: '部分完成',
   skipped: '本次跳过', unchanged: '无变化', unavailable: '不可用', unknown: '未记录',
-  published: '已发布', not_configured: '未配置',
+  published: '已发布', not_configured: '未配置', access_blocked: '访问受限',
 };
 
-function syncDates(meta, label = '最近成功') {
+function syncDates(meta, label = '最近成功', successCounts = []) {
   const success = syncTime(meta?.last_success_at), attempt = syncTime(meta?.last_attempt_at);
   const latest = meta?.last_attempt_status;
-  if (success && meta.last_success_at === meta.last_attempt_at && latest === 'partial') return `<p>${label} · ${h(success.label)} · 部分完成</p>`;
-  return `<p>${success ? `${label} · ${h(success.label)}` : '尚无成功同步记录'}</p>` +
-    (attempt && (!success || !['success','ok','healthy'].includes(latest)) ? `<p>最近尝试 · ${h(attempt.label)} · ${h(syncLabels[latest] || '未记录')}</p>` : '');
+  const partial = success && meta.last_success_at === meta.last_attempt_at && latest === 'partial';
+  const successLine = success ? [label, h(success.label), partial ? '部分完成' : ''].filter(Boolean).join(' · ') : '尚无成功同步记录';
+  const counts = success && successCounts.length ? `<p>${successCounts.join(' · ')}</p>` : '';
+  const showAttempt = attempt && !partial && (!success || !['success','ok','healthy'].includes(latest));
+  const repeated = latest === 'access_blocked' && Number.isInteger(meta.consecutive_blocked) && meta.consecutive_blocked > 1
+    ? `（连续 ${meta.consecutive_blocked} 轮）` : '';
+  return `<p>${successLine}</p>${counts}` + (showAttempt ? `<p>最近尝试 · ${h(attempt.label)} · ${h(syncLabels[latest] || '未记录')}${repeated}</p>` : '');
+}
+
+export function raceSyncSummary(meta) {
+  const counts = [];
+  if (Number.isInteger(meta?.checked_horses)) counts.push(`核对 ${meta.checked_horses} 匹`);
+  if (Number.isInteger(meta?.updated_horses)) counts.push(`更新 ${meta.updated_horses} 匹`);
+  const pause = meta?.last_attempt_status === 'access_blocked'
+    ? `<p>${h(meta.last_attempt_detail || '本轮遇 netkeiba 访问限制已暂停，保留上次核对数据。')}</p>` : '';
+  return syncDates(meta, '上次成功核对', counts) + pause;
 }
 
 function syncSourceList(sources) {
@@ -153,9 +166,6 @@ export async function mountSyncFootnote(host, fetchData) {
   let meta, unavailable = false;
   try { meta = await fetchData('sync_meta.json'); } catch { unavailable = true; }
   const success = syncTime(meta?.last_success_at);
-  const counts = [];
-  if (Number.isInteger(meta?.checked_horses)) counts.push(`核对 ${meta.checked_horses} 匹`);
-  if (Number.isInteger(meta?.updated_horses)) counts.push(`更新 ${meta.updated_horses} 匹`);
   const review = meta?.race_review;
   const mode = { incremental:'赛后增量', monthly:'退役马月度复核', manual:'逐马复核' }[review?.mode];
   const scope = mode ? [mode, Number.isInteger(review.selected) ? `选入 ${review.selected} 匹` : '', review.deferred > 0 ? `${review.deferred} 匹等待复核` : ''].filter(Boolean).join(' · ') : '';
@@ -163,11 +173,10 @@ export async function mountSyncFootnote(host, fetchData) {
   const month = Number.isInteger(groups?.monthly_completed) && Number.isInteger(groups?.cold) ? `退役马月度复核 ${groups.monthly_completed}/${groups.cold} 匹` : '';
   const lastIncrement = previous?.deferred > 0 && mode && review.mode !== 'incremental' ? `最近一次赛后增量仍有 ${previous.deferred} 匹待复核` : '';
   const run = evidenceUrl({ source_url: meta?.run_url });
-  host.innerHTML = `<button class="sync-footnote" type="button" popovertarget="syncStatus">数据同步 · ${h(success?.day || '查看记录')} ${icon('chevron-right')}</button>
+  host.innerHTML = `<button class="sync-footnote" type="button" popovertarget="syncStatus">数据同步 · ${h(success?.day || '查看记录')}${meta?.last_attempt_status === 'access_blocked' ? ' · 暂停' : ''} ${icon('chevron-right')}</button>
     <section class="sync-status" id="syncStatus" popover aria-label="同步状态">
       <h2>同步状态</h2>
-      <section class="sync-track"><h3>赛绩与登记</h3>${unavailable ? '<p>暂时无法读取赛绩同步记录。</p>' : syncDates(meta, '最近写入')}
-        ${counts.length ? `<p>${counts.join(' · ')}</p>` : ''}
+      <section class="sync-track"><h3>赛绩与登记</h3>${unavailable ? '<p>暂时无法读取赛绩同步记录。</p>' : raceSyncSummary(meta)}
         ${month ? `<p>${h(month)}</p>` : ''}
         ${meta?.sources?.length ? `<details class="race-sync-sources"><summary>赛绩来源与范围</summary>${scope ? `<p>${h(scope)}</p>` : ''}${lastIncrement ? `<p>${h(lastIncrement)}</p>` : ''}${syncSourceList(meta.sources)}</details>` : ''}
         ${run ? `<a class="source-link sync-run" href="${h(run.href)}" target="_blank" rel="noopener noreferrer">运行记录 ${icon('external')}</a>` : ''}

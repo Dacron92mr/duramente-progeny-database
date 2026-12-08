@@ -1,15 +1,62 @@
 """Keep the last accepted catalogue sync and the most recent attempt distinct."""
 import argparse
 import json
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 
-def summarize(report, previous, run_url):
+ACCESS_PAUSE = '本轮遇 netkeiba 访问限制已暂停，保留上次核对数据。'
+PLANNED_MODES = {'incremental', 'monthly'}
+
+
+def pure_access_block(report):
+    errors = report.get('errors') or []
+    return (
+        report.get('access_blocked') is True
+        and report.get('batch_acceptable') is False
+        and report.get('applied') is False
+        and not report.get('skipped')
+        and bool(report.get('access_block_reason'))
+        and bool(errors)
+        and all(error.get('source') == 'netkeiba' and error.get('kind') == 'access_blocked'
+                for error in errors)
+        and all(source.get('status') == 'ok' for source in report.get('discovery_sources', []))
+    )
+
+
+def scheduled_plan(report, event):
+    return event == 'schedule' and report.get('plan', {}).get('mode') in PLANNED_MODES
+
+
+def scheduled_access_warning(report, meta, run_url, event, now):
+    """Only the just-recorded scheduled attempt may downgrade its own failure."""
+    count = meta.get('consecutive_blocked')
+    if not (scheduled_plan(report, event) and pure_access_block(report)
+            and meta.get('run_url') == run_url and meta.get('last_attempt_event') == event
+            and meta.get('last_attempt_at') == report['finished_at']
+            and meta.get('last_attempt_status') == 'access_blocked'
+            and type(count) is int and 1 <= count < 3):
+        return False
+    try:
+        success = datetime.fromisoformat(meta['last_success_at'].replace('Z', '+00:00'))
+        finished = datetime.fromisoformat(report['finished_at'].replace('Z', '+00:00'))
+        return success <= finished <= now <= success + timedelta(hours=48)
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return False
+
+
+def order_timestamp(value):
+    # Legacy snapshots and fixtures can have a date without a time zone.
+    parsed = datetime.fromisoformat(value.replace('Z', '+00:00'))
+    return parsed if parsed.tzinfo is not None else parsed.replace(tzinfo=timezone.utc)
+
+
+def summarize(report, previous, run_url, event=None):
     finished = report['finished_at']
-    if previous.get('last_attempt_at', '') > finished:
+    if previous.get('last_attempt_at') and order_timestamp(previous['last_attempt_at']) >= order_timestamp(finished):
         return previous
     accepted = report['batch_acceptable']
+    blocked = pure_access_block(report)
     checks = report.get('horse_checks', [])
     errors = report.get('errors', [])
     batch = report.get('jbis_batch', {})
@@ -22,6 +69,8 @@ def summarize(report, previous, run_url):
     ]:
         status = 'skipped' if not attempted else 'ok' if ok == attempted else 'partial' if ok else 'failed'
         detail = f'{attempted} 匹中核对成功 {ok} 匹' if attempted else '本轮未查询'
+        if name == 'netkeiba' and blocked:
+            status, detail = 'access_blocked', report['access_block_reason']
         sources.append({'name': name, 'status': status, 'detail': detail})
     if 'official_wins_checked' in report:
         jra = ('ok', f"核对了 {len(report['official_wins_checked'])} 条官方胜鞍")
@@ -40,8 +89,19 @@ def summarize(report, previous, run_url):
         sources.append({'name': name, 'status': status, 'detail': detail})
     meta = {
         **previous, 'last_attempt_at': finished, 'run_url': run_url, 'sources': sources,
+        'consecutive_blocked': previous.get('consecutive_blocked', 0),
         'last_attempt_status': 'skipped' if report.get('skipped') else 'success' if accepted else 'failed',
     }
+    meta.pop('last_attempt_detail', None)
+    if event:
+        meta['last_attempt_event'] = event
+    else:
+        meta.pop('last_attempt_event', None)
+    if blocked:
+        meta.update(last_attempt_status='access_blocked', last_attempt_detail=ACCESS_PAUSE)
+        already_counted = previous.get('run_url') == run_url and previous.get('last_attempt_status') == 'access_blocked'
+        if not already_counted:
+            meta['consecutive_blocked'] += 1
     if 'plan' in report:
         plan = report['plan']
         if accepted and report.get('deferred_official_results'):
@@ -55,7 +115,7 @@ def summarize(report, previous, run_url):
                                  'updated':len(set(report.get('changed_horses',[]))) if accepted else 0}
         meta['race_reviews'] = reviews
     if accepted and not report.get('skipped'):
-        meta.update(last_success_at=finished, checked_horses=report['checked_horses'],
+        meta.update(last_success_at=finished, consecutive_blocked=0, checked_horses=report['checked_horses'],
                     updated_horses=len(set(report['changed_horses'])), last_success_url=run_url)
     return meta
 
@@ -74,10 +134,18 @@ if __name__ == '__main__':
     parser.add_argument('--report', type=Path, required=True)
     parser.add_argument('--output', type=Path, default=Path('data/sync_meta.json'))
     parser.add_argument('--run-url', required=True)
+    parser.add_argument('--event', help='GitHub trigger event, e.g. schedule or workflow_dispatch')
+    parser.add_argument('--scheduled-access-warning', action='store_true',
+                        help='Check the saved metadata and report without changing either file')
     args = parser.parse_args()
     old = json.loads(args.output.read_text()) if args.output.exists() else {}
     report = json.loads(args.report.read_text())
-    meta = summarize(report, old, args.run_url)
-    if report.get('plan') and meta.get('last_attempt_at') == report['finished_at']:
+    if args.scheduled_access_warning:
+        if scheduled_access_warning(report, old, args.run_url, args.event, datetime.now(timezone.utc)):
+            print(f"{ACCESS_PAUSE} 连续受限 {old['consecutive_blocked']} 次。")
+            raise SystemExit(0)
+        raise SystemExit(1)
+    meta = summarize(report, old, args.run_url, args.event)
+    if meta is not old and report.get('plan'):
         meta['race_scope'] = current_race_scope(args.output.resolve().parent.parent, date.fromisoformat(report['plan']['as_of']))
     args.output.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + '\n')

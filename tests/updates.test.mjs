@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { datePages, filterUpdates, recentEvents, syncTime, updateRows } from '../src/updates.mjs';
+import { datePages, filterUpdates, raceSyncSummary, recentEvents, syncTime, updateRows } from '../src/updates.mjs';
 
 test('historical periods preserve month precision and unknown dates stay out of date filters', () => {
   const rows = [
@@ -83,4 +83,20 @@ test('publication-only originals are dated by their release, while a future outi
   assert.match(markup,/datetime="2026-12-03"/);
   assert.match(markup,/原帖发布于 2026年12月3日/);
   assert.match(markup,/预定 · 2026年12月15日/);
+});
+
+test('race sync keeps the accepted snapshot visible while a restricted source pauses', () => {
+  const saved = {last_success_at:'2026-12-01T05:00:00Z', checked_horses:48, updated_horses:8};
+  const blocked = {...saved, last_attempt_at:'2026-12-02T03:20:00Z', last_attempt_status:'access_blocked', consecutive_blocked:2};
+  const html = raceSyncSummary(blocked);
+  assert.match(html,/上次成功核对 · 2026年12月1日 14:00 JST<\/p><p>核对 48 匹 · 更新 8 匹<\/p><p>最近尝试 · 2026年12月2日 12:20 JST · 访问受限（连续 2 轮）/);
+  assert.match(html,/暂停，保留上次核对数据/);
+  assert.doesNotMatch(html,/失败/);
+  assert.match(raceSyncSummary({...blocked,last_attempt_detail:'<事件>'}),/&lt;事件&gt;/);
+  const failed = raceSyncSummary({...blocked,last_attempt_status:'failed'});
+  assert.match(failed,/最近尝试.*失败/);
+  assert.doesNotMatch(failed,/访问受限|暂停|连续/);
+  const unchanged = raceSyncSummary({...saved, last_attempt_at:saved.last_success_at, last_attempt_status:'success', updated_horses:0});
+  assert.match(unchanged,/上次成功核对 · 2026年12月1日 14:00 JST<\/p><p>核对 48 匹 · 更新 0 匹/);
+  assert.doesNotMatch(raceSyncSummary(saved),/最近尝试|访问受限|暂停/);
 });

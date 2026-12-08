@@ -133,12 +133,36 @@ def parse_jbis_sire_indices(page, sire_name='ドゥラメンテ'):
         }
     }
 
+class SourceAccessChallenge(ValueError):
+    """An upstream challenge or access-limit page replaced the expected response."""
+
+def check_access_challenge(page):
+    # Links to access help and third-party captcha assets occur on ordinary pages.
+    # Require an interstitial widget or an explicit message in the visible page.
+    if re.search(r'window\._cf_chl_opt\b|<script\b[^>]*\bsrc=["\']/cdn-cgi/challenge-platform/'
+                 r'|<(?:form|div|input)\b[^>]*\bid=["\']cf-chl-[^"\']+', page, re.I):
+        raise SourceAccessChallenge('Cloudflare challenge page')
+    if re.search(r'<form\b[^>]*\b(?:id|name)=["\'](?:challenge-form|captcha(?:[_-]form)?)["\']'
+                 r'|<form\b[^>]*\baction=["\'](?:/[^"\']*/)?/?captcha(?:["\'/?])', page, re.I):
+        raise SourceAccessChallenge('CAPTCHA challenge form')
+
+    # Do not search inside anchors, script bodies, URLs, or unrelated prose.
+    message = (r'(?:(?:HTTP\s+)?(?:403|429)\s*[-:]?\s*)?'
+               r'(?:captcha|access denied|too many requests|access limit(?: exceeded)?'
+               r'|アクセス制限(?:中)?|(?:現在|ただいま)?[、 ]*アクセス(?:が集中|が制限され)'
+               r'(?:して|されて|て|し)?(?:おります|います)?)[.。!！]?')
+    match = re.search(r'<(title|h[12]|p|div|body)\b[^>]*>\s*(' + message +
+                      r')\s*</\1\s*>', page, re.I)
+    if match:
+        raise SourceAccessChallenge(f'access limit message: {match[2]}')
+    if re.fullmatch(r'\s*' + message + r'\s*', page, re.I):
+        raise SourceAccessChallenge('plain-text access limit message')
+
 def identity(page, horse):
+    check_access_challenge(page)
     title=re.search(r'<title[^>]*>(.*?)</title>',page,re.S|re.I)
     if not title or clean(horse['name']) not in clean(text(title.group(1))):
         raise ValueError('horse identity missing or mismatched')
-    if re.search(r'captcha|cf-chl-|アクセスが集中|アクセス制限',page,re.I):
-        raise ValueError('source challenge or access limit; preserve existing data')
 
 def money(value):
     value=clean(value).replace(',','')
@@ -223,6 +247,7 @@ def parse_races(page, horse, *, check_sectionals=True):
 def parse_dynamic_races(payload, horse):
     """Parse the same public JSON fragment used by netkeiba's own horse page."""
     import json
+    check_access_challenge(payload)
     data=json.loads(payload)
     if data.get('status')!='OK' or not isinstance(data.get('data'),str):raise ValueError('dynamic race source unavailable')
     fragment=data['data']

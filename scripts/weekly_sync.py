@@ -20,7 +20,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from urllib.robotparser import RobotFileParser
 from urllib.parse import urlsplit
-from sync_sources import CareerCountMismatch, parse_profile, parse_races, parse_dynamic_races, reconcile_race_sources, parse_jra_winners, verify_known_winners
+from sync_sources import CareerCountMismatch, SourceAccessChallenge, check_access_challenge, parse_profile, parse_races, parse_dynamic_races, reconcile_race_sources, parse_jra_winners, verify_known_winners
 from rebuild_synced_analytics import rebuild, read, write
 from build_major_win_grades import build as build_win_catalogue, win_evidence
 from jbis_queue import (
@@ -38,8 +38,13 @@ from build_summary import summary_mismatches
 
 ROOT=Path(__file__).resolve().parents[1]
 AGENT='DuramenteDatabaseSync/1.0 (+https://github.com/Dacron92mr/duramente-progeny-database)'
+ACCESS_BLOCKED_EXIT = 75  # Temporary failure; the caller also verifies the persisted report.
+
 class SourceUnavailable(RuntimeError): pass
 class TransientSourceUnavailable(SourceUnavailable): pass
+class NetkeibaAccessBlocked(SourceUnavailable):
+    """The database host explicitly refused access, independently of horse identity."""
+
 class PendingOfficialResult(ValueError):
     """Official starter/result is available before its matching horse history."""
 
@@ -66,6 +71,12 @@ class Client:
         self.blocked = set()
         self.min_interval = max(1, min_interval)
         self.opener = opener
+    def stop_http_access(self, host, error):
+        if error.code in (401, 403, 429):
+            self.blocked.add(host)
+            if host == 'db.netkeiba.com' and urlsplit(error.geturl()).hostname == host:
+                raise NetkeibaAccessBlocked(f'{host}: HTTP {error.code} at {urlsplit(error.geturl()).path}') from error
+
     def get_bytes(self,url):
         return self.get(url, binary=True)
 
@@ -77,12 +88,29 @@ class Client:
             rules=RobotFileParser();rules.set_url(f'https://{host}/robots.txt')
             try:
                 response=(self.opener or urlopen)(Request(rules.url,headers={'User-Agent':AGENT}),timeout=30)
-                rules.parse(response.read().decode('utf-8').splitlines())
+                if host == 'db.netkeiba.com' and urlsplit(response.url).hostname != host:
+                    self.blocked.add(host)
+                    raise SourceUnavailable('robots redirected to an unexpected host; skipped source')
+                robots = response.read().decode('utf-8')
+                if host == 'db.netkeiba.com' and not re.search(r'^\s*User-agent:', robots, re.M | re.I):
+                    try:
+                        check_access_challenge(robots)
+                    except SourceAccessChallenge as exc:
+                        self.blocked.add(host)
+                        raise NetkeibaAccessBlocked(f'{host}/robots.txt: {exc}') from exc
+                    if robots.lstrip().startswith('<'):
+                        self.blocked.add(host)
+                        raise SourceUnavailable('unexpected HTML in robots.txt; skipped source')
+                rules.parse(robots.splitlines())
             except HTTPError as exc:
+                self.stop_http_access(host, exc)
                 if exc.code==404: rules.parse(['User-agent: *','Disallow:'])
-                else: self.blocked.add(host);raise SourceUnavailable('robots unavailable; skipped source') from exc
-            except OSError as exc:
-                self.blocked.add(host);raise SourceUnavailable('robots unavailable; skipped source') from exc
+                else:
+                    self.blocked.add(host)
+                    raise SourceUnavailable(f'robots unavailable (HTTP {exc.code}); skipped source') from exc
+            except (OSError, HTTPException, UnicodeError) as exc:
+                self.blocked.add(host)
+                raise SourceUnavailable(f'robots unavailable ({exc}); skipped source') from exc
             self.rules[host]=rules
         rules=self.rules[host]
         if not rules.can_fetch(AGENT,url):
@@ -106,7 +134,7 @@ class Client:
             encoding=response.headers.get_content_charset() or (declared[1].decode('ascii') if declared else ('euc-jp' if host=='db.netkeiba.com' else 'utf-8'))
             return body.decode(encoding,errors='strict')
         except HTTPError as exc:
-            if exc.code in (401,403,429): self.blocked.add(host)
+            self.stop_http_access(host, exc)
             error_type=TransientSourceUnavailable if exc.code in (500,502,503,504) else SourceUnavailable
             raise error_type(f'HTTP {exc.code}; old data retained') from exc
         except HTTPException as exc:
@@ -260,7 +288,7 @@ def refresh(args):
     raw_state,state_issues=load_state_safely(state_path)
     horses=read(root/'data/horses.json')
     report={'started_at':datetime.now(timezone.utc).isoformat(),'netkeiba_ok':0,'netkeiba_retries':0,'jbis_ok':0,'errors':[],'changed_horses':[],'applied':False,
-            'prize_coverage_before':prize_coverage(root),'horse_checks':[],'quarantined_horses':[],'state_issues':state_issues}
+            'access_blocked':False,'prize_coverage_before':prize_coverage(root),'horse_checks':[],'quarantined_horses':[],'state_issues':state_issues}
     horse_id=getattr(args,'horse_id',None)
     mode = getattr(args, 'mode', 'manual')
     today = datetime.now(timezone(timedelta(hours=9))).date()
@@ -324,10 +352,14 @@ def refresh(args):
                     last_error=None
                     consecutive_failures=0
                     break
+                except (NetkeibaAccessBlocked, SourceAccessChallenge) as exc:
+                    client.blocked.add('db.netkeiba.com')
+                    check.update(error=str(exc), kind='access_blocked')
+                    last_error=exc
+                    break
                 except ValueError as exc:
                     check['error']=str(exc)
                     last_error=exc
-                    if 'challenge or access limit' in str(exc):client.blocked.add('db.netkeiba.com')
                     if ('snapshots disagree' in str(exc) or 'count mismatch' in str(exc)) and attempt<2:
                         report['netkeiba_retries']+=1;time.sleep(8*(attempt+1));continue
                     if isinstance(exc, PendingOfficialResult):
@@ -339,13 +371,19 @@ def refresh(args):
                 except (OSError,SourceUnavailable) as exc:
                     check['error']=str(exc)
                     last_error=exc
-                    if attempt==2 or 'db.netkeiba.com' in client.blocked: break
+                    if 'db.netkeiba.com' in client.blocked:
+                        check['kind']='source_stopped'
+                        break
+                    if attempt==2: break
                     report['netkeiba_retries']+=1
                     time.sleep(8*(attempt+1))
                 finally:
                     report['horse_checks'].append(check)
             if last_error is not None:
-                report['errors'].append({'source':'netkeiba','horse_id':horse['id'],'reason':str(last_error)})
+                error={'source':'netkeiba','horse_id':horse['id'],'reason':str(last_error)}
+                if 'kind' in check:
+                    error['kind']=check['kind']
+                report['errors'].append(error)
                 if quarantine:
                     report['quarantined_horses'].append(horse['id'])
                 # Multiple schema failures indicate a source change; don't hammer the site.
@@ -466,13 +504,20 @@ def refresh(args):
             except Exception as exc:
                 acceptable=False
                 report['errors'].append({'source':'publication','reason':str(exc)})
-        if mode != 'manual' and args.apply:
-            for hid in {c['horse_id'] for c in report['horse_checks']}:
+        stopped_ids = {e['horse_id'] for e in report['errors'] if e.get('kind') in ('access_blocked', 'source_stopped')}
+        if (args.source == 'netkeiba' and stopped_ids and not acceptable
+                and all(e.get('kind') == 'access_blocked' for e in report['errors'])
+                and all(c.get('kind') == 'access_blocked' for c in report['horse_checks'] if 'error' in c)
+                and all(s['status'] == 'ok' for s in report.get('discovery_sources', []))):
+            report.update(access_blocked=True, access_block_reason=report['errors'][-1]['reason'], changed_horses=[])
+        if mode != 'manual' and args.apply and not report['access_blocked']:
+            # A host-wide stop says nothing about the horse at the head of the queue.
+            for hid in {c['horse_id'] for c in report['horse_checks']} - stopped_ids:
                 record_check(ledger, hid, today, validated_results.get(hid) if acceptable else None, mode,
                              failed=hid not in validated_results)
             write_ledger(ledger_path, ledger)
         report['finished_at']=datetime.now(timezone.utc).isoformat();report['batch_acceptable']=acceptable
-        report['prize_coverage_after']=prize_coverage(root if report['applied'] else stage)
+        report['prize_coverage_after']=report['prize_coverage_before'] if report['access_blocked'] else prize_coverage(root if report['applied'] else stage)
         report['domestic_prize_rows_filled']=report['prize_coverage_after']['domestic_prize_rows']-report['prize_coverage_before']['domestic_prize_rows']
         args.report.parent.mkdir(parents=True,exist_ok=True);write(args.report,report)
         print(json.dumps({k:v for k,v in report.items() if k not in ('errors','horse_checks')},ensure_ascii=False),flush=True)
@@ -482,6 +527,7 @@ def refresh(args):
             write_github_summary(report)
         if acceptable and report['quarantined_horses']:
             print(f"::warning::Deferred horse IDs: {report['quarantined_horses']}. See sync-report.json and retry by local horse ID.")
+        if report['access_blocked']: raise SystemExit(ACCESS_BLOCKED_EXIT)
         if not acceptable: raise SystemExit('Sync batch failed validation; existing dataset preserved.')
 
 if __name__=='__main__':

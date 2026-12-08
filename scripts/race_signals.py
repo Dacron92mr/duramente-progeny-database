@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from io import BytesIO, StringIO
 import re
 import unicodedata
-from zipfile import ZipFile, BadZipFile
+from zipfile import ZipFile
 
 JRA = 'https://www.jra.go.jp/datafile/seiseki/report/'
 NAR = 'https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload'
@@ -63,6 +63,42 @@ def nar_starters(blob, month, start, end, by_name, url):
         return signals
 
 
+def read_source(record, request):
+    """Keep unavailable official documents eligible for the next rotation."""
+    try:
+        body = request(record['url'])
+    except (OSError, RuntimeError) as exc:
+        record.update(status='failed', detail=str(exc))
+        return None
+    except (UnicodeError, LookupError) as exc:
+        raise ValueError(f"{record['name']} {record['url']}: {exc}") from exc
+
+    # Some official download pages return a notice with HTTP 200 before publication.
+    sample = body[:8192]
+    if isinstance(sample, bytes):
+        sample = sample.decode('utf-8', errors='ignore')
+    if not body or (sample.lstrip().startswith('<') and re.search(
+            r'(?:<title[^>]*>|<h[1-3][^>]*>|<p[^>]*>)\s*(?:404\b|'
+            r'(?:ただいま|現在)?(?:準備中|公開準備中|データ準備中)|'
+            r'該当するデータ(?:はありません|がありません))', sample, re.I)):
+        record.update(status='failed', detail='官方成绩文件尚未发布')
+        return None
+    return body
+
+
+def parse_source(name, url, parser, *args):
+    # A downloaded document that fails validation must reach the sync failure report.
+    try:
+        return parser(*args)
+    except Exception as exc:
+        raise ValueError(f'{name} {url}: {exc}') from exc
+
+
+def jra_pdf_starters(blob):
+    from pdfminer.high_level import extract_text
+    return jra_starters(extract_text(BytesIO(blob), maxpages=64))
+
+
 def discover(client, horses, today, window=4):
     start = today - timedelta(days=window-1)
     by_name = {h['name']: h for h in horses if h.get('netkeiba_id')}
@@ -70,37 +106,40 @@ def discover(client, horses, today, window=4):
     months = sorted({(today-timedelta(days=n)).strftime('%Y%m') for n in range(window)})
     for month in months:
         url = f'{NAR}?type=monthly&k_year={month[:4]}&k_month={int(month[4:])}'
-        record = {'name':'NAR results', 'url':url}
-        try:
-            found = nar_starters(client.get_bytes(url), month, start, today, by_name, url)
-            signals.extend(found);record.update(status='ok', matches=len(found))
-        except (ValueError, KeyError, OSError, RuntimeError, BadZipFile) as exc:
-            record.update(status='failed', detail=str(exc))
+        record = {'name': 'NAR results', 'url': url}
         sources.append(record)
+        archive = read_source(record, client.get_bytes)
+        if archive is None:
+            continue
+        found = parse_source(record['name'], url, nar_starters, archive, month, start, today, by_name, url)
+        signals.extend(found)
+        record.update(status='ok', matches=len(found))
     for year in range(start.year, today.year+1):
-        url = JRA+str(year)+'.html';record={'name':'JRA results','url':url,'documents':[]}
-        try:
-            from pdfminer.high_level import extract_text
-            from pdfminer.pdfexceptions import PDFException
-            meetings = jra_meetings(client.get(url), year, start, today)
-            for day, pdf in meetings:
-                doc = {'date':day, 'url':pdf};record['documents'].append(doc)
-                try:
-                    starters = jra_starters(extract_text(BytesIO(client.get_bytes(pdf)), maxpages=64))
-                    course = JRA_COURSES[re.search(r'-\d+([a-z]+)\d+\.pdf$',pdf)[1]]
-                    selected = []
-                    for name,sex,age in sorted(starters):
-                        h = by_name.get(name)
-                        if not h or h.get('birth_year') != year-age: continue
-                        if sex == '牝' and h.get('sex') != '牝' or sex != '牝' and h.get('sex') == '牝': continue
-                        selected.append({'horse_id':h['id'], 'date':day,'source':'JRA','url':pdf,
-                                         'course':course,'official_age':age,'official_sex':sex})
-                    signals.extend(selected)
-                    doc.update(status='ok', starter_names=len(starters), matches=len(selected))
-                except (KeyError, ValueError, OSError, RuntimeError, EOFError, PDFException) as exc:
-                    doc.update(status='failed', detail=str(exc))
-            record['status'] = 'partial' if any(d['status'] != 'ok' for d in record['documents']) else 'ok'
-        except (ImportError, ValueError, OSError, RuntimeError) as exc:
-            record.update(status='failed',detail=str(exc))
+        url = JRA + str(year) + '.html'
+        record = {'name': 'JRA results', 'url': url, 'documents': []}
         sources.append(record)
+        calendar = read_source(record, client.get)
+        if calendar is None:
+            continue
+        meetings = parse_source(record['name'], url, jra_meetings, calendar, year, start, today)
+        for day, pdf in meetings:
+            doc = {'name': record['name'], 'date': day, 'url': pdf}
+            record['documents'].append(doc)
+            blob = read_source(doc, client.get_bytes)
+            if blob is None:
+                continue
+            starters = parse_source(doc['name'], pdf, jra_pdf_starters, blob)
+            course_key = re.search(r'-\d+([a-z]+)\d+\.pdf$', pdf, re.I)[1].lower()
+            if course_key not in JRA_COURSES:
+                raise ValueError(f"JRA results {pdf}: unknown racecourse {course_key}")
+            selected = []
+            for name, sex, age in sorted(starters):
+                horse = by_name.get(name)
+                if not horse or horse.get('birth_year') != year-age: continue
+                if sex == '牝' and horse.get('sex') != '牝' or sex != '牝' and horse.get('sex') == '牝': continue
+                selected.append({'horse_id': horse['id'], 'date': day, 'source': 'JRA', 'url': pdf,
+                                 'course': JRA_COURSES[course_key], 'official_age': age, 'official_sex': sex})
+            signals.extend(selected)
+            doc.update(status='ok', starter_names=len(starters), matches=len(selected))
+        record['status'] = 'partial' if any(d['status'] != 'ok' for d in record['documents']) else 'ok'
     return signals, sources

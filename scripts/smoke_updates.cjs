@@ -153,6 +153,35 @@ fs.mkdirSync(out, {recursive:true});
     await page.keyboard.press('Escape');await page.locator('.sync-footnote').click();
     assert.equal(newsReads,failedReads+1);
     await page.close();
+    for (const [entry, outcome] of [['./','access_blocked'], ['updates.html','access_blocked'], ['updates.html','failed']]) {
+      const blocked = outcome === 'access_blocked';
+      const statusPage = await browser.newPage({viewport:{width:1280,height:900}});
+      await statusPage.route('**/sync_meta.json*', route => route.fulfill({json:{
+        last_success_at:'2026-12-06T03:10:00Z', checked_horses:48, updated_horses:8,
+        last_attempt_at:'2026-12-07T13:00:00Z', last_attempt_status:outcome, consecutive_blocked:blocked ? 2 : 0,
+        sources:[{name:'netkeiba',status:outcome,detail:blocked ? 'HTTP 429' : '来源页面结构变化'}],
+      }}));
+      await statusPage.goto(new URL(entry,base).href);
+      const stamp = statusPage.locator('.sync-footnote');
+      await stamp.click();
+      assert.equal((await stamp.innerText()).trim(), '数据同步 · 2026-12-06' + (blocked ? ' · 暂停' : ''));
+      const race = statusPage.locator('#syncStatus .sync-track').first();
+      assert.match(await race.innerText(), /上次成功核对 · 2026年12月6日[\s\S]*核对 48 匹 · 更新 8 匹/);
+      if (blocked) {
+        assert.match(await race.innerText(), /访问受限（连续 2 轮）/);
+        assert.match(await race.innerText(), /保留上次核对数据/);
+        assert.doesNotMatch(await race.innerText(), /失败/);
+      } else {
+        assert.match(await race.innerText(), /最近尝试.*失败/);
+        assert.doesNotMatch(await race.innerText(), /暂停/);
+      }
+      await race.locator('.race-sync-sources > summary').click();
+      const state = race.locator('.sync-source-state');
+      assert.equal(await state.innerText(), blocked ? '访问受限' : '失败');
+      const color = el => getComputedStyle(el).color;
+      assert.equal((await state.evaluate(color)) === (await race.locator('p').first().evaluate(color)), blocked);
+      await statusPage.close();
+    }
     console.log('PASS sidebar payloads, sync status, themes, date pages, historical and featured filters, X credits, lazy news status and X submission');
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1});

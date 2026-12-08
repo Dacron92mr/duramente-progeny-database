@@ -29,6 +29,7 @@
     }
   ],
   "last_attempt_status": "failed",
+  "consecutive_blocked": 0,
   "last_success_at": "2026-12-08T03:14:44.273017+00:00",
   "checked_horses": 48,
   "updated_horses": 8,
