@@ -1,7 +1,7 @@
 {
-  "last_attempt_at": "2026-12-08T07:10:08.324425+09:00",
+  "last_attempt_at": "2026-12-08T16:55:00.516261+09:00",
   "last_attempt_status": "success",
-  "last_success_at": "2026-12-08T07:10:08.324425+09:00",
+  "last_success_at": "2026-12-08T16:55:00.516261+09:00",
   "sources": [
     {
       "key": "media",
@@ -10,7 +10,7 @@
       "detail": "4/4 个检索窗口返回 · 2 次匹配。JRA、ラジオNIKKEI、ジェイエス・アロースタッド、関西大学スポーツ振興グループ",
       "attempts": 4,
       "ok": 4,
-      "entries": 66,
+      "entries": 68,
       "matched": 2
     },
     {
@@ -20,7 +20,7 @@
       "detail": "91/91 个检索窗口返回 · 14 次匹配",
       "attempts": 91,
       "ok": 91,
-      "entries": 212,
+      "entries": 196,
       "matched": 14
     },
     {
