@@ -1,11 +1,11 @@
 {
-  "last_attempt_at": "2026-12-08T03:14:44.273017+00:00",
-  "run_url": "https://github.com/Dacron92mr/duramente-progeny-database/actions/runs/47975812152",
+  "last_attempt_at": "2026-12-08T13:24:01.232473+00:00",
+  "run_url": "https://github.com/Dacron92mr/duramente-progeny-database/actions/runs/48069528995",
   "sources": [
     {
       "name": "netkeiba",
-      "status": "ok",
-      "detail": "48 匹中核对成功 48 匹"
+      "status": "failed",
+      "detail": "1 匹中核对成功 0 匹"
     },
     {
       "name": "JBIS",
@@ -14,8 +14,8 @@
     },
     {
       "name": "JRA",
-      "status": "ok",
-      "detail": "核对了 4 条官方胜鞍"
+      "status": "skipped",
+      "detail": "本轮未核对官方赛果"
     },
     {
       "name": "JRA results",
@@ -28,7 +28,7 @@
       "detail": "官方成绩目录匹配 6 条出赛记录"
     }
   ],
-  "last_attempt_status": "success",
+  "last_attempt_status": "failed",
   "last_success_at": "2026-12-08T03:14:44.273017+00:00",
   "checked_horses": 48,
   "updated_horses": 8,
@@ -49,10 +49,10 @@
       "selected": 48,
       "deferred": 0,
       "unlinked": 1,
-      "at": "2026-12-08T03:14:44.273017+00:00",
-      "status": "success",
-      "checked": 48,
-      "updated": 8
+      "at": "2026-12-08T13:24:01.232473+00:00",
+      "status": "failed",
+      "checked": 1,
+      "updated": 0
     },
     "monthly": {
       "mode": "monthly",
