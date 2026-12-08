@@ -14,7 +14,7 @@
       2025,
       2026
     ],
-    "updated_at": "2026-12-07"
+    "updated_at": "2026-12-08"
   },
   "annual": [
     {
@@ -175,7 +175,7 @@
     },
     {
       "year": 2026,
-      "starts": 1168,
+      "starts": 1170,
       "runners": 164,
       "wins": 110,
       "winners": 71,
@@ -184,8 +184,8 @@
       "overseas_wins": 0,
       "other_wins": 0,
       "top3": 330,
-      "win_rate": 0.0942,
-      "top3_rate": 0.2825,
+      "win_rate": 0.094,
+      "top3_rate": 0.2821,
       "winner_runner_rate": 0.4329,
       "graded_wins": 4,
       "g1_wins": 0,

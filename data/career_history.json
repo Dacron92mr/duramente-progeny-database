@@ -4705,6 +4705,15 @@
           "source_url": "https://db.netkeiba.com/horse/2021105729/",
           "source_name": "netkeiba",
           "kind": "observation"
+        },
+        {
+          "trainer": "福田真広",
+          "owner": "酒井千佳",
+          "affiliation": "大井",
+          "observed_at": "2026-12-08",
+          "source_url": "https://db.netkeiba.com/horse/2021105729/",
+          "source_name": "netkeiba",
+          "kind": "observation"
         }
       ],
       "registration": [],

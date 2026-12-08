@@ -1,2 +1,2 @@
 window.STATIC_DATA_BASE = "data";
-window.STATIC_DATA_VERSION = "20261207-studbook-b";
+window.STATIC_DATA_VERSION = "20261208T031444";

@@ -2,9 +2,9 @@
   "by_surface": [
     {
       "label": "ダ",
-      "starts": 7215,
+      "starts": 7217,
       "wins": 893,
-      "win_rate": 0.1238,
+      "win_rate": 0.1237,
       "awd": 1459.5
     },
     {
@@ -39,9 +39,9 @@
     },
     {
       "label": "牡",
-      "starts": 4917,
+      "starts": 4919,
       "wins": 641,
-      "win_rate": 0.1304,
+      "win_rate": 0.1303,
       "awd": 1654.3
     },
     {
@@ -55,7 +55,7 @@
   "by_distance": [
     {
       "label": "短距離",
-      "starts": 5444,
+      "starts": 5445,
       "wins": 656,
       "win_rate": 0.1205
     },
@@ -67,7 +67,7 @@
     },
     {
       "label": "中距離",
-      "starts": 1510,
+      "starts": 1511,
       "wins": 142,
       "win_rate": 0.094
     },
