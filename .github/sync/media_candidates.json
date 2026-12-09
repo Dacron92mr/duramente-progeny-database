@@ -159,6 +159,20 @@
       "discovered_via": "keywords"
     },
     {
+      "id": "media-8b4998d7efd1f91661e2ae1a",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/jra3_10.html",
+      "title": "【香港カップ】JRA所属馬3頭の近況 アスクエジンバラとジョバンニは芝コースで追い切り、ドゥレッツァは翌日の追い切りに向けて調整",
+      "source_name": "ラジオNIKKEI",
+      "published_at": "2026-12-09",
+      "horse_ids": [
+        5
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "media"
+    },
+    {
       "id": "media-996abbe303dd8cbcf6dd65f1",
       "source_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBmVXJuc3JDRDBhemJMX3F0ZEg3VU5VYXpBbnRUOTRzNlJvSHh5bWUwRlgwRU9PRHpZUV9GckdqMmVXdHQybHd1U3NqbDZubTFBMXZsams1M0c5VU0zS1VyQ1ZSX2I0Y0lRUFRDamVBT0M0THhpcjRPUzZRY3E?oc=5",
       "title": "【画像】シュガークンがアロースタッドに到着 キタサンブラックの半弟で重賞2勝 - ライブドアニュース",
@@ -241,6 +255,21 @@
       ],
       "topics": [
         "plans"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
+      "id": "media-ed9c386b475a0d045e2b2465",
+      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBnZzIxV0NWWHFXaS0xMGpUalU5aTJnSmtwM0lsVFo4NG5KaDAtZjdGcThPOXBOQ1BucDBFWEItVUFqNlEyaXlEb1B5ZUFpTkFaOXNwR3k1a2MzZDFtMlJB?oc=5",
+      "title": "シュガークンがアロースタッドに到着 キタサンブラックの半弟で重賞2勝 - netkeiba",
+      "source_name": "netkeiba",
+      "published_at": "2026-12-09",
+      "horse_ids": [
+        40
+      ],
+      "topics": [
+        "breeding",
+        "health"
       ],
       "discovered_via": "keywords"
     },
