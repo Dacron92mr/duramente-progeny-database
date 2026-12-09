@@ -1,6 +1,21 @@
 {
   "items": [
     {
+      "id": "media-004eb471c7be587aef4b0420",
+      "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5GM3VEMy14bnhDQjBveV9YZmFpcXVJNjZFaFBnekdxbmpBNjFWVGQ4bjVDWEN4VzJvMDktT0xQLUoyUmQ3TWVEd1pEa2pCRWxuSUYwTndpWENMTklaZWdfLXV2SjdSZ3hjUGtiU3QzUF9QSWd2U29UY3IyZ9IBdkFVX3lxTE8yLWpPb21TNW5wTTRERHVLSXprOFBEeXR5cS04Q2F3UW5GVy0xbXRVLXVkYVpZOUdsc1JBV1JCWG1LOWNUZWd6ZFZZV0tHZ2Zra3dYdUl2NlpZSzFzNG5hb0k0d254QWtQb25QNWRnUEJIbldIbkE?oc=5",
+      "title": "シュガークンがアロースタッドに到着 キタサンブラックの半弟で重賞2勝 | 競馬ニュース - netkeiba - netkeiba",
+      "source_name": "netkeiba",
+      "published_at": "2026-12-09",
+      "horse_ids": [
+        40
+      ],
+      "topics": [
+        "breeding",
+        "health"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
       "id": "media-0d5d82c7de2760a5a3ad0fee",
       "source_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1pZ1h6Z0llRDlueEEwbGxJb3pmWnNHU1hFNjJ5V0xUSTZ1LXprQ0owYnlKWWZWUHlDajhNOWR3bEI0NFpIdHRkZ19oZVZKa0JhTGRyMWE3VGhFeTU1b3JlSXpEUTFVYjBJWXc?oc=5",
       "title": "【香港国際競走】ドゥレッツァ 約3年ぶりの復活Vへ 尾関師「本数重ねて反応が良くなってきた」 - スポニチ競馬Web",
@@ -10,6 +25,21 @@
         5
       ],
       "topics": [
+        "health"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
+      "id": "media-2acc6d3b08395e6e250e230a",
+      "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5HdVN2Z2wzT3FsR0tjb3lTNEFWNW1VeTk3RUdMZnZoYTZfQVhfWHZnaVVnbElaczE3YnlUb1o5RW9NT0hfdWN4dlJGNDZ0dERFSlllS2hkREw5MVlpNi05VVFwRzBZT0JESmdOLXk0aXhCdmdibU5FVGVn?oc=5",
+      "title": "シュガークンがアロースタッドに到着 「とてもリラックスした状態で入厩」 - 週刊Gallop Online",
+      "source_name": "週刊Gallop Online",
+      "published_at": "2026-12-09",
+      "horse_ids": [
+        40
+      ],
+      "topics": [
+        "breeding",
         "health"
       ],
       "discovered_via": "keywords"
@@ -71,6 +101,50 @@
       "discovered_via": "keywords"
     },
     {
+      "id": "media-4c4f40b9118f6248dbbb71f2",
+      "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE40aFdJdjZiaW15US05OEZyS2FyMnluZnJHS1ZaTGhjM29SeXFuSGEtZVlPWmVWUGpLdXl5TlRhajRtX2MxVTMyZXdRbVFSTXJoanpVSTJZbnNwVmdUcXdhS2lNcVhwV21lTjlFSGItYw?oc=5",
+      "title": "ジャパンＣ４着のマスカレードボールは宮城県の山元トレーニングセンターへ放牧に - デイリースポーツ",
+      "source_name": "デイリースポーツ",
+      "published_at": "2026-12-04",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "health"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
+      "id": "media-6059b8ed360737918915a1df",
+      "source_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE1mdmE0X3g4amdwWTBDMDN1VW02Ym5ySjh5RlJGeHYzclZpOWUxcHBGYjd3c2RXb1hUM3VudFJramgwYWJjaHZB?oc=5",
+      "title": "シュガークンがアロースタッドに到着 キタサンブラックの半弟で重賞2勝 - スポーツブル",
+      "source_name": "スポーツブル",
+      "published_at": "2026-12-09",
+      "horse_ids": [
+        40
+      ],
+      "topics": [
+        "breeding",
+        "health"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
+      "id": "media-625885785f06f0e087be45c2",
+      "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5sMHZmR3M4M1VURHhyX0p4Wk5KUFFacXBwNGlzVm1OLUtkMVZJOFUzbXRfRHotemxmSTFSS1JVZG55ektLZ0lvWjQtMUFSalFfQ3hsb3dGenRGVmptbzdCTTNYUThES0YtTHZVSkNhalg4Qk02NUROR1A2Smw4Z2M?oc=5",
+      "title": "シュガークンがアロースタッドに到着 キタサンブラックの半弟で重賞2勝（netkeiba） - Yahoo!ニュース",
+      "source_name": "Yahoo!ニュース",
+      "published_at": "2026-12-09",
+      "horse_ids": [
+        40
+      ],
+      "topics": [
+        "breeding",
+        "health"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
       "id": "media-74dbff41f1b294059bc8ffca",
       "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB3WF91VGRBU3pOd1V1dEhldm44eTRfTHdiREdRNDRraGZValZ0ZGM1UTBtZ0kyanVSNHVXbi1GRUhaY19hbmhCOXVUUWF3WnlIYjF1Ng?oc=5",
       "title": "【香港カップ国内最終追い切り】ドゥレッツァはラスト11・3秒 尾関調教師「しっかり動けていました」 - 東スポ競馬",
@@ -85,6 +159,21 @@
       "discovered_via": "keywords"
     },
     {
+      "id": "media-996abbe303dd8cbcf6dd65f1",
+      "source_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBmVXJuc3JDRDBhemJMX3F0ZEg3VU5VYXpBbnRUOTRzNlJvSHh5bWUwRlgwRU9PRHpZUV9GckdqMmVXdHQybHd1U3NqbDZubTFBMXZsams1M0c5VU0zS1VyQ1ZSX2I0Y0lRUFRDamVBT0M0THhpcjRPUzZRY3E?oc=5",
+      "title": "【画像】シュガークンがアロースタッドに到着 キタサンブラックの半弟で重賞2勝 - ライブドアニュース",
+      "source_name": "ライブドアニュース",
+      "published_at": "2026-12-09",
+      "horse_ids": [
+        40
+      ],
+      "topics": [
+        "breeding",
+        "health"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
       "id": "media-a04b306bfe16705e7941a190",
       "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAxaWNWamllRGxSRVJBeEhIUXc2ZzJNSXg5UGM4LXBsbWFQdUxDMUM4U1BBSk16dF9MQXhBbDNaTlZYZ1lfbFU1ZWxQdWwwSFluZ2w4NHVTZDF2bVBUZlhJ?oc=5",
       "title": "【香港国際競走】JRAが3競走の馬券発売を発表…スターアニス、ドゥレッツァなど日本馬9頭が参戦予定 - ライブドアニュース",
@@ -95,6 +184,21 @@
       ],
       "topics": [
         "plans"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
+      "id": "media-a543d7dd60a90ca5142d3821",
+      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8tMVZTZkRBVkNWZVhjblNIRFlxbU91cUV2X3dta0duWEN3QjdVQjFNZF8yNUF5bGt5RXhYZE1DYkpSbm81ajRZemJvNUpmNFQ4OVgxQWRhV3FFa3lJWnMw?oc=5",
+      "title": "シュガークンがアロースタッドに到着 キタサンブラックの半弟で重賞2勝 - ライブドアニュース",
+      "source_name": "ライブドアニュース",
+      "published_at": "2026-12-09",
+      "horse_ids": [
+        40
+      ],
+      "topics": [
+        "breeding",
+        "health"
       ],
       "discovered_via": "keywords"
     },
