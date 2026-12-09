@@ -1,6 +1,6 @@
 {
-  "last_attempt_at": "2026-12-09T00:12:13.190844+00:00",
-  "run_url": "https://github.com/Dacron92mr/duramente-progeny-database/actions/runs/48193721687",
+  "last_attempt_at": "2026-12-09T15:00:26.247708+00:00",
+  "run_url": "https://github.com/Dacron92mr/duramente-progeny-database/actions/runs/48330634879",
   "sources": [
     {
       "name": "netkeiba",
@@ -29,7 +29,7 @@
     }
   ],
   "last_attempt_status": "access_blocked",
-  "consecutive_blocked": 2,
+  "consecutive_blocked": 3,
   "last_success_at": "2026-12-08T03:14:44.273017+00:00",
   "checked_horses": 48,
   "updated_horses": 8,
@@ -50,7 +50,7 @@
       "selected": 48,
       "deferred": 0,
       "unlinked": 1,
-      "at": "2026-12-09T00:12:13.190844+00:00",
+      "at": "2026-12-09T15:00:26.247708+00:00",
       "status": "access_blocked",
       "checked": 1,
       "updated": 0
