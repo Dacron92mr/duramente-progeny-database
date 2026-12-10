@@ -1,6 +1,6 @@
 {
-  "last_attempt_at": "2026-12-10T04:21:15.848597+00:00",
-  "run_url": "https://github.com/Dacron92mr/duramente-progeny-database/actions/runs/48471235109",
+  "last_attempt_at": "2026-12-10T16:57:39.375035+00:00",
+  "run_url": "https://github.com/Dacron92mr/duramente-progeny-database/actions/runs/48599108227",
   "sources": [
     {
       "name": "netkeiba",
@@ -25,11 +25,11 @@
     {
       "name": "NAR results",
       "status": "ok",
-      "detail": "官方成绩目录匹配 9 条出赛记录"
+      "detail": "官方成绩目录匹配 8 条出赛记录"
     }
   ],
   "last_attempt_status": "access_blocked",
-  "consecutive_blocked": 5,
+  "consecutive_blocked": 6,
   "last_success_at": "2026-12-08T03:14:44.273017+00:00",
   "checked_horses": 48,
   "updated_horses": 8,
@@ -50,7 +50,7 @@
       "selected": 48,
       "deferred": 0,
       "unlinked": 1,
-      "at": "2026-12-10T04:21:15.848597+00:00",
+      "at": "2026-12-10T16:57:39.375035+00:00",
       "status": "access_blocked",
       "checked": 1,
       "updated": 0
@@ -69,7 +69,7 @@
     }
   },
   "race_scope": {
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "hot": 475,
     "cold": 250,
     "unlinked": 1,
