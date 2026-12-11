@@ -99,7 +99,16 @@ def jra_pdf_starters(blob):
     return jra_starters(extract_text(BytesIO(blob), maxpages=64))
 
 
-def discover(client, horses, today, window=4):
+def discovery_window(today, meta):
+    # Thursday morning to Monday morning spans five Japanese racing dates.
+    checkpoint = meta.get('last_complete_race_discovery')
+    if checkpoint:
+        previous = datetime.strptime(checkpoint, '%Y-%m-%d').date()
+        return max(5, (today - previous).days + 1)
+    return 5
+
+
+def discover(client, horses, today, window=5):
     start = today - timedelta(days=window-1)
     by_name = {h['name']: h for h in horses if h.get('netkeiba_id')}
     signals, sources = [], []

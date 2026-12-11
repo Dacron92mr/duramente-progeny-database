@@ -112,6 +112,12 @@ class AccessPauseTests(unittest.TestCase):
                 self.assertEqual((meta['last_attempt_status'], meta['consecutive_blocked']), ('failed', 0))
                 self.assertFalse(self.warning(report, meta, 'run/1'))
 
+    def test_local_attempts_without_run_urls_have_distinct_streak_entries(self):
+        first = summarize(self.report(1), self.accepted, '', 'local')
+        second = summarize(self.report(2), first, '', 'local')
+        self.assertEqual(second['consecutive_blocked'], 2)
+        self.assertEqual(summarize(self.report(2), second, '', 'local'), second)
+
     def test_replayed_or_stale_reports_do_not_increment_or_replace_latest_attempt(self):
         report = self.report(2)
         meta = summarize(report, self.accepted, 'run/2', 'schedule')

@@ -13,7 +13,7 @@ import shutil
 import tempfile
 import time
 from datetime import datetime, timezone, timedelta
-from race_signals import discover
+from race_signals import discover, discovery_window
 from sync_plan import cold_evidence, load_ledger, pending_results, record_check, select, targeted_plan, write_ledger
 from http.client import HTTPException
 from urllib.error import HTTPError
@@ -302,7 +302,10 @@ def refresh(args):
         ledger = load_ledger(ledger_path)
         evidence = cold_evidence(root, horses)
         if mode == 'incremental':
-            signals, report['discovery_sources'] = discover(client, horses, today)
+            meta_path = root/'data/sync_meta.json'
+            window = discovery_window(today, read(meta_path) if meta_path.exists() else {})
+            signals, report['discovery_sources'] = discover(client, horses, today, window=window)
+            report['discovery_start'] = (today - timedelta(days=window - 1)).isoformat()
         pending = pending_results(ledger, signals)
         if mode == 'targeted':
             selected = select_netkeiba_candidates(horses,args.source,args.limit,horse_id)

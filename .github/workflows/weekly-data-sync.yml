@@ -1,11 +1,5 @@
 name: Race data sync
 on:
-  schedule:
-    # After evening racing, and again after the next morning's official publication (Japan).
-    - cron: '23 13 * * *'
-    - cron: '23 2 * * *'
-    # Resume the current month's retired-horse queue in bounded daily batches.
-    - cron: '43 6 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -50,10 +44,10 @@ jobs:
       - name: Fetch, validate and publish selected profiles
         id: race
         env:
-          SYNC_MODE: ${{ inputs.horse_id && 'manual' || inputs.mode || (github.event.schedule == '43 6 * * *' && 'monthly' || 'incremental') }}
+          SYNC_MODE: ${{ inputs.horse_id && 'manual' || inputs.mode }}
           SYNC_LIMIT: ${{ inputs.limit || '0' }}
           SYNC_HORSE_ID: ${{ inputs.horse_id }}
-          APPLY_UPDATES: ${{ github.event_name == 'schedule' || inputs.apply }}
+          APPLY_UPDATES: ${{ inputs.apply }}
         run: bash scripts/ci_race_refresh.sh
       - name: Save diagnostic reports
         if: always()

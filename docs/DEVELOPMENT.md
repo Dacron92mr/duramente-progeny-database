@@ -58,7 +58,13 @@ CI 分两个 job：`checks` 执行数据、脚本和纯函数检查；`browser-r
 
 在独立分支提交并创建 PR。CI 通过不等于正式站已更新；合并后还需查看 Pages 部署结果及公共网址。此次重构创建审阅 PR，不自动合并。
 
-赛后增量按 JRA 和 NAR 成绩触发 netkeiba 逐马核验，月度队列复核已有永久退役依据的马。日程和近况投稿入口见 [数据来源与更新](../README.md#数据来源与更新)。JBIS 指数只在维护者要求时人工核对。保存当次官方中央平地指数页后，运行 `python3 scripts/sync_sire_indices.py --page-file /path/to/page.html --report /tmp/sire-index-report.json` 即可离线校验，加 `--apply` 可写入。页面标注 JBIS 原始更新日。 [JBIS 资料获取说明](https://www.jbis.or.jp/help/faq/)
+### 本机赛果同步
+
+在维护者的 Mac 上，从干净的 `main` 工作目录运行 `bash scripts/install_local_sync_launchd.sh` 安装登录用户的定时任务。每周一、周四本地时间 11:00 核对 JRA、NAR 公布的近期出赛，并从 netkeiba 复核逐场赛绩。若 Mac 在预定时间休眠，launchd 会在唤醒后补跑一次。执行账户需要能读取仓库、向 `origin/main` 推送，并能使用安装了 `pdfminer.six` 的 Python 3。
+
+运行 `bash scripts/local_race_sync.sh` 可立即补跑一批。日志位于 `~/Library/Logs/duramente-race-sync.log`。执行 `launchctl print "gui/$(id -u)/com.duramente.race-sync"` 查看任务状态，执行 `bash scripts/install_local_sync_launchd.sh --uninstall` 卸载定时任务。GitHub Actions 的 Race data sync 提供手动增量、退役马月度复核与单马重试。马匹近况继续由云端采集。[日程和近况投稿入口](../README.md#数据来源与更新)
+
+JBIS 指数只在维护者要求时人工核对。保存当次官方中央平地指数页后，运行 `python3 scripts/sync_sire_indices.py --page-file /path/to/page.html --report /tmp/sire-index-report.json` 即可离线校验，加 `--apply` 可写入。页面标注 JBIS 原始更新日。[JBIS 资料获取说明](https://www.jbis.or.jp/help/faq/)
 
 **JBIS 逐匹定时抓取已停用**。它只更新逐匹 JBIS 奖金，网站继续使用既有快照作为来源对照和缺失时的备用值。JBIS ID、历史奖金、来源及旧队列状态均保留。
 

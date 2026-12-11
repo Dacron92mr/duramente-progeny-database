@@ -1,6 +1,7 @@
 """Exercise the Actions shell, status writer and Git publication against a local remote."""
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -13,6 +14,19 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parents[1]
 BLOCK_ERROR = {'source': 'netkeiba', 'kind': 'access_blocked', 'horse_id': 208,
                'reason': 'db.netkeiba.com: HTTP 429'}
+
+
+class CloudTriggerTests(unittest.TestCase):
+    def test_race_sync_runs_only_on_dispatch_and_news_keeps_a_schedule(self):
+        workflows = SCRIPTS.parent / '.github/workflows'
+        def triggers(filename):
+            workflow = (workflows / filename).read_text()
+            block = re.search(r'^on:\n((?:[ \t].*\n)+)', workflow, re.M)
+            self.assertIsNotNone(block)
+            return set(re.findall(r'^  ([\w-]+):', block[1], re.M))
+
+        self.assertEqual(triggers('weekly-data-sync.yml'), {'workflow_dispatch'})
+        self.assertIn('schedule', triggers('horse-news.yml'))
 
 
 class ScheduledPublicationTests(unittest.TestCase):

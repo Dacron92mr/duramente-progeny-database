@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from race_signals import JRA, NAR, discover, jra_starters
+from race_signals import JRA, NAR, discover, discovery_window, jra_starters
 
 
 DAY = date(2026, 12, 5)
@@ -24,6 +24,12 @@ def archive(header):
 
 
 class OfficialDiscoveryTests(unittest.TestCase):
+    def test_window_includes_previous_run_date_after_weekend_and_sleep(self):
+        monday = date(2026, 12, 14)
+        self.assertEqual(discovery_window(monday, {'last_complete_race_discovery':'2026-12-10'}), 5)
+        self.assertEqual(discovery_window(monday, {'last_complete_race_discovery':'2026-12-03'}), 12)
+        self.assertEqual(discovery_window(monday, {}), 5)
+
     def setUp(self):
         self.client = Mock()
         self.client.get.return_value = CALENDAR

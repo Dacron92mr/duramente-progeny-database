@@ -99,11 +99,16 @@ def summarize(report, previous, run_url, event=None):
         meta.pop('last_attempt_event', None)
     if blocked:
         meta.update(last_attempt_status='access_blocked', last_attempt_detail=ACCESS_PAUSE)
-        already_counted = previous.get('run_url') == run_url and previous.get('last_attempt_status') == 'access_blocked'
+        # Local reports have no public URL. Their completion timestamp identifies a replay.
+        already_counted = bool(run_url) and previous.get('run_url') == run_url and previous.get('last_attempt_status') == 'access_blocked'
         if not already_counted:
             meta['consecutive_blocked'] += 1
     if 'plan' in report:
         plan = report['plan']
+        directories = report.get('discovery_sources', [])
+        if (accepted and plan['mode'] == 'incremental' and report.get('discovery_start')
+                and directories and all(row.get('status') == 'ok' for row in directories)):
+            meta['last_complete_race_discovery'] = plan['as_of']
         if accepted and report.get('deferred_official_results'):
             meta['last_attempt_status'] = 'partial'
         meta['race_review'] = {'mode':plan['mode'], 'hot':plan['hot'], 'cold':plan['cold'],

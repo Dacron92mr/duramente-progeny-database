@@ -136,7 +136,8 @@ export function raceSyncSummary(meta) {
   if (Number.isInteger(meta?.updated_horses)) counts.push(`更新 ${meta.updated_horses} 匹`);
   const pause = meta?.last_attempt_status === 'access_blocked'
     ? `<p>${h(meta.last_attempt_detail || '本轮遇 netkeiba 访问限制已暂停，保留上次核对数据。')}</p>` : '';
-  return syncDates(meta, '上次成功核对', counts) + pause;
+  const local = meta?.last_attempt_event === 'local' ? '<p>本轮由本机 Mac 同步</p>' : '';
+  return syncDates(meta, '上次成功核对', counts) + pause + local;
 }
 
 function syncSourceList(sources) {

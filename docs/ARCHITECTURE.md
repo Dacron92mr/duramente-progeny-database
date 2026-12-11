@@ -30,7 +30,7 @@
 | `styles/` | 基础、领域语义、外壳、列表、Profile、分析与赛场地图样式 |
 | `data/` | 人工资料、列表、详情、派生统计，具体所有权见数据文档 |
 | `scripts/`, `scripts/tests/`, `tests/` | 数据管线、数据验证、纯函数测试和浏览器回归 |
-| `.github/workflows/` | PR 验证及原有定时数据更新 |
+| `.github/workflows/` | PR 验证、近况定时采集与投稿、手动赛果复核 |
 
 ## 数据流
 
