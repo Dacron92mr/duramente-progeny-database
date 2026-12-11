@@ -28,7 +28,7 @@
     "earnings_jbis": 7278.9,
     "last_race": "2026 福島 バーデンバーデンC ３勝クラス",
     "last_finish": 1,
-    "hkjc_name_zh": null,
+    "hkjc_name_zh": "冠軍戰衣",
     "name_en": "Maglia Iridata",
     "search_aliases": "Maglia Iridata",
     "achievement_class": "G3",
@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/maglia+iridata",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "hkjc_name_source_url": "https://racing.hkjc.com/general/-/media/Sites/JCRW/FormGuide/Simulcast/26_27/20261115/OSC20261115_starter_s2_r8.pdf#page=7",
+    "hkjc_name_source_date": "2026-11-15"
   },
   "sources": [
     {
@@ -194,6 +196,16 @@
         "trainer": "田中博康",
         "owner": "サンデーレーシング",
         "affiliation": "美浦"
+      }
+    },
+    {
+      "source": "香港賽馬會",
+      "url": "https://racing.hkjc.com/general/-/media/Sites/JCRW/FormGuide/Simulcast/26_27/20261115/OSC20261115_starter_s2_r8.pdf#page=7",
+      "fetched_at": "2026-12-11T10:40:31.582105+00:00",
+      "data": {
+        "hkjc_name_zh": "冠軍戰衣",
+        "hkjc_name_source_url": "https://racing.hkjc.com/general/-/media/Sites/JCRW/FormGuide/Simulcast/26_27/20261115/OSC20261115_starter_s2_r8.pdf#page=7",
+        "hkjc_name_source_date": "2026-11-15"
       }
     }
   ],
