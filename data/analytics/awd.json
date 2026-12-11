@@ -2,12 +2,12 @@
   "summary": {
     "overall_awd": 1587.4,
     "turf_awd": 1884.9,
-    "dirt_awd": 1459.5,
-    "overall_wins": 1278,
+    "dirt_awd": 1459.7,
+    "overall_wins": 1280,
     "synthetic_wins": 1,
     "synthetic_awd": 1600.0,
     "turf_wins": 384,
-    "dirt_wins": 893
+    "dirt_wins": 895
   },
   "by_crop": [
     {
@@ -19,10 +19,10 @@
     },
     {
       "label": "2019",
-      "overall_awd": 1561.2,
+      "overall_awd": 1561.3,
       "turf_awd": 1879.4,
-      "dirt_awd": 1460.3,
-      "wins": 404
+      "dirt_awd": 1460.7,
+      "wins": 405
     },
     {
       "label": "2020",
@@ -40,10 +40,10 @@
     },
     {
       "label": "2022",
-      "overall_awd": 1744.2,
+      "overall_awd": 1742.1,
       "turf_awd": 1929.8,
-      "dirt_awd": 1555.4,
-      "wins": 113
+      "dirt_awd": 1554.4,
+      "wins": 114
     }
   ],
   "discrepancies": [
@@ -1065,9 +1065,9 @@
       "dirt_awd": 1600.0,
       "di": 2.0,
       "cd": 0.72,
-      "race_stamina_percentile": 0.534,
+      "race_stamina_percentile": 0.536,
       "pedigree_stamina_percentile": 0.015,
-      "stamina_gap": 0.5194704
+      "stamina_gap": 0.52102804
     },
     {
       "horse_id": 399,
@@ -1205,9 +1205,9 @@
       "dirt_awd": null,
       "di": 1.86,
       "cd": 0.65,
-      "race_stamina_percentile": 0.534,
+      "race_stamina_percentile": 0.536,
       "pedigree_stamina_percentile": 0.05,
-      "stamina_gap": 0.48442368
+      "stamina_gap": 0.48598131
     },
     {
       "horse_id": 3,
@@ -1250,20 +1250,6 @@
       "race_stamina_percentile": 0.688,
       "pedigree_stamina_percentile": 0.209,
       "stamina_gap": 0.47975078
-    },
-    {
-      "horse_id": 182,
-      "name": "ジャスパージェット",
-      "hkjc_name_zh": null,
-      "wins": 6,
-      "overall_awd": 1716.7,
-      "turf_awd": null,
-      "dirt_awd": 1716.7,
-      "di": 1.55,
-      "cd": 0.57,
-      "race_stamina_percentile": 0.632,
-      "pedigree_stamina_percentile": 0.156,
-      "stamina_gap": 0.47663551
     },
     {
       "horse_id": 83,
@@ -1364,6 +1350,20 @@
       "stamina_gap": -0.46728972
     },
     {
+      "horse_id": 182,
+      "name": "ジャスパージェット",
+      "hkjc_name_zh": null,
+      "wins": 7,
+      "overall_awd": 1700.0,
+      "turf_awd": null,
+      "dirt_awd": 1700.0,
+      "di": 1.55,
+      "cd": 0.57,
+      "race_stamina_percentile": 0.62,
+      "pedigree_stamina_percentile": 0.156,
+      "stamina_gap": 0.46417445
+    },
+    {
       "horse_id": 165,
       "name": "プレッジ",
       "hkjc_name_zh": null,
@@ -1404,20 +1404,6 @@
       "race_stamina_percentile": 0.428,
       "pedigree_stamina_percentile": 0.885,
       "stamina_gap": -0.45638629
-    },
-    {
-      "horse_id": 389,
-      "name": "ブルースバローズ",
-      "hkjc_name_zh": null,
-      "wins": 6,
-      "overall_awd": 1600.0,
-      "turf_awd": null,
-      "dirt_awd": 1600.0,
-      "di": 1.82,
-      "cd": 0.58,
-      "race_stamina_percentile": 0.534,
-      "pedigree_stamina_percentile": 0.085,
-      "stamina_gap": 0.44937695
     },
     {
       "horse_id": 68,
@@ -1574,6 +1560,20 @@
       "stamina_gap": -0.41588785
     },
     {
+      "horse_id": 389,
+      "name": "ブルースバローズ",
+      "hkjc_name_zh": null,
+      "wins": 7,
+      "overall_awd": 1585.7,
+      "turf_awd": null,
+      "dirt_awd": 1585.7,
+      "di": 1.82,
+      "cd": 0.58,
+      "race_stamina_percentile": 0.498,
+      "pedigree_stamina_percentile": 0.085,
+      "stamina_gap": 0.4135514
+    },
+    {
       "horse_id": 69,
       "name": "シーズンリッチ",
       "hkjc_name_zh": null,
@@ -1588,20 +1588,6 @@
       "stamina_gap": 0.41199377
     },
     {
-      "horse_id": 161,
-      "name": "フォティノース",
-      "hkjc_name_zh": null,
-      "wins": 2,
-      "overall_awd": 1600.0,
-      "turf_awd": 1600.0,
-      "dirt_awd": null,
-      "di": 0.71,
-      "cd": -0.06,
-      "race_stamina_percentile": 0.534,
-      "pedigree_stamina_percentile": 0.946,
-      "stamina_gap": -0.41199377
-    },
-    {
       "horse_id": 55,
       "name": "サクセスドレーク",
       "hkjc_name_zh": null,
@@ -1614,6 +1600,20 @@
       "race_stamina_percentile": 0.824,
       "pedigree_stamina_percentile": 0.414,
       "stamina_gap": 0.41043614
+    },
+    {
+      "horse_id": 161,
+      "name": "フォティノース",
+      "hkjc_name_zh": null,
+      "wins": 2,
+      "overall_awd": 1600.0,
+      "turf_awd": 1600.0,
+      "dirt_awd": null,
+      "di": 0.71,
+      "cd": -0.06,
+      "race_stamina_percentile": 0.536,
+      "pedigree_stamina_percentile": 0.946,
+      "stamina_gap": -0.41043614
     },
     {
       "horse_id": 302,
@@ -1770,6 +1770,34 @@
       "stamina_gap": 0.38317757
     },
     {
+      "horse_id": 31,
+      "name": "エルゲルージ",
+      "hkjc_name_zh": "金牌跑手",
+      "wins": 5,
+      "overall_awd": 1600.0,
+      "turf_awd": null,
+      "dirt_awd": 1600.0,
+      "di": 1.67,
+      "cd": 0.5,
+      "race_stamina_percentile": 0.536,
+      "pedigree_stamina_percentile": 0.155,
+      "stamina_gap": 0.38084112
+    },
+    {
+      "horse_id": 124,
+      "name": "ラフストリーム",
+      "hkjc_name_zh": "草高川流",
+      "wins": 3,
+      "overall_awd": 1600.0,
+      "turf_awd": null,
+      "dirt_awd": 1600.0,
+      "di": 1.67,
+      "cd": 0.5,
+      "race_stamina_percentile": 0.536,
+      "pedigree_stamina_percentile": 0.155,
+      "stamina_gap": 0.38084112
+    },
+    {
       "horse_id": 106,
       "name": "アトミックフレア",
       "hkjc_name_zh": null,
@@ -1782,34 +1810,6 @@
       "race_stamina_percentile": 0.734,
       "pedigree_stamina_percentile": 0.353,
       "stamina_gap": 0.38084112
-    },
-    {
-      "horse_id": 31,
-      "name": "エルゲルージ",
-      "hkjc_name_zh": "金牌跑手",
-      "wins": 5,
-      "overall_awd": 1600.0,
-      "turf_awd": null,
-      "dirt_awd": 1600.0,
-      "di": 1.67,
-      "cd": 0.5,
-      "race_stamina_percentile": 0.534,
-      "pedigree_stamina_percentile": 0.155,
-      "stamina_gap": 0.37928349
-    },
-    {
-      "horse_id": 124,
-      "name": "ラフストリーム",
-      "hkjc_name_zh": "草高川流",
-      "wins": 3,
-      "overall_awd": 1600.0,
-      "turf_awd": null,
-      "dirt_awd": 1600.0,
-      "di": 1.67,
-      "cd": 0.5,
-      "race_stamina_percentile": 0.534,
-      "pedigree_stamina_percentile": 0.155,
-      "stamina_gap": 0.37928349
     },
     {
       "horse_id": 50,
@@ -1835,9 +1835,9 @@
       "dirt_awd": 1600.0,
       "di": 0.82,
       "cd": 0.0,
-      "race_stamina_percentile": 0.534,
+      "race_stamina_percentile": 0.536,
       "pedigree_stamina_percentile": 0.911,
-      "stamina_gap": -0.37694704
+      "stamina_gap": -0.37538941
     },
     {
       "horse_id": 67,
@@ -1919,9 +1919,9 @@
       "dirt_awd": null,
       "di": 1.4,
       "cd": 0.5,
-      "race_stamina_percentile": 0.618,
+      "race_stamina_percentile": 0.62,
       "pedigree_stamina_percentile": 0.251,
-      "stamina_gap": 0.36760125
+      "stamina_gap": 0.36915888
     },
     {
       "horse_id": 333,
@@ -2008,6 +2008,20 @@
       "stamina_gap": 0.34345794
     },
     {
+      "horse_id": 60,
+      "name": "ベルクレスタ",
+      "hkjc_name_zh": "天嬌蹄",
+      "wins": 2,
+      "overall_awd": 1600.0,
+      "turf_awd": 1600.0,
+      "dirt_awd": null,
+      "di": 1.46,
+      "cd": 0.56,
+      "race_stamina_percentile": 0.536,
+      "pedigree_stamina_percentile": 0.193,
+      "stamina_gap": 0.34267913
+    },
+    {
       "horse_id": 164,
       "name": "サングラデーション",
       "hkjc_name_zh": null,
@@ -2034,20 +2048,6 @@
       "race_stamina_percentile": 0.377,
       "pedigree_stamina_percentile": 0.718,
       "stamina_gap": -0.3411215
-    },
-    {
-      "horse_id": 60,
-      "name": "ベルクレスタ",
-      "hkjc_name_zh": "天嬌蹄",
-      "wins": 2,
-      "overall_awd": 1600.0,
-      "turf_awd": 1600.0,
-      "dirt_awd": null,
-      "di": 1.46,
-      "cd": 0.56,
-      "race_stamina_percentile": 0.534,
-      "pedigree_stamina_percentile": 0.193,
-      "stamina_gap": 0.3411215
     },
     {
       "horse_id": 144,
@@ -2148,34 +2148,6 @@
       "stamina_gap": -0.31542056
     },
     {
-      "horse_id": 70,
-      "name": "エバーハピネス",
-      "hkjc_name_zh": null,
-      "wins": 3,
-      "overall_awd": 1700.0,
-      "turf_awd": 1700.0,
-      "dirt_awd": 1700.0,
-      "di": 0.71,
-      "cd": 0.0,
-      "race_stamina_percentile": 0.618,
-      "pedigree_stamina_percentile": 0.934,
-      "stamina_gap": -0.31542056
-    },
-    {
-      "horse_id": 230,
-      "name": "ブルスカメンテ",
-      "hkjc_name_zh": null,
-      "wins": 2,
-      "overall_awd": 1700.0,
-      "turf_awd": 1700.0,
-      "dirt_awd": null,
-      "di": 0.75,
-      "cd": -0.04,
-      "race_stamina_percentile": 0.618,
-      "pedigree_stamina_percentile": 0.934,
-      "stamina_gap": -0.31542056
-    },
-    {
       "horse_id": 138,
       "name": "セイウンガレオン",
       "hkjc_name_zh": null,
@@ -2188,6 +2160,34 @@
       "race_stamina_percentile": 0.6,
       "pedigree_stamina_percentile": 0.286,
       "stamina_gap": 0.31386293
+    },
+    {
+      "horse_id": 70,
+      "name": "エバーハピネス",
+      "hkjc_name_zh": null,
+      "wins": 3,
+      "overall_awd": 1700.0,
+      "turf_awd": 1700.0,
+      "dirt_awd": 1700.0,
+      "di": 0.71,
+      "cd": 0.0,
+      "race_stamina_percentile": 0.62,
+      "pedigree_stamina_percentile": 0.934,
+      "stamina_gap": -0.31386293
+    },
+    {
+      "horse_id": 230,
+      "name": "ブルスカメンテ",
+      "hkjc_name_zh": null,
+      "wins": 2,
+      "overall_awd": 1700.0,
+      "turf_awd": 1700.0,
+      "dirt_awd": null,
+      "di": 0.75,
+      "cd": -0.04,
+      "race_stamina_percentile": 0.62,
+      "pedigree_stamina_percentile": 0.934,
+      "stamina_gap": -0.31386293
     },
     {
       "horse_id": 249,
@@ -2232,6 +2232,20 @@
       "stamina_gap": 0.31308411
     },
     {
+      "horse_id": 76,
+      "name": "アスクドゥラメンテ",
+      "hkjc_name_zh": null,
+      "wins": 8,
+      "overall_awd": 1587.5,
+      "turf_awd": null,
+      "dirt_awd": 1587.5,
+      "di": 1.67,
+      "cd": 0.44,
+      "race_stamina_percentile": 0.502,
+      "pedigree_stamina_percentile": 0.19,
+      "stamina_gap": 0.31152648
+    },
+    {
       "horse_id": 308,
       "name": "バイコーン",
       "hkjc_name_zh": null,
@@ -2260,20 +2274,6 @@
       "stamina_gap": 0.30919003
     },
     {
-      "horse_id": 76,
-      "name": "アスクドゥラメンテ",
-      "hkjc_name_zh": null,
-      "wins": 8,
-      "overall_awd": 1587.5,
-      "turf_awd": null,
-      "dirt_awd": 1587.5,
-      "di": 1.67,
-      "cd": 0.44,
-      "race_stamina_percentile": 0.498,
-      "pedigree_stamina_percentile": 0.19,
-      "stamina_gap": 0.30841121
-    },
-    {
       "horse_id": 183,
       "name": "セイウンロミオ",
       "hkjc_name_zh": null,
@@ -2283,9 +2283,9 @@
       "dirt_awd": 1700.0,
       "di": 0.75,
       "cd": 0.0,
-      "race_stamina_percentile": 0.618,
+      "race_stamina_percentile": 0.62,
       "pedigree_stamina_percentile": 0.925,
-      "stamina_gap": -0.30685358
+      "stamina_gap": -0.30529595
     },
     {
       "horse_id": 30,
@@ -2647,9 +2647,9 @@
       "dirt_awd": 1600.0,
       "di": 1.67,
       "cd": 0.38,
-      "race_stamina_percentile": 0.534,
+      "race_stamina_percentile": 0.536,
       "pedigree_stamina_percentile": 0.287,
-      "stamina_gap": 0.24766355
+      "stamina_gap": 0.24922118
     },
     {
       "horse_id": 301,
@@ -2745,9 +2745,9 @@
       "dirt_awd": null,
       "di": 1.0,
       "cd": 0.2,
-      "race_stamina_percentile": 0.534,
+      "race_stamina_percentile": 0.536,
       "pedigree_stamina_percentile": 0.772,
-      "stamina_gap": -0.23753894
+      "stamina_gap": -0.23598131
     },
     {
       "horse_id": 14,
@@ -2904,6 +2904,20 @@
       "stamina_gap": 0.21573209
     },
     {
+      "horse_id": 131,
+      "name": "ベストフィーリング",
+      "hkjc_name_zh": null,
+      "wins": 3,
+      "overall_awd": 1600.0,
+      "turf_awd": 1600.0,
+      "dirt_awd": 1600.0,
+      "di": 1.4,
+      "cd": 0.42,
+      "race_stamina_percentile": 0.536,
+      "pedigree_stamina_percentile": 0.322,
+      "stamina_gap": 0.21417445
+    },
+    {
       "horse_id": 91,
       "name": "サンカルパ",
       "hkjc_name_zh": null,
@@ -2916,20 +2930,6 @@
       "race_stamina_percentile": 0.734,
       "pedigree_stamina_percentile": 0.52,
       "stamina_gap": 0.21339564
-    },
-    {
-      "horse_id": 131,
-      "name": "ベストフィーリング",
-      "hkjc_name_zh": null,
-      "wins": 3,
-      "overall_awd": 1600.0,
-      "turf_awd": 1600.0,
-      "dirt_awd": 1600.0,
-      "di": 1.4,
-      "cd": 0.42,
-      "race_stamina_percentile": 0.534,
-      "pedigree_stamina_percentile": 0.322,
-      "stamina_gap": 0.21261682
     },
     {
       "horse_id": 226,
@@ -2969,9 +2969,23 @@
       "dirt_awd": null,
       "di": 1.55,
       "cd": 0.36,
-      "race_stamina_percentile": 0.534,
+      "race_stamina_percentile": 0.536,
       "pedigree_stamina_percentile": 0.336,
-      "stamina_gap": 0.19859813
+      "stamina_gap": 0.20015576
+    },
+    {
+      "horse_id": 188,
+      "name": "ソバナ",
+      "hkjc_name_zh": null,
+      "wins": 2,
+      "overall_awd": 1700.0,
+      "turf_awd": 1700.0,
+      "dirt_awd": null,
+      "di": 1.4,
+      "cd": 0.33,
+      "race_stamina_percentile": 0.62,
+      "pedigree_stamina_percentile": 0.422,
+      "stamina_gap": 0.19781931
     },
     {
       "horse_id": 400,
@@ -2986,20 +3000,6 @@
       "race_stamina_percentile": 0.453,
       "pedigree_stamina_percentile": 0.256,
       "stamina_gap": 0.1970405
-    },
-    {
-      "horse_id": 188,
-      "name": "ソバナ",
-      "hkjc_name_zh": null,
-      "wins": 2,
-      "overall_awd": 1700.0,
-      "turf_awd": 1700.0,
-      "dirt_awd": null,
-      "di": 1.4,
-      "cd": 0.33,
-      "race_stamina_percentile": 0.618,
-      "pedigree_stamina_percentile": 0.422,
-      "stamina_gap": 0.19626168
     },
     {
       "horse_id": 243,
@@ -3095,9 +3095,9 @@
       "dirt_awd": 1600.0,
       "di": 1.0,
       "cd": 0.25,
-      "race_stamina_percentile": 0.534,
+      "race_stamina_percentile": 0.536,
       "pedigree_stamina_percentile": 0.718,
-      "stamina_gap": -0.18380062
+      "stamina_gap": -0.18224299
     },
     {
       "horse_id": 319,
@@ -3109,23 +3109,9 @@
       "dirt_awd": 1600.0,
       "di": 1.0,
       "cd": 0.25,
-      "race_stamina_percentile": 0.534,
+      "race_stamina_percentile": 0.536,
       "pedigree_stamina_percentile": 0.718,
-      "stamina_gap": -0.18380062
-    },
-    {
-      "horse_id": 118,
-      "name": "ネイビースター",
-      "hkjc_name_zh": null,
-      "wins": 2,
-      "overall_awd": 1600.0,
-      "turf_awd": null,
-      "dirt_awd": 1600.0,
-      "di": 1.0,
-      "cd": 0.25,
-      "race_stamina_percentile": 0.534,
-      "pedigree_stamina_percentile": 0.718,
-      "stamina_gap": -0.18380062
+      "stamina_gap": -0.18224299
     },
     {
       "horse_id": 66,
@@ -3140,6 +3126,20 @@
       "race_stamina_percentile": 0.59,
       "pedigree_stamina_percentile": 0.408,
       "stamina_gap": 0.18224299
+    },
+    {
+      "horse_id": 118,
+      "name": "ネイビースター",
+      "hkjc_name_zh": null,
+      "wins": 2,
+      "overall_awd": 1600.0,
+      "turf_awd": null,
+      "dirt_awd": 1600.0,
+      "di": 1.0,
+      "cd": 0.25,
+      "race_stamina_percentile": 0.536,
+      "pedigree_stamina_percentile": 0.718,
+      "stamina_gap": -0.18224299
     },
     {
       "horse_id": 209,
@@ -3268,6 +3268,20 @@
       "stamina_gap": -0.17133956
     },
     {
+      "horse_id": 180,
+      "name": "トリオンファーレ",
+      "hkjc_name_zh": null,
+      "wins": 5,
+      "overall_awd": 1590.0,
+      "turf_awd": null,
+      "dirt_awd": 1590.0,
+      "di": 1.55,
+      "cd": 0.36,
+      "race_stamina_percentile": 0.505,
+      "pedigree_stamina_percentile": 0.336,
+      "stamina_gap": 0.16900312
+    },
+    {
       "horse_id": 167,
       "name": "ダノンピクチャー",
       "hkjc_name_zh": null,
@@ -3280,20 +3294,6 @@
       "race_stamina_percentile": 0.989,
       "pedigree_stamina_percentile": 0.82,
       "stamina_gap": 0.16900312
-    },
-    {
-      "horse_id": 180,
-      "name": "トリオンファーレ",
-      "hkjc_name_zh": null,
-      "wins": 5,
-      "overall_awd": 1590.0,
-      "turf_awd": null,
-      "dirt_awd": 1590.0,
-      "di": 1.55,
-      "cd": 0.36,
-      "race_stamina_percentile": 0.502,
-      "pedigree_stamina_percentile": 0.336,
-      "stamina_gap": 0.16588785
     },
     {
       "horse_id": 27,
@@ -3618,18 +3618,18 @@
       "stamina_gap": -0.12383178
     },
     {
-      "horse_id": 154,
-      "name": "バレストラ",
+      "horse_id": 53,
+      "name": "ルース",
       "hkjc_name_zh": null,
-      "wins": 2,
+      "wins": 3,
       "overall_awd": 1700.0,
-      "turf_awd": null,
-      "dirt_awd": 1700.0,
-      "di": 1.12,
-      "cd": 0.17,
-      "race_stamina_percentile": 0.618,
-      "pedigree_stamina_percentile": 0.741,
-      "stamina_gap": -0.12305296
+      "turf_awd": 1700.0,
+      "dirt_awd": null,
+      "di": 1.33,
+      "cd": 0.29,
+      "race_stamina_percentile": 0.62,
+      "pedigree_stamina_percentile": 0.497,
+      "stamina_gap": 0.12305296
     },
     {
       "horse_id": 43,
@@ -3646,18 +3646,18 @@
       "stamina_gap": 0.12149533
     },
     {
-      "horse_id": 53,
-      "name": "ルース",
+      "horse_id": 154,
+      "name": "バレストラ",
       "hkjc_name_zh": null,
-      "wins": 3,
+      "wins": 2,
       "overall_awd": 1700.0,
-      "turf_awd": 1700.0,
-      "dirt_awd": null,
-      "di": 1.33,
-      "cd": 0.29,
-      "race_stamina_percentile": 0.618,
-      "pedigree_stamina_percentile": 0.497,
-      "stamina_gap": 0.12149533
+      "turf_awd": null,
+      "dirt_awd": 1700.0,
+      "di": 1.12,
+      "cd": 0.17,
+      "race_stamina_percentile": 0.62,
+      "pedigree_stamina_percentile": 0.741,
+      "stamina_gap": -0.12149533
     },
     {
       "horse_id": 129,
@@ -3702,6 +3702,20 @@
       "stamina_gap": -0.11448598
     },
     {
+      "horse_id": 326,
+      "name": "サトノビーツ",
+      "hkjc_name_zh": null,
+      "wins": 3,
+      "overall_awd": 1600.0,
+      "turf_awd": null,
+      "dirt_awd": 1600.0,
+      "di": 1.4,
+      "cd": 0.33,
+      "race_stamina_percentile": 0.536,
+      "pedigree_stamina_percentile": 0.422,
+      "stamina_gap": 0.11370717
+    },
+    {
       "horse_id": 117,
       "name": "ヒドゥンキング",
       "hkjc_name_zh": null,
@@ -3716,6 +3730,20 @@
       "stamina_gap": 0.11370717
     },
     {
+      "horse_id": 114,
+      "name": "オブデュモンド",
+      "hkjc_name_zh": null,
+      "wins": 2,
+      "overall_awd": 1600.0,
+      "turf_awd": null,
+      "dirt_awd": 1600.0,
+      "di": 1.4,
+      "cd": 0.33,
+      "race_stamina_percentile": 0.536,
+      "pedigree_stamina_percentile": 0.422,
+      "stamina_gap": 0.11370717
+    },
+    {
       "horse_id": 449,
       "name": "コールドショット",
       "hkjc_name_zh": null,
@@ -3727,34 +3755,6 @@
       "cd": 0.44,
       "race_stamina_percentile": 0.302,
       "pedigree_stamina_percentile": 0.19,
-      "stamina_gap": 0.11214953
-    },
-    {
-      "horse_id": 326,
-      "name": "サトノビーツ",
-      "hkjc_name_zh": null,
-      "wins": 3,
-      "overall_awd": 1600.0,
-      "turf_awd": null,
-      "dirt_awd": 1600.0,
-      "di": 1.4,
-      "cd": 0.33,
-      "race_stamina_percentile": 0.534,
-      "pedigree_stamina_percentile": 0.422,
-      "stamina_gap": 0.11214953
-    },
-    {
-      "horse_id": 114,
-      "name": "オブデュモンド",
-      "hkjc_name_zh": null,
-      "wins": 2,
-      "overall_awd": 1600.0,
-      "turf_awd": null,
-      "dirt_awd": 1600.0,
-      "di": 1.4,
-      "cd": 0.33,
-      "race_stamina_percentile": 0.534,
-      "pedigree_stamina_percentile": 0.422,
       "stamina_gap": 0.11214953
     },
     {
@@ -4229,9 +4229,9 @@
       "dirt_awd": null,
       "di": 1.13,
       "cd": 0.25,
-      "race_stamina_percentile": 0.618,
+      "race_stamina_percentile": 0.62,
       "pedigree_stamina_percentile": 0.654,
-      "stamina_gap": -0.03582555
+      "stamina_gap": -0.03426791
     },
     {
       "horse_id": 126,
@@ -4453,9 +4453,9 @@
       "dirt_awd": null,
       "di": 1.22,
       "cd": 0.3,
-      "race_stamina_percentile": 0.534,
+      "race_stamina_percentile": 0.536,
       "pedigree_stamina_percentile": 0.529,
-      "stamina_gap": 0.00545171
+      "stamina_gap": 0.00700935
     },
     {
       "horse_id": 13,
@@ -4467,9 +4467,9 @@
       "dirt_awd": null,
       "di": 1.22,
       "cd": 0.3,
-      "race_stamina_percentile": 0.534,
+      "race_stamina_percentile": 0.536,
       "pedigree_stamina_percentile": 0.529,
-      "stamina_gap": 0.00545171
+      "stamina_gap": 0.00700935
     },
     {
       "horse_id": 172,
@@ -4481,9 +4481,9 @@
       "dirt_awd": 1400.0,
       "di": 1.22,
       "cd": 0.3,
-      "race_stamina_percentile": 0.534,
+      "race_stamina_percentile": 0.536,
       "pedigree_stamina_percentile": 0.529,
-      "stamina_gap": 0.00545171
+      "stamina_gap": 0.00700935
     },
     {
       "horse_id": 147,

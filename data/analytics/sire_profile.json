@@ -10,9 +10,9 @@
     "g1_horses": 11,
     "g2_horses": 7,
     "g3_horses": 12,
-    "total_earnings": 1700614.5,
-    "starts": 11100,
-    "wins_starts": 1288,
+    "total_earnings": 1700657.5,
+    "starts": 11111,
+    "wins_starts": 1290,
     "representatives": [
       {
         "name": "タイトルホルダー",
@@ -50,16 +50,16 @@
         "earnings": 47277.8
       }
     ],
-    "earnings_per_foal": 2342.4,
+    "earnings_per_foal": 2342.5,
     "debut_rate": 0.9022,
     "winner_foal_rate": 0.6198,
     "graded_foal_rate": 0.0413,
     "two_win_rate": 0.4435,
     "three_win_rate": 0.3017,
-    "start_win_rate": 0.116,
-    "avg_starts_per_runner": 16.9,
+    "start_win_rate": 0.1161,
+    "avg_starts_per_runner": 17.0,
     "turf_awd": 1884.9,
-    "dirt_awd": 1459.5,
+    "dirt_awd": 1459.7,
     "median_earnings": 800.0,
     "earnings_q25": 23.2,
     "earnings_q75": 2040.1
@@ -67,7 +67,7 @@
   "evaluation_cards": [
     {
       "label": "总奖金",
-      "value": 1700614.5,
+      "value": 1700657.5,
       "unit": "万円",
       "note": "产驹累计奖金"
     },
@@ -109,7 +109,7 @@
     },
     {
       "label": "泥地平均胜距",
-      "value": 1459.5,
+      "value": 1459.7,
       "unit": "m",
       "note": "胜场平均"
     }
@@ -191,9 +191,9 @@
       "g1_horses": 2,
       "g2_horses": 2,
       "g3_horses": 2,
-      "total_earnings": 435175.3,
-      "starts": 3735,
-      "wins_starts": 408,
+      "total_earnings": 435203.3,
+      "starts": 3740,
+      "wins_starts": 409,
       "representatives": [
         {
           "name": "スターズオンアース",
@@ -231,16 +231,16 @@
           "earnings": 11144.5
         }
       ],
-      "earnings_per_foal": 2154.3,
+      "earnings_per_foal": 2154.5,
       "debut_rate": 0.9109,
       "winner_foal_rate": 0.6782,
       "graded_foal_rate": 0.0297,
       "two_win_rate": 0.4851,
       "three_win_rate": 0.3515,
-      "start_win_rate": 0.1092,
+      "start_win_rate": 0.1094,
       "avg_starts_per_runner": 20.3,
       "turf_awd": 1879.4,
-      "dirt_awd": 1460.3,
+      "dirt_awd": 1460.7,
       "median_earnings": 817.0,
       "earnings_q25": 65.0,
       "earnings_q75": 2026.1
@@ -256,8 +256,8 @@
       "g1_horses": 5,
       "g2_horses": 1,
       "g3_horses": 2,
-      "total_earnings": 415111.1,
-      "starts": 1748,
+      "total_earnings": 415126.1,
+      "starts": 1751,
       "wins_starts": 208,
       "representatives": [
         {
@@ -296,14 +296,14 @@
           "earnings": 17168.7
         }
       ],
-      "earnings_per_foal": 3402.5,
+      "earnings_per_foal": 3402.7,
       "debut_rate": 0.9344,
       "winner_foal_rate": 0.623,
       "graded_foal_rate": 0.0656,
       "two_win_rate": 0.4918,
       "three_win_rate": 0.3197,
-      "start_win_rate": 0.119,
-      "avg_starts_per_runner": 15.3,
+      "start_win_rate": 0.1188,
+      "avg_starts_per_runner": 15.4,
       "turf_awd": 1908.9,
       "dirt_awd": 1513.2,
       "median_earnings": 1230.1,
@@ -322,7 +322,7 @@
       "g2_horses": 1,
       "g3_horses": 2,
       "total_earnings": 163994.7,
-      "starts": 1536,
+      "starts": 1537,
       "wins_starts": 165,
       "representatives": [
         {
@@ -387,8 +387,8 @@
       "g2_horses": 3,
       "g3_horses": 1,
       "total_earnings": 269147.4,
-      "starts": 865,
-      "wins_starts": 113,
+      "starts": 867,
+      "wins_starts": 114,
       "representatives": [
         {
           "name": "マスカレードボール",
@@ -432,10 +432,10 @@
       "graded_foal_rate": 0.0632,
       "two_win_rate": 0.3684,
       "three_win_rate": 0.1684,
-      "start_win_rate": 0.1306,
+      "start_win_rate": 0.1315,
       "avg_starts_per_runner": 10.3,
       "turf_awd": 1929.8,
-      "dirt_awd": 1555.4,
+      "dirt_awd": 1554.4,
       "median_earnings": 856.0,
       "earnings_q25": 0.0,
       "earnings_q75": 2386.5
@@ -544,13 +544,13 @@
     {
       "crop": 2019,
       "age": "6+",
-      "starts": 625,
-      "wins": 49,
-      "cumulative_starts": 3735,
-      "cumulative_wins": 408,
-      "cumulative_wins_per_100_foals": 202.0,
-      "cumulative_wins_per_100_runners": 221.7,
-      "cumulative_win_rate": 0.1092
+      "starts": 630,
+      "wins": 50,
+      "cumulative_starts": 3740,
+      "cumulative_wins": 409,
+      "cumulative_wins_per_100_foals": 202.5,
+      "cumulative_wins_per_100_runners": 222.3,
+      "cumulative_win_rate": 0.1094
     },
     {
       "crop": 2020,
@@ -599,13 +599,13 @@
     {
       "crop": 2020,
       "age": "6+",
-      "starts": 201,
+      "starts": 204,
       "wins": 8,
-      "cumulative_starts": 1748,
+      "cumulative_starts": 1751,
       "cumulative_wins": 208,
       "cumulative_wins_per_100_foals": 170.5,
       "cumulative_wins_per_100_runners": 182.5,
-      "cumulative_win_rate": 0.119
+      "cumulative_win_rate": 0.1188
     },
     {
       "crop": 2021,
@@ -643,9 +643,9 @@
     {
       "crop": 2021,
       "age": 5,
-      "starts": 333,
+      "starts": 334,
       "wins": 29,
-      "cumulative_starts": 1536,
+      "cumulative_starts": 1537,
       "cumulative_wins": 165,
       "cumulative_wins_per_100_foals": 139.8,
       "cumulative_wins_per_100_runners": 155.7,
@@ -687,13 +687,13 @@
     {
       "crop": 2022,
       "age": 4,
-      "starts": 345,
-      "wins": 47,
-      "cumulative_starts": 865,
-      "cumulative_wins": 113,
-      "cumulative_wins_per_100_foals": 118.9,
-      "cumulative_wins_per_100_runners": 134.5,
-      "cumulative_win_rate": 0.1306
+      "starts": 347,
+      "wins": 48,
+      "cumulative_starts": 867,
+      "cumulative_wins": 114,
+      "cumulative_wins_per_100_foals": 120.0,
+      "cumulative_wins_per_100_runners": 135.7,
+      "cumulative_win_rate": 0.1315
     },
     {
       "crop": 2022,
@@ -1116,21 +1116,21 @@
     {
       "surface": "ダ",
       "distance": "1200以下",
-      "starts": 1374,
+      "starts": 1375,
       "wins": 158,
-      "top3": 410,
-      "win_rate": 0.115,
-      "top3_rate": 0.2984,
+      "top3": 411,
+      "win_rate": 0.1149,
+      "top3_rate": 0.2989,
       "small_sample": false
     },
     {
       "surface": "ダ",
       "distance": "1400-1600",
-      "starts": 4220,
-      "wins": 551,
-      "top3": 1379,
-      "win_rate": 0.1306,
-      "top3_rate": 0.3268,
+      "starts": 4230,
+      "wins": 553,
+      "top3": 1384,
+      "win_rate": 0.1307,
+      "top3_rate": 0.3272,
       "small_sample": false
     },
     {
@@ -1202,27 +1202,27 @@
   "sex_performance": [
     {
       "label": "牝",
-      "starts": 4985,
+      "starts": 4987,
       "wins": 508,
       "top3": 1419,
       "win_rate": 0.1019,
-      "top3_rate": 0.2847
+      "top3_rate": 0.2845
     },
     {
       "label": "牡",
-      "starts": 4919,
-      "wins": 641,
-      "top3": 1597,
+      "starts": 4926,
+      "wins": 642,
+      "top3": 1602,
       "win_rate": 0.1303,
-      "top3_rate": 0.3247
+      "top3_rate": 0.3252
     },
     {
       "label": "セン",
-      "starts": 1196,
-      "wins": 139,
-      "top3": 389,
-      "win_rate": 0.1162,
-      "top3_rate": 0.3253
+      "starts": 1198,
+      "wins": 140,
+      "top3": 390,
+      "win_rate": 0.1169,
+      "top3_rate": 0.3255
     }
   ],
   "reference_model": {

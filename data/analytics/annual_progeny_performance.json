@@ -1,8 +1,8 @@
 {
   "summary": {
-    "total_wins": 1288,
+    "total_wins": 1290,
     "jra_wins": 586,
-    "nar_wins": 700,
+    "nar_wins": 702,
     "overseas_wins": 2,
     "other_wins": 0,
     "years": [
@@ -14,7 +14,7 @@
       2025,
       2026
     ],
-    "updated_at": "2026-12-08"
+    "updated_at": "2026-12-11"
   },
   "annual": [
     {
@@ -175,29 +175,29 @@
     },
     {
       "year": 2026,
-      "starts": 1170,
+      "starts": 1181,
       "runners": 164,
-      "wins": 110,
+      "wins": 112,
       "winners": 71,
       "jra_wins": 30,
-      "nar_wins": 80,
+      "nar_wins": 82,
       "overseas_wins": 0,
       "other_wins": 0,
-      "top3": 330,
-      "win_rate": 0.094,
-      "top3_rate": 0.2821,
+      "top3": 336,
+      "win_rate": 0.0948,
+      "top3_rate": 0.2845,
       "winner_runner_rate": 0.4329,
       "graded_wins": 4,
       "g1_wins": 0,
       "g2_wins": 3,
       "g3_wins": 1,
       "earnings": 103491.4,
-      "race_prize_earnings": 160912.6,
+      "race_prize_earnings": 161386.6,
       "earnings_status": "partial",
       "earnings_source": "JBISサーチ 種牡馬ランキング（进行中）",
       "earnings_source_url": "https://www.jbis.or.jp/ranking/result/?ranking=1&y1=2026&y2=2024&y3=2026&kind=1&division=1&racetype1=1&racetype2=1&y_f=2026&y_t=2026&hold=0&condition=1&match=prefix&sort=ranking&items=20&page=1&order=A",
       "earnings_rank": 9,
-      "prize_rows": 561
+      "prize_rows": 567
     }
   ],
   "win_events": [
@@ -22096,6 +22096,40 @@
       "grade_group": null,
       "prize": 500.0,
       "cumulative_wins": 1288
+    },
+    {
+      "race_date": "2026/12/08",
+      "year": 2026,
+      "horse_id": 182,
+      "horse": "ジャスパージェット",
+      "hkjc_name_zh": null,
+      "race_name": "ディセンバー特別(B3)",
+      "race_url": "https://db.netkeiba.com/race/202643120810/",
+      "meeting": "船橋",
+      "raw_meeting": "船橋",
+      "jurisdiction": "NAR",
+      "country": "Japan",
+      "grade": null,
+      "grade_group": null,
+      "prize": 270.0,
+      "cumulative_wins": 1289
+    },
+    {
+      "race_date": "2026/12/09",
+      "year": 2026,
+      "horse_id": 389,
+      "horse": "ブルースバローズ",
+      "hkjc_name_zh": null,
+      "race_name": "孟冬特別(A)",
+      "race_url": "https://db.netkeiba.com/race/202648120910/",
+      "meeting": "名古屋",
+      "raw_meeting": "名古屋",
+      "jurisdiction": "NAR",
+      "country": "Japan",
+      "grade": null,
+      "grade_group": null,
+      "prize": 120.0,
+      "cumulative_wins": 1290
     }
   ],
   "milestones": [

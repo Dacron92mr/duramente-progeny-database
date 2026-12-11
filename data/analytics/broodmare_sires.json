@@ -75,7 +75,7 @@
     "graded_winners": 1,
     "stakes_winners": 1,
     "g1_winners": 0,
-    "total_earnings": 24494.4,
+    "total_earnings": 24522.4,
     "representatives": [
       {
         "name": "バーデンヴァイラー",
@@ -91,8 +91,8 @@
     "graded_foal_rate": 0.0526,
     "graded_runner_rate": 0.0588,
     "g1_foal_rate": 0.0,
-    "avg_earnings_per_foal": 1289.2,
-    "avg_earnings_per_runner": 1440.8,
+    "avg_earnings_per_foal": 1290.7,
+    "avg_earnings_per_runner": 1442.5,
     "median_earnings_per_runner": 394.0,
     "earnings_q25": 136.4,
     "earnings_q75": 721.8,
@@ -5532,7 +5532,7 @@
     "graded_winners": 0,
     "stakes_winners": 0,
     "g1_winners": 0,
-    "total_earnings": 1343.0,
+    "total_earnings": 1358.0,
     "representatives": [],
     "runner_rate": 1.0,
     "winner_foal_rate": 1.0,
@@ -5540,12 +5540,12 @@
     "graded_foal_rate": 0.0,
     "graded_runner_rate": 0.0,
     "g1_foal_rate": 0.0,
-    "avg_earnings_per_foal": 1343.0,
-    "avg_earnings_per_runner": 1343.0,
-    "median_earnings_per_runner": 1343.0,
-    "earnings_q25": 1343.0,
-    "earnings_q75": 1343.0,
-    "max_earnings": 1343.0
+    "avg_earnings_per_foal": 1358.0,
+    "avg_earnings_per_runner": 1358.0,
+    "median_earnings_per_runner": 1358.0,
+    "earnings_q25": 1358.0,
+    "earnings_q75": 1358.0,
+    "max_earnings": 1358.0
   },
   {
     "label": "Tiger Hill",
