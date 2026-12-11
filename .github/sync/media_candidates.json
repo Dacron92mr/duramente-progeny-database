@@ -30,6 +30,34 @@
       "discovered_via": "keywords"
     },
     {
+      "id": "media-0e6b4bd891b4111f550ec91c",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/jra3_11.html",
+      "title": "【香港カップ】JRA所属馬3頭の近況 枠順決定を受けて各陣営がコメント、ドゥレッツァはモレイラ騎手が騎乗して芝コースで追い切り",
+      "source_name": "ラジオNIKKEI",
+      "published_at": "2026-12-10",
+      "horse_ids": [
+        5
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "media"
+    },
+    {
+      "id": "media-20651e953dea776bef5e2196",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/132311.html",
+      "title": "【香港カップ】出走13頭の枠順決定 ドゥレッツァ2番ゲート、アスクエジンバラ3番ゲート、ジョバンニ11番ゲート",
+      "source_name": "ラジオNIKKEI",
+      "published_at": "2026-12-10",
+      "horse_ids": [
+        5
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "media"
+    },
+    {
       "id": "media-2acc6d3b08395e6e250e230a",
       "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5HdVN2Z2wzT3FsR0tjb3lTNEFWNW1VeTk3RUdMZnZoYTZfQVhfWHZnaVVnbElaczE3YnlUb1o5RW9NT0hfdWN4dlJGNDZ0dERFSlllS2hkREw5MVlpNi05VVFwRzBZT0JESmdOLXk0aXhCdmdibU5FVGVn?oc=5",
       "title": "シュガークンがアロースタッドに到着 「とてもリラックスした状態で入厩」 - 週刊Gallop Online",
@@ -145,6 +173,20 @@
       "discovered_via": "keywords"
     },
     {
+      "id": "media-71b694c237d47cbb4758d8ea",
+      "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQd2FSc2dDVFVFX25nTnEyZmJmMU1RRGRzQVhQV09tLS1FNUxvUnVabVhKUWoyWkJZSGFSdDVBMzdvWkdNZzVscGU2dlQ5dmdDN0ppVGxTX2hVRXJvcy1KbGNFSk1zYUxwYzE4cThzZzlINy1jUWZrZi16cmxDNkdqZmM5aEUyWVRiX0thSUxwNWZISjE3aUpKX196WWxDV2RteUk1aW1jMkl2Z0ZGTWZHUkln?oc=5",
+      "title": "【香港国際競走 木曜追い切り】ドゥレッツァはモレイラ騎手を背に芝で軽快な走り尾関師「自信を持ってレースに臨める」（写真・画像 1/1） - サンスポ",
+      "source_name": "サンスポ",
+      "published_at": "2026-12-10",
+      "horse_ids": [
+        5
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
       "id": "media-74dbff41f1b294059bc8ffca",
       "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB3WF91VGRBU3pOd1V1dEhldm44eTRfTHdiREdRNDRraGZValZ0ZGM1UTBtZ0kyanVSNHVXbi1GRUhaY19hbmhCOXVUUWF3WnlIYjF1Ng?oc=5",
       "title": "【香港カップ国内最終追い切り】ドゥレッツァはラスト11・3秒 尾関調教師「しっかり動けていました」 - 東スポ競馬",
@@ -193,6 +235,20 @@
       "title": "【香港国際競走】JRAが3競走の馬券発売を発表…スターアニス、ドゥレッツァなど日本馬9頭が参戦予定 - ライブドアニュース",
       "source_name": "ライブドアニュース",
       "published_at": "2026-12-03",
+      "horse_ids": [
+        5
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords"
+    },
+    {
+      "id": "media-a3ffe4e5d39b1d2b3b5b9199",
+      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUFg2OVRVb3ptaDM5cU1XMW13SDh0TEQwT2V1Yld0U2tneHVtVS1EUjRXcTVXM3VuVm9XVEJlT0xSVVJ6b2xzVFNPVU1IQzVVMl8tWTlkdzZFLWxRSVZkZGF1MVRDM3BDNjVTeXdiT1dnUkRnRjlWbjRBd1pjWGtfRnpHRGV5SDQ?oc=5",
+      "title": "【香港国際競走 木曜追い切り】ドゥレッツァはモレイラ騎手を背に芝で軽快な走り尾関師「自信を持ってレースに臨める」 - サンスポ",
+      "source_name": "サンスポ",
+      "published_at": "2026-12-10",
       "horse_ids": [
         5
       ],
