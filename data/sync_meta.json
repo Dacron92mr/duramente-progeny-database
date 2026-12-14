@@ -1,11 +1,11 @@
 {
-  "last_attempt_at": "2026-12-11T10:57:54.798292+00:00",
+  "last_attempt_at": "2026-12-14T04:12:19.639861+00:00",
   "run_url": "",
   "sources": [
     {
       "name": "netkeiba",
-      "status": "ok",
-      "detail": "48 匹中核对成功 48 匹"
+      "status": "skipped",
+      "detail": "本轮未查询"
     },
     {
       "name": "JBIS",
@@ -14,21 +14,11 @@
     },
     {
       "name": "JRA",
-      "status": "ok",
-      "detail": "核对了 4 条官方胜鞍"
-    },
-    {
-      "name": "JRA results",
-      "status": "ok",
-      "detail": "官方成绩目录匹配 0 条出赛记录"
-    },
-    {
-      "name": "NAR results",
-      "status": "ok",
-      "detail": "官方成绩目录匹配 9 条出赛记录"
+      "status": "skipped",
+      "detail": "本轮未核对官方赛果"
     }
   ],
-  "last_attempt_status": "success",
+  "last_attempt_status": "failed",
   "consecutive_blocked": 0,
   "last_success_at": "2026-12-11T10:57:54.798292+00:00",
   "checked_horses": 48,
