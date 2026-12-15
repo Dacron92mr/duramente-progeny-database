@@ -2,177 +2,40 @@
 
 **ドゥラメンテ（大鸣大放）产驹数据库**
 
-浏览马匹资料与赛绩，比较血统和繁育表现，探索产驹在不同赛马场的成绩。当前收录 **2018–2022 年出生的 726 匹产驹**，无需注册或登录。
+本库收录了 2018 至 2022 年出生的 **726 匹产驹**，共五个世代。每匹马都有独立档案，可查阅血统、逐场赛绩和历年近况。退役去向和繁殖资料根据公开记录持续补充。
 
-**[打开数据库 ↗](https://dacron92mr.github.io/duramente-progeny-database/)**
+[产驹列表](https://dacron92mr.github.io/duramente-progeny-database/) · [更新履历](https://dacron92mr.github.io/duramente-progeny-database/updates.html) · [历史新闻](https://dacron92mr.github.io/duramente-progeny-database/updates.html?stream=archive)
 
-## 从一匹马开始
+## 查找马匹与旧闻
 
-首页总览展示全库规模、出生世代与重赏冠军，提供代表产驹、同龄世代比较、血统分析三个入口。总览可以收起，便于连续浏览列表。搜索、筛选与排序放在一起；紧凑／详细切换和 CSV 导出位于表格上方。
+在产驹列表中输入日文名、英文名、已收录的香港赛马会译名或别名，也可以按 `⌘K` 或 `Ctrl+K` 搜索。点击马名可快速查看战绩和主要胜鞍，打开「完整资料」可查阅同母兄弟姐妹、逐场赛果、历年消息及繁殖记录。
 
-在「产驹列表」输入日文名、英文名或已收录的香港官方译名，也可使用已有别名搜索。按出生年、性别、所属、母父、牝系、生产牧场等条件组合筛选，或使用 G1 冠军、有香港译名、有繁殖记录等快捷选项。
+- [历史新闻](https://dacron92mr.github.io/duramente-progeny-database/updates.html?stream=archive) 可按年份、马匹和关键词查找报道和 X 原帖，最早可追溯至 2020 年。
+- [退役与繁殖](https://dacron92mr.github.io/duramente-progeny-database/updates.html?category=career&history=1) 包括转作乘用马、参加马术比赛、入种和生产等记录。从「全部」进入时，勾选「显示历史补录」即可查到早年的记录。
 
-- **紧凑 / 详细列表**：紧凑模式优先显示身份、奖金与主要胜鞍；详细模式补充母系、马主、练马师等资料。手机端使用卡片。
-- **主要胜鞍**：赛事名称后显示小型等级标识，区分 G、Jpn 与障碍 J.G；条件赛的 1／2／3 胜级、OP 和 Listed 也使用紧凑标签；没有可靠等级标注时仅显示名称。等级筛选保留原数据库分类，具体赛事以比赛记录为准。
-- **排序与导出**：支持排序和每页 20 / 50 / 100 匹。CSV 导出全部当前筛选结果，保留当前排序，不受页码影响。
-- **继续浏览**：筛选、页码和马匹详情保存在网址中，便于分享或返回；显示偏好保存在本机。可用 `Cmd/Ctrl + K` 快速搜索。
+## 比较产驹
 
-![首页总览与列表](docs/qa/discovery/home-desktop.png)
+可以按出生年、性别、母父、牝系或生产牧场等条件筛选产驹，也可以直接查看[重赏胜马](https://dacron92mr.github.io/duramente-progeny-database/?quick=graded)或 [G1 胜马](https://dacron92mr.github.io/duramente-progeny-database/?quick=g1)。筛选结果可以通过链接分享，也可以导出为 CSV。
 
-## 快速查看与完整资料
-
-点击马名打开 **快速查看（Quick View）**，查看基本身份、照片、生涯战绩、主要胜鞍和累计奖金，并可跳转相关母父、牝系或生产牧场的产驹。
-
-切换至 **完整资料（Full Profile）** 后，按三个部分继续阅读：
-
-| 部分 | 可以查看的内容 |
+| 专题 | 可以查什么 |
 | --- | --- |
-| 身份与血统 | 父母、母父、牝系、母龄与胎次、已核实的同母黑体马及原有同母重赏资料、Cross、DP / DI / CD |
-| 竞赛生涯 | 生涯概览，按年度、场地或距离分组的表现、逐场赛果，以及有资料时展示的退役后去向 |
-| 繁殖生涯 | 已收录的种牡马或繁殖母马记录、配种与生产资料及来源链接 |
+| [种牡马生涯](https://dacron92mr.github.io/duramente-progeny-database/?view=sire) | 年度排名、重赏胜鞍、配种费，以及五个出生世代在相同年龄时的成绩 |
+| [血统分析](https://dacron92mr.github.io/duramente-progeny-database/?view=pedigree) | 不同母父、母父系和牝系的产驹数量、胜马率及重赏胜马比例 |
+| [生产与繁殖](https://dacron92mr.github.io/duramente-progeny-database/?view=production) | 各牧场的产驹、俱乐部所属马，以及母龄、胎次和出生月份的分布 |
+| [赛马场](https://dacron92mr.github.io/duramente-progeny-database/?view=racecourse) | 在日本及海外各赛马场出赛和获胜的马匹，以及具体场次的赛果 |
 
-照片位于身份信息附近。多张照片可连续「换一张」，Quick View 与 Full Profile 切换会保持当前照片；可直接打开 netkeiba 照片列表。外部图片暂时无法加载时保留来源入口，没有照片时不显示大块空白。
+## 资料来源与更正
 
-退役后记录独立于繁殖资料，显示日期、当时所属、地点及来源。已确认经历与计划分开呈现，不把过去记录表述为当前所在地。
+资料主要来自 JRA、NAR、JBIS、Japan Stud Book、netkeiba、香港赛马会、牧场公告和公开报道。赛果和近况定期更新，旧闻按马匹逐步补录。第三方照片由原站提供。
 
-同母黑体资料按母马名单和具体赛事前三名核实，已核实条目保留名单及赛果链接。收录范围与缺失资料进度可以展开查看；没有收录不等于没有黑体兄弟姐妹。Melody Lane 等知名但尚无符合收录口径黑体成绩的同母马单独展示，不混入黑体名单。
+如发现遗漏或错误，欢迎[提交 Issue](https://github.com/Dacron92mr/duramente-progeny-database/issues)，附上马名、需要补充或更正的内容及原始出处。分享 X 原帖也可以在马匹档案或更新履历中选择「收录原帖」，粘贴链接后提交。
 
-固定导航整合马名、分段、前后匹与关闭。页面支持浅色与深色主题、键盘操作及手机阅读。资料缺失保持留空或显示「—」，不补造名称、成绩或等级。
-
-## 从单马到群体比较
-
-| 页面 | 主要用途 |
-| --- | --- |
-| **种牡马生涯** | 直接查看年度表现与排名、出生世代、重赏胜利记录和配种市场；并列展示 2020 年首季、2022 年两岁马、2023 年综合种牡马冠军；两岁榜奖金默认选择夺冠年 |
-| **血统分析** | 按具体母父、六大母父系或牝系分组，结合世代、性别和最少样本量比较胜马率、重赏马比例；继续探索母父系、牝系、Cross、Nicking 与 Dosage |
-| **生产与繁殖** | 比较生产牧场等分组，并查看繁殖母马、母龄、胎次、配种月份与出生月份等资料 |
-| **赛马场** | 从地图或列表选择赛马场，查看出赛数、胜场、胜率、前三率，继续查看对应产驹及场地、距离表现 |
-
-累计胜场的三个里程碑可横向浏览并点击查看对应比赛；生产与繁殖的马主—牧场桑基图默认展示全部马主。
-
-在出生世代卡片切换同龄累计、胜马率、奖金或 AWD。专题图表可下钻到对应产驹，首页「导出 CSV」可下载筛选结果。
-
-DP / DI / CD、AEI / CPI、AWD、母父、牝系、母龄、胎次与出生月份等术语，在专题标题下提供简短解说及可直达的权威出处。桌面与手机均可在出处行展开相关论文，阅读题录、核心结论和 DOI。概念参考、原始数据来源和站内下钻使用不同链接样式。
-
-![恢复后的分析层级](docs/qa/post-merge/sire-after.png)
-
-### 如何阅读赛马场地图
-
-地图从日本连向海外远征地。点区域名称或地图上的地区标记，可放大查看实际赛场。美国和韩国各有独立近景。地图可以平移和缩放，「重置视图」回到当前地区。
-
-- 海外赛场的金环标出已有胜场的地点。点选赛场查看出赛、胜场和曾经到访的马，点击马名可打开完整资料。
-- 日本视图支持全国与分区、JRA / NAR 及列表浏览。圆圈大小随胜场增加，数字圆圈表示相邻赛场数，点击可放大或按名称选择。
-- 「全部」视图的全球汇总包括日本与海外，「海外」仅汇总海外记录。近景的比例尺随镜头变化，底图与场址资料随站点分发。
-
-### 各赛事体系采用不同的分析方式
-
-- **全部**：先看 JRA、NAR、海外各自的出赛与胜场，再进入对应分析。
-- **JRA**：分别比较草地与泥地；排行与场地比例默认至少 30 场，可切换门槛。
-- **NAR**：以泥地为主，盛冈草地另列；全部明细保留小样本的真实比例。
-- **海外**：按马匹阅读国家或地区、赛马场、赛事、等级和赛果，不用少量出赛排列胜率。合成跑道独立分类。
-
-## 数据范围与统计口径
-
-本库固定收录上述五个出生世代的 726 匹产驹。自动更新不会自行增加或删除收录马匹；现役马的赛果、生涯资料与奖金会继续更新。已核实的香港官方译名与用于搜索的别名分开保存。
-
-胜马率描述一组产驹中至少取得一胜的马匹比例；单场胜率描述比赛中的获胜比例，两者分母不同。统计用于观察和比较样本，不代表血统或繁育因素与成绩之间存在因果关系。
+本站由赛马爱好者独立维护，与上述机构无隶属关系。
 
 <details>
-<summary>了解统计与来源差异</summary>
+<summary>本地预览与维护文档</summary>
 
-- 工作区胜马率以所选组全部收录产驹为分母；存在无法识别的生涯战绩时，改称「已确认胜马比例」，未知记录不当作真实未胜。
-- 重赏马比例沿用原数据库的 G1 / G2 / G3 分类，不据此重新归类 Jpn、地方或障碍赛事。
-- 单马与赛马场的胜率、前三率按有正式名次的比赛计算；取消、未完成和名次缺失不补零，原始比赛记录仍保留。
-- AEI、CPI 采用 JBIS 公布的中央平地赛口径；AEI/CPI 为本站使用同次公布值计算的比值。不同来源的奖金及统计范围可能不同，应结合页面来源阅读。
-- 样本量、年龄、参赛机会、繁殖母马质量、训练与赛程都可能影响比较结果。本项目不提供投注建议。
-
-维护者可参阅 [数据结构与统计定义](docs/DATA_SCHEMA.md)。
+- [本地预览与开发](docs/DEVELOPMENT.md) · [项目架构](docs/ARCHITECTURE.md) · [参与维护](CONTRIBUTING.md)
+- [数据结构与统计定义](docs/DATA_SCHEMA.md) · [生涯资料说明](docs/CAREER_READING_REVIEW.md) · [研究引用](docs/RESEARCH_REFERENCES.md)
 
 </details>
-
-## 数据来源与更新
-
-资料主要整理自 netkeiba、JBIS、Japan Stud Book、香港赛马会及其他公开赛马和血统资料。单马资料和相关分析保留来源入口；第三方照片由现有外部来源加载，本站不重新分发照片目录中的图片。
-
-| 来源 / 内容 | 更新方式 |
-| --- | --- |
-| 现役及退役去向未定马的日本赛果 | 维护者的 Mac 每周一、周四本地时间 11:00 对照 JRA、NAR 的近期出赛，优先复核出赛马，余下名额轮查 |
-| 有永久退役依据的日本赛绩档案 | 维护者在 Race data sync 选择 `monthly` 手动续跑本月待核名单，默认每批 24 匹；发现退役后再出赛的马会回到赛后队列 |
-| 全库马匹的公开近况 | GitHub Actions 每日香港时间 06:45 和 16:45 检索日文马名及已知乘用名，涵盖出走、休养、配种、产驹、乘用与马术活动 |
-| JBIS 逐匹资料 | 保留已核验的档案与奖金快照，停止定时逐匹抓取 |
-| JBIS AEI / CPI、重赏 AEI 与世代指数 | 按需人工核对并更新快照，卡片显示 JBIS 原始更新日期 |
-| 血统、官方译名、繁殖及历史研究资料 | 人工核验或专用流程维护，不随普通赛果同步任意覆盖 |
-
-更新先暂存、对照静态和动态赛绩、生涯出赛数及 JRA 当年官方重赏胜马表，再重建统计并校验，通过后才发布。已知重赏胜绩遗漏会阻止该批次发布，并记录具体马匹与来源供排查。来源暂时不可用或数据异常时保留已有记录。网站是**定期更新的静态数据库，并非实时赛果服务**。
-
-### 把一条近况收进档案
-
-在更新履历或单马档案选择「收录原帖」，贴上原帖，便可打开预填的 GitHub 投稿。马名和一句话备注都可选。维护者投稿后会自动核对，其他人提交的原帖由维护者在 Issue 回复 `/收录`。原帖有多匹马、只提到亲属，或无法确认作者身份时，候选会保留下来，供补充资料后重试。同帖重复提交会沿用已有记录。
-
-系统通过官方 oEmbed 核对作者和原文，用日本时间记录发布日期。已确认发生日的消息按发生日归档。只知道原帖发布时间的近照标为「原帖发布」，预定出赛、入厩等另记计划日。首页精选只取近期已核实的消息。
-
-**可选的 X 订阅**　在 GitHub 仓库的 Actions secrets 或 variables 添加 `TWITTER_RSS_FEEDS`。值可为多个 RSSHub、RSS bridge 的完整订阅地址，每行一个，或用 JSON 数组。含访问令牌的地址放在 secret。订阅可返回 RSS 或 Atom，每条须能还原到一条 X 原帖。未设置时，公开媒体检索、贴链接收录和赛果同步照常运行。订阅不可用时，同步浮层会显示该来源的状态。
-
-**媒体线索**　从 JRA 公告、ラジオNIKKEI、Arrow Stud 运营方、关西大学体育部门及 Google News 日本版找到的线索会进入编辑队列，聚合页提供检索线索。核对发布者的原文、马匹身份和日期后，可在 GitHub Actions 的「马匹近况与牧场消息」选择候选 ID、马匹编号，填摘要和发生日，或选择仅知报道日。原文明示已退役、已到繁殖场或已转入乘用机构时，可在核发时标明对应事项，供下次赛绩分层使用。同一件事若已有记录，可填原记录 ID，为它补上出处。候选保存在 `.github/sync/media_candidates.json`，尚待核实的 X 链接保存在 `data/horse_news_pending.json`。本地可通过以下命令检索和核发。
-
-```sh
-python3 scripts/track_news.py collect --out /tmp/duramente-news.json
-python3 scripts/track_news.py apply --input /tmp/duramente-news.json
-python3 scripts/track_news.py review --help
-python3 scripts/ingest_x_news.py --help
-```
-
-**重点马匹的历史近况**　依据本地登记种牡马、同母 G1 / JpnI 冠军以及编辑收录的知名同母马建立第一批队列。第二批收录重赏（含 Jpn、地方重赏及障碍重赏）、Listed、公开赛与三胜级的胜马，第三批是已有子嗣登记的繁殖母马。名单同时查对最高成就和逐场胜绩。已有第一批身份的马保留原优先级，按成绩查访时也会覆盖。检索先核对 netkeiba 的马匹编号和日文名，再按每个来源的 robots、访问间隔和页数预算翻查公开新闻。队列保存在 `.github/sync/history_backfill.json`，每读完一页即保存位置。运行下列命令可续查、查看已刊记录与待审线索，或为排除的候选留下理由。
-
-```sh
-python3 scripts/backfill_horse_news.py queue
-python3 scripts/backfill_horse_news.py scan --tier 1 --limit 5 --pages 2
-python3 scripts/backfill_horse_news.py scan --performance --limit 5 --pages 2
-python3 scripts/backfill_horse_news.py status
-python3 scripts/backfill_horse_news.py recheck
-python3 scripts/backfill_horse_news.py review-lead --help
-python3 scripts/backfill_horse_news.py ingest reviewed.json
-```
-
-`more_pages` 表示还有更早的归档，`archive_end` 表示该来源已到末页，`source_unavailable` 会保留原因和续查页码。检索同时保留展示会、闸试名单等群体标题。`status` 中 `pending` 优先列出标题具名的候选，`awaiting_identity` 单列仅在关联新闻中出现、尚待确认报道对象的候选。`awaiting_event_date` 保留已看过原文、仍缺发生日的线索。`--stallions` 可单独复查种牡马。`article_titles` 保存去重后的文章编号及标题，`article_pages` 记录每匹马每一页的编号，词表变动后可用 `recheck` 离线重筛。`scan --capture` 会按原速率补读旧页的缺失目录。
-
-编辑需打开原文，核对马匹身份与日期。自动检索的优先级不限制人工补录，所有能核对 netkeiba 编号的在册产驹均可收录。核发输入为 JSON 数组，每条含 `horse_id`、`netkeiba_id`、`source_url`、`source_name`、`event_date`、`published_at`、`title`、`event_kind`、`identity_evidence` 和 `date_evidence`，可附 `supporting_sources`。官方档案明确记载事件日期但未署发布日期时，`published_at` 留空。若采访只有刊发日，将 `event_kind` 设为 `reported_update`，`date_kind` 设为 `publication`，填写 `published_at` 并省略 `event_date`。退役、转籍等具体事项仍须核实发生日期。核准记录按发生日或注明的刊发日进入更新履历与单马档案，超过 30 天的记录归入历史补录。
-
-## 开发与维护
-
-使用原生 HTML / CSS / JavaScript、ECharts 和静态 JSON，通过 GitHub Pages 发布。网站无需构建；从仓库根目录启动本地静态服务即可预览：
-
-```sh
-python3 -m http.server 8765 --bind 127.0.0.1
-```
-
-打开 `http://127.0.0.1:8765/`，不要使用 `file://`。修改时保留相对资源路径，以兼容 GitHub Pages 的项目子目录。
-
-- [PR #3 修改、核查范围与截图](docs/PR3_REVIEW.md)
-- [本地运行、自动化测试与故障排查](docs/DEVELOPMENT.md)
-- [架构与模块职责](docs/ARCHITECTURE.md)
-- [数据所有权、来源与官方译名维护](docs/DATA_SCHEMA.md)
-- [界面设计系统](docs/UI_DESIGN_SYSTEM.md) · [统一用语](docs/UX_COPY.md)
-- [研究引用与链接语义](docs/RESEARCH_REFERENCES.md)
-- [全仓技术审计（2026-10-28）](docs/REPOSITORY_AUDIT_2026-10-28.md)
-- [本轮验收、资料审计与修改前后截图](docs/qa/post-merge/REVIEW.md)
-- [上一轮发布验收](docs/qa/release/UI-CORRECTIONS.md)
-- [参与维护](CONTRIBUTING.md) · [报告数据错误或问题](https://github.com/Dacron92mr/duramente-progeny-database/issues)
-
-测试包括纯函数、数据处理、图表校验，以及列表、Profile、研究流程、照片和手机交互的浏览器回归。运行方法见开发文档；批量 QA 截图不随站点分发。
-
----
-
-这是独立的赛马爱好者研究项目，与 JRA、JBIS、netkeiba、Japan Stud Book、香港赛马会或其他资料提供方无隶属关系。数据和页面仍在持续整理中，欢迎提供可核验的更正资料。
-
-### 生涯履历与阅读方式
-
-练马师与马主筛选包含已核实的历史所属，每匹马在同一筛选内只计算一次。Full Profile 将所属、竞赛登记变化和退役后活动分别展示；来源确认日期不等于转厩日期，中央注销也不自动等于永久退役。任职胜场仅在有逐场来源依据时显示，详情见 [生涯资料说明](docs/CAREER_READING_REVIEW.md)。
-
-繁殖母马按配种年度阅读，次年生产结果单独标明；种牡马按供用年度查看配种费与生产数量。有记录的改配、无产驹与子嗣赛绩直接列在所属年份，来源集中在档案末端。桌面赛果保留表格，手机逐场展开完整信息，跨赛事体系仍按日期连续排列。
-
-[历史新闻](updates.html?stream=archive) 可按年份、马匹、关键词筛选补录的新闻和原帖。复制筛选后的链接即可分享当前结果。退役与繁殖档案可在「全部」中勾选「显示历史补录」查阅。
-
-首页「最近动态」连接 [完整更新履历](updates.html)，可按消息日期、马匹和类型筛选。事件日期与资料收录日期分别保存，补入旧资料明确标注。更新记录随相同网站版本发布，不以生成时间宣称上线时间。
-
-资料维护：`python3 scripts/build_career_history.py` 整理带来源的所属观察；`python3 scripts/build_updates.py` 生成去重更新记录。正常同步重建会执行两步；新增人工来源后也需执行。新增观察只追加已核实事实，不推断未知任期或职业。
