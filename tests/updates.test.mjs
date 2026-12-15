@@ -100,3 +100,18 @@ test('race sync keeps the accepted snapshot visible while a restricted source pa
   assert.match(unchanged,/上次成功核对 · 2026年12月1日 14:00 JST<\/p><p>核对 48 匹 · 更新 0 匹/);
   assert.doesNotMatch(raceSyncSummary(saved),/最近尝试|访问受限|暂停/);
 });
+
+test('latest published dates separate race days and news, ignoring backfill and collection dates', async () => {
+  const {latestUpdateDates, newsSyncContent} = await import('../src/updates.mjs');
+  const rows = [
+    {type:'news',date_kind:'publication',published_at:'2026-12-13',scheduled_for:'2026-12-27'},
+    {type:'race',event_date:'2026-12-14',recorded_at:'2026-12-15'},
+    {type:'news',event_date:'2026-12-15',historical:true},
+    {type:'race',event_date:'2026-12-11'},
+  ];
+  assert.equal(latestUpdateDates(rows),'最新赛果 2026-12-14 · 最新近况 2026-12-13');
+  assert.equal(latestUpdateDates(rows.slice(1)), '最新赛果 2026-12-14');
+  assert.equal(latestUpdateDates([]), '');
+  assert.match(newsSyncContent({pending_count:2}), /待审线索经核实/);
+  assert.match(raceSyncSummary({last_attempt_status:'failed',last_attempt_detail:'<错误>'}), /&lt;错误&gt;/);
+});

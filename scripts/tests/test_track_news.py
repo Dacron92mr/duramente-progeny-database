@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
+from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from news_feeds import JST, JRA, RADIO, PUBLISHERS, feed_settings, rss_entries, x_permalink
@@ -165,7 +166,42 @@ class NewsTrackingTests(unittest.TestCase):
             ['https://bridge.test/feed'],
         )
 
-    def test_last_success_persists_when_every_source_later_fails(self):
+    @patch('track_news.time.sleep')
+    def test_keyword_retries_keep_the_original_window_and_unique_counts(self, sleep):
+        hits = []
+        def flaky(url):
+            if urlsplit(url).hostname == 'news.google.com':
+                hits.append(url)
+                if len(hits) == 1:
+                    raise TimeoutError()
+                if len(hits) == 2:
+                    raise HTTPError(url, 503, 'unavailable', {}, None)
+            return self.fetch(url)
+        scan = collect(self.root, download=flaky, now=NOW)
+        self.assertEqual(len(set(hits)), 1)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [2, 8])
+        self.assertEqual(scan['keyword_horses'], 3)
+        keywords = scan['sources'][1]
+        self.assertEqual((keywords['attempts'], keywords['ok'], keywords['retries']), (1, 1, 2))
+        self.assertEqual(apply(self.root, scan)['status'], 'success')
+
+    def test_keyword_restrictions_do_not_retry_or_expose_the_request_url(self):
+        for code in (401, 403, 429):
+            hits = []
+            def denied(url):
+                if urlsplit(url).hostname == 'news.google.com':
+                    hits.append(url)
+                    raise HTTPError(url, code, 'denied', {}, None)
+                return self.fetch(url)
+            scan = collect(self.root, download=denied, now=NOW)
+            self.assertEqual(len(hits), 1)
+            self.assertEqual(scan['keyword_horses'], 0)
+            self.assertIn(f'HTTP {code}', scan['sources'][1]['detail'])
+            self.assertNotIn(hits[0], str(scan['sources']))
+            self.assertEqual(apply(self.root, scan)['status'], 'partial')
+
+    @patch('track_news.time.sleep')
+    def test_last_success_persists_when_every_source_later_fails(self, sleep):
         scan = collect(self.root, download=self.fetch, now=NOW)
         apply(self.root, scan)
 
@@ -174,6 +210,7 @@ class NewsTrackingTests(unittest.TestCase):
 
         later = NOW.replace(day=7)
         failed = collect(self.root, '[bad', download=offline, now=later)
+        self.assertEqual(sleep.call_count, 2)
         self.assertEqual(apply(self.root, failed)['status'], 'failed')
         apply(self.root, scan)
         meta = read(self.root / 'data/news_sync_meta.json', {})

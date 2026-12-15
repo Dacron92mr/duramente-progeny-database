@@ -8,7 +8,7 @@
       "graded_winners": 14,
       "stakes_winners": 18,
       "g1_winners": 5,
-      "total_earnings": 645242.3,
+      "total_earnings": 645478.3,
       "representatives": [
         {
           "name": "リバティアイランド",
@@ -52,34 +52,34 @@
       "graded_foal_rate": 0.0761,
       "graded_runner_rate": 0.087,
       "g1_foal_rate": 0.0272,
-      "avg_earnings_per_foal": 3506.8,
-      "avg_earnings_per_runner": 4007.7,
+      "avg_earnings_per_foal": 3508.0,
+      "avg_earnings_per_runner": 4009.2,
       "median_earnings_per_runner": 1548.6,
       "earnings_q25": 32.8,
-      "earnings_q75": 4122.5,
+      "earnings_q75": 4220.8,
       "max_earnings": 74444.0,
-      "starts": 2122,
+      "starts": 2127,
       "wins_starts": 315,
-      "seconds": 242,
+      "seconds": 243,
       "thirds": 203,
-      "top3": 760,
-      "win_start_rate": 0.1484,
-      "quinella_rate": 0.2625,
-      "top3_rate": 0.3582,
+      "top3": 761,
+      "win_start_rate": 0.1481,
+      "quinella_rate": 0.2623,
+      "top3_rate": 0.3578,
       "surface": {
         "芝": {
-          "starts": 1239,
+          "starts": 1241,
           "wins": 182,
           "top3": 458,
-          "win_rate": 0.1469,
-          "top3_rate": 0.3697
+          "win_rate": 0.1467,
+          "top3_rate": 0.3691
         },
         "ダ": {
-          "starts": 877,
+          "starts": 880,
           "wins": 131,
-          "top3": 300,
-          "win_rate": 0.1494,
-          "top3_rate": 0.3421
+          "top3": 301,
+          "win_rate": 0.1489,
+          "top3_rate": 0.342
         },
         "障": {
           "starts": 6,
@@ -91,11 +91,11 @@
       },
       "distance": {
         "1800-2000": {
-          "starts": 946,
+          "starts": 948,
           "wins": 144,
           "top3": 375,
-          "win_rate": 0.1522,
-          "top3_rate": 0.3964
+          "win_rate": 0.1519,
+          "top3_rate": 0.3956
         },
         "2500以上": {
           "starts": 79,
@@ -112,10 +112,10 @@
           "top3_rate": 0.3736
         },
         "1400-1600": {
-          "starts": 784,
+          "starts": 787,
           "wins": 115,
-          "top3": 251,
-          "win_rate": 0.1467,
+          "top3": 252,
+          "win_rate": 0.1461,
           "top3_rate": 0.3202
         },
         "1200以下": {
@@ -146,7 +146,7 @@
       "graded_winners": 3,
       "stakes_winners": 3,
       "g1_winners": 3,
-      "total_earnings": 261582.5,
+      "total_earnings": 261602.5,
       "representatives": [
         {
           "name": "スターズオンアース",
@@ -176,20 +176,20 @@
       "graded_foal_rate": 0.0526,
       "graded_runner_rate": 0.06,
       "g1_foal_rate": 0.0526,
-      "avg_earnings_per_foal": 4589.2,
-      "avg_earnings_per_runner": 5231.6,
+      "avg_earnings_per_foal": 4589.5,
+      "avg_earnings_per_runner": 5232.1,
       "median_earnings_per_runner": 741.5,
       "earnings_q25": 10.0,
       "earnings_q75": 2372.0,
       "max_earnings": 84098.1,
-      "starts": 905,
+      "starts": 907,
       "wins_starts": 97,
       "seconds": 97,
-      "thirds": 80,
-      "top3": 274,
-      "win_start_rate": 0.1072,
-      "quinella_rate": 0.2144,
-      "top3_rate": 0.3028,
+      "thirds": 81,
+      "top3": 275,
+      "win_start_rate": 0.1069,
+      "quinella_rate": 0.2139,
+      "top3_rate": 0.3032,
       "surface": {
         "芝": {
           "starts": 330,
@@ -199,11 +199,11 @@
           "top3_rate": 0.3182
         },
         "ダ": {
-          "starts": 569,
+          "starts": 571,
           "wins": 64,
-          "top3": 166,
-          "win_rate": 0.1125,
-          "top3_rate": 0.2917
+          "top3": 167,
+          "win_rate": 0.1121,
+          "top3_rate": 0.2925
         },
         "障": {
           "starts": 6,
@@ -229,11 +229,11 @@
           "top3_rate": 0.3797
         },
         "1400-1600": {
-          "starts": 407,
+          "starts": 409,
           "wins": 51,
-          "top3": 120,
-          "win_rate": 0.1253,
-          "top3_rate": 0.2948
+          "top3": 121,
+          "win_rate": 0.1247,
+          "top3_rate": 0.2958
         },
         "1800-2000": {
           "starts": 302,
@@ -409,14 +409,14 @@
       "earnings_q25": 266.4,
       "earnings_q75": 1881.5,
       "max_earnings": 39106.0,
-      "starts": 246,
+      "starts": 247,
       "wins_starts": 48,
       "seconds": 29,
       "thirds": 27,
       "top3": 104,
-      "win_start_rate": 0.1951,
-      "quinella_rate": 0.313,
-      "top3_rate": 0.4228,
+      "win_start_rate": 0.1943,
+      "quinella_rate": 0.3117,
+      "top3_rate": 0.4211,
       "surface": {
         "芝": {
           "starts": 73,
@@ -433,7 +433,7 @@
           "top3_rate": 0.4795
         },
         "障": {
-          "starts": 2,
+          "starts": 3,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -470,7 +470,7 @@
           "top3_rate": 0.25
         },
         "2500以上": {
-          "starts": 4,
+          "starts": 5,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -687,21 +687,21 @@
       "earnings_q25": 105.2,
       "earnings_q75": 1541.5,
       "max_earnings": 4747.7,
-      "starts": 184,
+      "starts": 185,
       "wins_starts": 21,
       "seconds": 30,
       "thirds": 21,
       "top3": 72,
-      "win_start_rate": 0.1141,
-      "quinella_rate": 0.2772,
-      "top3_rate": 0.3913,
+      "win_start_rate": 0.1135,
+      "quinella_rate": 0.2757,
+      "top3_rate": 0.3892,
       "surface": {
         "ダ": {
-          "starts": 127,
+          "starts": 128,
           "wins": 16,
           "top3": 50,
-          "win_rate": 0.126,
-          "top3_rate": 0.3937
+          "win_rate": 0.125,
+          "top3_rate": 0.3906
         },
         "芝": {
           "starts": 57,
@@ -713,11 +713,11 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 85,
+          "starts": 86,
           "wins": 11,
           "top3": 30,
-          "win_rate": 0.1294,
-          "top3_rate": 0.3529
+          "win_rate": 0.1279,
+          "top3_rate": 0.3488
         },
         "1800-2000": {
           "starts": 59,
@@ -1229,7 +1229,7 @@
       "graded_winners": 0,
       "stakes_winners": 0,
       "g1_winners": 0,
-      "total_earnings": 20717.8,
+      "total_earnings": 20801.8,
       "representatives": [],
       "runner_rate": 1.0,
       "winner_foal_rate": 1.0,
@@ -1237,20 +1237,20 @@
       "graded_foal_rate": 0.0,
       "graded_runner_rate": 0.0,
       "g1_foal_rate": 0.0,
-      "avg_earnings_per_foal": 2959.7,
-      "avg_earnings_per_runner": 2959.7,
+      "avg_earnings_per_foal": 2971.7,
+      "avg_earnings_per_runner": 2971.7,
       "median_earnings_per_runner": 811.0,
       "earnings_q25": 110.5,
-      "earnings_q75": 5464.6,
+      "earnings_q75": 5506.6,
       "max_earnings": 8693.0,
-      "starts": 217,
+      "starts": 219,
       "wins_starts": 19,
       "seconds": 12,
       "thirds": 18,
       "top3": 49,
-      "win_start_rate": 0.0876,
-      "quinella_rate": 0.1429,
-      "top3_rate": 0.2258,
+      "win_start_rate": 0.0868,
+      "quinella_rate": 0.1416,
+      "top3_rate": 0.2237,
       "surface": {
         "芝": {
           "starts": 70,
@@ -1260,14 +1260,14 @@
           "top3_rate": 0.2714
         },
         "ダ": {
-          "starts": 146,
+          "starts": 147,
           "wins": 14,
           "top3": 30,
-          "win_rate": 0.0959,
-          "top3_rate": 0.2055
+          "win_rate": 0.0952,
+          "top3_rate": 0.2041
         },
         "障": {
-          "starts": 1,
+          "starts": 2,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -1283,14 +1283,14 @@
           "top3_rate": 0.2131
         },
         "1400-1600": {
-          "starts": 84,
+          "starts": 85,
           "wins": 9,
           "top3": 18,
-          "win_rate": 0.1071,
-          "top3_rate": 0.2143
+          "win_rate": 0.1059,
+          "top3_rate": 0.2118
         },
         "2500以上": {
-          "starts": 5,
+          "starts": 6,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -2473,7 +2473,7 @@
       "graded_winners": 0,
       "stakes_winners": 0,
       "g1_winners": 0,
-      "total_earnings": 1039.5,
+      "total_earnings": 1084.5,
       "representatives": [],
       "runner_rate": 1.0,
       "winner_foal_rate": 0.75,
@@ -2481,27 +2481,27 @@
       "graded_foal_rate": 0.0,
       "graded_runner_rate": 0.0,
       "g1_foal_rate": 0.0,
-      "avg_earnings_per_foal": 259.9,
-      "avg_earnings_per_runner": 259.9,
-      "median_earnings_per_runner": 216.2,
+      "avg_earnings_per_foal": 271.1,
+      "avg_earnings_per_runner": 271.1,
+      "median_earnings_per_runner": 238.8,
       "earnings_q25": 112.1,
-      "earnings_q75": 364.0,
+      "earnings_q75": 397.8,
       "max_earnings": 607.0,
-      "starts": 84,
-      "wins_starts": 5,
+      "starts": 86,
+      "wins_starts": 6,
       "seconds": 10,
-      "thirds": 11,
-      "top3": 26,
-      "win_start_rate": 0.0595,
-      "quinella_rate": 0.1786,
-      "top3_rate": 0.3095,
+      "thirds": 12,
+      "top3": 28,
+      "win_start_rate": 0.0698,
+      "quinella_rate": 0.186,
+      "top3_rate": 0.3256,
       "surface": {
         "ダ": {
-          "starts": 80,
-          "wins": 5,
-          "top3": 26,
-          "win_rate": 0.0625,
-          "top3_rate": 0.325
+          "starts": 82,
+          "wins": 6,
+          "top3": 28,
+          "win_rate": 0.0732,
+          "top3_rate": 0.3415
         },
         "芝": {
           "starts": 4,
@@ -2513,11 +2513,11 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 47,
-          "wins": 4,
-          "top3": 19,
-          "win_rate": 0.0851,
-          "top3_rate": 0.4043
+          "starts": 49,
+          "wins": 5,
+          "top3": 21,
+          "win_rate": 0.102,
+          "top3_rate": 0.4286
         },
         "1200以下": {
           "starts": 34,
@@ -2652,21 +2652,21 @@
       "earnings_q25": 309.8,
       "earnings_q75": 1592.2,
       "max_earnings": 3293.0,
-      "starts": 159,
+      "starts": 161,
       "wins_starts": 13,
       "seconds": 22,
       "thirds": 20,
       "top3": 55,
-      "win_start_rate": 0.0818,
-      "quinella_rate": 0.2201,
-      "top3_rate": 0.3459,
+      "win_start_rate": 0.0807,
+      "quinella_rate": 0.2174,
+      "top3_rate": 0.3416,
       "surface": {
         "ダ": {
-          "starts": 154,
+          "starts": 156,
           "wins": 13,
           "top3": 55,
-          "win_rate": 0.0844,
-          "top3_rate": 0.3571
+          "win_rate": 0.0833,
+          "top3_rate": 0.3526
         },
         "芝": {
           "starts": 5,
@@ -2678,18 +2678,18 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 71,
+          "starts": 72,
           "wins": 9,
           "top3": 24,
-          "win_rate": 0.1268,
-          "top3_rate": 0.338
+          "win_rate": 0.125,
+          "top3_rate": 0.3333
         },
         "1200以下": {
-          "starts": 70,
+          "starts": 71,
           "wins": 3,
           "top3": 24,
-          "win_rate": 0.0429,
-          "top3_rate": 0.3429
+          "win_rate": 0.0423,
+          "top3_rate": 0.338
         },
         "1800-2000": {
           "starts": 18,
@@ -2969,21 +2969,21 @@
       "earnings_q25": 132.0,
       "earnings_q75": 632.5,
       "max_earnings": 817.0,
-      "starts": 101,
+      "starts": 102,
       "wins_starts": 4,
       "seconds": 11,
       "thirds": 4,
       "top3": 19,
-      "win_start_rate": 0.0396,
-      "quinella_rate": 0.1485,
-      "top3_rate": 0.1881,
+      "win_start_rate": 0.0392,
+      "quinella_rate": 0.1471,
+      "top3_rate": 0.1863,
       "surface": {
         "ダ": {
-          "starts": 84,
+          "starts": 85,
           "wins": 3,
           "top3": 18,
-          "win_rate": 0.0357,
-          "top3_rate": 0.2143
+          "win_rate": 0.0353,
+          "top3_rate": 0.2118
         },
         "芝": {
           "starts": 17,
@@ -3002,11 +3002,11 @@
           "top3_rate": 0.3333
         },
         "1400-1600": {
-          "starts": 86,
+          "starts": 87,
           "wins": 3,
           "top3": 17,
-          "win_rate": 0.0349,
-          "top3_rate": 0.1977
+          "win_rate": 0.0345,
+          "top3_rate": 0.1954
         },
         "1800-2000": {
           "starts": 10,
@@ -3228,21 +3228,21 @@
       "earnings_q25": 52.5,
       "earnings_q75": 709.7,
       "max_earnings": 1269.8,
-      "starts": 149,
+      "starts": 151,
       "wins_starts": 10,
       "seconds": 11,
       "thirds": 11,
       "top3": 32,
-      "win_start_rate": 0.0671,
-      "quinella_rate": 0.1409,
-      "top3_rate": 0.2148,
+      "win_start_rate": 0.0662,
+      "quinella_rate": 0.1391,
+      "top3_rate": 0.2119,
       "surface": {
         "ダ": {
-          "starts": 128,
+          "starts": 130,
           "wins": 10,
           "top3": 31,
-          "win_rate": 0.0781,
-          "top3_rate": 0.2422
+          "win_rate": 0.0769,
+          "top3_rate": 0.2385
         },
         "芝": {
           "starts": 21,
@@ -3254,11 +3254,11 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 107,
+          "starts": 109,
           "wins": 10,
           "top3": 28,
-          "win_rate": 0.0935,
-          "top3_rate": 0.2617
+          "win_rate": 0.0917,
+          "top3_rate": 0.2569
         },
         "1200以下": {
           "starts": 18,
@@ -3485,21 +3485,21 @@
       "earnings_q25": 1065.8,
       "earnings_q75": 2425.5,
       "max_earnings": 3073.0,
-      "starts": 118,
+      "starts": 119,
       "wins_starts": 7,
       "seconds": 16,
       "thirds": 12,
       "top3": 35,
-      "win_start_rate": 0.0593,
-      "quinella_rate": 0.1949,
-      "top3_rate": 0.2966,
+      "win_start_rate": 0.0588,
+      "quinella_rate": 0.1933,
+      "top3_rate": 0.2941,
       "surface": {
         "ダ": {
-          "starts": 106,
+          "starts": 107,
           "wins": 7,
           "top3": 34,
-          "win_rate": 0.066,
-          "top3_rate": 0.3208
+          "win_rate": 0.0654,
+          "top3_rate": 0.3178
         },
         "芝": {
           "starts": 12,
@@ -3525,11 +3525,11 @@
           "top3_rate": 0.2727
         },
         "1800-2000": {
-          "starts": 41,
+          "starts": 42,
           "wins": 2,
           "top3": 10,
-          "win_rate": 0.0488,
-          "top3_rate": 0.2439
+          "win_rate": 0.0476,
+          "top3_rate": 0.2381
         },
         "2500以上": {
           "starts": 3,
@@ -3659,7 +3659,7 @@
       "graded_winners": 0,
       "stakes_winners": 0,
       "g1_winners": 0,
-      "total_earnings": 20717.8,
+      "total_earnings": 20801.8,
       "representatives": [],
       "runner_rate": 1.0,
       "winner_foal_rate": 1.0,
@@ -3667,20 +3667,20 @@
       "graded_foal_rate": 0.0,
       "graded_runner_rate": 0.0,
       "g1_foal_rate": 0.0,
-      "avg_earnings_per_foal": 2959.7,
-      "avg_earnings_per_runner": 2959.7,
+      "avg_earnings_per_foal": 2971.7,
+      "avg_earnings_per_runner": 2971.7,
       "median_earnings_per_runner": 811.0,
       "earnings_q25": 110.5,
-      "earnings_q75": 5464.6,
+      "earnings_q75": 5506.6,
       "max_earnings": 8693.0,
-      "starts": 217,
+      "starts": 219,
       "wins_starts": 19,
       "seconds": 12,
       "thirds": 18,
       "top3": 49,
-      "win_start_rate": 0.0876,
-      "quinella_rate": 0.1429,
-      "top3_rate": 0.2258,
+      "win_start_rate": 0.0868,
+      "quinella_rate": 0.1416,
+      "top3_rate": 0.2237,
       "surface": {
         "芝": {
           "starts": 70,
@@ -3690,14 +3690,14 @@
           "top3_rate": 0.2714
         },
         "ダ": {
-          "starts": 146,
+          "starts": 147,
           "wins": 14,
           "top3": 30,
-          "win_rate": 0.0959,
-          "top3_rate": 0.2055
+          "win_rate": 0.0952,
+          "top3_rate": 0.2041
         },
         "障": {
-          "starts": 1,
+          "starts": 2,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -3713,14 +3713,14 @@
           "top3_rate": 0.2131
         },
         "1400-1600": {
-          "starts": 84,
+          "starts": 85,
           "wins": 9,
           "top3": 18,
-          "win_rate": 0.1071,
-          "top3_rate": 0.2143
+          "win_rate": 0.1059,
+          "top3_rate": 0.2118
         },
         "2500以上": {
-          "starts": 5,
+          "starts": 6,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -4151,14 +4151,14 @@
       "earnings_q25": 266.4,
       "earnings_q75": 1881.5,
       "max_earnings": 39106.0,
-      "starts": 246,
+      "starts": 247,
       "wins_starts": 48,
       "seconds": 29,
       "thirds": 27,
       "top3": 104,
-      "win_start_rate": 0.1951,
-      "quinella_rate": 0.313,
-      "top3_rate": 0.4228,
+      "win_start_rate": 0.1943,
+      "quinella_rate": 0.3117,
+      "top3_rate": 0.4211,
       "surface": {
         "芝": {
           "starts": 73,
@@ -4175,7 +4175,7 @@
           "top3_rate": 0.4795
         },
         "障": {
-          "starts": 2,
+          "starts": 3,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -4212,7 +4212,7 @@
           "top3_rate": 0.25
         },
         "2500以上": {
-          "starts": 4,
+          "starts": 5,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -4642,21 +4642,21 @@
       "earnings_q25": 105.2,
       "earnings_q75": 1541.5,
       "max_earnings": 4747.7,
-      "starts": 184,
+      "starts": 185,
       "wins_starts": 21,
       "seconds": 30,
       "thirds": 21,
       "top3": 72,
-      "win_start_rate": 0.1141,
-      "quinella_rate": 0.2772,
-      "top3_rate": 0.3913,
+      "win_start_rate": 0.1135,
+      "quinella_rate": 0.2757,
+      "top3_rate": 0.3892,
       "surface": {
         "ダ": {
-          "starts": 127,
+          "starts": 128,
           "wins": 16,
           "top3": 50,
-          "win_rate": 0.126,
-          "top3_rate": 0.3937
+          "win_rate": 0.125,
+          "top3_rate": 0.3906
         },
         "芝": {
           "starts": 57,
@@ -4668,11 +4668,11 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 85,
+          "starts": 86,
           "wins": 11,
           "top3": 30,
-          "win_rate": 0.1294,
-          "top3_rate": 0.3529
+          "win_rate": 0.1279,
+          "top3_rate": 0.3488
         },
         "1800-2000": {
           "starts": 59,
@@ -4723,7 +4723,7 @@
       "graded_winners": 14,
       "stakes_winners": 18,
       "g1_winners": 5,
-      "total_earnings": 645242.3,
+      "total_earnings": 645478.3,
       "representatives": [
         {
           "name": "リバティアイランド",
@@ -4767,34 +4767,34 @@
       "graded_foal_rate": 0.0761,
       "graded_runner_rate": 0.087,
       "g1_foal_rate": 0.0272,
-      "avg_earnings_per_foal": 3506.8,
-      "avg_earnings_per_runner": 4007.7,
+      "avg_earnings_per_foal": 3508.0,
+      "avg_earnings_per_runner": 4009.2,
       "median_earnings_per_runner": 1548.6,
       "earnings_q25": 32.8,
-      "earnings_q75": 4122.5,
+      "earnings_q75": 4220.8,
       "max_earnings": 74444.0,
-      "starts": 2122,
+      "starts": 2127,
       "wins_starts": 315,
-      "seconds": 242,
+      "seconds": 243,
       "thirds": 203,
-      "top3": 760,
-      "win_start_rate": 0.1484,
-      "quinella_rate": 0.2625,
-      "top3_rate": 0.3582,
+      "top3": 761,
+      "win_start_rate": 0.1481,
+      "quinella_rate": 0.2623,
+      "top3_rate": 0.3578,
       "surface": {
         "芝": {
-          "starts": 1239,
+          "starts": 1241,
           "wins": 182,
           "top3": 458,
-          "win_rate": 0.1469,
-          "top3_rate": 0.3697
+          "win_rate": 0.1467,
+          "top3_rate": 0.3691
         },
         "ダ": {
-          "starts": 877,
+          "starts": 880,
           "wins": 131,
-          "top3": 300,
-          "win_rate": 0.1494,
-          "top3_rate": 0.3421
+          "top3": 301,
+          "win_rate": 0.1489,
+          "top3_rate": 0.342
         },
         "障": {
           "starts": 6,
@@ -4806,11 +4806,11 @@
       },
       "distance": {
         "1800-2000": {
-          "starts": 946,
+          "starts": 948,
           "wins": 144,
           "top3": 375,
-          "win_rate": 0.1522,
-          "top3_rate": 0.3964
+          "win_rate": 0.1519,
+          "top3_rate": 0.3956
         },
         "2500以上": {
           "starts": 79,
@@ -4827,10 +4827,10 @@
           "top3_rate": 0.3736
         },
         "1400-1600": {
-          "starts": 784,
+          "starts": 787,
           "wins": 115,
-          "top3": 251,
-          "win_rate": 0.1467,
+          "top3": 252,
+          "win_rate": 0.1461,
           "top3_rate": 0.3202
         },
         "1200以下": {
@@ -4861,7 +4861,7 @@
       "graded_winners": 3,
       "stakes_winners": 3,
       "g1_winners": 3,
-      "total_earnings": 261582.5,
+      "total_earnings": 261602.5,
       "representatives": [
         {
           "name": "スターズオンアース",
@@ -4891,20 +4891,20 @@
       "graded_foal_rate": 0.0526,
       "graded_runner_rate": 0.06,
       "g1_foal_rate": 0.0526,
-      "avg_earnings_per_foal": 4589.2,
-      "avg_earnings_per_runner": 5231.6,
+      "avg_earnings_per_foal": 4589.5,
+      "avg_earnings_per_runner": 5232.1,
       "median_earnings_per_runner": 741.5,
       "earnings_q25": 10.0,
       "earnings_q75": 2372.0,
       "max_earnings": 84098.1,
-      "starts": 905,
+      "starts": 907,
       "wins_starts": 97,
       "seconds": 97,
-      "thirds": 80,
-      "top3": 274,
-      "win_start_rate": 0.1072,
-      "quinella_rate": 0.2144,
-      "top3_rate": 0.3028,
+      "thirds": 81,
+      "top3": 275,
+      "win_start_rate": 0.1069,
+      "quinella_rate": 0.2139,
+      "top3_rate": 0.3032,
       "surface": {
         "芝": {
           "starts": 330,
@@ -4914,11 +4914,11 @@
           "top3_rate": 0.3182
         },
         "ダ": {
-          "starts": 569,
+          "starts": 571,
           "wins": 64,
-          "top3": 166,
-          "win_rate": 0.1125,
-          "top3_rate": 0.2917
+          "top3": 167,
+          "win_rate": 0.1121,
+          "top3_rate": 0.2925
         },
         "障": {
           "starts": 6,
@@ -4944,11 +4944,11 @@
           "top3_rate": 0.3797
         },
         "1400-1600": {
-          "starts": 407,
+          "starts": 409,
           "wins": 51,
-          "top3": 120,
-          "win_rate": 0.1253,
-          "top3_rate": 0.2948
+          "top3": 121,
+          "win_rate": 0.1247,
+          "top3_rate": 0.2958
         },
         "1800-2000": {
           "starts": 302,
@@ -5784,7 +5784,7 @@
       "graded_winners": 14,
       "stakes_winners": 18,
       "g1_winners": 5,
-      "total_earnings": 645242.3,
+      "total_earnings": 645478.3,
       "representatives": [
         {
           "name": "リバティアイランド",
@@ -5828,34 +5828,34 @@
       "graded_foal_rate": 0.0761,
       "graded_runner_rate": 0.087,
       "g1_foal_rate": 0.0272,
-      "avg_earnings_per_foal": 3506.8,
-      "avg_earnings_per_runner": 4007.7,
+      "avg_earnings_per_foal": 3508.0,
+      "avg_earnings_per_runner": 4009.2,
       "median_earnings_per_runner": 1548.6,
       "earnings_q25": 32.8,
-      "earnings_q75": 4122.5,
+      "earnings_q75": 4220.8,
       "max_earnings": 74444.0,
-      "starts": 2122,
+      "starts": 2127,
       "wins_starts": 315,
-      "seconds": 242,
+      "seconds": 243,
       "thirds": 203,
-      "top3": 760,
-      "win_start_rate": 0.1484,
-      "quinella_rate": 0.2625,
-      "top3_rate": 0.3582,
+      "top3": 761,
+      "win_start_rate": 0.1481,
+      "quinella_rate": 0.2623,
+      "top3_rate": 0.3578,
       "surface": {
         "芝": {
-          "starts": 1239,
+          "starts": 1241,
           "wins": 182,
           "top3": 458,
-          "win_rate": 0.1469,
-          "top3_rate": 0.3697
+          "win_rate": 0.1467,
+          "top3_rate": 0.3691
         },
         "ダ": {
-          "starts": 877,
+          "starts": 880,
           "wins": 131,
-          "top3": 300,
-          "win_rate": 0.1494,
-          "top3_rate": 0.3421
+          "top3": 301,
+          "win_rate": 0.1489,
+          "top3_rate": 0.342
         },
         "障": {
           "starts": 6,
@@ -5867,11 +5867,11 @@
       },
       "distance": {
         "1800-2000": {
-          "starts": 946,
+          "starts": 948,
           "wins": 144,
           "top3": 375,
-          "win_rate": 0.1522,
-          "top3_rate": 0.3964
+          "win_rate": 0.1519,
+          "top3_rate": 0.3956
         },
         "2500以上": {
           "starts": 79,
@@ -5888,10 +5888,10 @@
           "top3_rate": 0.3736
         },
         "1400-1600": {
-          "starts": 784,
+          "starts": 787,
           "wins": 115,
-          "top3": 251,
-          "win_rate": 0.1467,
+          "top3": 252,
+          "win_rate": 0.1461,
           "top3_rate": 0.3202
         },
         "1200以下": {
@@ -5922,7 +5922,7 @@
       "graded_winners": 3,
       "stakes_winners": 3,
       "g1_winners": 3,
-      "total_earnings": 261582.5,
+      "total_earnings": 261602.5,
       "representatives": [
         {
           "name": "スターズオンアース",
@@ -5952,20 +5952,20 @@
       "graded_foal_rate": 0.0526,
       "graded_runner_rate": 0.06,
       "g1_foal_rate": 0.0526,
-      "avg_earnings_per_foal": 4589.2,
-      "avg_earnings_per_runner": 5231.6,
+      "avg_earnings_per_foal": 4589.5,
+      "avg_earnings_per_runner": 5232.1,
       "median_earnings_per_runner": 741.5,
       "earnings_q25": 10.0,
       "earnings_q75": 2372.0,
       "max_earnings": 84098.1,
-      "starts": 905,
+      "starts": 907,
       "wins_starts": 97,
       "seconds": 97,
-      "thirds": 80,
-      "top3": 274,
-      "win_start_rate": 0.1072,
-      "quinella_rate": 0.2144,
-      "top3_rate": 0.3028,
+      "thirds": 81,
+      "top3": 275,
+      "win_start_rate": 0.1069,
+      "quinella_rate": 0.2139,
+      "top3_rate": 0.3032,
       "surface": {
         "芝": {
           "starts": 330,
@@ -5975,11 +5975,11 @@
           "top3_rate": 0.3182
         },
         "ダ": {
-          "starts": 569,
+          "starts": 571,
           "wins": 64,
-          "top3": 166,
-          "win_rate": 0.1125,
-          "top3_rate": 0.2917
+          "top3": 167,
+          "win_rate": 0.1121,
+          "top3_rate": 0.2925
         },
         "障": {
           "starts": 6,
@@ -6005,11 +6005,11 @@
           "top3_rate": 0.3797
         },
         "1400-1600": {
-          "starts": 407,
+          "starts": 409,
           "wins": 51,
-          "top3": 120,
-          "win_rate": 0.1253,
-          "top3_rate": 0.2948
+          "top3": 121,
+          "win_rate": 0.1247,
+          "top3_rate": 0.2958
         },
         "1800-2000": {
           "starts": 302,
@@ -6075,14 +6075,14 @@
       "earnings_q25": 266.4,
       "earnings_q75": 1881.5,
       "max_earnings": 39106.0,
-      "starts": 246,
+      "starts": 247,
       "wins_starts": 48,
       "seconds": 29,
       "thirds": 27,
       "top3": 104,
-      "win_start_rate": 0.1951,
-      "quinella_rate": 0.313,
-      "top3_rate": 0.4228,
+      "win_start_rate": 0.1943,
+      "quinella_rate": 0.3117,
+      "top3_rate": 0.4211,
       "surface": {
         "芝": {
           "starts": 73,
@@ -6099,7 +6099,7 @@
           "top3_rate": 0.4795
         },
         "障": {
-          "starts": 2,
+          "starts": 3,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -6136,7 +6136,7 @@
           "top3_rate": 0.25
         },
         "2500以上": {
-          "starts": 4,
+          "starts": 5,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -6271,21 +6271,21 @@
       "earnings_q25": 30809.3,
       "earnings_q75": 81519.8,
       "max_earnings": 106875.1,
-      "starts": 40,
+      "starts": 41,
       "wins_starts": 10,
       "seconds": 9,
       "thirds": 4,
       "top3": 23,
-      "win_start_rate": 0.25,
-      "quinella_rate": 0.475,
-      "top3_rate": 0.575,
+      "win_start_rate": 0.2439,
+      "quinella_rate": 0.4634,
+      "top3_rate": 0.561,
       "surface": {
         "芝": {
-          "starts": 40,
+          "starts": 41,
           "wins": 10,
           "top3": 23,
-          "win_rate": 0.25,
-          "top3_rate": 0.575
+          "win_rate": 0.2439,
+          "top3_rate": 0.561
         }
       },
       "distance": {
@@ -6304,11 +6304,11 @@
           "top3_rate": 0.4444
         },
         "1800-2000": {
-          "starts": 17,
+          "starts": 18,
           "wins": 4,
           "top3": 10,
-          "win_rate": 0.2353,
-          "top3_rate": 0.5882
+          "win_rate": 0.2222,
+          "top3_rate": 0.5556
         },
         "1400-1600": {
           "starts": 4,
@@ -7185,7 +7185,7 @@
       "graded_winners": 14,
       "stakes_winners": 18,
       "g1_winners": 5,
-      "total_earnings": 645242.3,
+      "total_earnings": 645478.3,
       "representatives": [
         {
           "name": "リバティアイランド",
@@ -7229,34 +7229,34 @@
       "graded_foal_rate": 0.0761,
       "graded_runner_rate": 0.087,
       "g1_foal_rate": 0.0272,
-      "avg_earnings_per_foal": 3506.8,
-      "avg_earnings_per_runner": 4007.7,
+      "avg_earnings_per_foal": 3508.0,
+      "avg_earnings_per_runner": 4009.2,
       "median_earnings_per_runner": 1548.6,
       "earnings_q25": 32.8,
-      "earnings_q75": 4122.5,
+      "earnings_q75": 4220.8,
       "max_earnings": 74444.0,
-      "starts": 2122,
+      "starts": 2127,
       "wins_starts": 315,
-      "seconds": 242,
+      "seconds": 243,
       "thirds": 203,
-      "top3": 760,
-      "win_start_rate": 0.1484,
-      "quinella_rate": 0.2625,
-      "top3_rate": 0.3582,
+      "top3": 761,
+      "win_start_rate": 0.1481,
+      "quinella_rate": 0.2623,
+      "top3_rate": 0.3578,
       "surface": {
         "芝": {
-          "starts": 1239,
+          "starts": 1241,
           "wins": 182,
           "top3": 458,
-          "win_rate": 0.1469,
-          "top3_rate": 0.3697
+          "win_rate": 0.1467,
+          "top3_rate": 0.3691
         },
         "ダ": {
-          "starts": 877,
+          "starts": 880,
           "wins": 131,
-          "top3": 300,
-          "win_rate": 0.1494,
-          "top3_rate": 0.3421
+          "top3": 301,
+          "win_rate": 0.1489,
+          "top3_rate": 0.342
         },
         "障": {
           "starts": 6,
@@ -7268,11 +7268,11 @@
       },
       "distance": {
         "1800-2000": {
-          "starts": 946,
+          "starts": 948,
           "wins": 144,
           "top3": 375,
-          "win_rate": 0.1522,
-          "top3_rate": 0.3964
+          "win_rate": 0.1519,
+          "top3_rate": 0.3956
         },
         "2500以上": {
           "starts": 79,
@@ -7289,10 +7289,10 @@
           "top3_rate": 0.3736
         },
         "1400-1600": {
-          "starts": 784,
+          "starts": 787,
           "wins": 115,
-          "top3": 251,
-          "win_rate": 0.1467,
+          "top3": 252,
+          "win_rate": 0.1461,
           "top3_rate": 0.3202
         },
         "1200以下": {
@@ -7323,7 +7323,7 @@
       "graded_winners": 3,
       "stakes_winners": 3,
       "g1_winners": 3,
-      "total_earnings": 261582.5,
+      "total_earnings": 261602.5,
       "representatives": [
         {
           "name": "スターズオンアース",
@@ -7353,20 +7353,20 @@
       "graded_foal_rate": 0.0526,
       "graded_runner_rate": 0.06,
       "g1_foal_rate": 0.0526,
-      "avg_earnings_per_foal": 4589.2,
-      "avg_earnings_per_runner": 5231.6,
+      "avg_earnings_per_foal": 4589.5,
+      "avg_earnings_per_runner": 5232.1,
       "median_earnings_per_runner": 741.5,
       "earnings_q25": 10.0,
       "earnings_q75": 2372.0,
       "max_earnings": 84098.1,
-      "starts": 905,
+      "starts": 907,
       "wins_starts": 97,
       "seconds": 97,
-      "thirds": 80,
-      "top3": 274,
-      "win_start_rate": 0.1072,
-      "quinella_rate": 0.2144,
-      "top3_rate": 0.3028,
+      "thirds": 81,
+      "top3": 275,
+      "win_start_rate": 0.1069,
+      "quinella_rate": 0.2139,
+      "top3_rate": 0.3032,
       "surface": {
         "芝": {
           "starts": 330,
@@ -7376,11 +7376,11 @@
           "top3_rate": 0.3182
         },
         "ダ": {
-          "starts": 569,
+          "starts": 571,
           "wins": 64,
-          "top3": 166,
-          "win_rate": 0.1125,
-          "top3_rate": 0.2917
+          "top3": 167,
+          "win_rate": 0.1121,
+          "top3_rate": 0.2925
         },
         "障": {
           "starts": 6,
@@ -7406,11 +7406,11 @@
           "top3_rate": 0.3797
         },
         "1400-1600": {
-          "starts": 407,
+          "starts": 409,
           "wins": 51,
-          "top3": 120,
-          "win_rate": 0.1253,
-          "top3_rate": 0.2948
+          "top3": 121,
+          "win_rate": 0.1247,
+          "top3_rate": 0.2958
         },
         "1800-2000": {
           "starts": 302,
@@ -7586,14 +7586,14 @@
       "earnings_q25": 266.4,
       "earnings_q75": 1881.5,
       "max_earnings": 39106.0,
-      "starts": 246,
+      "starts": 247,
       "wins_starts": 48,
       "seconds": 29,
       "thirds": 27,
       "top3": 104,
-      "win_start_rate": 0.1951,
-      "quinella_rate": 0.313,
-      "top3_rate": 0.4228,
+      "win_start_rate": 0.1943,
+      "quinella_rate": 0.3117,
+      "top3_rate": 0.4211,
       "surface": {
         "芝": {
           "starts": 73,
@@ -7610,7 +7610,7 @@
           "top3_rate": 0.4795
         },
         "障": {
-          "starts": 2,
+          "starts": 3,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -7647,7 +7647,7 @@
           "top3_rate": 0.25
         },
         "2500以上": {
-          "starts": 4,
+          "starts": 5,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -7864,21 +7864,21 @@
       "earnings_q25": 105.2,
       "earnings_q75": 1541.5,
       "max_earnings": 4747.7,
-      "starts": 184,
+      "starts": 185,
       "wins_starts": 21,
       "seconds": 30,
       "thirds": 21,
       "top3": 72,
-      "win_start_rate": 0.1141,
-      "quinella_rate": 0.2772,
-      "top3_rate": 0.3913,
+      "win_start_rate": 0.1135,
+      "quinella_rate": 0.2757,
+      "top3_rate": 0.3892,
       "surface": {
         "ダ": {
-          "starts": 127,
+          "starts": 128,
           "wins": 16,
           "top3": 50,
-          "win_rate": 0.126,
-          "top3_rate": 0.3937
+          "win_rate": 0.125,
+          "top3_rate": 0.3906
         },
         "芝": {
           "starts": 57,
@@ -7890,11 +7890,11 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 85,
+          "starts": 86,
           "wins": 11,
           "top3": 30,
-          "win_rate": 0.1294,
-          "top3_rate": 0.3529
+          "win_rate": 0.1279,
+          "top3_rate": 0.3488
         },
         "1800-2000": {
           "starts": 59,
@@ -8406,7 +8406,7 @@
       "graded_winners": 0,
       "stakes_winners": 0,
       "g1_winners": 0,
-      "total_earnings": 20717.8,
+      "total_earnings": 20801.8,
       "representatives": [],
       "runner_rate": 1.0,
       "winner_foal_rate": 1.0,
@@ -8414,20 +8414,20 @@
       "graded_foal_rate": 0.0,
       "graded_runner_rate": 0.0,
       "g1_foal_rate": 0.0,
-      "avg_earnings_per_foal": 2959.7,
-      "avg_earnings_per_runner": 2959.7,
+      "avg_earnings_per_foal": 2971.7,
+      "avg_earnings_per_runner": 2971.7,
       "median_earnings_per_runner": 811.0,
       "earnings_q25": 110.5,
-      "earnings_q75": 5464.6,
+      "earnings_q75": 5506.6,
       "max_earnings": 8693.0,
-      "starts": 217,
+      "starts": 219,
       "wins_starts": 19,
       "seconds": 12,
       "thirds": 18,
       "top3": 49,
-      "win_start_rate": 0.0876,
-      "quinella_rate": 0.1429,
-      "top3_rate": 0.2258,
+      "win_start_rate": 0.0868,
+      "quinella_rate": 0.1416,
+      "top3_rate": 0.2237,
       "surface": {
         "芝": {
           "starts": 70,
@@ -8437,14 +8437,14 @@
           "top3_rate": 0.2714
         },
         "ダ": {
-          "starts": 146,
+          "starts": 147,
           "wins": 14,
           "top3": 30,
-          "win_rate": 0.0959,
-          "top3_rate": 0.2055
+          "win_rate": 0.0952,
+          "top3_rate": 0.2041
         },
         "障": {
-          "starts": 1,
+          "starts": 2,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -8460,14 +8460,14 @@
           "top3_rate": 0.2131
         },
         "1400-1600": {
-          "starts": 84,
+          "starts": 85,
           "wins": 9,
           "top3": 18,
-          "win_rate": 0.1071,
-          "top3_rate": 0.2143
+          "win_rate": 0.1059,
+          "top3_rate": 0.2118
         },
         "2500以上": {
-          "starts": 5,
+          "starts": 6,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -9650,7 +9650,7 @@
       "graded_winners": 0,
       "stakes_winners": 0,
       "g1_winners": 0,
-      "total_earnings": 1039.5,
+      "total_earnings": 1084.5,
       "representatives": [],
       "runner_rate": 1.0,
       "winner_foal_rate": 0.75,
@@ -9658,27 +9658,27 @@
       "graded_foal_rate": 0.0,
       "graded_runner_rate": 0.0,
       "g1_foal_rate": 0.0,
-      "avg_earnings_per_foal": 259.9,
-      "avg_earnings_per_runner": 259.9,
-      "median_earnings_per_runner": 216.2,
+      "avg_earnings_per_foal": 271.1,
+      "avg_earnings_per_runner": 271.1,
+      "median_earnings_per_runner": 238.8,
       "earnings_q25": 112.1,
-      "earnings_q75": 364.0,
+      "earnings_q75": 397.8,
       "max_earnings": 607.0,
-      "starts": 84,
-      "wins_starts": 5,
+      "starts": 86,
+      "wins_starts": 6,
       "seconds": 10,
-      "thirds": 11,
-      "top3": 26,
-      "win_start_rate": 0.0595,
-      "quinella_rate": 0.1786,
-      "top3_rate": 0.3095,
+      "thirds": 12,
+      "top3": 28,
+      "win_start_rate": 0.0698,
+      "quinella_rate": 0.186,
+      "top3_rate": 0.3256,
       "surface": {
         "ダ": {
-          "starts": 80,
-          "wins": 5,
-          "top3": 26,
-          "win_rate": 0.0625,
-          "top3_rate": 0.325
+          "starts": 82,
+          "wins": 6,
+          "top3": 28,
+          "win_rate": 0.0732,
+          "top3_rate": 0.3415
         },
         "芝": {
           "starts": 4,
@@ -9690,11 +9690,11 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 47,
-          "wins": 4,
-          "top3": 19,
-          "win_rate": 0.0851,
-          "top3_rate": 0.4043
+          "starts": 49,
+          "wins": 5,
+          "top3": 21,
+          "win_rate": 0.102,
+          "top3_rate": 0.4286
         },
         "1200以下": {
           "starts": 34,
@@ -9829,21 +9829,21 @@
       "earnings_q25": 309.8,
       "earnings_q75": 1592.2,
       "max_earnings": 3293.0,
-      "starts": 159,
+      "starts": 161,
       "wins_starts": 13,
       "seconds": 22,
       "thirds": 20,
       "top3": 55,
-      "win_start_rate": 0.0818,
-      "quinella_rate": 0.2201,
-      "top3_rate": 0.3459,
+      "win_start_rate": 0.0807,
+      "quinella_rate": 0.2174,
+      "top3_rate": 0.3416,
       "surface": {
         "ダ": {
-          "starts": 154,
+          "starts": 156,
           "wins": 13,
           "top3": 55,
-          "win_rate": 0.0844,
-          "top3_rate": 0.3571
+          "win_rate": 0.0833,
+          "top3_rate": 0.3526
         },
         "芝": {
           "starts": 5,
@@ -9855,18 +9855,18 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 71,
+          "starts": 72,
           "wins": 9,
           "top3": 24,
-          "win_rate": 0.1268,
-          "top3_rate": 0.338
+          "win_rate": 0.125,
+          "top3_rate": 0.3333
         },
         "1200以下": {
-          "starts": 70,
+          "starts": 71,
           "wins": 3,
           "top3": 24,
-          "win_rate": 0.0429,
-          "top3_rate": 0.3429
+          "win_rate": 0.0423,
+          "top3_rate": 0.338
         },
         "1800-2000": {
           "starts": 18,
@@ -9976,7 +9976,7 @@
       "graded_winners": 14,
       "stakes_winners": 18,
       "g1_winners": 5,
-      "total_earnings": 645242.3,
+      "total_earnings": 645478.3,
       "representatives": [
         {
           "name": "リバティアイランド",
@@ -10020,34 +10020,34 @@
       "graded_foal_rate": 0.0761,
       "graded_runner_rate": 0.087,
       "g1_foal_rate": 0.0272,
-      "avg_earnings_per_foal": 3506.8,
-      "avg_earnings_per_runner": 4007.7,
+      "avg_earnings_per_foal": 3508.0,
+      "avg_earnings_per_runner": 4009.2,
       "median_earnings_per_runner": 1548.6,
       "earnings_q25": 32.8,
-      "earnings_q75": 4122.5,
+      "earnings_q75": 4220.8,
       "max_earnings": 74444.0,
-      "starts": 2122,
+      "starts": 2127,
       "wins_starts": 315,
-      "seconds": 242,
+      "seconds": 243,
       "thirds": 203,
-      "top3": 760,
-      "win_start_rate": 0.1484,
-      "quinella_rate": 0.2625,
-      "top3_rate": 0.3582,
+      "top3": 761,
+      "win_start_rate": 0.1481,
+      "quinella_rate": 0.2623,
+      "top3_rate": 0.3578,
       "surface": {
         "芝": {
-          "starts": 1239,
+          "starts": 1241,
           "wins": 182,
           "top3": 458,
-          "win_rate": 0.1469,
-          "top3_rate": 0.3697
+          "win_rate": 0.1467,
+          "top3_rate": 0.3691
         },
         "ダ": {
-          "starts": 877,
+          "starts": 880,
           "wins": 131,
-          "top3": 300,
-          "win_rate": 0.1494,
-          "top3_rate": 0.3421
+          "top3": 301,
+          "win_rate": 0.1489,
+          "top3_rate": 0.342
         },
         "障": {
           "starts": 6,
@@ -10059,11 +10059,11 @@
       },
       "distance": {
         "1800-2000": {
-          "starts": 946,
+          "starts": 948,
           "wins": 144,
           "top3": 375,
-          "win_rate": 0.1522,
-          "top3_rate": 0.3964
+          "win_rate": 0.1519,
+          "top3_rate": 0.3956
         },
         "2500以上": {
           "starts": 79,
@@ -10080,10 +10080,10 @@
           "top3_rate": 0.3736
         },
         "1400-1600": {
-          "starts": 784,
+          "starts": 787,
           "wins": 115,
-          "top3": 251,
-          "win_rate": 0.1467,
+          "top3": 252,
+          "win_rate": 0.1461,
           "top3_rate": 0.3202
         },
         "1200以下": {
@@ -10114,7 +10114,7 @@
       "graded_winners": 3,
       "stakes_winners": 3,
       "g1_winners": 3,
-      "total_earnings": 261582.5,
+      "total_earnings": 261602.5,
       "representatives": [
         {
           "name": "スターズオンアース",
@@ -10144,20 +10144,20 @@
       "graded_foal_rate": 0.0526,
       "graded_runner_rate": 0.06,
       "g1_foal_rate": 0.0526,
-      "avg_earnings_per_foal": 4589.2,
-      "avg_earnings_per_runner": 5231.6,
+      "avg_earnings_per_foal": 4589.5,
+      "avg_earnings_per_runner": 5232.1,
       "median_earnings_per_runner": 741.5,
       "earnings_q25": 10.0,
       "earnings_q75": 2372.0,
       "max_earnings": 84098.1,
-      "starts": 905,
+      "starts": 907,
       "wins_starts": 97,
       "seconds": 97,
-      "thirds": 80,
-      "top3": 274,
-      "win_start_rate": 0.1072,
-      "quinella_rate": 0.2144,
-      "top3_rate": 0.3028,
+      "thirds": 81,
+      "top3": 275,
+      "win_start_rate": 0.1069,
+      "quinella_rate": 0.2139,
+      "top3_rate": 0.3032,
       "surface": {
         "芝": {
           "starts": 330,
@@ -10167,11 +10167,11 @@
           "top3_rate": 0.3182
         },
         "ダ": {
-          "starts": 569,
+          "starts": 571,
           "wins": 64,
-          "top3": 166,
-          "win_rate": 0.1125,
-          "top3_rate": 0.2917
+          "top3": 167,
+          "win_rate": 0.1121,
+          "top3_rate": 0.2925
         },
         "障": {
           "starts": 6,
@@ -10197,11 +10197,11 @@
           "top3_rate": 0.3797
         },
         "1400-1600": {
-          "starts": 407,
+          "starts": 409,
           "wins": 51,
-          "top3": 120,
-          "win_rate": 0.1253,
-          "top3_rate": 0.2948
+          "top3": 121,
+          "win_rate": 0.1247,
+          "top3_rate": 0.2958
         },
         "1800-2000": {
           "starts": 302,
@@ -10377,14 +10377,14 @@
       "earnings_q25": 266.4,
       "earnings_q75": 1881.5,
       "max_earnings": 39106.0,
-      "starts": 246,
+      "starts": 247,
       "wins_starts": 48,
       "seconds": 29,
       "thirds": 27,
       "top3": 104,
-      "win_start_rate": 0.1951,
-      "quinella_rate": 0.313,
-      "top3_rate": 0.4228,
+      "win_start_rate": 0.1943,
+      "quinella_rate": 0.3117,
+      "top3_rate": 0.4211,
       "surface": {
         "芝": {
           "starts": 73,
@@ -10401,7 +10401,7 @@
           "top3_rate": 0.4795
         },
         "障": {
-          "starts": 2,
+          "starts": 3,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -10438,7 +10438,7 @@
           "top3_rate": 0.25
         },
         "2500以上": {
-          "starts": 4,
+          "starts": 5,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -10655,21 +10655,21 @@
       "earnings_q25": 105.2,
       "earnings_q75": 1541.5,
       "max_earnings": 4747.7,
-      "starts": 184,
+      "starts": 185,
       "wins_starts": 21,
       "seconds": 30,
       "thirds": 21,
       "top3": 72,
-      "win_start_rate": 0.1141,
-      "quinella_rate": 0.2772,
-      "top3_rate": 0.3913,
+      "win_start_rate": 0.1135,
+      "quinella_rate": 0.2757,
+      "top3_rate": 0.3892,
       "surface": {
         "ダ": {
-          "starts": 127,
+          "starts": 128,
           "wins": 16,
           "top3": 50,
-          "win_rate": 0.126,
-          "top3_rate": 0.3937
+          "win_rate": 0.125,
+          "top3_rate": 0.3906
         },
         "芝": {
           "starts": 57,
@@ -10681,11 +10681,11 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 85,
+          "starts": 86,
           "wins": 11,
           "top3": 30,
-          "win_rate": 0.1294,
-          "top3_rate": 0.3529
+          "win_rate": 0.1279,
+          "top3_rate": 0.3488
         },
         "1800-2000": {
           "starts": 59,
@@ -11197,7 +11197,7 @@
       "graded_winners": 0,
       "stakes_winners": 0,
       "g1_winners": 0,
-      "total_earnings": 20717.8,
+      "total_earnings": 20801.8,
       "representatives": [],
       "runner_rate": 1.0,
       "winner_foal_rate": 1.0,
@@ -11205,20 +11205,20 @@
       "graded_foal_rate": 0.0,
       "graded_runner_rate": 0.0,
       "g1_foal_rate": 0.0,
-      "avg_earnings_per_foal": 2959.7,
-      "avg_earnings_per_runner": 2959.7,
+      "avg_earnings_per_foal": 2971.7,
+      "avg_earnings_per_runner": 2971.7,
       "median_earnings_per_runner": 811.0,
       "earnings_q25": 110.5,
-      "earnings_q75": 5464.6,
+      "earnings_q75": 5506.6,
       "max_earnings": 8693.0,
-      "starts": 217,
+      "starts": 219,
       "wins_starts": 19,
       "seconds": 12,
       "thirds": 18,
       "top3": 49,
-      "win_start_rate": 0.0876,
-      "quinella_rate": 0.1429,
-      "top3_rate": 0.2258,
+      "win_start_rate": 0.0868,
+      "quinella_rate": 0.1416,
+      "top3_rate": 0.2237,
       "surface": {
         "芝": {
           "starts": 70,
@@ -11228,14 +11228,14 @@
           "top3_rate": 0.2714
         },
         "ダ": {
-          "starts": 146,
+          "starts": 147,
           "wins": 14,
           "top3": 30,
-          "win_rate": 0.0959,
-          "top3_rate": 0.2055
+          "win_rate": 0.0952,
+          "top3_rate": 0.2041
         },
         "障": {
-          "starts": 1,
+          "starts": 2,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -11251,14 +11251,14 @@
           "top3_rate": 0.2131
         },
         "1400-1600": {
-          "starts": 84,
+          "starts": 85,
           "wins": 9,
           "top3": 18,
-          "win_rate": 0.1071,
-          "top3_rate": 0.2143
+          "win_rate": 0.1059,
+          "top3_rate": 0.2118
         },
         "2500以上": {
-          "starts": 5,
+          "starts": 6,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -12441,7 +12441,7 @@
       "graded_winners": 0,
       "stakes_winners": 0,
       "g1_winners": 0,
-      "total_earnings": 1039.5,
+      "total_earnings": 1084.5,
       "representatives": [],
       "runner_rate": 1.0,
       "winner_foal_rate": 0.75,
@@ -12449,27 +12449,27 @@
       "graded_foal_rate": 0.0,
       "graded_runner_rate": 0.0,
       "g1_foal_rate": 0.0,
-      "avg_earnings_per_foal": 259.9,
-      "avg_earnings_per_runner": 259.9,
-      "median_earnings_per_runner": 216.2,
+      "avg_earnings_per_foal": 271.1,
+      "avg_earnings_per_runner": 271.1,
+      "median_earnings_per_runner": 238.8,
       "earnings_q25": 112.1,
-      "earnings_q75": 364.0,
+      "earnings_q75": 397.8,
       "max_earnings": 607.0,
-      "starts": 84,
-      "wins_starts": 5,
+      "starts": 86,
+      "wins_starts": 6,
       "seconds": 10,
-      "thirds": 11,
-      "top3": 26,
-      "win_start_rate": 0.0595,
-      "quinella_rate": 0.1786,
-      "top3_rate": 0.3095,
+      "thirds": 12,
+      "top3": 28,
+      "win_start_rate": 0.0698,
+      "quinella_rate": 0.186,
+      "top3_rate": 0.3256,
       "surface": {
         "ダ": {
-          "starts": 80,
-          "wins": 5,
-          "top3": 26,
-          "win_rate": 0.0625,
-          "top3_rate": 0.325
+          "starts": 82,
+          "wins": 6,
+          "top3": 28,
+          "win_rate": 0.0732,
+          "top3_rate": 0.3415
         },
         "芝": {
           "starts": 4,
@@ -12481,11 +12481,11 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 47,
-          "wins": 4,
-          "top3": 19,
-          "win_rate": 0.0851,
-          "top3_rate": 0.4043
+          "starts": 49,
+          "wins": 5,
+          "top3": 21,
+          "win_rate": 0.102,
+          "top3_rate": 0.4286
         },
         "1200以下": {
           "starts": 34,
@@ -12620,21 +12620,21 @@
       "earnings_q25": 309.8,
       "earnings_q75": 1592.2,
       "max_earnings": 3293.0,
-      "starts": 159,
+      "starts": 161,
       "wins_starts": 13,
       "seconds": 22,
       "thirds": 20,
       "top3": 55,
-      "win_start_rate": 0.0818,
-      "quinella_rate": 0.2201,
-      "top3_rate": 0.3459,
+      "win_start_rate": 0.0807,
+      "quinella_rate": 0.2174,
+      "top3_rate": 0.3416,
       "surface": {
         "ダ": {
-          "starts": 154,
+          "starts": 156,
           "wins": 13,
           "top3": 55,
-          "win_rate": 0.0844,
-          "top3_rate": 0.3571
+          "win_rate": 0.0833,
+          "top3_rate": 0.3526
         },
         "芝": {
           "starts": 5,
@@ -12646,18 +12646,18 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 71,
+          "starts": 72,
           "wins": 9,
           "top3": 24,
-          "win_rate": 0.1268,
-          "top3_rate": 0.338
+          "win_rate": 0.125,
+          "top3_rate": 0.3333
         },
         "1200以下": {
-          "starts": 70,
+          "starts": 71,
           "wins": 3,
           "top3": 24,
-          "win_rate": 0.0429,
-          "top3_rate": 0.3429
+          "win_rate": 0.0423,
+          "top3_rate": 0.338
         },
         "1800-2000": {
           "starts": 18,
@@ -12937,21 +12937,21 @@
       "earnings_q25": 132.0,
       "earnings_q75": 632.5,
       "max_earnings": 817.0,
-      "starts": 101,
+      "starts": 102,
       "wins_starts": 4,
       "seconds": 11,
       "thirds": 4,
       "top3": 19,
-      "win_start_rate": 0.0396,
-      "quinella_rate": 0.1485,
-      "top3_rate": 0.1881,
+      "win_start_rate": 0.0392,
+      "quinella_rate": 0.1471,
+      "top3_rate": 0.1863,
       "surface": {
         "ダ": {
-          "starts": 84,
+          "starts": 85,
           "wins": 3,
           "top3": 18,
-          "win_rate": 0.0357,
-          "top3_rate": 0.2143
+          "win_rate": 0.0353,
+          "top3_rate": 0.2118
         },
         "芝": {
           "starts": 17,
@@ -12970,11 +12970,11 @@
           "top3_rate": 0.3333
         },
         "1400-1600": {
-          "starts": 86,
+          "starts": 87,
           "wins": 3,
           "top3": 17,
-          "win_rate": 0.0349,
-          "top3_rate": 0.1977
+          "win_rate": 0.0345,
+          "top3_rate": 0.1954
         },
         "1800-2000": {
           "starts": 10,
@@ -13196,21 +13196,21 @@
       "earnings_q25": 52.5,
       "earnings_q75": 709.7,
       "max_earnings": 1269.8,
-      "starts": 149,
+      "starts": 151,
       "wins_starts": 10,
       "seconds": 11,
       "thirds": 11,
       "top3": 32,
-      "win_start_rate": 0.0671,
-      "quinella_rate": 0.1409,
-      "top3_rate": 0.2148,
+      "win_start_rate": 0.0662,
+      "quinella_rate": 0.1391,
+      "top3_rate": 0.2119,
       "surface": {
         "ダ": {
-          "starts": 128,
+          "starts": 130,
           "wins": 10,
           "top3": 31,
-          "win_rate": 0.0781,
-          "top3_rate": 0.2422
+          "win_rate": 0.0769,
+          "top3_rate": 0.2385
         },
         "芝": {
           "starts": 21,
@@ -13222,11 +13222,11 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 107,
+          "starts": 109,
           "wins": 10,
           "top3": 28,
-          "win_rate": 0.0935,
-          "top3_rate": 0.2617
+          "win_rate": 0.0917,
+          "top3_rate": 0.2569
         },
         "1200以下": {
           "starts": 18,
@@ -13453,21 +13453,21 @@
       "earnings_q25": 1065.8,
       "earnings_q75": 2425.5,
       "max_earnings": 3073.0,
-      "starts": 118,
+      "starts": 119,
       "wins_starts": 7,
       "seconds": 16,
       "thirds": 12,
       "top3": 35,
-      "win_start_rate": 0.0593,
-      "quinella_rate": 0.1949,
-      "top3_rate": 0.2966,
+      "win_start_rate": 0.0588,
+      "quinella_rate": 0.1933,
+      "top3_rate": 0.2941,
       "surface": {
         "ダ": {
-          "starts": 106,
+          "starts": 107,
           "wins": 7,
           "top3": 34,
-          "win_rate": 0.066,
-          "top3_rate": 0.3208
+          "win_rate": 0.0654,
+          "top3_rate": 0.3178
         },
         "芝": {
           "starts": 12,
@@ -13493,11 +13493,11 @@
           "top3_rate": 0.2727
         },
         "1800-2000": {
-          "starts": 41,
+          "starts": 42,
           "wins": 2,
           "top3": 10,
-          "win_rate": 0.0488,
-          "top3_rate": 0.2439
+          "win_rate": 0.0476,
+          "top3_rate": 0.2381
         },
         "2500以上": {
           "starts": 3,
@@ -15113,21 +15113,21 @@
       "earnings_q25": 1395.5,
       "earnings_q75": 5640.4,
       "max_earnings": 8489.6,
-      "starts": 39,
+      "starts": 40,
       "wins_starts": 6,
       "seconds": 4,
       "thirds": 2,
       "top3": 12,
-      "win_start_rate": 0.1538,
-      "quinella_rate": 0.2564,
-      "top3_rate": 0.3077,
+      "win_start_rate": 0.15,
+      "quinella_rate": 0.25,
+      "top3_rate": 0.3,
       "surface": {
         "芝": {
-          "starts": 34,
+          "starts": 35,
           "wins": 6,
           "top3": 10,
-          "win_rate": 0.1765,
-          "top3_rate": 0.2941
+          "win_rate": 0.1714,
+          "top3_rate": 0.2857
         },
         "ダ": {
           "starts": 5,
@@ -15153,11 +15153,11 @@
           "top3_rate": 0.1429
         },
         "1800-2000": {
-          "starts": 13,
+          "starts": 14,
           "wins": 2,
           "top3": 6,
-          "win_rate": 0.1538,
-          "top3_rate": 0.4615
+          "win_rate": 0.1429,
+          "top3_rate": 0.4286
         }
       },
       "breeder_group": "Other",
@@ -16323,21 +16323,21 @@
       "earnings_q25": 30809.3,
       "earnings_q75": 81519.8,
       "max_earnings": 106875.1,
-      "starts": 40,
+      "starts": 41,
       "wins_starts": 10,
       "seconds": 9,
       "thirds": 4,
       "top3": 23,
-      "win_start_rate": 0.25,
-      "quinella_rate": 0.475,
-      "top3_rate": 0.575,
+      "win_start_rate": 0.2439,
+      "quinella_rate": 0.4634,
+      "top3_rate": 0.561,
       "surface": {
         "芝": {
-          "starts": 40,
+          "starts": 41,
           "wins": 10,
           "top3": 23,
-          "win_rate": 0.25,
-          "top3_rate": 0.575
+          "win_rate": 0.2439,
+          "top3_rate": 0.561
         }
       },
       "distance": {
@@ -16356,11 +16356,11 @@
           "top3_rate": 0.4444
         },
         "1800-2000": {
-          "starts": 17,
+          "starts": 18,
           "wins": 4,
           "top3": 10,
-          "win_rate": 0.2353,
-          "top3_rate": 0.5882
+          "win_rate": 0.2222,
+          "top3_rate": 0.5556
         },
         "1400-1600": {
           "starts": 4,
@@ -18820,7 +18820,7 @@
       "graded_winners": 0,
       "stakes_winners": 0,
       "g1_winners": 0,
-      "total_earnings": 216.0,
+      "total_earnings": 301.0,
       "representatives": [],
       "runner_rate": 1.0,
       "winner_foal_rate": 1.0,
@@ -18828,27 +18828,27 @@
       "graded_foal_rate": 0.0,
       "graded_runner_rate": 0.0,
       "g1_foal_rate": 0.0,
-      "avg_earnings_per_foal": 216.0,
-      "avg_earnings_per_runner": 216.0,
-      "median_earnings_per_runner": 216.0,
-      "earnings_q25": 216.0,
-      "earnings_q75": 216.0,
-      "max_earnings": 216.0,
-      "starts": 10,
-      "wins_starts": 4,
+      "avg_earnings_per_foal": 301.0,
+      "avg_earnings_per_runner": 301.0,
+      "median_earnings_per_runner": 301.0,
+      "earnings_q25": 301.0,
+      "earnings_q75": 301.0,
+      "max_earnings": 301.0,
+      "starts": 11,
+      "wins_starts": 5,
       "seconds": 1,
       "thirds": 0,
-      "top3": 5,
-      "win_start_rate": 0.4,
-      "quinella_rate": 0.5,
-      "top3_rate": 0.5,
+      "top3": 6,
+      "win_start_rate": 0.4545,
+      "quinella_rate": 0.5455,
+      "top3_rate": 0.5455,
       "surface": {
         "ダ": {
-          "starts": 8,
-          "wins": 4,
-          "top3": 5,
-          "win_rate": 0.5,
-          "top3_rate": 0.625
+          "starts": 9,
+          "wins": 5,
+          "top3": 6,
+          "win_rate": 0.5556,
+          "top3_rate": 0.6667
         },
         "芝": {
           "starts": 2,
@@ -18860,11 +18860,11 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 3,
-          "wins": 0,
-          "top3": 0,
-          "win_rate": 0.0,
-          "top3_rate": 0.0
+          "starts": 4,
+          "wins": 1,
+          "top3": 1,
+          "win_rate": 0.25,
+          "top3_rate": 0.25
         },
         "1200以下": {
           "starts": 6,
@@ -20753,7 +20753,7 @@
       "graded_winners": 0,
       "stakes_winners": 0,
       "g1_winners": 0,
-      "total_earnings": 9090.0,
+      "total_earnings": 9250.0,
       "representatives": [],
       "runner_rate": 1.0,
       "winner_foal_rate": 1.0,
@@ -20761,27 +20761,27 @@
       "graded_foal_rate": 0.0,
       "graded_runner_rate": 0.0,
       "g1_foal_rate": 0.0,
-      "avg_earnings_per_foal": 9090.0,
-      "avg_earnings_per_runner": 9090.0,
-      "median_earnings_per_runner": 9090.0,
-      "earnings_q25": 9090.0,
-      "earnings_q75": 9090.0,
-      "max_earnings": 9090.0,
-      "starts": 27,
-      "wins_starts": 5,
+      "avg_earnings_per_foal": 9250.0,
+      "avg_earnings_per_runner": 9250.0,
+      "median_earnings_per_runner": 9250.0,
+      "earnings_q25": 9250.0,
+      "earnings_q75": 9250.0,
+      "max_earnings": 9250.0,
+      "starts": 28,
+      "wins_starts": 6,
       "seconds": 5,
       "thirds": 4,
-      "top3": 14,
-      "win_start_rate": 0.1852,
-      "quinella_rate": 0.3704,
-      "top3_rate": 0.5185,
+      "top3": 15,
+      "win_start_rate": 0.2143,
+      "quinella_rate": 0.3929,
+      "top3_rate": 0.5357,
       "surface": {
         "ダ": {
-          "starts": 23,
-          "wins": 5,
-          "top3": 11,
-          "win_rate": 0.2174,
-          "top3_rate": 0.4783
+          "starts": 24,
+          "wins": 6,
+          "top3": 12,
+          "win_rate": 0.25,
+          "top3_rate": 0.5
         },
         "芝": {
           "starts": 4,
@@ -20800,11 +20800,11 @@
           "top3_rate": 0.5833
         },
         "1400-1600": {
-          "starts": 15,
-          "wins": 3,
-          "top3": 7,
-          "win_rate": 0.2,
-          "top3_rate": 0.4667
+          "starts": 16,
+          "wins": 4,
+          "top3": 8,
+          "win_rate": 0.25,
+          "top3_rate": 0.5
         }
       },
       "breeder_group": "Other",
@@ -22966,7 +22966,7 @@
       "graded_winners": 14,
       "stakes_winners": 18,
       "g1_winners": 5,
-      "total_earnings": 645242.3,
+      "total_earnings": 645478.3,
       "representatives": [
         {
           "name": "リバティアイランド",
@@ -23010,34 +23010,34 @@
       "graded_foal_rate": 0.0761,
       "graded_runner_rate": 0.087,
       "g1_foal_rate": 0.0272,
-      "avg_earnings_per_foal": 3506.8,
-      "avg_earnings_per_runner": 4007.7,
+      "avg_earnings_per_foal": 3508.0,
+      "avg_earnings_per_runner": 4009.2,
       "median_earnings_per_runner": 1548.6,
       "earnings_q25": 32.8,
-      "earnings_q75": 4122.5,
+      "earnings_q75": 4220.8,
       "max_earnings": 74444.0,
-      "starts": 2122,
+      "starts": 2127,
       "wins_starts": 315,
-      "seconds": 242,
+      "seconds": 243,
       "thirds": 203,
-      "top3": 760,
-      "win_start_rate": 0.1484,
-      "quinella_rate": 0.2625,
-      "top3_rate": 0.3582,
+      "top3": 761,
+      "win_start_rate": 0.1481,
+      "quinella_rate": 0.2623,
+      "top3_rate": 0.3578,
       "surface": {
         "芝": {
-          "starts": 1239,
+          "starts": 1241,
           "wins": 182,
           "top3": 458,
-          "win_rate": 0.1469,
-          "top3_rate": 0.3697
+          "win_rate": 0.1467,
+          "top3_rate": 0.3691
         },
         "ダ": {
-          "starts": 877,
+          "starts": 880,
           "wins": 131,
-          "top3": 300,
-          "win_rate": 0.1494,
-          "top3_rate": 0.3421
+          "top3": 301,
+          "win_rate": 0.1489,
+          "top3_rate": 0.342
         },
         "障": {
           "starts": 6,
@@ -23049,11 +23049,11 @@
       },
       "distance": {
         "1800-2000": {
-          "starts": 946,
+          "starts": 948,
           "wins": 144,
           "top3": 375,
-          "win_rate": 0.1522,
-          "top3_rate": 0.3964
+          "win_rate": 0.1519,
+          "top3_rate": 0.3956
         },
         "2500以上": {
           "starts": 79,
@@ -23070,10 +23070,10 @@
           "top3_rate": 0.3736
         },
         "1400-1600": {
-          "starts": 784,
+          "starts": 787,
           "wins": 115,
-          "top3": 251,
-          "win_rate": 0.1467,
+          "top3": 252,
+          "win_rate": 0.1461,
           "top3_rate": 0.3202
         },
         "1200以下": {
@@ -23104,7 +23104,7 @@
       "graded_winners": 3,
       "stakes_winners": 3,
       "g1_winners": 3,
-      "total_earnings": 261582.5,
+      "total_earnings": 261602.5,
       "representatives": [
         {
           "name": "スターズオンアース",
@@ -23134,20 +23134,20 @@
       "graded_foal_rate": 0.0526,
       "graded_runner_rate": 0.06,
       "g1_foal_rate": 0.0526,
-      "avg_earnings_per_foal": 4589.2,
-      "avg_earnings_per_runner": 5231.6,
+      "avg_earnings_per_foal": 4589.5,
+      "avg_earnings_per_runner": 5232.1,
       "median_earnings_per_runner": 741.5,
       "earnings_q25": 10.0,
       "earnings_q75": 2372.0,
       "max_earnings": 84098.1,
-      "starts": 905,
+      "starts": 907,
       "wins_starts": 97,
       "seconds": 97,
-      "thirds": 80,
-      "top3": 274,
-      "win_start_rate": 0.1072,
-      "quinella_rate": 0.2144,
-      "top3_rate": 0.3028,
+      "thirds": 81,
+      "top3": 275,
+      "win_start_rate": 0.1069,
+      "quinella_rate": 0.2139,
+      "top3_rate": 0.3032,
       "surface": {
         "芝": {
           "starts": 330,
@@ -23157,11 +23157,11 @@
           "top3_rate": 0.3182
         },
         "ダ": {
-          "starts": 569,
+          "starts": 571,
           "wins": 64,
-          "top3": 166,
-          "win_rate": 0.1125,
-          "top3_rate": 0.2917
+          "top3": 167,
+          "win_rate": 0.1121,
+          "top3_rate": 0.2925
         },
         "障": {
           "starts": 6,
@@ -23187,11 +23187,11 @@
           "top3_rate": 0.3797
         },
         "1400-1600": {
-          "starts": 407,
+          "starts": 409,
           "wins": 51,
-          "top3": 120,
-          "win_rate": 0.1253,
-          "top3_rate": 0.2948
+          "top3": 121,
+          "win_rate": 0.1247,
+          "top3_rate": 0.2958
         },
         "1800-2000": {
           "starts": 302,
@@ -23367,14 +23367,14 @@
       "earnings_q25": 266.4,
       "earnings_q75": 1881.5,
       "max_earnings": 39106.0,
-      "starts": 246,
+      "starts": 247,
       "wins_starts": 48,
       "seconds": 29,
       "thirds": 27,
       "top3": 104,
-      "win_start_rate": 0.1951,
-      "quinella_rate": 0.313,
-      "top3_rate": 0.4228,
+      "win_start_rate": 0.1943,
+      "quinella_rate": 0.3117,
+      "top3_rate": 0.4211,
       "surface": {
         "芝": {
           "starts": 73,
@@ -23391,7 +23391,7 @@
           "top3_rate": 0.4795
         },
         "障": {
-          "starts": 2,
+          "starts": 3,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -23428,7 +23428,7 @@
           "top3_rate": 0.25
         },
         "2500以上": {
-          "starts": 4,
+          "starts": 5,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -23645,21 +23645,21 @@
       "earnings_q25": 105.2,
       "earnings_q75": 1541.5,
       "max_earnings": 4747.7,
-      "starts": 184,
+      "starts": 185,
       "wins_starts": 21,
       "seconds": 30,
       "thirds": 21,
       "top3": 72,
-      "win_start_rate": 0.1141,
-      "quinella_rate": 0.2772,
-      "top3_rate": 0.3913,
+      "win_start_rate": 0.1135,
+      "quinella_rate": 0.2757,
+      "top3_rate": 0.3892,
       "surface": {
         "ダ": {
-          "starts": 127,
+          "starts": 128,
           "wins": 16,
           "top3": 50,
-          "win_rate": 0.126,
-          "top3_rate": 0.3937
+          "win_rate": 0.125,
+          "top3_rate": 0.3906
         },
         "芝": {
           "starts": 57,
@@ -23671,11 +23671,11 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 85,
+          "starts": 86,
           "wins": 11,
           "top3": 30,
-          "win_rate": 0.1294,
-          "top3_rate": 0.3529
+          "win_rate": 0.1279,
+          "top3_rate": 0.3488
         },
         "1800-2000": {
           "starts": 59,
@@ -24187,7 +24187,7 @@
       "graded_winners": 0,
       "stakes_winners": 0,
       "g1_winners": 0,
-      "total_earnings": 20717.8,
+      "total_earnings": 20801.8,
       "representatives": [],
       "runner_rate": 1.0,
       "winner_foal_rate": 1.0,
@@ -24195,20 +24195,20 @@
       "graded_foal_rate": 0.0,
       "graded_runner_rate": 0.0,
       "g1_foal_rate": 0.0,
-      "avg_earnings_per_foal": 2959.7,
-      "avg_earnings_per_runner": 2959.7,
+      "avg_earnings_per_foal": 2971.7,
+      "avg_earnings_per_runner": 2971.7,
       "median_earnings_per_runner": 811.0,
       "earnings_q25": 110.5,
-      "earnings_q75": 5464.6,
+      "earnings_q75": 5506.6,
       "max_earnings": 8693.0,
-      "starts": 217,
+      "starts": 219,
       "wins_starts": 19,
       "seconds": 12,
       "thirds": 18,
       "top3": 49,
-      "win_start_rate": 0.0876,
-      "quinella_rate": 0.1429,
-      "top3_rate": 0.2258,
+      "win_start_rate": 0.0868,
+      "quinella_rate": 0.1416,
+      "top3_rate": 0.2237,
       "surface": {
         "芝": {
           "starts": 70,
@@ -24218,14 +24218,14 @@
           "top3_rate": 0.2714
         },
         "ダ": {
-          "starts": 146,
+          "starts": 147,
           "wins": 14,
           "top3": 30,
-          "win_rate": 0.0959,
-          "top3_rate": 0.2055
+          "win_rate": 0.0952,
+          "top3_rate": 0.2041
         },
         "障": {
-          "starts": 1,
+          "starts": 2,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -24241,14 +24241,14 @@
           "top3_rate": 0.2131
         },
         "1400-1600": {
-          "starts": 84,
+          "starts": 85,
           "wins": 9,
           "top3": 18,
-          "win_rate": 0.1071,
-          "top3_rate": 0.2143
+          "win_rate": 0.1059,
+          "top3_rate": 0.2118
         },
         "2500以上": {
-          "starts": 5,
+          "starts": 6,
           "wins": 0,
           "top3": 0,
           "win_rate": 0.0,
@@ -25431,7 +25431,7 @@
       "graded_winners": 0,
       "stakes_winners": 0,
       "g1_winners": 0,
-      "total_earnings": 1039.5,
+      "total_earnings": 1084.5,
       "representatives": [],
       "runner_rate": 1.0,
       "winner_foal_rate": 0.75,
@@ -25439,27 +25439,27 @@
       "graded_foal_rate": 0.0,
       "graded_runner_rate": 0.0,
       "g1_foal_rate": 0.0,
-      "avg_earnings_per_foal": 259.9,
-      "avg_earnings_per_runner": 259.9,
-      "median_earnings_per_runner": 216.2,
+      "avg_earnings_per_foal": 271.1,
+      "avg_earnings_per_runner": 271.1,
+      "median_earnings_per_runner": 238.8,
       "earnings_q25": 112.1,
-      "earnings_q75": 364.0,
+      "earnings_q75": 397.8,
       "max_earnings": 607.0,
-      "starts": 84,
-      "wins_starts": 5,
+      "starts": 86,
+      "wins_starts": 6,
       "seconds": 10,
-      "thirds": 11,
-      "top3": 26,
-      "win_start_rate": 0.0595,
-      "quinella_rate": 0.1786,
-      "top3_rate": 0.3095,
+      "thirds": 12,
+      "top3": 28,
+      "win_start_rate": 0.0698,
+      "quinella_rate": 0.186,
+      "top3_rate": 0.3256,
       "surface": {
         "ダ": {
-          "starts": 80,
-          "wins": 5,
-          "top3": 26,
-          "win_rate": 0.0625,
-          "top3_rate": 0.325
+          "starts": 82,
+          "wins": 6,
+          "top3": 28,
+          "win_rate": 0.0732,
+          "top3_rate": 0.3415
         },
         "芝": {
           "starts": 4,
@@ -25471,11 +25471,11 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 47,
-          "wins": 4,
-          "top3": 19,
-          "win_rate": 0.0851,
-          "top3_rate": 0.4043
+          "starts": 49,
+          "wins": 5,
+          "top3": 21,
+          "win_rate": 0.102,
+          "top3_rate": 0.4286
         },
         "1200以下": {
           "starts": 34,
@@ -25610,21 +25610,21 @@
       "earnings_q25": 309.8,
       "earnings_q75": 1592.2,
       "max_earnings": 3293.0,
-      "starts": 159,
+      "starts": 161,
       "wins_starts": 13,
       "seconds": 22,
       "thirds": 20,
       "top3": 55,
-      "win_start_rate": 0.0818,
-      "quinella_rate": 0.2201,
-      "top3_rate": 0.3459,
+      "win_start_rate": 0.0807,
+      "quinella_rate": 0.2174,
+      "top3_rate": 0.3416,
       "surface": {
         "ダ": {
-          "starts": 154,
+          "starts": 156,
           "wins": 13,
           "top3": 55,
-          "win_rate": 0.0844,
-          "top3_rate": 0.3571
+          "win_rate": 0.0833,
+          "top3_rate": 0.3526
         },
         "芝": {
           "starts": 5,
@@ -25636,18 +25636,18 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 71,
+          "starts": 72,
           "wins": 9,
           "top3": 24,
-          "win_rate": 0.1268,
-          "top3_rate": 0.338
+          "win_rate": 0.125,
+          "top3_rate": 0.3333
         },
         "1200以下": {
-          "starts": 70,
+          "starts": 71,
           "wins": 3,
           "top3": 24,
-          "win_rate": 0.0429,
-          "top3_rate": 0.3429
+          "win_rate": 0.0423,
+          "top3_rate": 0.338
         },
         "1800-2000": {
           "starts": 18,
@@ -25927,21 +25927,21 @@
       "earnings_q25": 132.0,
       "earnings_q75": 632.5,
       "max_earnings": 817.0,
-      "starts": 101,
+      "starts": 102,
       "wins_starts": 4,
       "seconds": 11,
       "thirds": 4,
       "top3": 19,
-      "win_start_rate": 0.0396,
-      "quinella_rate": 0.1485,
-      "top3_rate": 0.1881,
+      "win_start_rate": 0.0392,
+      "quinella_rate": 0.1471,
+      "top3_rate": 0.1863,
       "surface": {
         "ダ": {
-          "starts": 84,
+          "starts": 85,
           "wins": 3,
           "top3": 18,
-          "win_rate": 0.0357,
-          "top3_rate": 0.2143
+          "win_rate": 0.0353,
+          "top3_rate": 0.2118
         },
         "芝": {
           "starts": 17,
@@ -25960,11 +25960,11 @@
           "top3_rate": 0.3333
         },
         "1400-1600": {
-          "starts": 86,
+          "starts": 87,
           "wins": 3,
           "top3": 17,
-          "win_rate": 0.0349,
-          "top3_rate": 0.1977
+          "win_rate": 0.0345,
+          "top3_rate": 0.1954
         },
         "1800-2000": {
           "starts": 10,
@@ -26186,21 +26186,21 @@
       "earnings_q25": 52.5,
       "earnings_q75": 709.7,
       "max_earnings": 1269.8,
-      "starts": 149,
+      "starts": 151,
       "wins_starts": 10,
       "seconds": 11,
       "thirds": 11,
       "top3": 32,
-      "win_start_rate": 0.0671,
-      "quinella_rate": 0.1409,
-      "top3_rate": 0.2148,
+      "win_start_rate": 0.0662,
+      "quinella_rate": 0.1391,
+      "top3_rate": 0.2119,
       "surface": {
         "ダ": {
-          "starts": 128,
+          "starts": 130,
           "wins": 10,
           "top3": 31,
-          "win_rate": 0.0781,
-          "top3_rate": 0.2422
+          "win_rate": 0.0769,
+          "top3_rate": 0.2385
         },
         "芝": {
           "starts": 21,
@@ -26212,11 +26212,11 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 107,
+          "starts": 109,
           "wins": 10,
           "top3": 28,
-          "win_rate": 0.0935,
-          "top3_rate": 0.2617
+          "win_rate": 0.0917,
+          "top3_rate": 0.2569
         },
         "1200以下": {
           "starts": 18,
@@ -26443,21 +26443,21 @@
       "earnings_q25": 1065.8,
       "earnings_q75": 2425.5,
       "max_earnings": 3073.0,
-      "starts": 118,
+      "starts": 119,
       "wins_starts": 7,
       "seconds": 16,
       "thirds": 12,
       "top3": 35,
-      "win_start_rate": 0.0593,
-      "quinella_rate": 0.1949,
-      "top3_rate": 0.2966,
+      "win_start_rate": 0.0588,
+      "quinella_rate": 0.1933,
+      "top3_rate": 0.2941,
       "surface": {
         "ダ": {
-          "starts": 106,
+          "starts": 107,
           "wins": 7,
           "top3": 34,
-          "win_rate": 0.066,
-          "top3_rate": 0.3208
+          "win_rate": 0.0654,
+          "top3_rate": 0.3178
         },
         "芝": {
           "starts": 12,
@@ -26483,11 +26483,11 @@
           "top3_rate": 0.2727
         },
         "1800-2000": {
-          "starts": 41,
+          "starts": 42,
           "wins": 2,
           "top3": 10,
-          "win_rate": 0.0488,
-          "top3_rate": 0.2439
+          "win_rate": 0.0476,
+          "top3_rate": 0.2381
         },
         "2500以上": {
           "starts": 3,
@@ -28103,21 +28103,21 @@
       "earnings_q25": 1395.5,
       "earnings_q75": 5640.4,
       "max_earnings": 8489.6,
-      "starts": 39,
+      "starts": 40,
       "wins_starts": 6,
       "seconds": 4,
       "thirds": 2,
       "top3": 12,
-      "win_start_rate": 0.1538,
-      "quinella_rate": 0.2564,
-      "top3_rate": 0.3077,
+      "win_start_rate": 0.15,
+      "quinella_rate": 0.25,
+      "top3_rate": 0.3,
       "surface": {
         "芝": {
-          "starts": 34,
+          "starts": 35,
           "wins": 6,
           "top3": 10,
-          "win_rate": 0.1765,
-          "top3_rate": 0.2941
+          "win_rate": 0.1714,
+          "top3_rate": 0.2857
         },
         "ダ": {
           "starts": 5,
@@ -28143,11 +28143,11 @@
           "top3_rate": 0.1429
         },
         "1800-2000": {
-          "starts": 13,
+          "starts": 14,
           "wins": 2,
           "top3": 6,
-          "win_rate": 0.1538,
-          "top3_rate": 0.4615
+          "win_rate": 0.1429,
+          "top3_rate": 0.4286
         }
       },
       "breeder_group": "Other",
@@ -29313,21 +29313,21 @@
       "earnings_q25": 30809.3,
       "earnings_q75": 81519.8,
       "max_earnings": 106875.1,
-      "starts": 40,
+      "starts": 41,
       "wins_starts": 10,
       "seconds": 9,
       "thirds": 4,
       "top3": 23,
-      "win_start_rate": 0.25,
-      "quinella_rate": 0.475,
-      "top3_rate": 0.575,
+      "win_start_rate": 0.2439,
+      "quinella_rate": 0.4634,
+      "top3_rate": 0.561,
       "surface": {
         "芝": {
-          "starts": 40,
+          "starts": 41,
           "wins": 10,
           "top3": 23,
-          "win_rate": 0.25,
-          "top3_rate": 0.575
+          "win_rate": 0.2439,
+          "top3_rate": 0.561
         }
       },
       "distance": {
@@ -29346,11 +29346,11 @@
           "top3_rate": 0.4444
         },
         "1800-2000": {
-          "starts": 17,
+          "starts": 18,
           "wins": 4,
           "top3": 10,
-          "win_rate": 0.2353,
-          "top3_rate": 0.5882
+          "win_rate": 0.2222,
+          "top3_rate": 0.5556
         },
         "1400-1600": {
           "starts": 4,
@@ -31810,7 +31810,7 @@
       "graded_winners": 0,
       "stakes_winners": 0,
       "g1_winners": 0,
-      "total_earnings": 216.0,
+      "total_earnings": 301.0,
       "representatives": [],
       "runner_rate": 1.0,
       "winner_foal_rate": 1.0,
@@ -31818,27 +31818,27 @@
       "graded_foal_rate": 0.0,
       "graded_runner_rate": 0.0,
       "g1_foal_rate": 0.0,
-      "avg_earnings_per_foal": 216.0,
-      "avg_earnings_per_runner": 216.0,
-      "median_earnings_per_runner": 216.0,
-      "earnings_q25": 216.0,
-      "earnings_q75": 216.0,
-      "max_earnings": 216.0,
-      "starts": 10,
-      "wins_starts": 4,
+      "avg_earnings_per_foal": 301.0,
+      "avg_earnings_per_runner": 301.0,
+      "median_earnings_per_runner": 301.0,
+      "earnings_q25": 301.0,
+      "earnings_q75": 301.0,
+      "max_earnings": 301.0,
+      "starts": 11,
+      "wins_starts": 5,
       "seconds": 1,
       "thirds": 0,
-      "top3": 5,
-      "win_start_rate": 0.4,
-      "quinella_rate": 0.5,
-      "top3_rate": 0.5,
+      "top3": 6,
+      "win_start_rate": 0.4545,
+      "quinella_rate": 0.5455,
+      "top3_rate": 0.5455,
       "surface": {
         "ダ": {
-          "starts": 8,
-          "wins": 4,
-          "top3": 5,
-          "win_rate": 0.5,
-          "top3_rate": 0.625
+          "starts": 9,
+          "wins": 5,
+          "top3": 6,
+          "win_rate": 0.5556,
+          "top3_rate": 0.6667
         },
         "芝": {
           "starts": 2,
@@ -31850,11 +31850,11 @@
       },
       "distance": {
         "1400-1600": {
-          "starts": 3,
-          "wins": 0,
-          "top3": 0,
-          "win_rate": 0.0,
-          "top3_rate": 0.0
+          "starts": 4,
+          "wins": 1,
+          "top3": 1,
+          "win_rate": 0.25,
+          "top3_rate": 0.25
         },
         "1200以下": {
           "starts": 6,
@@ -33743,7 +33743,7 @@
       "graded_winners": 0,
       "stakes_winners": 0,
       "g1_winners": 0,
-      "total_earnings": 9090.0,
+      "total_earnings": 9250.0,
       "representatives": [],
       "runner_rate": 1.0,
       "winner_foal_rate": 1.0,
@@ -33751,27 +33751,27 @@
       "graded_foal_rate": 0.0,
       "graded_runner_rate": 0.0,
       "g1_foal_rate": 0.0,
-      "avg_earnings_per_foal": 9090.0,
-      "avg_earnings_per_runner": 9090.0,
-      "median_earnings_per_runner": 9090.0,
-      "earnings_q25": 9090.0,
-      "earnings_q75": 9090.0,
-      "max_earnings": 9090.0,
-      "starts": 27,
-      "wins_starts": 5,
+      "avg_earnings_per_foal": 9250.0,
+      "avg_earnings_per_runner": 9250.0,
+      "median_earnings_per_runner": 9250.0,
+      "earnings_q25": 9250.0,
+      "earnings_q75": 9250.0,
+      "max_earnings": 9250.0,
+      "starts": 28,
+      "wins_starts": 6,
       "seconds": 5,
       "thirds": 4,
-      "top3": 14,
-      "win_start_rate": 0.1852,
-      "quinella_rate": 0.3704,
-      "top3_rate": 0.5185,
+      "top3": 15,
+      "win_start_rate": 0.2143,
+      "quinella_rate": 0.3929,
+      "top3_rate": 0.5357,
       "surface": {
         "ダ": {
-          "starts": 23,
-          "wins": 5,
-          "top3": 11,
-          "win_rate": 0.2174,
-          "top3_rate": 0.4783
+          "starts": 24,
+          "wins": 6,
+          "top3": 12,
+          "win_rate": 0.25,
+          "top3_rate": 0.5
         },
         "芝": {
           "starts": 4,
@@ -33790,11 +33790,11 @@
           "top3_rate": 0.5833
         },
         "1400-1600": {
-          "starts": 15,
-          "wins": 3,
-          "top3": 7,
-          "win_rate": 0.2,
-          "top3_rate": 0.4667
+          "starts": 16,
+          "wins": 4,
+          "top3": 8,
+          "win_rate": 0.25,
+          "top3_rate": 0.5
         }
       },
       "breeder_group": "Other",

@@ -332,6 +332,7 @@ def refresh(args):
                     patch=parse_profile(client.get(base),horse,'netkeiba')
                     check['career_summary']=patch.get('career_summary')
                     races=[] if re.match(r'^0戦',patch.get('career_summary','')) else parse_races(client.get(f'https://db.netkeiba.com/horse/result/{horse["netkeiba_id"]}/'),horse)
+                    races_static, dynamic = races, []
                     check['static']=snapshot_summary(races)
                     if races:
                         dynamic=parse_dynamic_races(client.get(f'https://db.netkeiba.com/horse/ajax_horse_results.html?input=UTF-8&output=json&id={horse["netkeiba_id"]}'),horse)
@@ -341,6 +342,12 @@ def refresh(args):
                     if mode != 'manual':
                         for signal in ledger.get(str(horse['id']), {}).get('pending', []):
                             matches = [r for r in races if (r.get('race_date') or '').replace('/','-') == signal['date']]
+                            if signal.get('source') == 'netkeiba sire':
+                                race_id = signal['race_id']
+                                matches = [r for r in matches if r['race_id'] == race_id]
+                                if matches and not all(any(r['race_id'] == race_id for r in rows)
+                                                       for rows in (races_static, dynamic)):
+                                    raise PendingOfficialResult('sire index race missing from one horse history')
                             if signal.get('course'):
                                 matches = [r for r in matches if signal['course'] in (r.get('meeting') or '')]
                             if signal.get('finish', '').isdigit():

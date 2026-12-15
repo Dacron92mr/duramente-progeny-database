@@ -130,3 +130,16 @@ class AccessPauseTests(unittest.TestCase):
         self.assertEqual(summarize(older, meta, 'run/1', 'schedule'), meta)
         self.assertFalse(self.warning(report, meta, 'run/other'))
         self.assertFalse(self.warning(older, meta, 'run/2'))
+
+class FailureSummaryTests(unittest.TestCase):
+    def test_failed_discovery_keeps_last_verified_counts_without_reusing_its_scope(self):
+        previous = dict(last_success_at='2026-12-11', checked_horses=48, updated_horses=11,
+                        race_review={'mode':'incremental', 'selected':48})
+        report = dict(finished_at='2026-12-14', batch_acceptable=False, errors=[{
+            'source':'race refresh', 'reason':'JRA results https://example.org/private: unreadable PDF'}])
+        meta = summarize(report, previous, '', 'local')
+        self.assertEqual(meta['last_attempt_status'], 'failed')
+        self.assertIn('JRA', meta['last_attempt_detail'])
+        self.assertNotIn('private', str(meta))
+        self.assertNotIn('race_review', meta)
+        self.assertEqual((meta['checked_horses'], meta['updated_horses']), (48, 11))

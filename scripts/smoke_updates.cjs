@@ -164,7 +164,7 @@ fs.mkdirSync(out, {recursive:true});
       await statusPage.goto(new URL(entry,base).href);
       const stamp = statusPage.locator('.sync-footnote');
       await stamp.click();
-      assert.equal((await stamp.innerText()).trim(), '数据同步 · 2026-12-06' + (blocked ? ' · 暂停' : ''));
+      assert.equal((await stamp.innerText()).trim(), blocked ? '最近核对 · 暂停' : '最近核对 · 失败');
       const race = statusPage.locator('#syncStatus .sync-track').first();
       assert.match(await race.innerText(), /上次成功核对 · 2026年12月6日[\s\S]*核对 48 匹 · 更新 8 匹/);
       if (blocked) {

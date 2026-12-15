@@ -115,7 +115,7 @@ export async function mountRecentUpdates(host, fetchData) {
 const syncLabels = {
   ok: '正常', success: '正常', healthy: '正常', failed: '失败', error: '失败', partial: '部分完成',
   skipped: '本次跳过', unchanged: '无变化', unavailable: '不可用', unknown: '未记录',
-  published: '已发布', not_configured: '未配置', access_blocked: '访问受限',
+  published: '已发布', not_configured: '未配置', access_blocked: '访问受限', fallback: '备用名单',
 };
 
 function syncDates(meta, label = '最近成功', successCounts = []) {
@@ -134,16 +134,18 @@ export function raceSyncSummary(meta) {
   const counts = [];
   if (Number.isInteger(meta?.checked_horses)) counts.push(`核对 ${meta.checked_horses} 匹`);
   if (Number.isInteger(meta?.updated_horses)) counts.push(`更新 ${meta.updated_horses} 匹`);
-  const pause = meta?.last_attempt_status === 'access_blocked'
-    ? `<p>${h(meta.last_attempt_detail || '本轮遇 netkeiba 访问限制已暂停，保留上次核对数据。')}</p>` : '';
-  const local = meta?.last_attempt_event === 'local' ? '<p>本轮由本机 Mac 同步</p>' : '';
-  return syncDates(meta, '上次成功核对', counts) + pause + local;
+  const detail = meta?.last_attempt_detail || (meta?.last_attempt_status === 'access_blocked'
+    ? '本轮遇 netkeiba 访问限制已暂停，保留上次核对数据。'
+    : meta?.last_attempt_status === 'failed' ? '本轮未完成，仍显示上次核对的赛绩。' : '');
+  const local = meta?.last_attempt_event === 'local' ? '<p>本轮由维护者的 Mac 同步</p>' : '';
+  return syncDates(meta, '上次成功核对', counts) + (detail ? `<p>${h(detail)}</p>` : '') + local;
 }
 
 function syncSourceList(sources) {
   const names = { media:'公开赛马媒体', keywords:'马名关键词', x_rss:'X RSS' };
   return Array.isArray(sources) && sources.length ? `<ul>${sources.map(s => {
-    const label = s.name || names[s.key] || '来源';
+    const label = ({'JRA results':'JRA 中央赛名单', 'NAR results':'NAR 地方赛名单',
+      'netkeiba sire':'netkeiba 产驹出赛表', JRA:'JRA 重赏胜绩'})[s.name] || s.name || names[s.key] || '来源';
     const name = s.key === 'x_rss' && !/X RSS/i.test(label) ? `X RSS · ${label}` : label;
     const text = `${h(name)}<span class="sync-source-state" data-status="${h(s.status)}">${h(syncLabels[s.status] || '未记录')}</span>`;
     return `<li>${s.detail ? `<details><summary>${text}${icon('chevron-right')}</summary><p>${h(s.detail)}</p></details>` : `<div>${text}</div>`}</li>`;
@@ -158,7 +160,8 @@ export function newsSyncContent(meta) {
     counts.push(partial ? `马名检索 ${meta.keyword_horses}/${meta.scanned_horses} 匹` : `已查 ${meta.scanned_horses} 匹`);
   }
   if (Number.isInteger(meta.pending_count)) counts.push(`待审 ${meta.pending_count} 条`);
-  return syncDates(meta) + (counts.length ? `<p>${counts.join(' · ')}</p>` : '') + syncSourceList(meta.sources);
+  const note = meta.pending_count > 0 ? '<p>待审线索经核实后才会出现在动态里。</p>' : '';
+  return syncDates(meta) + (counts.length ? `<p>${counts.join(' · ')}</p>` : '') + note + syncSourceList(meta.sources);
 }
 
 export async function mountSyncFootnote(host, fetchData) {
@@ -168,13 +171,15 @@ export async function mountSyncFootnote(host, fetchData) {
   try { meta = await fetchData('sync_meta.json'); } catch { unavailable = true; }
   const success = syncTime(meta?.last_success_at);
   const review = meta?.race_review;
-  const mode = { incremental:'赛后增量', monthly:'退役马月度复核', manual:'逐马复核' }[review?.mode];
+  const mode = { incremental:'赛后增量', monthly:'退役马月度复核', manual:'逐马复核', targeted:'单马复核' }[review?.mode];
   const scope = mode ? [mode, Number.isInteger(review.selected) ? `选入 ${review.selected} 匹` : '', review.deferred > 0 ? `${review.deferred} 匹等待复核` : ''].filter(Boolean).join(' · ') : '';
   const groups = meta?.race_scope, previous = meta?.race_reviews?.incremental;
   const month = Number.isInteger(groups?.monthly_completed) && Number.isInteger(groups?.cold) ? `退役马月度复核 ${groups.monthly_completed}/${groups.cold} 匹` : '';
   const lastIncrement = previous?.deferred > 0 && mode && review.mode !== 'incremental' ? `最近一次赛后增量仍有 ${previous.deferred} 匹待复核` : '';
   const run = evidenceUrl({ source_url: meta?.run_url });
-  host.innerHTML = `<button class="sync-footnote" type="button" popovertarget="syncStatus">数据同步 · ${h(success?.day || '查看记录')}${meta?.last_attempt_status === 'access_blocked' ? ' · 暂停' : ''} ${icon('chevron-right')}</button>
+  const flag = {access_blocked:'暂停', failed:'失败', partial:'部分完成'}[meta?.last_attempt_status];
+  const stamp = flag ? `最近核对 · ${flag}` : `赛绩核对 · ${success?.day || '查看记录'}`;
+  host.innerHTML = `<button class="sync-footnote" type="button" popovertarget="syncStatus">${h(stamp)} ${icon('chevron-right')}</button>
     <section class="sync-status" id="syncStatus" popover aria-label="同步状态">
       <h2>同步状态</h2>
       <section class="sync-track"><h3>赛绩与登记</h3>${unavailable ? '<p>暂时无法读取赛绩同步记录。</p>' : raceSyncSummary(meta)}
@@ -213,6 +218,17 @@ export async function mountSyncFootnote(host, fetchData) {
   });
 }
 
+export function latestUpdateDates(events) {
+  const latest = {race:'', news:''};
+  for (const item of events) {
+    if (item.historical) continue;
+    const key = item.type === 'race' ? 'race' : 'news';
+    const day = dayOf(item);
+    if (day.length === 10 && day > latest[key]) latest[key] = day;
+  }
+  return [latest.race && '最新赛果 ' + latest.race, latest.news && '最新近况 ' + latest.news].filter(Boolean).join(' · ');
+}
+
 export function mountUpdateHistory(host, data) {
   const events = [...(data.events || [])].sort((a, b) => dayOf(b).localeCompare(dayOf(a)) || String(b.recorded_at || '').localeCompare(String(a.recorded_at || '')) || String(a.id).localeCompare(String(b.id)));
   const horses = [...new Map(events.map(e => [String(e.horse_id), e.horse_name]))].sort((a, b) => String(a[1]).localeCompare(String(b[1]), 'ja'));
@@ -226,7 +242,7 @@ export function mountUpdateHistory(host, data) {
       <label>类型<select name="category"><option value="">全部类型</option>${Object.entries(categories).map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select></label>
       <label class="show-history"><input type="checkbox" name="history">显示历史补录</label>
     </form>
-    <p class="updates-count" data-update-count role="status"></p><div data-update-list></div>
+    <p class="updates-count" role="status"><span data-update-count></span><span data-latest-dates></span></p><div data-update-list></div>
     <nav class="update-pages" aria-label="动态分页" hidden><button type="button" data-previous>较新动态</button><span></span><button type="button" data-next>较早动态</button></nav>`;
   const form = host.querySelector('form'), filter = host.querySelector('.update-filter-button');
   const pager = host.querySelector('.update-pages'), list = host.querySelector('[data-update-list]');
@@ -267,6 +283,7 @@ export function mountUpdateHistory(host, data) {
     const active = Object.values(values).filter(Boolean).length;
     filter.innerHTML = `${icon('filter')} 筛选${active ? ' · ' + active : ''}`;
     host.querySelector('[data-update-count]').textContent = `${selected.length.toLocaleString('zh-CN')} 条动态`;
+    host.querySelector('[data-latest-dates]').textContent = latestUpdateDates(selected);
     pages = datePages(selected);
     page = Math.max(0, Math.min(requestedPage, pages.length - 1));
     renderPage(url);
