@@ -49,9 +49,29 @@ const path = require('node:path');
       assert.equal(await page.locator('.performance-dimensions button').count(),3);
       assert.equal(await page.locator('.profile-latest strong').first().innerText(),'最新动态');
       assert.equal(await page.locator('.profile-latest .news-archive').count(),0);
-      assert(await page.locator('#profile-racing .horse-news h4').getByText('相关新闻').isVisible());
-      const dates = await page.locator('#profile-racing .horse-news .news-credit time').evaluateAll(nodes => nodes.map(n => n.dateTime));
+      const news = page.locator('.profile-sidebar #profile-news');
+      assert(await news.getByRole('heading',{name:'相关新闻'}).isVisible());
+      const races = await page.locator('#profile-racing').boundingBox();
+      const headlines = await news.boundingBox();
+      if (width > 390) {
+        assert(headlines.x >= races.x + races.width && Math.abs(headlines.y - races.y) < 1);
+      } else {
+        assert(headlines.y >= races.y + races.height);
+      }
+      const articles = news.locator('article:visible');
+      assert.equal(await articles.count(),3);
+      const archiveToggle = news.locator('.profile-news-archive > summary');
+      await archiveToggle.click();
+      const total = await articles.count();
+      assert(total > 3);
+      const latest = await page.locator('.profile-latest .latest-title').innerText();
+      assert(!(await news.innerText()).includes(latest));
+      const dates = await news.locator('.news-credit time').evaluateAll(nodes => nodes.map(n => n.dateTime));
       assert.deepEqual(dates,[...dates].sort().reverse());
+      await archiveToggle.click();
+      assert.equal(await articles.count(),3);
+      assert.equal(await archiveToggle.innerText(),`展开全部 ${total} 条动态`);
+      await page.locator('#drawerPanel').evaluate(panel => panel.scrollTop = 0);
       assert.equal(await page.getByRole('heading',{name:'往年动态'}).count(),0);
     }
     const grade = page.locator('.race-table .grade-g1').first(); assert(await grade.count());
@@ -68,6 +88,27 @@ const path = require('node:path');
     await page.keyboard.press('Escape');
     await page.waitForFunction(()=>!new URL(location.href).searchParams.has('horse'));
     console.log('PASS profile',id,width,theme);
+  }
+  // Use a fixture for future translations and force the same failure for both kinds of silk.
+  await page.route('**/db/colours/*.gif', route => route.abort());
+  await page.route('**/horses/*.json*',async route => {
+    const response = await route.fetch();
+    const data = await response.json();
+    data.horse.name_origin_ja = '日本語の由来';
+    data.horse.name_origin_zh = '中文翻译';
+    await route.fulfill({response,json:data});
+  });
+  for (const id of [1,4]) {
+    await page.goto(`${process.env.TEST_BASE_URL || 'http://127.0.0.1:8765/'}?horse=${id}&profile=full`);
+    await page.getByRole('link',{name:'身份与血统',exact:true}).click();
+    const owner = page.locator('#profile-identity .profile-owner');
+    await owner.scrollIntoViewIfNeeded();
+    await owner.locator('img').waitFor({state:'detached'});
+    const fallback = owner.locator('.owner-silk-color');
+    assert.equal(await fallback.count(),id === 4 ? 1 : 0);
+    if (id === 4) assert.equal(await fallback.evaluate(el => getComputedStyle(el).backgroundColor),'rgb(200, 36, 51)');
+    assert.equal(await page.locator('.name-origin [lang="ja"]').innerText(),'日本語の由来');
+    assert.equal(await page.locator('.name-origin [lang="zh-Hans"]').innerText(),'中文翻译');
   }
   assert.deepEqual(errors,[]); await browser.close();
 })().catch(e=>{console.error(e);process.exit(1);});

@@ -173,7 +173,6 @@
       if(type==='matrix'){height=420;option.visualMap={...input.visualMap,inRange:{color:ctx.sequential||['#EDF3FC','#AABDE8','#4B64A8']}};}
       if(id==='damAgeHistogramChart')series.forEach(s=>{s.barCategoryGap='8%';s.barMaxWidth=40;});
       if(id==='annualPerformance-earnings'){option.series=series.map(s=>({...s,type:'line',symbolSize:7,lineStyle:{width:2},areaStyle:{opacity:.06},connectNulls:false}));note='年度奖金走势；未完整数据保留原有状态标注，点选查看金额。';}
-      if(id==='sireStudFeeChart')option.series=series.map(s=>({...s,type:'line',step:false,symbolSize:7,lineStyle:{width:2},areaStyle:undefined}));
       if (/^sireLeading(Annual|Juvenile)RankChart$/.test(id)) {
         height = null;
         option.grid = {...option.grid, ...input.grid};

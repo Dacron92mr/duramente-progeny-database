@@ -50,5 +50,5 @@ export function majorWinLabel(value, horse = {}, { leadingGrade = false, grade =
   if (verified) name = name.replace(/[（(]G[）)]$/i, '').trim();
   const badge = badgeGrade ? gradePill(badgeGrade) : '';
   if (!leadingGrade) return `${html(name)} ${badge}`;
-  return `<span class="win-grade">${badge}</span><span class="win-name">${html(name)}</span>`;
+  return `<span class="win-grade" data-grade="${html(badgeGrade || '')}">${badge}</span><span class="win-name${name.length > 17 ? ' long-win' : ''}">${html(name)}</span>`;
 }

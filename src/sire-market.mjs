@@ -1,5 +1,4 @@
-import { escapeHtml, formatNumber } from './format.mjs';
-import { icon } from './icons.mjs';
+import { formatNumber } from './format.mjs';
 
 const comparisons = [['shadai','社台 SS 平均'], ['japan','全日本平均']];
 const modes = [['excluding','不含ドゥラメンテ均值'], ['including','含ドゥラメンテ均值']];
@@ -20,7 +19,8 @@ export function coveringScaleOption(rows, mode, colors) {
     research:true,
     color:[colors.duramente,colors.blue,colors.green],
     legend:{top:0, left:'center', itemWidth:14,itemHeight:8,itemGap:12,textStyle:{fontSize:11}},
-    grid:{left:4,right:8,top:55,bottom:8,containLabel:true},
+    // Keep room for a second legend line above the axis unit on narrow phones.
+    grid:{left:4,right:8,top:72,bottom:8,containLabel:true},
     xAxis:{type:'category',data:rows.map(row=>row.year),axisLabel:{interval:0,fontSize:11}},
     yAxis:{type:'value',min:0,name:'匹',splitNumber:4},
     series:series.map((item,index)=>({...item,type:'line',symbol:'circle',
@@ -39,20 +39,29 @@ export function coveringScaleOption(rows, mode, colors) {
   };
 }
 
-function sourceLink(url,label) {
-  return `<a href="${escapeHtml(url)}" target="_blank" rel="noreferrer" data-link-purpose="source">${escapeHtml(label)} ${icon('external')}</a>`;
-}
-
-export function marketRecords(market) {
-  const links = market.sources;
-  const headings = ['配种年','配种母马','次年产驹','血统登记','社台实际配种种牡马','社台配种总数','全国实际配种种牡马','全国配种总数','当季出处'];
-  const tableRows = market.rows.map(r=>`<tr><th scope="row">${r.year}</th>
-    ${[r.mares_covered,r.foals,r.registered_foals,r.shadai.active_stallions,r.shadai.total_coverings,r.japan.active_stallions,r.japan.total_coverings].map(v=>`<td>${formatNumber(v)}</td>`).join('')}
-    <td>${sourceLink(r.jairs_source,'JAIRS')} · ${sourceLink(r.shadai_source,r.shadai_source_label)}</td></tr>`).join('');
-  return `<details class="market-records"><summary>历年配种、产驹与登记</summary>
-    <div class="market-table-scroll" tabindex="0" role="region" aria-label="历年配种资料，可横向滚动"><table><thead><tr>
-      ${headings.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${tableRows}</tbody></table></div>
-    <p>${sourceLink(links.jbis,'JBIS 世代记录')} · ${sourceLink(links.netkeiba,'netkeiba 配种履历')} · ${sourceLink(links.shadai_2018_roster,'社台当季名录（重刊）')}</p>
-    <p>${escapeHtml(market.source)}</p><p>${escapeHtml(market.source_note_2018)} ${sourceLink(links.jairs_2018_table,'JAIRS 逐匹原表')} · ${sourceLink(links.jrha_2018,'JRHA 当季记录')}</p>
-  </details>`;
+export function studFeeOption(rows, colors) {
+  const fees = [
+    {name:'ドゥラメンテ', key:'stud_fee'},
+    {name:'社台其他种牡马平均', key:'shadai_avg_stud_fee'},
+  ];
+  return {
+    research:true,
+    color:[colors.duramente,colors.gold],
+    legend:{top:0, left:'center', itemWidth:14, itemHeight:8, itemGap:12, textStyle:{fontSize:11}},
+    grid:{left:4, right:8, top:72, bottom:8, containLabel:true},
+    xAxis:{type:'category', data:rows.map(row=>row.year), axisLabel:{interval:0,fontSize:11}},
+    yAxis:{type:'value', min:0, name:'万日元', splitNumber:4},
+    series:fees.map(({name,key}, index)=>({
+      name, type:'line',
+      label:{show:true, distance:5, fontSize:11},
+      data:rows.map(row=>{
+        const higher = row.stud_fee >= row.shadai_avg_stud_fee ? 0 : 1;
+        return {value:row[key], label:{position:index===higher ? 'top' : 'bottom'}};
+      }),
+    })),
+    tooltip:{trigger:'axis', formatter(items) {
+      const row = rows[items[0].dataIndex];
+      return `${row.year} 年公开配种费<br>ドゥラメンテ · ${formatNumber(row.stud_fee)} 万日元<br>社台其他种牡马平均 · ${formatNumber(row.shadai_avg_stud_fee)} 万日元（${row.public_fee_peer_stallions} 匹）`;
+    }},
+  };
 }

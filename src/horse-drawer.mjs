@@ -73,7 +73,6 @@ export function createHorseDrawer({ state, els, writeUrlState, getHorseIds, ensu
         horse[key] && event.catalog_identity?.[key] === horse[key]);
     });
     vm.postRacing=career?.netkeiba_id===horse.netkeiba_id?career.events:[];
-    vm.siblingAudit=blackTypes.coverage?.[String(horse.id)];
     vm.blackType=(blackTypes.dams[horse.dam_netkeiba_id]||[]).filter(s=>s.netkeiba_id!==horse.netkeiba_id);
     vm.notableSiblings=(notables.dams[horse.dam_netkeiba_id]||[]).filter(s=>s.netkeiba_id!==horse.netkeiba_id);
     const helpers = { horseDamCell, raceRows, studSection, detailSources, damAgeText, crossItems, ownerCell };

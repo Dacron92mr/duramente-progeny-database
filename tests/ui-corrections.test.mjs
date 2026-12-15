@@ -42,3 +42,21 @@ test('all existing achievement filters preserve the exact 726-horse population',
   assert.deepEqual(actual,expected);
  }
 });
+
+test('each Cross drill matches the chart population, independent of pedigree notation order', async () => {
+  const {filterAndSortHorses} = await import('../src/filtering.mjs');
+  const horses = await data('data/horses.json');
+  const {charts} = await data('data/analytics/pedigree.json');
+  const drill = (rows, q) => filterAndSortHorses(rows, new URLSearchParams({q}));
+  assert(charts.ancestor_form_comparison.length > 0);
+  for (const {ancestor, pattern, foals} of charts.ancestor_form_comparison) {
+    const query = ancestor + ' ' + pattern.replaceAll('x', '×');
+    assert.equal(drill(horses, query).length, foals, query);
+  }
+  const rows = [
+    {id:1, pedigree_crosses:'A: S5xM5; Mr. Prospector(USA)：M3×S4'},
+    {id:2, pedigree_crosses:'Mr. Prospector(USA): S4xM3xM5'},
+    {id:3, pedigree_crosses:'Mr. Prospector(USA): S4xM5; A: S4xM3'},
+  ];
+  assert.deepEqual(drill(rows,'Mr. Prospector(USA) S4×M3').map(h=>h.id), [1]);
+});

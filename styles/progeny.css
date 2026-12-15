@@ -61,7 +61,7 @@
 .progeny-table td.money { text-align: right; white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--ink); }
 .progeny-table .record-cell { min-width: 0; white-space: normal; font-size: 11px; overflow-wrap: anywhere; }
 .progeny-table .record-cell > .muted { display: block; }
-.major-win, .horse-card-summary { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: baseline; column-gap: 7px; }
+.major-win { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: baseline; column-gap: 7px; }
 .win-grade .grade-pill { justify-content: center; width: 100%; padding: 2px; border-radius: 5px; font-size: 10px; line-height: 1.4; }
 .win-name { font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
 .horse-heading { display: flex; align-items: center; gap: 8px; }
@@ -92,7 +92,7 @@
 .page-size select { width: 68px; height: 32px; min-height: 32px; font-size: 12px; }
 #progenyView[data-layout="cards"] .progeny-table-wrap, .horse-cards { display: none; }
 #progenyView[data-layout="cards"] .horse-cards {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 264px), 1fr));
   grid-auto-rows: max-content; align-content: start; gap: 12px;
 }
 .horse-card {
@@ -107,10 +107,33 @@
 .horse-card-head { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
 .horse-card-head > span:first-child { min-width: 0; }
 .horse-card .horse-name { font-size: 14px; }
-.horse-card-meta { display: block; color: var(--muted); font-size: 11px; }
-.horse-card-footer { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-top: auto; }
-.horse-card-summary { font-size: 11px; color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
-.horse-card-prize { font-size: 12px; font-weight: 550; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.horse-card-meta {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 5px; color: var(--muted); font-size: 11px; margin-top: auto;
+}
+.horse-card-meta .region { padding: 2px 6px; }
+.horse-card-prize { color: var(--ink); font-size: 12px; font-weight: 550; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.horse-card-summary {
+  container-type: inline-size;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px;
+  min-width: 0; padding-top: 9px; border-top: 1px solid var(--line);
+}
+.horse-card-summary .win-grade:empty { display: none; }
+.horse-card-summary .grade-pill {
+  min-width: 28px; width: auto; font-size: 11px; padding: 2px 6px; border-radius: 6px;
+}
+.horse-card-summary .win-name { white-space: nowrap; font-size: 13px; }
+/* Very long sponsored race names can use the entire line below their grade. */
+.horse-card-summary .long-win { font-size: clamp(10px, 4.25cqi, 13px); }
+.horse-card-summary .win-grade:empty + .win-name { color: var(--muted); }
+.horse-card-summary .grade-g1 { color: #fff; background: #2967aa; }
+.win-grade:is([data-grade^="Jpn"], [data-grade^="J.G"]) .grade-pill {
+  color: color-mix(in srgb, #6d5bd0 56%, var(--ink));
+  background: color-mix(in srgb, #6d5bd0 13%, var(--panel));
+}
+.win-grade:is([data-grade="L"], [data-grade="OP"], [data-grade="地方重赏"]) .grade-pill {
+  color: var(--gold); background: color-mix(in srgb, var(--gold) 11%, var(--panel));
+}
 .horse-card-pedigree { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 12px; overflow-wrap: anywhere; }
 .horse-card-pedigree small { display: block; color: var(--muted); font-size: 10px; }
 

@@ -5,9 +5,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LAYERS = (
     "tokens", "foundations", "shell", "analysis", "detail", "racing", "progeny",
-    "profile", "research-workspace", "analysis-exhibits", "chart-materials", "cohort-bento",
+    "profile", "relatives", "research-workspace", "analysis-exhibits", "chart-materials", "cohort-bento",
     "discovery", "life-records", "race-history", "navigation", "updates",
-    "segmented-control", "racecourse-atlas",
+    "segmented-control", "racecourse-atlas", "cross-explorer",
 )
 
 

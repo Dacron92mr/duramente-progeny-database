@@ -7,13 +7,22 @@ const{chromium,webkit}=require('playwright'),assert=require('node:assert/strict'
   await page.setViewportSize({width,height:900});await page.goto(base+'?view=sire');await page.locator('#sireContent[data-loaded]').waitFor();await chooseOption(page.locator('#themeMode'),theme);assert.equal(await page.locator('.career-honour').count(),3);
   assert(await page.locator('.career-honours').isVisible());await page.locator('.career-honours').scrollIntoViewIfNeeded();if([390,1440].includes(width))await page.screenshot({path:`${out}/honours-${width}-${theme}.png`});
   assert.deepEqual(await page.locator('[data-rank-group]').evaluateAll(nodes=>nodes.map(n=>n.dataset.rankGroup)),['Annual','Juvenile','First']);
+  if (width === 1440) {
+   const trends = page.locator('.ranking-trend');
+   assert.equal(await trends.count(), 2);
+   assert(await trends.evaluateAll(cards=>cards.every(card=>
+    card.offsetHeight === card.nextElementSibling.offsetHeight &&
+    card.querySelector('.chart-canvas').offsetHeight >= 235)));
+  }
   const juvenile=page.locator('[data-rank-group="Juvenile"]');
   assert.equal(await juvenile.locator('[data-rank-year][aria-pressed=true]').getAttribute('data-rank-year'),'2022');
   const verifiedYears=require('../data/analytics/leading_sire_top10.json').rows.filter(r=>r.category==='two_year_all').map(r=>String(r.year));
   assert.deepEqual(await juvenile.locator('[data-rank-year]').evaluateAll(buttons=>buttons.map(b=>b.dataset.rankYear)),[...new Set(verifiedYears)].sort());
   await juvenile.locator('[data-rank-year="2026"]').click();
   assert.equal(await juvenile.locator('tbody tr').count(),10);
+  assert.match(await juvenile.locator('[data-selected-season]').innerText(), /2026 年/);
   await juvenile.locator('[data-rank-year="2022"]').click();
+  assert.match(await juvenile.locator('[data-selected-season]').innerText(), /2022 年.*冠军/s);
   assert.match(await juvenile.locator('tbody tr').first().innerText(),/ドゥラメンテ.*冠军/s);
   const first=page.locator('[data-rank-group="First"]');
   await first.locator('[data-rank-category="first_crop_jra"]').click();
@@ -23,6 +32,14 @@ const{chromium,webkit}=require('playwright'),assert=require('node:assert/strict'
    await page.locator('#sireMilestoneScope button[value="'+scope+'"]').click();
    const target=page.locator('#cumulativeMilestoneTimeline');assert.equal(await target.getAttribute('data-scope'),scope);await target.locator('[data-milestone-index]').first().click();assert.match(await target.locator('.milestone-detail').innerText(),/第100胜/);await target.locator('[data-milestone-index]').last().click();assert.equal(await target.locator('[aria-pressed="true"]').count(),1);
   }
+  await page.locator('#sireMilestoneScope button[value="all"]').click();
+  await page.locator('.milestone-step').first().click();
+  assert.match(await page.locator('.milestone-race').innerText(), /新潟 · 7R/);
+  assert.match(await page.locator('.milestone-source').getAttribute('href'), /^https:\/\/db\.netkeiba\.com\/race\//);
+  await page.locator('.milestone-winner').click();
+  await page.locator('#drawerPanel[data-profile="full"]').waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('horse'),'15');
+  await page.keyboard.press('Escape');
   if(width===1440){await page.locator('#cumulativeMilestoneTimeline').scrollIntoViewIfNeeded();await page.screenshot({path:`${out}/milestones-${theme}.png`});}
   await page.goto(base+'?view=production&production=club');await page.locator('#productionContent[data-loaded]').waitFor();assert.equal(await page.locator('#clubSankeyOwner').inputValue(),'all');
   const clubKpis = page.locator('.club-summary-band');

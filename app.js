@@ -9,7 +9,7 @@ import {renderResearchSection} from './src/research-rendering.mjs';
 import {mountRecentUpdates, mountSyncFootnote} from './src/updates.mjs';
 import {historyNames} from './src/life-records.mjs';
 import { mountDiscovery, organizeAnalysis } from './src/discovery.mjs';
-import { coveringScaleOption, marketSwitch, marketRecords } from './src/sire-market.mjs';
+import { coveringScaleOption, marketSwitch, studFeeOption } from './src/sire-market.mjs';
 import { renderCohortExhibit, mountCohortExhibit } from './src/cohort-bento.mjs';
 import {jurisdictionOverview, mountCourseAnalysis} from './src/racecourse-analysis.mjs';
 import { conceptIntro, dosageCategories } from './src/ux-copy.mjs';
@@ -24,8 +24,9 @@ import { createThemeController } from "./src/theme.mjs";
 import { createHorseDrawer } from "./src/horse-drawer.mjs";
 import { createDetailContent } from "./src/detail-content.mjs";
 import { readPreference, savePreference } from "./src/preferences.mjs";
-import { filterAndSortHorses, QUICK_FILTER_LABELS } from "./src/filtering.mjs";
-import { renderProgenyRows, renderHorseCards } from "./src/progeny-renderer.mjs?v=20261207-studbook-b";
+import { mountCrossExplorer } from "./src/cross-explorer.mjs";
+import { filterAndSortHorses, pedigreeCrosses, QUICK_FILTER_LABELS } from "./src/filtering.mjs";
+import { renderProgenyRows, renderHorseCards } from "./src/progeny-renderer.mjs";
 import { exportHorsesCsv } from "./src/csv.mjs";
 import { loadChartLibrary } from "./src/chart-loader.mjs?v=5.6.0-local";
 import { setBackgroundInert, trapFocus } from "./src/dialog.mjs";
@@ -476,25 +477,6 @@ function renderRepresentativeHorses(reps, options = {}) {
       <button class="rep-toggle rep-toggle-pill" type="button" data-rep-toggle="${id}" aria-expanded="false" data-open-label="+${rows.length - limit}" data-close-label="收起">+${rows.length - limit}</button>
     </span>
   `;
-}
-
-function representativeCell(row) {
-  const reps = row.representatives || [];
-  if (!reps.length) return "—";
-  return renderRepresentativeHorses(reps);
-}
-
-function compactRepresentativeCell(row) {
-  return representativeCell(row);
-}
-
-function crossPatternText(pattern) {
-  return String(pattern || "—").replaceAll("x", "×");
-}
-
-function percentText(value) {
-  if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
-  return `${Number(value).toFixed(1)}%`;
 }
 
 function representativeRecordForHorse(horse, achievementClass = horse.achievement_class) {
@@ -1359,45 +1341,50 @@ function renderMilestoneTimeline(targetId, inputPoints) {
     target.innerHTML = `<p class="empty-note">暂无累计胜场里程碑。</p>`;
     return;
   }
-  const selectedIndex = Math.min(Number(target.dataset.selectedIndex ?? points.length - 1), points.length - 1);
-  target.innerHTML = `<div class="milestone-steps" role="group" aria-label="累计胜场节点，按时间排列">${points.map((row,index)=>`<button class="milestone-step" type="button" data-milestone-index="${index}" aria-pressed="${index===selectedIndex}"><strong>${formatNumber(row.cumulative_wins)}<small> 胜</small></strong><span>${escapeHtml(row.race_date||'')}</span></button>`).join('')}</div><div class="milestone-detail" id="${targetId}Detail" aria-live="polite"></div>`;
+  const milestones = points.map((row, index) => `
+    <button class="milestone-step" type="button" data-milestone-index="${index}" aria-pressed="false">
+      <strong>${formatNumber(row.cumulative_wins)}<small> 胜</small></strong>
+      <time datetime="${escapeHtml(row.race_date.replaceAll("/", "-"))}">${escapeHtml(row.race_date)}</time>
+    </button>`).join("");
+  target.innerHTML = `
+    <div class="milestone-steps" role="group" aria-label="累计胜场节点，按时间排列">${milestones}</div>
+    <div class="milestone-detail" aria-live="polite"></div>`;
   const detail = target.querySelector(".milestone-detail");
-  const renderDetail = (row) => {
-    if (!detail || !row) return;
-    const horse = `${escapeHtml(row.horse || "")}${row.hkjc_name_zh ? `（${escapeHtml(row.hkjc_name_zh)}）` : ""}`;
+  const strip = target.querySelector(".milestone-steps");
+  const select = button => {
+    const row = points[Number(button.dataset.milestoneIndex)];
+    strip.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed", "false");
+    button.setAttribute("aria-pressed", "true");
+    const horse = escapeHtml(row.horse) + (row.hkjc_name_zh ? `（${escapeHtml(row.hkjc_name_zh)}）` : "");
+    // Domestic netkeiba race IDs end with a two-digit race number.
+    const number = row.race_no || Number(row.race_url?.match(/\/race\/\d{10}(\d{2})\/?$/)?.[1]);
+    const venue = [row.race_date, row.jurisdiction, row.meeting || row.raw_meeting, number && `${number}R`].filter(Boolean);
     detail.innerHTML = `
-      <strong>第${formatNumber(row.cumulative_wins)}胜</strong>
-      <span>${escapeHtml(row.race_date || "")} · ${escapeHtml(row.meeting || row.raw_meeting || "")} · ${escapeHtml(row.jurisdiction || "")}</span>
-      <span>${escapeHtml(row.race_name || "")}</span>
-      <span>胜马：${horse}</span>
-      ${row.race_url ? `<a data-link-purpose="source" href="${escapeHtml(row.race_url)}" target="_blank" rel="noreferrer">赛事链接 ${icon('external')}</a>` : ""}
-    `;
-  };
-  renderDetail(points[selectedIndex]);
-  for (const button of target.querySelectorAll("[data-milestone-index]")) {
-    button.addEventListener("click", () => {
-      target.querySelector(".milestone-step.is-active")?.classList.remove("is-active");
-      button.classList.add("is-active");
-      target.dataset.selectedIndex = button.dataset.milestoneIndex;
-      target.querySelectorAll("[data-milestone-index]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
-      renderDetail(points[Number(button.dataset.milestoneIndex)]);
+      <strong class="milestone-count">第${formatNumber(row.cumulative_wins)}胜</strong>
+      ${row.horse_id
+        ? `<button type="button" class="milestone-winner horse-link" data-link-purpose="drill">${horse} ${icon("arrow-right")}</button>`
+        : `<strong class="milestone-winner">${horse}</strong>`}
+      <div class="milestone-race">${escapeHtml(row.race_name)}<small>${escapeHtml(venue.join(" · "))}</small></div>
+      ${row.race_url ? `<a class="milestone-source" data-link-purpose="source" href="${escapeHtml(row.race_url)}" target="_blank" rel="noreferrer">查看赛果 ${icon("external")}</a>` : ""}`;
+    const winner = detail.querySelector("button.milestone-winner");
+    winner?.addEventListener("click", () => {
+      state.profile = "full";
+      openHorse(row.horse_id, {trigger:winner});
     });
+  };
+  for (const button of strip.querySelectorAll("button")) {
+    button.addEventListener("click", () => select(button));
   }
-  const selected=target.querySelector(`[data-milestone-index="${selectedIndex}"]`);
-  selected?.classList.add("is-active");
-  requestAnimationFrame(()=>{
-    const strip=target.querySelector('.milestone-steps');
-    if (selected && strip.clientWidth) strip.scrollLeft += selected.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-selected.clientWidth)/2;
-  });
+  select(strip.lastElementChild);
+  requestAnimationFrame(() => { strip.scrollLeft = strip.scrollWidth; });
 }
 
 function renderAnnualMilestoneTimeline(annualPerformance) {
   const target = document.getElementById("cumulativeMilestoneTimeline");
-  if (!target) return;
+  if (!target?.offsetWidth) return;
   const scope = document.querySelector("#sireMilestoneScope [aria-pressed=true]")?.value || "all";
   if (target.dataset.scope === scope) return;
   target.dataset.scope = scope;
-  delete target.dataset.selectedIndex;
   const events = annualPerformance?.win_events || [];
   const points = scope === "all"
     ? annualPerformance?.milestones || milestonePoints(events)
@@ -1619,21 +1606,7 @@ function renderSireCharts(profile, market, annualPerformance, sireIndices) {
   const marketMode = document.querySelector("[data-market-mode][aria-pressed=true]")?.dataset.marketMode || "excluding";
   renderChart("sireMaresCoveredChart", coveringScaleOption(marketRows, marketMode, COLORS));
 
-  renderChart("sireStudFeeChart", {
-    color: [COLORS.duramente, COLORS.gold],
-    tooltip: { trigger: "axis", formatter: items => {
-      const row = marketRows[items[0].dataIndex];
-      return `${row.year} 年公开配种费<br>ドゥラメンテ · ${formatNumber(row.stud_fee)} 万日元<br>社台其他种牡马平均 · ${formatNumber(row.shadai_avg_stud_fee)} 万日元（${row.public_fee_peer_stallions} 匹）`;
-    } },
-    legend: { top: 0, data: ["ドゥラメンテ", "社台其他种牡马平均"] },
-    grid: { left: 56, right: 28, top: 54, bottom: 42 },
-    xAxis: { type: "category", data: marketRows.map((row) => row.year) },
-    yAxis: { type: "value", name: "万日元" },
-    series: [
-      { name: "ドゥラメンテ", type: "line", smooth: false, symbolSize: 9, label: { show: true, formatter: "{c}", position: "top" }, data: marketRows.map((row) => row.stud_fee) },
-      { name: "社台其他种牡马平均", type: "line", smooth: false, symbolSize: 8, label: { show: true, formatter: "{c}", position: "bottom" }, data: marketRows.map((row) => row.shadai_avg_stud_fee) },
-    ],
-  });
+  renderChart("sireStudFeeChart", studFeeOption(marketRows, COLORS));
 
   window.DuramenteAnalysis.earnings(crops, staticData.horses || []);
   renderCropComboChart("sireCropGradedChart", crops, {
@@ -1691,6 +1664,8 @@ function activateSireSection(section, { updateHistory = true } = {}) {
     button.tabIndex = active ? 0 : -1;
   }
   for (const panel of els.sireContent.querySelectorAll("[data-sire-panel]")) panel.hidden = panel.dataset.sirePanel !== next;
+  const appendix = els.sireContent.querySelector(".chart-sources");
+  if (appendix) appendix.hidden = next === "market";
   updateWorkspaceTitle();
   if (updateHistory) writeUrlState("push");
   if (sireRuntime) requestAnimationFrame(() => renderSireCharts(...sireRuntime));
@@ -1796,12 +1771,11 @@ async function renderSireAnalysis() {
     `)}
     </div>
     <div class="analysis-subpanel" data-sire-panel="market">
-      <p class="analysis-finding">五季共配种 ${formatNumber(market.summary.total_mares_covered)} 匹次，留下 ${market.summary.total_foals} 匹产驹，其中 ${market.summary.total_registered_foals} 匹有血统登记。</p>
     ${sectionBlock("配种规模与市场评价", "",
-      `${renderResearchSection('market')}<div class="market-charts">
+      `${renderResearchSection('market', {context: `五季共配种 ${formatNumber(market.summary.total_mares_covered)} 匹次，留下 ${market.summary.total_foals} 匹产驹，其中 ${market.summary.total_registered_foals} 匹有血统登记。`})}
+      <div class="market-charts">
         ${controlledChartBlock("配种规模", "2018 年最多，共有 " + market.summary.max_mares_covered + " 匹母马到访。", "sireMaresCoveredChart", marketSwitch())}
-        ${marketRecords(market)}
-        ${controlledChartBlock("公开配种费", "同一季，大鸣大放与社台其他种牡马的公开报价。单位为万日元。", "sireStudFeeChart",
+        ${controlledChartBlock("公开配种费", "同季对照社台其他种牡马的平均报价。", "sireStudFeeChart",
           `<a class="market-fee-source" href="${escapeHtml(market.sources.netkeiba)}" data-link-purpose="source" target="_blank" rel="noreferrer">netkeiba 配种履历 ${icon('external')}</a>`)}
       </div>`
     )}
@@ -2142,7 +2116,6 @@ function renderPedigreeCharts({pedigree, broodmareSires, dosage, horses, pairing
   });
   performanceChart?.on("click", (params) => applySearchFilter(params.data.raw.label));
 
-  renderAncestorGroupedTable(charts);
 }
 
 function dosageStatusLabel(status) {
@@ -2209,177 +2182,6 @@ function renderDosageCharts(dosage, horses = []) {
       label: safeTopBarLabel((params) => formatNumber(params.value, 2)),
     }],
   });
-}
-
-function ancestorMetricLabel(row, metric) {
-  if (metric === "winner_foal_rate") return rateWithCount(row.winner_foal_rate, row.winners, row.foals);
-  if (metric === "graded_foal_rate") return rateWithCount(row.graded_foal_rate, row.graded_winners, row.foals);
-  if (metric === "median_earnings_per_runner") return money(row.median_earnings_per_runner);
-  if (metric === "total_earnings") return money(row.total_earnings);
-  return `${formatNumber(row.foals)}匹`;
-}
-
-function ancestorDetailValue(row, key, total) {
-  if (key === "share") return total ? (row.foals || 0) / total : 0;
-  if (key === "winner") return Number(row.winner_foal_rate || 0);
-  if (key === "graded") return Number(row.graded_foal_rate || 0);
-  if (key === "median") return Number(row.median_earnings_per_runner || 0);
-  return Number(row.foals || 0);
-}
-
-function ancestorSummarySegments(rows, total, visibleRows = rows) {
-  const visible = [];
-  for (const [index, row] of visibleRows.slice(0, 3).entries()) {
-    visible.push({
-      label: crossPatternText(row.pattern),
-      foals: row.foals || 0,
-      share: total ? ((row.foals || 0) / total) * 100 : 0,
-      className: `segment-${index + 1}`,
-    });
-  }
-  const visibleFoals = visible.reduce((sum, item) => sum + item.foals, 0);
-  const restFoals = Math.max(0, (total || 0) - visibleFoals);
-  if (restFoals > 0) {
-    visible.push({
-      label: "其他",
-      foals: restFoals,
-      share: total ? (restFoals / total) * 100 : 0,
-      className: "segment-other",
-    });
-  }
-  return visible;
-}
-
-function renderAncestorGroupedTable(charts) {
-  const target = document.querySelector("#ancestorGroupedTable");
-  if (!target) return;
-  const search = (document.querySelector("#ancestorGroupSearch")?.value || "").trim().toLowerCase();
-  const sortMode = target.dataset.sortMode || "foals";
-  const showAll = true;
-  const expanded = new Set(String(target.dataset.expanded || "").split(",").filter(Boolean));
-  const detailSort = target.dataset.detailSort || "share_desc";
-  const [detailKey, detailDir] = detailSort.split("_");
-  const ancestorStats = new Map((charts.cross_bubble || []).map((row) => [row.label, row]));
-  const groups = new Map();
-  for (const row of charts.ancestor_form_comparison || []) {
-    const ancestor = row.ancestor || row.label?.split("|")[0] || "—";
-    if (search && !ancestor.toLowerCase().includes(search)) continue;
-    if (!groups.has(ancestor)) {
-      const stats = ancestorStats.get(ancestor) || {};
-      groups.set(ancestor, {
-        ancestor,
-        stats,
-        totalFoals: stats.foals || 0,
-        rows: [],
-      });
-    }
-    groups.get(ancestor).rows.push(row);
-  }
-  for (const group of groups.values()) {
-    group.rows.sort((a, b) => (b.foals || 0) - (a.foals || 0));
-    group.totalFoals = group.totalFoals || group.rows.reduce((sum, row) => sum + (row.foals || 0), 0);
-    group.formCount = group.rows.length;
-    group.topShare = group.totalFoals ? (group.rows[0]?.foals || 0) / group.totalFoals : 0;
-  }
-  const sortedGroups = [...groups.values()].sort((a, b) => {
-    if (sortMode === "concentration") return (b.topShare || 0) - (a.topShare || 0) || (b.totalFoals || 0) - (a.totalFoals || 0);
-    if (sortMode === "forms") return (b.formCount || 0) - (a.formCount || 0) || (b.totalFoals || 0) - (a.totalFoals || 0);
-    return (b.totalFoals || 0) - (a.totalFoals || 0);
-  });
-  const visibleGroups = showAll ? sortedGroups : sortedGroups.slice(0, 6);
-  target.innerHTML = `
-    <div class="ancestor-group-table">
-      ${visibleGroups.map((group) => {
-        const key = encodeURIComponent(group.ancestor);
-        const total = group.totalFoals || 1;
-        const allRows = [...group.rows].sort((a, b) => (b.foals || 0) - (a.foals || 0));
-        const detailRows = allRows.sort((a, b) => {
-            const diff = ancestorDetailValue(b, detailKey, total) - ancestorDetailValue(a, detailKey, total);
-            return detailDir === "asc" ? -diff : diff;
-          });
-        const segments = ancestorSummarySegments(allRows, total, allRows);
-        const isOpen = expanded.has(key);
-        return `
-          <article class="ancestor-group${isOpen ? " is-open" : ""}" data-ancestor-key="${key}">
-            <button class="ancestor-summary" type="button" data-toggle-ancestor="${key}" aria-expanded="${isOpen ? "true" : "false"}">
-              <span class="ancestor-info">
-                <strong>${escapeHtml(group.ancestor)}</strong>
-                <em>${formatNumber(total)}匹 · ${formatNumber(allRows.length)}种形式</em>
-              </span>
-              <span class="ancestor-composition">
-                <span class="ancestor-stack" aria-label="${escapeHtml(group.ancestor)} Cross 构成">
-                  ${segments.map((segment) => `
-                    <span class="${segment.className}" style="width:${segment.share}%" title="${escapeHtml(segment.label)}：${formatNumber(segment.foals)}匹，${percentText(segment.share)}"></span>
-                  `).join("")}
-                </span>
-                <span class="ancestor-segment-summary">
-                  ${segments.map((segment) => `${escapeHtml(segment.label)} ${percentText(segment.share)}`).join(" · ")}
-                </span>
-              </span>
-              <span class="ancestor-toggle-label">${isOpen ? "收起" : "展开"}${icon('chevron-down')}</span>
-            </button>
-            <div class="ancestor-detail" ${isOpen ? "" : "hidden"}>
-              ${detailRows.length ? `
-                <table class="ancestor-detail-table">
-                  <thead>
-                    <tr>
-                      ${[
-                        ["pattern", "Cross 形式"],
-                        ["foals", "产驹数"],
-                        ["share", "构成比"],
-                        ["winner", "胜马率"],
-                        ["graded", "重赏率"],
-                        ["median", "中位奖金"],
-                        ["representatives", "代表马"],
-                      ].map(([keyName, label]) => `<th>${["pattern", "representatives"].includes(keyName) ? escapeHtml(label) : `<button type="button" data-ancestor-detail-sort="${keyName}">${escapeHtml(label)}</button>`}</th>`).join("")}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${detailRows.map((row) => {
-                      const share = total ? ((row.foals || 0) / total) * 100 : 0;
-                      return `
-                        <tr>
-                          <td><button type="button" class="link-button" data-cross-search="${escapeHtml(`${group.ancestor} ${row.pattern || ""}`)}">${escapeHtml(crossPatternText(row.pattern))}</button>${Number(row.foals || 0) < 10 ? `<em class="sample-badge">n&lt;10</em>` : ""}</td>
-                          <td>${formatNumber(row.foals)}</td>
-                          <td class="share-cell"><span class="mini-share"><i style="width:${Math.max(2, share)}%"></i></span><strong>${percentText(share)}</strong></td>
-                          <td>${rateWithCount(row.winner_foal_rate, row.winners, row.foals)}</td>
-                          <td>${rateWithCount(row.graded_foal_rate, row.graded_winners, row.foals)}</td>
-                          <td>${money(row.median_earnings_per_runner)}</td>
-                          <td>${compactRepresentativeCell(row)}</td>
-                        </tr>
-                      `;
-                    }).join("")}
-                  </tbody>
-                </table>
-              ` : `<p class="ancestor-empty">没有可显示的 Cross 形式。</p>`}
-            </div>
-          </article>
-        `;
-      }).join("")}
-    </div>
-  `;
-  for (const button of target.querySelectorAll("[data-cross-search]")) {
-    button.addEventListener("click", () => applySearchFilter(button.dataset.crossSearch));
-  }
-  for (const button of target.querySelectorAll("[data-toggle-ancestor]")) {
-    button.addEventListener("click", () => {
-      const key = button.dataset.toggleAncestor;
-      const current = new Set(String(target.dataset.expanded || "").split(",").filter(Boolean));
-      if (current.has(key)) current.delete(key); else current.add(key);
-      target.dataset.expanded = [...current].join(",");
-      renderAncestorGroupedTable(charts);
-    });
-  }
-  for (const button of target.querySelectorAll("[data-ancestor-detail-sort]")) {
-    button.addEventListener("click", () => {
-      const key = button.dataset.ancestorDetailSort;
-      const [currentKey, currentDir] = (target.dataset.detailSort || "share_desc").split("_");
-      const nextDir = currentKey === key && currentDir === "desc" ? "asc" : "desc";
-      target.dataset.detailSort = `${key}_${nextDir}`;
-      renderAncestorGroupedTable(charts);
-    });
-  }
-  wireAnalysisFilters(target);
 }
 
 function renderPedigreeLineageTab(pedigree, bmsLines) {
@@ -2608,8 +2410,6 @@ async function renderPedigreeAnalysis() {
   const pairings = pairingGroups(horses,broodmareSires);
   pedigreeRuntime = { pedigree, broodmareSires, dosage, horses, pairings, overallWinnerRate: overview.summary.winner_foal_rate };
   const cross = pedigree.cross;
-  const ancestorOptions = [...new Set((pedigree.charts?.ancestor_form_comparison || []).map((row) => row.ancestor).filter(Boolean))]
-    .sort((a, b) => a.localeCompare(b, "ja"));
   const bmsRows = lineagePerformanceRows(horses, "bms_line");
   const primaryBmsRows = BMS_PRIMARY_LINES.map((line) => bmsRows.find((row) => row.label === line)).filter(Boolean);
   const familyRows = lineagePerformanceRows(horses, "female_family")
@@ -2690,15 +2490,7 @@ async function renderPedigreeAnalysis() {
           <label><span>样本下限</span><input id="crossMinFoals" type="number" min="1" max="50" value="10"></label>
         `)}
       </div>
-      <details class="analysis-block pedigree-explorer">
-        <summary><span><strong>打开 Cross 探索器</strong><small>搜索祖先、切换排序，并逐项展开具体 Cross 形式</small></span><em>展开 ${icon('arrow-right')}</em></summary>
-        <div class="analysis-controls pedigree-explorer-controls">
-          <label><span>搜索祖先</span><input id="ancestorGroupSearch" type="search" list="ancestorOptions" placeholder="Northern Dancer"></label>
-          <datalist id="ancestorOptions">${ancestorOptions.map((name) => `<option value="${escapeHtml(name)}"></option>`).join("")}</datalist>
-          <library-segments class="segmented-sort" id="ancestorSortButtons" aria-label="祖先排列"><button class="active" type="button" data-ancestor-sort="foals">产驹最多</button><button type="button" data-ancestor-sort="concentration">主要形式占比最高</button><button type="button" data-ancestor-sort="forms">Cross 组合最多</button></library-segments>
-        </div>
-        <div id="ancestorGroupedTable"></div>
-      </details>
+      <details class="pedigree-explorer"></details>
     </div>
 
     <div id="pedigree-dosage" class="pedigree-panel" role="tabpanel" data-pedigree-panel="dosage" hidden>
@@ -2730,17 +2522,11 @@ async function renderPedigreeAnalysis() {
   for (const id of ["crossPerformanceMetric", "crossMinFoals", "bmsMinSample", "bmsSexMetric", "familyMetric", "familyMinFoals", "familySexMetric", "dosageScatterGroup"]) {
     els.pedigreeContent.querySelector(`#${id}`)?.addEventListener("change", rerender);
   }
-  els.pedigreeContent.querySelector("#ancestorGroupSearch")?.addEventListener("input", debounce(rerender));
+  mountCrossExplorer(els.pedigreeContent.querySelector('.pedigree-explorer'), pedigree.charts, {
+    representatives: renderRepresentativeHorses, wireLinks: wireAnalysisFilters, search: applySearchFilter,
+  });
   for (const button of els.pedigreeContent.querySelectorAll("[data-pedigree-section]")) {
     button.addEventListener("click", () => activatePedigreeSection(button.dataset.pedigreeSection));
-  }
-  for (const button of els.pedigreeContent.querySelectorAll("[data-ancestor-sort]")) {
-    button.addEventListener("click", () => {
-      const target = els.pedigreeContent.querySelector("#ancestorGroupedTable");
-      if (target) target.dataset.sortMode = button.dataset.ancestorSort || "foals";
-      for (const peer of els.pedigreeContent.querySelectorAll("[data-ancestor-sort]")) peer.classList.toggle("active", peer === button);
-      renderAncestorGroupedTable(pedigree.charts || {});
-    });
   }
   for (const button of els.pedigreeContent.querySelectorAll("[data-open-horse]")) {
     button.addEventListener("click", () => openHorse(button.dataset.openHorse));
@@ -3354,12 +3140,9 @@ function lineageBadge(value) {
 function crossItems(value) {
   const text = String(value || "").trim();
   if (!text) return "";
-  const pattern = /(.+?)\s*[:：]\s*([SM]\d+[×x][SM]\d+(?:\s*,\s*[SM]\d+[×x][SM]\d+)*)/g;
-  const items = [];
-  let match;
-  while ((match = pattern.exec(text)) !== null) {
-    items.push(`<span class="cross-item">${escapeHtml(match[1].trim())}: ${escapeHtml(match[2].trim().replaceAll("×", "x"))}</span>`);
-  }
+  const items = pedigreeCrosses(text).map(({name, form}) =>
+    `<span class="cross-item">${escapeHtml(name)}: ${escapeHtml(form.replaceAll("×", "x"))}</span>`
+  );
   if (!items.length) return escapeHtml(text);
   return `<span class="cross-list">${items.join("")}</span>`;
 }

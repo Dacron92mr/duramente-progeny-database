@@ -45,7 +45,9 @@ export function rankingExhibits(history, top) {
       ${choices(id+'Category','排名范围','category',[[categories[0],'全部 JRA＋NAR'],[categories[1],'中央 JRA']],categories[0])}</header>
       ${first ? '' : yearChoices(years,ranks,key,defaultYear)}
       <div class="ranking-exhibit${first ? ' first-season-ranking-group' : ''}">
-        ${first ? '' : `<article class="ranking-trend chart-card"><h4>ドゥラメンテ历年名次</h4><div class="chart-canvas" id="${id}RankChart"></div></article>`}
+        ${first ? '' : `<article class="ranking-trend chart-card"><h4>ドゥラメンテ历年名次</h4>
+          <div class="rank-season" data-selected-season></div>
+          <div class="chart-canvas" id="${id}RankChart"></div></article>`}
         <article class="ranking-board chart-card">
           <header><h4 data-ranking-title></h4>${choices(id+'Metric','前十名比较指标','metric',options,'earnings')}</header>
           <div data-ranking-results id="${first ? 'firstSeasonSireChart' : id+'Top10Chart'}"></div>
@@ -104,10 +106,16 @@ export function mountSireRankings(root, history, top, drawTrend) {
       el.querySelector('[data-ranking-results]').innerHTML = rankTable(rows,metric);
       const source = rows[0];
       const sire = ranks.find(r=>r.year===year);
-      const ownRank = !sire ? ' · 本马当年无在榜记录' : sire.rank>10 ? ` · ドゥラメンテ列第 ${sire.rank} 名` : '';
+      if (!first) {
+        const rank = sire?.rank === 1 ? championBadge() : sire ? `第 ${sire.rank} 名` : '未上榜';
+        const value = sire && Number.isFinite(sire[metric]) ? metricValue(sire[metric],metric) : '';
+        const suffix = metric === 'winner_rate' ? '' : unit[metric];
+        el.querySelector('[data-selected-season]').innerHTML =
+          `<strong>${year} 年</strong><span>${rank}</span>${value ? `<span>${metrics[metric]} ${value}${suffix}</span>` : ''}`;
+      }
       el.querySelector('[data-ranking-source]').innerHTML = source ?
         `<a href="${h(source.source_url)}" target="_blank" rel="noreferrer">${h(source.source_name?.startsWith('netkeiba') ? 'netkeiba' : 'JBIS')}${icon('external')}</a>
-         <span>按公布名次排列${ownRank}${Number(String(source.retrieved_at).slice(0,4))===year ? ' · 截至 '+h(source.retrieved_at.slice(0,10)) : ''}</span>` : '';
+         <span>按公布名次排列${Number(String(source.retrieved_at).slice(0,4))===year ? ' · 截至 '+h(source.retrieved_at.slice(0,10)) : ''}</span>` : '';
       if (!first && changed!=='metric') drawTrend(group.key,years,ranks,year);
     };
     el.addEventListener('click',e=>{

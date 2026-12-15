@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { coveringScaleOption } from '../src/sire-market.mjs';
+import { coveringScaleOption, studFeeOption } from '../src/sire-market.mjs';
 
 const market = JSON.parse(readFileSync(new URL('../data/analytics/sire_market.json', import.meta.url)));
 
@@ -32,4 +32,16 @@ test('switching the benchmark changes both comparison series without changing th
   assert.deepEqual(options.map(o=>o.series.map(s=>s.data[1])),[[294,136.71,47.42],[294,142,48.44]]);
   assert.match(options[0].tooltip.formatter([{dataIndex:1}]),/47\.42 匹（235 匹种牡马）/);
   assert.match(options[1].tooltip.formatter([{dataIndex:1}]),/142\.00 匹（29 匹种牡马）/);
+});
+
+test('annual public fees and peer averages keep their own values and put the larger label above the lines',()=>{
+  const option = studFeeOption(market.rows, {});
+  assert.deepEqual(option.series.map(s=>s.data.map(d=>d.value)), [
+    [400,400,600,700,1000],[371,451,470,400,404],
+  ]);
+  for (const [i,row] of market.rows.entries()) {
+    assert.deepEqual(option.series.map(s=>s.data[i].label.position),
+      row.stud_fee >= row.shadai_avg_stud_fee ? ['top','bottom'] : ['bottom','top']);
+  }
+  assert.match(option.tooltip.formatter([{dataIndex:1}]), /2018 年公开配种费.*451 万日元/);
 });

@@ -1,0 +1,103 @@
+/* The two sibling sections share a frame and the same horse-name link. */
+.sibling-card {
+  min-width: 0;
+  container-type: inline-size;
+  padding: 12px;
+  background: var(--panel-soft);
+  border-radius: var(--radius);
+  font-size: 13px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.sibling-card + .sibling-card { margin-top: 10px; }
+.sibling-card .horse-link { font-size: 14px; }
+.sibling-card small, .sibling-standard {
+  display: block;
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.sibling-card p { margin: 8px 0; line-height: 1.65; }
+.sibling-card footer, .sibling-race-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+.sibling-standard .sibling-source, .sibling-card .sibling-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+}
+.sibling-result {
+  display: grid;
+  grid-template-columns: 3.1em minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 7px;
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.sibling-grade, .sibling-place {
+  justify-self: start;
+  min-width: 32px;
+  padding: 0 6px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 20px;
+}
+.sibling-grade {
+  justify-self: center;
+  background: var(--neutral-chip);
+}
+.sibling-grade[data-grade="G1"] {
+  color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 14%, var(--panel));
+}
+.sibling-grade[data-grade="G2"] {
+  color: color-mix(in srgb, #3b74b8 68%, var(--ink));
+  background: color-mix(in srgb, #3b74b8 12%, var(--panel));
+}
+.sibling-grade[data-grade="G3"] {
+  color: color-mix(in srgb, #26866a 66%, var(--ink));
+  background: color-mix(in srgb, #26866a 12%, var(--panel));
+}
+.sibling-place { box-shadow: inset 0 0 0 1px var(--hairline); }
+.sibling-place.is-win { background: var(--accent); color: var(--panel); box-shadow: none; }
+.sibling-race > a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  max-width: 100%;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 550;
+  text-decoration: none;
+  text-wrap: balance;
+}
+.sibling-race > a .ui-icon { align-self: flex-start; margin-top: 3px; color: var(--muted); }
+.sibling-race-date { margin-top: 1px; color: var(--muted); font-size: 11px; }
+.sibling-more summary {
+  margin-top: 8px;
+  padding-block: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.sibling-card a:is(:hover,:focus-visible),
+.sibling-more summary:is(:hover,:focus-visible),
+.sibling-standard a:is(:hover,:focus-visible) { color: var(--accent); }
+
+@container (max-width: 220px) {
+  .sibling-result { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 5px; }
+  .sibling-race > a { font-size: 12px; }
+  .sibling-grade, .sibling-place { padding-inline: 4px; }
+}

@@ -98,6 +98,19 @@ async function check(name, run) {
       });
     }).length);
     assert.equal(cut,0);
+    for (const name of ['天皇賞(春)', 'スプリンターズS', 'JBCレディスクラシック']) {
+      const card = cards.filter({hasText:name}).first();
+      assert(await card.evaluate(el => {
+        const line = el.querySelector('.horse-card-summary');
+        const win = line.querySelector('.win-name');
+        const grade = line.querySelector('.grade-pill').getBoundingClientRect();
+        const prize = el.querySelector('.horse-card-prize').getBoundingClientRect();
+        const box = win.getBoundingClientRect();
+        return prize.bottom <= line.getBoundingClientRect().top && grade.bottom > box.top &&
+          box.height <= parseFloat(getComputedStyle(win).lineHeight) + 1 &&
+          win.scrollWidth <= win.clientWidth + 1 && line.scrollWidth <= line.clientWidth + 1;
+      }), name);
+    }
     assert.equal(await page.locator('.horse-name.horse-link,.horse-name svg').count(),0);
     await page.click('#filterOpen');
     const panel = page.locator('#filtersPanel');

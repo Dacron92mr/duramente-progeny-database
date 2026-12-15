@@ -132,8 +132,7 @@ function newsEvidence(e) {
 const eventDay = e => e.date_kind === 'publication' ? syncTime(e.published_at)?.day || e.date : e.date || syncTime(e.published_at)?.day;
 
 function newsArticles(events) {
-  const ordered = [...events].sort((a,b) => String(eventDay(b) || '').localeCompare(String(eventDay(a) || '')));
-  return ordered.map(e => {
+  return events.map(e => {
     const social = xPost(e.source_url);
     const source = html(sourceCredit(e.source_name, social));
     const day = syncTime(e.published_at)?.day;
@@ -148,22 +147,105 @@ function newsArticles(events) {
 }
 
 export function renderHorseNews(events=[]) {
-  return events.length ? `<section class="profile-group horse-news"><h4>相关新闻</h4>${newsArticles(events)}</section>` : '';
+  if (!events.length) return '';
+  const ordered = [...events].sort((a,b) => String(eventDay(b) || '').localeCompare(String(eventDay(a) || '')));
+  const preview = 3;
+  const more = ordered.length > preview ? `<details class="profile-news-archive">
+    <summary><span>展开全部 ${ordered.length} 条动态</span><span>收起早期动态</span>${icon('chevron-down')}</summary>
+    ${newsArticles(ordered.slice(preview))}
+  </details>` : '';
+  return `<section id="profile-news" class="profile-section horse-news"><h3>相关新闻</h3>${newsArticles(ordered.slice(0,preview))}${more}</section>`;
 }
+
+function renderNameOrigin(identity) {
+  const original = identity.nameOriginJa?.trim();
+  const translation = identity.nameOriginZh?.trim();
+  if (!original && !translation) return '';
+  return `<section class="profile-group name-origin"><h4>马名由来</h4>
+    ${original ? `<p lang="ja">${html(original)}</p>` : ''}
+    ${translation ? `<p lang="zh-Hans">${html(translation)}</p>` : ''}
+  </section>`;
+}
+
+function renderOwner(owner, silk) {
+  if (!owner) return '';
+  const color = globalThis.DuramenteColors?.clubSilk(owner);
+  const mark = silk || color ? `<span class="owner-silk-color"${color ? ` style="--silk:${color}"` : ''} role="img" aria-label="${html(owner)}的胜负服">
+    ${silk ? `<img src="${html(silk)}" referrerpolicy="no-referrer" alt="" loading="lazy" width="22" height="22">` : ''}
+  </span>` : '';
+  return `<span class="profile-owner">${mark}${explore('owner',owner)}</span>`;
+}
+
 export function renderPostRacing(events=[]) {
   if(!events.length)return '';
   const roles={planned_teaser:'预定转为试情马',stallion_transition:'退役 · 种牡马去向已公布',leading:'诱导马',riding:'乘马',equestrian:'马术竞赛马',planned_riding:'预定转为乘马'};
   return `<section class="profile-group post-racing"><h4>退役后去向</h4>${[...events].sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<article><strong>${roles[e.role]||'退役后记录'}</strong><small>${html(e.date)} · ${e.status==='announced'?'已公布计划':'已确认'}</small><p>${html(e.summary)}</p>${e.organization?`<small>所属 · ${html(e.organization)}</small>`:''}${e.location?`<small>地点 · ${html(e.location)}</small>`:''}<a data-link-purpose="source" href="${html(e.source_url)}" target="_blank" rel="noopener noreferrer">${html(e.source_name)} ${icon('external')}</a></article>`).join('')}</section>`;
 }
-export function renderBlackType(siblings=[],audit) {
-  if (!siblings.length && !audit) return '';
-  const evidence = `<details class="profile-method"><summary>${siblings.length ? '收录说明与来源' : '同母马核查记录'}</summary>${audit?`<p>${audit.siblings_listed===null?'完整同母名单尚待核实。':`同母名单 ${audit.siblings_listed} 匹，已核对赛绩 ${audit.histories_checked} 匹；${audit.source_no_records||0} 匹源站暂无赛绩，${audit.histories_unavailable} 匹资料暂未取得，${audit.designation_review} 匹涉及待核定的赛事资格，仍待核对。`}${audit.note?`<br>${html(audit.note)} <a data-link-purpose="source" href="${html(audit.source_url)}" target="_blank" rel="noreferrer">核查来源 ${icon('external')}</a>`:''}</p>`:''}<p>收录同母马在国际编目平地分级赛、Listed 和 LR 的前三名赛绩，按每场比赛的编目资格核对。</p><a data-link-purpose="source" href="https://www.tjcis.com/pdf/icsc24/FrontMaterial2024.pdf" target="_blank" rel="noreferrer">国际编目标准 ${icon('external')}</a></details>`;
-  if (!siblings.length) return evidence;
-  return `<section class="profile-group"><h4>同母黑体马</h4><ul class="profile-siblings">${siblings.map(s=>`<li>${s.localId?`<button type="button" class="profile-explore horse-link" data-link-purpose="drill" data-related-horse="${s.localId}">${html(s.name)} ${icon('arrow-right')}</button>`:`<a class="horse-link" data-link-purpose="source" href="${html(s.identity_source)}" target="_blank" rel="noreferrer">${html(s.name)} ${icon('external')}</a>`}<small>${s.evidence.slice(0,3).map(e=>`<a data-link-purpose="source" href="${html(e.source_url)}" target="_blank" rel="noreferrer">${html(e.date)} ${html(e.race.replace(/[（(](?:G|Jpn)(?:III|II|I|[123])[）)]$/,''))} · ${html(e.grade)} 第${e.finish}名 ${icon('external')}</a>${e.designation_source?` · <a data-link-purpose="source" href="${html(e.designation_source)}" target="_blank" rel="noreferrer">资格依据 ${html(e.catalogue_designation)} ${icon('external')}</a>`:''}`).join('<br>')}</small></li>`).join('')}</ul>${evidence}</section>`;
+function siblingLink(sibling) {
+  const name = html(sibling.name);
+  if (sibling.localId != null) {
+    return `<button type="button" class="profile-explore horse-link" data-link-purpose="drill" data-related-horse="${html(sibling.localId)}">${name} ${icon('arrow-right')}</button>`;
+  }
+  return `<a class="horse-link" data-link-purpose="source" href="${html(sibling.identity_source)}" target="_blank" rel="noreferrer">${name} ${icon('external')}</a>`;
 }
-export function renderNotableSiblings(siblings=[]) {
- if(!siblings.length)return '';
- return `<section class="profile-group notable-siblings"><h4>其他知名同母马</h4>${siblings.map(s=>`<article><a class="horse-link" data-link-purpose="source" href="${html(s.identity_source)}" target="_blank" rel="noreferrer">${html(s.name)} · ${html(s.name_en)} ${icon('external')}</a><small>${html(s.role)}</small><p>${html(s.summary)}</p><details class="profile-method"><summary>成绩分类</summary><p>${html(s.classification)}</p></details><a data-link-purpose="source" href="${html(s.performance_source)}" target="_blank" rel="noreferrer">查看赛绩 ${icon('external')}</a> · <a data-link-purpose="source" href="${html(s.story_source)}" target="_blank" rel="noreferrer">相关报道 ${icon('external')}</a></article>`).join('')}</section>`;
+
+const blackTypeOrder = { G1: 1, G2: 2, G3: 3, L: 4, LR: 4 };
+function compareSiblingRaces(a, b) {
+  const win = Number(b.finish === 1) - Number(a.finish === 1);
+  const gradeA = blackTypeOrder[a.catalogue_designation || a.grade] ?? 5;
+  const gradeB = blackTypeOrder[b.catalogue_designation || b.grade] ?? 5;
+  return win || gradeA - gradeB || a.finish - b.finish || b.date.localeCompare(a.date);
+}
+
+function siblingRace(record) {
+  const name = record.race.replace(/[（(](?:(?:G|Jpn)(?:III|II|I|[123])|LR?)[）)]$/, '');
+  const grade = record.catalogue_designation || record.grade;
+  const designation = record.designation_source
+    ? `<a class="sibling-source" href="${html(record.designation_source)}" data-link-purpose="source" target="_blank" rel="noreferrer">国际编目 ${html(grade)} ${icon('external')}</a>`
+    : '';
+  return `<div class="sibling-result">
+    <span class="sibling-grade" data-grade="${html(grade)}">${html(record.grade)}</span>
+    <div class="sibling-race">
+      <a href="${html(record.source_url)}" data-link-purpose="source" target="_blank" rel="noreferrer">${html(name)} ${icon('external')}</a>
+      <div class="sibling-race-date"><time datetime="${dateKey(record.date)}">${html(record.date)}</time>${designation}</div>
+    </div>
+    <span class="sibling-place${record.finish === 1 ? ' is-win' : ''}">第${html(record.finish)}名</span>
+  </div>`;
+}
+
+function blackTypeCard(sibling) {
+  const races = [...sibling.evidence].sort(compareSiblingRaces);
+  const additional = races.slice(3);
+  return `<article class="sibling-card">
+    ${siblingLink(sibling)}
+    ${races.slice(0,3).map(siblingRace).join('')}
+    ${additional.length ? `<details class="sibling-more"><summary>其余 ${additional.length} 场赛绩</summary>${additional.map(siblingRace).join('')}</details>` : ''}
+  </article>`;
+}
+
+export function renderBlackType(siblings = []) {
+  if (!siblings.length) return '';
+  return `<section class="profile-group black-type-siblings">
+    <h4>同母黑体马</h4>
+    ${siblings.map(blackTypeCard).join('')}
+    <p class="sibling-standard">收录分级赛、L 和 LR 赛事前三名。 <a class="sibling-source" data-link-purpose="source" href="https://www.tjcis.com/pdf/icsc24/FrontMaterial2024.pdf" target="_blank" rel="noreferrer">国际编目标准 ${icon('external')}</a></p>
+  </section>`;
+}
+
+export function renderNotableSiblings(siblings = []) {
+  if (!siblings.length) return '';
+  return `<section class="profile-group notable-siblings">
+    <h4>其他知名同母马</h4>
+    ${siblings.map(sibling => `<article class="sibling-card">
+      ${siblingLink(sibling)}
+      <small>${[sibling.name_en, sibling.role].filter(Boolean).map(html).join(' · ')}</small>
+      <p>${html(sibling.summary)}</p>
+      <footer>
+        <a class="sibling-source" data-link-purpose="source" href="${html(sibling.performance_source)}" target="_blank" rel="noreferrer">查看赛绩 ${icon('external')}</a>
+        <a class="sibling-source" data-link-purpose="source" href="${html(sibling.story_source)}" target="_blank" rel="noreferrer">相关报道 ${icon('external')}</a>
+      </footer>
+    </article>`).join('')}
+  </section>`;
 }
 export function renderMaternalPedigree(vm, helpers) {
   const p = vm.pedigree, d = p.dam;
@@ -223,19 +305,16 @@ export function renderProfile(vm,helpers) {
   const recent = latestProfileEvent(vm);
   const earlierNews = (vm.news || []).filter(event => event !== recent?.news);
   const news = renderHorseNews(earlierNews);
-  const silkColor = globalThis.DuramenteColors?.clubSilk(i.owner);
-  const owner = i.owner ? `<span class="profile-owner">${silkColor ? `<span class="owner-silk-color" style="--silk:${silkColor}" role="img" aria-label="马主彩衣主色"></span>` : ''}${explore('owner',i.owner)}</span>` : '';
   const career = renderPostRacing(vm.postRacing);
-  const racing = records || registration || news || career;
+  const racing = records || registration || career;
   const links = [
     ['netkeiba', i.netkeibaId && `https://db.netkeiba.com/horse/${i.netkeibaId}/`],
     ['JBIS', i.jbisId && `https://www.jbis.or.jp/horse/${i.jbisId}/`],
   ].filter(([,url]) => url);
   const archive = [...vm.sources];
-  const silk = vm.sourceHorse.owner_color_url;
-  if (i.owner && /^https:\/\//.test(silk || '') && i.region !== '地方' && !String(vm.sourceHorse.affiliation || '').includes('地方')) {
-    links.push([`${i.owner} · 马主服色`, silk]);
-  }
+  const silk = /^https:\/\//.test(i.ownerSilk || '') ? i.ownerSilk : '';
+  const owner = renderOwner(i.owner, silk);
+  if (i.owner && silk) links.push([`${i.owner} · 马主服色`, silk]);
   for (const [name,url] of links) {
     archive.push({source:name,url});
   }
@@ -246,7 +325,12 @@ export function renderProfile(vm,helpers) {
   ].filter(([, ,value]) => value);
   const navigation = `<div class="profile-controls">
     <library-segments class="profile-modes" data-segmented role="group" aria-label="资料显示方式"><button type="button" data-profile="quick">快速查看</button><button type="button" data-profile="full">完整资料</button></library-segments>
-    <nav class="profile-sections" aria-label="资料分段"><a href="#profile-identity">身份与血统</a>${racing ? '<a href="#profile-racing">竞赛生涯</a>' : ''}${breeding ? '<a href="#profile-breeding">繁殖生涯</a>' : ''}</nav>
+    <nav class="profile-sections" aria-label="资料分段">
+      ${racing ? '<a href="#profile-racing">竞赛生涯</a>' : ''}
+      ${breeding ? '<a href="#profile-breeding">繁殖生涯</a>' : ''}
+      ${news ? '<a href="#profile-news">相关新闻</a>' : ''}
+      <a href="#profile-identity">身份与血统</a>
+    </nav>
   </div>`;
   return {hasBreeding:Boolean(breeding),html:`${navigation}${renderHorseIdentity(vm, recent)}
     <div class="profile-quick">
@@ -254,19 +338,39 @@ export function renderProfile(vm,helpers) {
       ${related.length ? group('相关产驹',related.map(([name,key,value]) => fact(name,explore(key,value))).join('')) : ''}
     </div>
     <div class="profile-columns">
-      <section class="profile-section" id="profile-identity" data-section="identity"><h3>身份与血统</h3>
-        ${renderMaternalPedigree(vm,helpers)}${renderFemaleFamily(p,helpers,vm.sourceHorse)}
-        ${group('马主、练马师与牧场',fact('马主',owner)+fact('练马师',i.trainer ? `${i.region ? affiliationBadge(i.region) : ''} ${explore('trainer',i.trainer)}` : '')+fact('生产牧场',explore('breeder',i.breeder))+fact('产地',plain(i.birthplace)))}
-        ${renderAffiliations(vm.affiliations,vm.raceAttributions)}${renderBlackType(vm.blackType,vm.siblingAudit)}${renderNotableSiblings(vm.notableSiblings)}
-      </section>
-      <div class="profile-reading-column">${racing ? `<section class="profile-section" id="profile-racing" data-section="racing"><h3>竞赛生涯</h3>
-        ${news}${registration}${career}${records ? `<div data-performance>${renderPerformance(vm)}</div>${renderRacingHistory()}` : ''}
-      </section>` : ''}
-      ${breeding ? `<section class="profile-section" id="profile-breeding" data-section="breeding"><h3>繁殖生涯</h3>${breeding}</section>` : ''}
-      ${helpers.detailSources(archive, vm.breeding.records)}</div>
+      ${racing || breeding ? `<div class="profile-reading-column">
+        ${racing ? `<section class="profile-section" id="profile-racing" data-section="racing"><h3>竞赛生涯</h3>
+          ${records ? `<div data-performance>${renderPerformance(vm)}</div>${renderRacingHistory()}` : ''}
+          ${registration}${career}
+        </section>` : ''}
+        ${breeding ? `<section class="profile-section" id="profile-breeding" data-section="breeding"><h3>繁殖生涯</h3>${breeding}</section>` : ''}
+      </div>` : ''}
+      <div class="profile-sidebar">
+        ${news}
+        <section class="profile-section" id="profile-identity" data-section="identity"><h3>身份与血统</h3>
+          ${renderNameOrigin(i)}${renderMaternalPedigree(vm,helpers)}${renderFemaleFamily(p,helpers,vm.sourceHorse)}
+          ${group('马主、练马师与牧场',fact('马主',owner)+fact('练马师',i.trainer ? `${i.region ? affiliationBadge(i.region) : ''} ${explore('trainer',i.trainer)}` : '')+fact('生产牧场',explore('breeder',i.breeder))+fact('产地',plain(i.birthplace)))}
+          ${renderAffiliations(vm.affiliations,vm.raceAttributions)}${renderBlackType(vm.blackType)}${renderNotableSiblings(vm.notableSiblings)}
+        </section>
+      </div>
+      ${helpers.detailSources(archive, vm.breeding.records)}
     </div>`};
 }
 export function bindProfile(root,panel,state,writeUrlState,vm,helpers,actions) {
+  const silkImage = root.querySelector('.owner-silk-color img');
+  if (silkImage) {
+    const badge = silkImage.parentElement;
+    const onFailure = () => {
+      if (badge.style.getPropertyValue('--silk')) {
+        silkImage.remove();
+        badge.setAttribute('aria-label','马主彩衣主色');
+      } else {
+        badge.remove();
+      }
+    };
+    silkImage.addEventListener('error',onFailure,{once:true});
+    if (silkImage.complete && !silkImage.naturalWidth) onFailure();
+  }
   const raceHost = root.querySelector('[data-race-records]');
   let races;
   function setMode(mode) {

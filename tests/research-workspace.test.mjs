@@ -20,3 +20,15 @@ test('course population index reconciles starts, wins and top-three with existin
  const index=await read('data/analytics/racecourse_population.json'),stats=await read('data/analytics/racecourses.json'),horses=await read('data/horses.json');const ids=new Set(horses.map(h=>String(h.id)));
  for(const row of stats.table){const found=index.courses[row.label];if(!row.starts){assert(!found);continue;}assert.equal(found.starts,row.starts,row.label);assert.equal(found.wins,row.wins_starts,row.label);assert.equal(found.top3,row.top3,row.label);assert.equal(new Set(found.horse_ids).size,found.horse_ids.length);assert(found.horse_ids.every(id=>ids.has(id)));}
 });
+
+test('a regional transfer resolves the current owner’s silk by both ID and name', () => {
+  const central = {id:1, owner:'甲', owner_id:'001', trainer_region:'栗東', owner_color_url:'https://example.org/001.gif'};
+  const regional = {id:2, owner:'甲', owner_id:'001', trainer_region:'地方', owner_color_url:'https://example.org/previous.gif'};
+  const silk = (horse, catalogue) => createProfileModel({horse}, [], catalogue).identity.ownerSilk;
+  assert.equal(silk(central, []), central.owner_color_url);
+  assert.equal(silk(regional, [central]), central.owner_color_url);
+  assert.equal(silk({...regional, owner_color_url:null}, [central]), central.owner_color_url);
+  assert.equal(silk({...regional, owner_id:'002'}, [central]), '');
+  assert.equal(silk({...regional, owner:'乙'}, [central]), '');
+  assert.equal(silk(regional, [central,{...central,owner_color_url:'https://example.org/other.gif'}]), '');
+});

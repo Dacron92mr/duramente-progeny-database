@@ -50,6 +50,48 @@ for(const kind of ['sire','pedigree','production','racecourse'])for(const width 
  await page.setViewportSize({width,height:900});await page.goto(base+'?view='+kind);await page.locator('#'+kind+'Content[data-loaded]').waitFor({timeout:30000});
  assert.equal(await page.locator('.comparison-tool, .research-workbench, [data-appendix-table], .analysis-depth').count(),0);
 }
+const crosses = require('../data/analytics/pedigree.json').charts.ancestor_form_comparison;
+for (const width of [1440, 390]) {
+  await page.setViewportSize({width, height:900});
+  await page.goto(base+'?view=pedigree&pedigree=inbreeding');
+  const explorer = page.locator('.pedigree-explorer');
+  await explorer.locator('summary').click();
+  const visible = explorer.locator('.ancestor-group:visible');
+  const search = explorer.locator('#ancestorGroupSearch');
+  await search.fill('no such ancestor');
+  assert(await explorer.locator('.ancestor-empty').isVisible());
+  await search.fill('');
+  for (const key of ['concentration','forms','foals']) {
+    await explorer.locator('#ancestorSortButtons [value="'+key+'"]').click();
+    const scores = await visible.evaluateAll((nodes,key)=>nodes.map(n=>{
+      const [foals,forms] = n.querySelector('.ancestor-info small').innerText.match(/\d+/g).map(Number);
+      return key === 'forms' ? forms : key === 'foals' ? foals : parseFloat(n.querySelector('.ancestor-segment-summary b').innerText);
+    }),key);
+    assert(scores.length > 1);
+    assert.deepEqual(scores,[...scores].sort((a,b)=>b-a));
+  }
+  await search.fill('mr. prospector');
+  assert.equal(await visible.count(),1);
+  await visible.locator('.ancestor-summary').click();
+  const sort = visible.locator('[data-ancestor-detail-sort="winner_foal_rate"]');
+  await sort.click();
+  assert.equal(await sort.locator('..').getAttribute('aria-sort'),'descending');
+  await sort.click();
+  assert.equal(await sort.locator('..').getAttribute('aria-sort'),'ascending');
+  await visible.locator('[data-ancestor-detail-sort="foals"]').click();
+  const table = visible.locator('.ancestor-detail-table');
+  const toggle = table.locator('[data-rep-toggle]').first();
+  await toggle.click();
+  assert(await table.locator('.rep-more').first().isVisible());
+  assert(await explorer.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && document.documentElement.scrollWidth<=innerWidth));
+  await toggle.click();
+  const form = crosses.find(row=>row.ancestor==='Mr. Prospector(USA)' && row.pattern==='S4xM3');
+  const query = form.ancestor+' '+form.pattern.replaceAll('x','×');
+  await table.locator('[data-cross-search="'+query+'"]').click();
+  await page.waitForFunction(n=>document.querySelector('#resultCount').textContent.trim()===n+' 匹',form.foals);
+  assert.equal(new URL(page.url()).searchParams.get('q'),query);
+  console.log('PASS Cross search, sort, representatives and exact drill', width, form.foals);
+}
 for(const id of [1,4]){
  await page.goto(base+`?horse=${id}&profile=full`);await page.locator('.profile-columns').waitFor();const total=JSON.parse(fs.readFileSync(path.join(__dirname,`../data/horses/${id}.json`))).races.length;assert.equal(await page.locator('[data-race-row]').count(),Math.min(10,total));
  await page.locator('[data-racing-dimension="surface"]').click();await page.locator('[data-race-group]').first().click();assert((await page.locator('[data-race-row]').count())<=total);await page.locator('.race-reset').click();assert.equal(await page.locator('[data-race-row]').count(),Math.min(10,total));

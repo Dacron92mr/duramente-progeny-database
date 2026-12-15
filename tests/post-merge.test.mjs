@@ -75,6 +75,22 @@ test('black type includes a verified placed sibling and retains event-level evid
  }
 });
 
+test('sibling cards rank wins before placings, preserve source links and hide internal audit notes',()=>{
+ const catalog=read('black_type_siblings.json');
+ const sister=catalog.dams['000a011a19'].find(s=>s.name==='リスグラシュー');
+ const originalOrder=sister.evidence.map(e=>e.source_url);
+ const html=renderBlackType([sister],{note:'内部备注'});
+ assert.deepEqual(sister.evidence.map(e=>e.source_url),originalOrder);
+ const orderedRaces=['有馬記念', '宝塚記念', 'エリザベス女王杯', '東京新聞杯', 'ヴィクトリアマイル', '金鯱賞'];
+ const positions=orderedRaces.map(race=>html.indexOf(race));
+ assert(positions.every((index,i)=>index>=0 && (!i || index>positions[i-1])));
+ assert.equal(html.match(/class="sibling-place is-win"/g).length,5);
+ assert(html.includes(catalog.definition_source));
+ assert.doesNotMatch(html,/内部备注|同母名单|已核对赛绩|收录说明与来源/);
+ assert.equal(renderBlackType([],{siblings_listed:3}),'');
+ for (const url of originalOrder) assert(html.includes(url));
+});
+
 test('profile omits the redundant legacy sibling block',()=>{
  const html=renderMaternalPedigree({pedigree:{dam:{}},sourceHorse:{},blackType:[],notableSiblings:[]},{horseDamCell:()=>'',damAgeText:()=>''});
  assert.doesNotMatch(html,/同母黑体马|原有同母重赏资料|暂无同母重赏冠军资料/);

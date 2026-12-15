@@ -16,6 +16,36 @@ export function searchText(horse) {
   ].filter(Boolean).join(" ").toLowerCase();
 }
 
+// The pedigree index sorts sire positions first, then dam positions by generation.
+// An exact form must not also match longer crosses starting with the same pair.
+function canonicalForm(form) {
+  return form.toUpperCase().split(/[X×]/).sort((a, b) =>
+    a[0] === b[0] ? Number(a.slice(1)) - Number(b.slice(1)) : a[0] === 'S' ? -1 : 1
+  ).join('×');
+}
+
+export function pedigreeCrosses(text) {
+  const entries = [];
+  const pattern = /([^:：]+?)\s*[:：]\s*([SM]\d+(?:[×x][SM]\d+)+(?:\s*[,，;；、]\s*[SM]\d+(?:[×x][SM]\d+)+)*)/gi;
+  for (const [, ancestor, forms] of String(text || '').matchAll(pattern)) {
+    const name = ancestor.trim().replace(/^[,，;；、]\s*/, '').replace(/\s+/g, ' ');
+    for (const form of forms.split(/\s*[,，;；、]\s*/)) {
+      entries.push({ name, form });
+    }
+  }
+  return entries;
+}
+
+function matchQuery(query) {
+  const match = query.match(/^(.+?)\s*[:：\s]\s*([sm]\d+(?:[×x][sm]\d+)+)$/i);
+  if (!match) return horse => searchText(horse).includes(query);
+  const ancestor = match[1].trim();
+  const pattern = canonicalForm(match[2]);
+  return horse => pedigreeCrosses(horse.pedigree_crosses).some(
+    ({ name, form }) => name.toLowerCase() === ancestor && canonicalForm(form) === pattern
+  );
+}
+
 export function staticSortValue(horse, sort) {
   if (sort === "birth_year") return Number(horse.birth_year || -1);
   if (sort === "sex") return horse.sex || "";
@@ -37,6 +67,7 @@ export function matchesQuickFilter(horse, quick) {
 }
 export function filterAndSortHorses(horses, params) {
   const search = (params.get("q") || "").trim().toLowerCase();
+  const matchesSearch = search && matchQuery(search);
   const sort = params.get("sort") || "earnings_netkeiba";
   const direction = params.get("dir") === "asc" ? "asc" : "desc";
 
@@ -57,7 +88,7 @@ export function filterAndSortHorses(horses, params) {
 
   const filtered = horses.filter((horse) => {
     if (!matchesQuickFilter(horse, params.get("quick"))) return false;
-    if (search && !searchText(horse).includes(search)) return false;
+    if (matchesSearch && !matchesSearch(horse)) return false;
     const damAgeBucket = params.get("dam_age_bucket");
     if (damAgeBucket && horseDamAgeBucket(horse) !== damAgeBucket) return false;
     return checks.every(([param, field]) => {

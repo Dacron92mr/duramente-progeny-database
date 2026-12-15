@@ -74,6 +74,17 @@ const path = require('node:path');
           }
         }
         const footer = page.locator('#'+testCase.view+'Content > .chart-sources, #'+testCase.view+'Content #racecourseAppendix .chart-sources');
+        if (testCase.topics.includes('market')) {
+          assert(await footer.isHidden());
+          assert.equal(await page.locator('.market-records, .market-charts table').count(), 0);
+          assert(await page.locator('.market-charts .market-fee-source').isVisible());
+          const [scale, fee] = await page.locator('.market-charts .chart-card').evaluateAll(cards =>
+            cards.map(card => [card.offsetTop, card.offsetHeight]));
+          if (width === 1440) assert.deepEqual(scale,fee);
+          if (width === 390) assert(fee[0] > scale[0]);
+          await page.locator('[data-sire-section="annual"]').click();
+          assert(await footer.isVisible());
+        }
         const toggle = footer.locator(':scope > summary');
         assert.equal(await footer.locator('.research-context').count(),0);
         await toggle.click();

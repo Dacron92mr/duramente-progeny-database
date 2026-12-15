@@ -466,50 +466,6 @@
 }
 .cohort-share-wrap { min-width: 0; width: 100%; }
 
-.pedigree-explorer > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  list-style: none;
-}
-
-.pedigree-explorer > summary::-webkit-details-marker {
-  display: none;
-}
-
-.pedigree-explorer > summary span,
-.pedigree-explorer > summary small {
-  display: block;
-}
-
-.pedigree-explorer > summary small {
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.pedigree-explorer > summary em {
-  flex: 0 0 auto;
-  color: var(--accent);
-  font-size: 12px;
-  font-style: normal;
-}
-
-.pedigree-explorer[open] > summary em {
-  font-size: 0;
-}
-
-.pedigree-explorer[open] > summary em::after {
-  content: "收起 ↑";
-  font-size: 12px;
-}
-
-.pedigree-explorer-controls {
-  justify-content: flex-start;
-  margin: 18px 0 14px;
-}
-
 .dosage-intro {
   padding-right: 18px;
 }
@@ -677,12 +633,23 @@
 .rank-choices > button {font-variant-numeric:tabular-nums;white-space:nowrap;}
 .rank-year-award {display:inline-flex;margin-left:2px;color:var(--gold);}
 .rank-year-award svg {width:13px;height:13px;}
-.ranking-exhibit {display:grid;width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr);align-items:start;gap:14px;margin-top:10px;}
+.ranking-exhibit {display:grid;width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr);align-items:stretch;gap:14px;margin-top:10px;}
 .first-season-ranking-group {grid-template-columns:minmax(0,1fr);}
 .ranking-trend,.ranking-board,.ranking-board [data-ranking-results] {min-width:0;max-width:100%;}
 .ranking-board > header .rank-choices {max-width:100%;flex-wrap:wrap;}
 .ranking-trend h4,.ranking-board h4 {font-size:15px;font-weight:650;margin:0;color:var(--ink);}
-.ranking-trend .chart-canvas {height:245px;min-height:0;}
+.ranking-trend { display:flex; flex-direction:column; gap:12px; }
+.ranking-trend .chart-canvas { flex:1 0 235px; min-height:0; height:auto; }
+.rank-season {
+  display:flex;
+  align-items:baseline;
+  gap:6px 12px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:12px;
+  font-variant-numeric:tabular-nums;
+}
+.rank-season strong { color:var(--ink); font-size:18px; font-weight:650; }
 .ranking-board > header {margin-bottom:12px;}
 .ranking-board footer {display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;margin-top:12px;color:var(--muted);font-size:11px;}
 .ranking-board footer a {display:inline-flex;align-items:center;gap:3px;color:inherit;}
@@ -706,20 +673,23 @@
 .rank-value {white-space:nowrap;}
 @container sire-ranking (max-width: 900px) {
   .ranking-exhibit {grid-template-columns:minmax(0,1fr);}
-  .ranking-trend .chart-canvas {height:190px;}
+  .ranking-trend .chart-canvas {flex-basis:190px;}
 }
 @media (max-width:600px) {
   .rank-choices >button {padding-inline:6px;font-size:11px;}
   .rank-choices:has([data-rank-year]) {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;}
-  .rank-choices [data-rank-year] {padding-inline:1px;}
+  .rank-choices [data-rank-year] {padding-inline:1px;white-space:nowrap;}
   .rank-year-award {margin-left:0;}
   .rank-year-award svg {width:10px;height:10px;}
-  .ranking-trend .chart-canvas {height:165px;}
+  .ranking-trend .chart-canvas {flex-basis:165px;}
   .ranking-board > header {gap:6px;align-items:flex-start;}
   .ranking-board.chart-card,.ranking-trend.chart-card {padding:12px;}
   .sire-board-table tbody :is(td,th) {font-size:12px;}
   .sire-board-table th:first-child {width:3em;}
   .sire-board-table thead th:nth-child(2) {width:50%;}
+}
+@container sire-ranking (max-width:290px) {
+  .rank-choices [data-rank-year] { flex-direction:column; }
 }
 .club-analysis-grid .chart-canvas {
   height: 310px;
@@ -939,119 +909,107 @@
   color: var(--gold);
 }
 
-.milestone-steps { display:flex; gap:8px; overflow-x:auto; padding:6px 2px 12px; scrollbar-width:thin; }
-.milestone-step { flex:0 0 auto; display:grid; gap:6px; min-width:98px; padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--panel-soft); color:var(--ink); text-align:left; }
-.milestone-step strong { font-size:19px; }
-.milestone-step small,.milestone-step span { font-size:11px; font-weight:400; }
-.milestone-step[aria-pressed="true"] { background:var(--selection); border-color:var(--accent); }
-.milestone-timeline-card .milestone-detail { background:transparent; border:0; border-top:1px solid var(--line); border-radius:0; margin-top:8px; padding:14px 0 0; min-height:0; font-size:13px; }
-.milestone-timeline-card .milestone-detail strong { font-size:18px; }
-@media(max-width:700px) {
+/* The same sequence supports the overall, JRA and NAR milestones. */
+.milestone-steps {
+  display:flex;
+  align-items:stretch;
+  gap:8px;
+  padding:6px 4px 26px;
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+  scroll-snap-type:x proximity;
+  scrollbar-width:thin;
+  font-variant-numeric:tabular-nums;
 }
-.milestone-timeline-card .milestone-detail span { font-weight:400; color:var(--muted); line-height:1.6; }
-
-
-.milestone-timeline-card {
-  overflow: hidden;
+.milestone-step {
+  position:relative;
+  flex:1 0 82px;
+  display:grid;
+  justify-items:center;
+  gap:4px;
+  padding:10px 4px;
+  scroll-snap-align:center;
+  background:var(--panel-soft);
+  border:1px solid var(--card-border);
+  border-radius:11px;
+  color:var(--ink);
+  transition:background 180ms var(--easing), color 180ms var(--easing);
 }
-
-.milestone-scroll {
-  overflow-x: auto;
-  max-width: 100%;
-  padding: 26px 8px 14px;
-  overscroll-behavior-x: contain;
+.milestone-step::before, .milestone-step::after {
+  content:"";
+  position:absolute;
+  top:calc(100% + 14px);
+  left:50%;
 }
-
-.milestone-track {
-  position: relative;
-  min-width: 960px;
-  height: 178px;
-  margin: 0 auto;
+.milestone-step::before { width:calc(100% + 10px); height:2px; background:var(--neutral-track); }
+.milestone-step:last-child::before { content:none; }
+.milestone-step::after {
+  width:8px;
+  height:8px;
+  transform:translate(-50%, -3px);
+  background:color-mix(in srgb,var(--muted) 40%,var(--panel));
+  border-radius:50%;
+  box-shadow:0 0 0 3px var(--panel);
 }
-
-.milestone-axis {
-  position: absolute;
-  left: 28px;
-  right: 28px;
-  top: 86px;
-  height: 2px;
-  background: linear-gradient(90deg, color-mix(in srgb,var(--accent) 16%,transparent), color-mix(in srgb,var(--accent) 65%,transparent), color-mix(in srgb,var(--accent) 16%,transparent));
-}
-
-.milestone-node {
-  position: absolute;
-  top: 82px;
-  transform: translateX(-50%);
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.milestone-dot {
-  display: block;
-  width: 16px;
-  height: 16px;
-  border: 3px solid #fff;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb,var(--accent) 22%,transparent);
-}
-
-.milestone-label {
-  position: absolute;
-  left: 50%;
-  width: 92px;
-  transform: translateX(-50%);
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 650;
-  line-height: 1.25;
-  text-align: center;
-  white-space: normal;
-}
-
-.milestone-label small {
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.milestone-node.above .milestone-label {
-  bottom: 24px;
-}
-
-.milestone-node.below .milestone-label {
-  top: 24px;
-}
-
-.milestone-node.is-active .milestone-dot,
-.milestone-node:focus-visible .milestone-dot,
-.milestone-node:hover .milestone-dot {
-  background: var(--gold);
-  box-shadow: 0 0 0 4px rgba(240, 180, 77, 0.22);
-}
-
+.milestone-step strong { font-size:18px; line-height:1.3; }
+.milestone-step small, .milestone-step time { font-size:11px; font-weight:500; color:var(--muted); }
+.milestone-step:hover { background:var(--neutral-chip); }
+.milestone-step[aria-pressed="true"] { background:var(--selection); color:var(--accent); border-color:color-mix(in srgb,var(--accent) 20%,transparent); }
+.milestone-step[aria-pressed="true"] :is(small,time) { color:inherit; }
+.milestone-step[aria-pressed="true"]::after { background:var(--accent); box-shadow:0 0 0 4px var(--selection); }
 .milestone-detail {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 16px;
-  align-items: center;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: color-mix(in srgb,var(--accent) 6%,transparent);
-  color: var(--ink);
-  min-width: 0;
-  overflow: hidden;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-areas:"count horse source" "count race source";
+  gap:7px 22px;
+  align-items:center;
+  margin-top:12px;
+  padding:18px 20px;
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  background:var(--panel-soft);
 }
-
-.milestone-detail span,
-.milestone-detail a {
-  color: var(--muted);
-  font-weight: 600;
-  min-width: 0;
-  overflow-wrap: anywhere;
+.milestone-count {
+  grid-area:count;
+  padding-right:22px;
+  color:var(--accent);
+  border-right:1px solid var(--line);
+  font-size:clamp(20px,2vw,26px);
+  font-variant-numeric:tabular-nums;
+  line-height:1.8;
+}
+.milestone-winner { grid-area:horse; justify-self:start; font-size:16px; min-width:0; overflow-wrap:anywhere; }
+.milestone-race { grid-area:race; display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; font-size:14px; }
+.milestone-race small { color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+.milestone-source {
+  grid-area:source;
+  justify-self:start;
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  padding:8px 13px;
+  background:var(--panel);
+  border:1px solid var(--card-border);
+  border-radius:99px;
+  color:var(--ink);
+  font-size:13px;
+  text-decoration:none;
+  box-shadow:var(--card-shadow);
+}
+.milestone-source svg { width:14px; height:14px; }
+.milestone-source:hover { color:var(--accent); box-shadow:var(--hover-shadow); }
+@media (max-width: 800px) {
+  .milestone-detail {
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"count source" "horse horse" "race race";
+    gap:9px;
+    padding:14px;
+  }
+  .milestone-count { padding:0; border:0; }
+  .milestone-race { flex-direction:column; }
+}
+@media (max-width:480px) {
+  .milestone-step { flex-basis:calc((100% - 16px) / 3); padding-inline:2px; }
 }
 
 @media (max-width: 640px) {
@@ -1059,17 +1017,6 @@
 .mini-chart-grid .chart-canvas {
   min-width: 0;
   height: 310px;
-}
-
-.milestone-label {
-  width: 84px;
-  font-size: 11px;
-}
-
-.milestone-detail {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 5px;
 }
 
 @media (max-width:620px) {
@@ -1496,15 +1443,6 @@ details.analysis-block summary {
   justify-content: flex-start;
 }
 
-.ancestor-summary {
-  grid-template-columns: 1fr;
-  min-height: 0;
-}
-
-.ancestor-detail {
-  overflow-x: auto;
-}
-
 .bar-row {
   grid-template-columns: 1fr;
   gap: 6px;
@@ -1544,20 +1482,6 @@ details.analysis-block summary {
 
 .strategy-card > p {
   font-size: 18px;
-}
-
-.pedigree-explorer > summary {
-  align-items: flex-start;
-}
-
-.pedigree-explorer-controls {
-  align-items: stretch;
-}
-
-.pedigree-explorer-controls label,
-.pedigree-explorer-controls select,
-.pedigree-explorer-controls input {
-  width: 100%;
 }
 
 #breederGradedChart {
@@ -1739,12 +1663,6 @@ a.representative-horse-item:hover .representative-horse-name {
 
 :root[data-theme="dark"] .lineage-st-simon {
   color: var(--ink);
-}
-
-@media (max-width: 920px) {
-.ancestor-group-table {
-  grid-template-columns: 1fr;
-}
 }
 
 @media (max-width: 640px) {

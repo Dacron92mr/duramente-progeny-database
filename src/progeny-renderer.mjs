@@ -26,8 +26,11 @@ export function renderProgenyRows(items, { regionBadge, lineageBadge, ownerCell 
 export function renderHorseCards(items) {
   return items.map(horse => `<button class="horse-card" type="button" data-id="${html(horse.id)}" aria-label="查看${html(horse.name)}的详情">
     <span class="horse-card-head"><span>${horseName(horse)}</span></span>
-    <span class="horse-card-meta">${html(horse.birth_year)} · ${html(uiValue(horse.sex, 'sex'))} · ${affiliationBadge(horse.trainer_region)}</span>
+    <span class="horse-card-meta">
+      <span>${html(horse.birth_year)} · ${html(uiValue(horse.sex, 'sex'))} · ${affiliationBadge(horse.trainer_region)}</span>
+      <span class="horse-card-prize">${html(prize(horse))}</span>
+    </span>
     <span class="horse-card-pedigree detail-only"><span><small>母马</small>${html(horse.dam)}</span><span><small>母父</small>${html(horse.broodmare_sire)}</span></span>
-    <span class="horse-card-footer"><span class="horse-card-summary">${majorWinLabel(horse.major_win || careerSummaryText(horse.career_summary) || '—', horse, { leadingGrade: true })}</span><span class="horse-card-prize">${html(prize(horse))}</span></span>
+    <span class="horse-card-summary" lang="ja">${majorWinLabel(horse.major_win || careerSummaryText(horse.career_summary) || '—', horse, { leadingGrade: true })}</span>
   </button>`).join('');
 }

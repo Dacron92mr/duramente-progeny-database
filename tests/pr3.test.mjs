@@ -16,5 +16,13 @@ import {renderNotableSiblings} from '../src/horse-profile.mjs';
 import fs from 'node:fs';
 test('Melody Lane is a sourced notable sibling, not an invented black-type winner',()=>{
  const cat=JSON.parse(fs.readFileSync(new URL('../data/notable_siblings.json',import.meta.url)));
- const html=renderNotableSiblings(cat.dams['2008110046']);assert.match(html,/其他知名同母马/);assert.match(html,/不据此标注国际黑体资格/);assert.match(html,/JBIS|jbis/);
+ const [melody]=cat.dams['2008110046'];
+ const html=renderNotableSiblings([melody]);
+ assert.match(html,/其他知名同母马/);
+ assert.match(html,/sibling-card/);
+ assert.match(html,/Melody Lane/);
+ assert.doesNotMatch(html,/sibling-grade|成绩分类/);
+ for (const url of [melody.identity_source, melody.performance_source, melody.story_source]) {
+  assert(html.includes(url));
+ }
 });
