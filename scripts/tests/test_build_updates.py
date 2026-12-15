@@ -77,6 +77,7 @@ class EditorialUpdatesTests(unittest.TestCase):
         index = {e['id']:e for e in build(self.root,'2026-12-06')['events']}
         self.assertEqual(set(index),{'1:news:x-123','1:career:transfer'})
         self.assertEqual(index['1:news:x-123']['recorded_at'],'2025-08-27')
+        self.assertEqual(index['1:news:x-123']['supporting_sources'], [article])
         self.assertEqual(build(self.root,'2026-12-06')['events'],list(index.values()))
 
     def test_destination_announcement_points_to_news_with_its_own_publication_date(self):

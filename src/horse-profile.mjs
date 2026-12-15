@@ -122,8 +122,8 @@ function newsEvidence(e) {
       let url;
       try { url = new URL(link); } catch { return []; }
       if (url.protocol !== 'https:') return [];
-      const host = url.hostname.replace(/^www\./, '');
-      return [`<a data-link-purpose="source" href="${html(url.href)}" target="_blank" rel="noreferrer">${html(host)} ${icon('external')}</a>`];
+      const label = sourceCredit('', xPost(url)) || url.hostname.replace(/^www\./, '');
+      return [`<a data-link-purpose="source" href="${html(url.href)}" target="_blank" rel="noreferrer">${html(label)} ${icon('external')}</a>`];
     });
     const dateNote = e.date_basis ? `<p>${html(e.date_basis)}</p>` : '';
     return dateNote || references.length ? `<details class="news-references"><summary>${dateNote ? '日期与出处' : '佐证资料'}</summary>${dateNote}${references.join(' ')}</details>` : '';

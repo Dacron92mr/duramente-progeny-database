@@ -127,7 +127,7 @@ def reported_events(horse, news, careers, registrations):
         if item and day(row.get('published_at')):
             item['published_at'] = day(row['published_at'])
         if item:
-            if category == 'news' and row.get('supporting_sources'):
+            if row.get('supporting_sources'):
                 item['supporting_sources'] = row['supporting_sources']
             if date_kind in ('event', 'publication'):
                 item['date_kind'] = date_kind

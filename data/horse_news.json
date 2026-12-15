@@ -4216,7 +4216,8 @@
       "supporting_sources": [
         "https://www.sanspo.com/race/article/general/20261130-I5OYO6CE7JJE7A5YJOQIPUNX6U/",
         "https://www.chunichi.co.jp/article/1346785",
-        "https://hochi.news/articles/20261130-OHT1T51071.html"
+        "https://hochi.news/articles/20261130-OHT1T51071.html",
+        "https://x.com/StayDream21/status/2127352166042194099"
       ]
     },
     {
@@ -18087,7 +18088,8 @@
       "verified_at": "2026-12-06",
       "historical": true,
       "supporting_sources": [
-        "https://news.netkeiba.com/?no=285282&pid=news_view"
+        "https://news.netkeiba.com/?no=285282&pid=news_view",
+        "https://x.com/keibalab/status/1871743274026926429"
       ]
     },
     {
@@ -23495,7 +23497,8 @@
       "source_handle": "@JRA_Niigata",
       "status": "confirmed",
       "supporting_sources": [
-        "https://www.jra.go.jp/facilities/race/niigata/yuudouba/"
+        "https://www.jra.go.jp/facilities/race/niigata/yuudouba/",
+        "https://x.com/Liz_contrail_20/status/2131025898342412460"
       ]
     },
     {
@@ -26816,7 +26819,7 @@
       "id": "media-b57b8443937bdb6243d3dde3-141",
       "horse_id": 141,
       "netkeiba_id": "2022103232",
-      "title": "在中山鹿岛特别跑获第二。李慕华赛后说，它跟在头马身后跑得很好，但一吃沙就会减速，外档或许更适合它。",
+      "title": "在中山鹿岛特别跑获第二。李慕华赛后说，它跟在头马身后跑得很好，但一吃沙就会减速，外档或许更适合它。 现场观众舞夢拍下它赛前在亮相圈的样子，把当天头罩和马具的配色形容为薄荷巧克力。",
       "category": "news",
       "event_kind": "reported_update",
       "date": "2026-12-05",
@@ -26829,7 +26832,10 @@
       "discovery_url": "https://www.radionikkei.jp/keiba_article/news/post_39215.html",
       "date_kind": "event",
       "date_basis": "按来源披露的实际发生日期。",
-      "event_date": "2026-12-05"
+      "event_date": "2026-12-05",
+      "supporting_sources": [
+        "https://x.com/shelliemaxxna/status/2131399365604622491"
+      ]
     },
     {
       "id": "x-2116489959867838555-horse-170",
@@ -28552,7 +28558,11 @@
       "discovery_id": "media-43416edb3c19c13b7ce6a1c9",
       "discovery_url": "https://www.radionikkei.jp/keiba_article/news/post_39294.html",
       "date_kind": "publication",
-      "date_basis": "按报道发布日期，具体发生日未披露。"
+      "date_basis": "按报道发布日期，具体发生日未披露。",
+      "supporting_sources": [
+        "https://x.com/keiba_navi_com/status/2132331599761121623",
+        "https://x.com/keiba_navi_com/status/2132318553890251080"
+      ]
     },
     {
       "id": "media-43416edb3c19c13b7ce6a1c9-32",
@@ -29949,7 +29959,10 @@
       "category": "news",
       "date_basis": "按来源记载的事件日期。",
       "verified_at": "2026-12-15",
-      "historical": true
+      "historical": true,
+      "supporting_sources": [
+        "https://x.com/AtTheRaces/status/1713465272995057967"
+      ]
     },
     {
       "horse_id": 5,
@@ -31460,6 +31473,235 @@
       "date_basis": "按来源记载的事件日期。",
       "verified_at": "2026-12-15",
       "historical": true
+    },
+    {
+      "id": "x-2130467665508790724-horse-40",
+      "horse_id": 40,
+      "date": "2026-12-09",
+      "published_at": "2026-12-09",
+      "published_at_jst": "2026-12-09T10:00:48.289+09:00",
+      "date_kind": "event",
+      "date_basis": "日期取自原帖所述事项。",
+      "source_url": "https://x.com/JS_CompanyJP/status/2130467665508790724",
+      "source_name": "Arrow Stud（株式会社ジェイエス） · @JS_CompanyJP",
+      "source_handle": "@JS_CompanyJP",
+      "category": "x",
+      "title": "シュガークン抵达 Arrow Stud。牧场当天发出它入场的影像，确认它将从 2027 年开始配种，费用为确认受胎后 80 万日元。",
+      "verified_at": "2026-12-16",
+      "event_kind": "stud_arrival",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "event_date": "2026-12-09",
+      "supporting_sources": [
+        "https://uma-furusato.com/news/entry-69706.html",
+        "https://x.com/bajitsuushin/status/2132022721425097096",
+        "https://x.com/arrowstud_staff/status/2130468576574513472"
+      ],
+      "netkeiba_id": "2021102224"
+    },
+    {
+      "id": "x-2122297483321893169-horse-29",
+      "horse_id": 29,
+      "date": "2026-11-15",
+      "published_at": "2026-11-16",
+      "published_at_jst": "2026-11-16T20:55:25.061+09:00",
+      "date_kind": "event",
+      "date_basis": "比赛在 11 月 15 日举行，骑师赛后发言由《体育日本》于 16 日刊出。",
+      "source_url": "https://x.com/sponichikeiba/status/2122297483321893169",
+      "source_name": "スポニチ競馬 · @sponichikeiba",
+      "source_handle": "@sponichikeiba",
+      "category": "x",
+      "title": "伊丽莎白女王杯跑获第十后，北村友一说，ケリフレッドアスク在闸后很放松，转过最后一个弯时还有余力，最后约 200 米慢了下来。",
+      "verified_at": "2026-12-16",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "event_date": "2026-11-15",
+      "supporting_sources": [
+        "https://jra.jp/datafile/seiseki/g1/eliza/result/eliza2026.html"
+      ],
+      "netkeiba_id": "2022102296",
+      "historical": true
+    },
+    {
+      "id": "x-1908548087099895922-horse-4",
+      "horse_id": 4,
+      "date": "2025-04-06",
+      "published_at": "2025-04-06",
+      "published_at_jst": "2025-04-06T00:51:37.730+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖的日本时间 4 月 6 日排列。迪拜当地赛日为 4 月 5 日，原帖未注明拍摄或抵达时间。",
+      "source_url": "https://x.com/WHR/status/1908548087099895922",
+      "source_name": "World Horse Racing · @WHR",
+      "source_handle": "@WHR",
+      "category": "x",
+      "title": "迪拜世界杯赛日，World Horse Racing 分享了自由岛在迈丹的现场影像。它此行参加的是草地 1800 米的迪拜草地大赛。",
+      "verified_at": "2026-12-16",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://jra.jp/news/202504/040605.html"
+      ],
+      "netkeiba_id": "2020103656",
+      "historical": true
+    },
+    {
+      "id": "x-1758744147773821434-horse-9",
+      "horse_id": 9,
+      "date": "2024-02-17",
+      "published_at": "2024-02-17",
+      "published_at_jst": "2024-02-17T15:44:15.372+09:00",
+      "date_kind": "event",
+      "date_basis": "日期取自原帖所述事项。",
+      "source_url": "https://x.com/sponichi_baTAI/status/1758744147773821434",
+      "source_name": "田井秀一（スポニチ競馬） · @sponichi_baTAI",
+      "source_handle": "@sponichi_baTAI",
+      "category": "x",
+      "title": "二月锦标前一天，ドゥラエレーデ于下午抵达东京赛马场。《体育日本》记者田井秀一记录了它进场的身影。",
+      "verified_at": "2026-12-16",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "event_date": "2024-02-17",
+      "supporting_sources": [
+        "https://tospo-keiba.jp/breaking_news/42109"
+      ],
+      "netkeiba_id": "2020103626",
+      "historical": true
+    },
+    {
+      "id": "x-2132666201876619519-horse-34",
+      "horse_id": 34,
+      "date": "2026-12-15",
+      "published_at": "2026-12-15",
+      "published_at_jst": "2026-12-15T11:37:00.206+09:00",
+      "date_kind": "publication",
+      "date_basis": "按第二篇报道的刊发日排列。《体育报知》于 12 月 14 日刊出，《体育日本》于 15 日刊出，两篇都未署采访日。",
+      "source_url": "https://x.com/sponichikeiba/status/2132666201876619519",
+      "source_name": "スポニチ競馬 · @sponichikeiba",
+      "source_handle": "@sponichikeiba",
+      "category": "x",
+      "title": "备战绿松石锦标时，林彻向《体育报知》谈到，ミアネーロ如今在比赛中有了更多跑法。次日《体育日本》报道，他最在意的是它能否顺利出闸、避开挤碰。",
+      "verified_at": "2026-12-16",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://keiba.sponichi.co.jp/news/20261214s00004048334000c",
+        "https://x.com/hochi_keiba/status/2132448538374074872"
+      ],
+      "netkeiba_id": "2021105801"
+    },
+    {
+      "id": "x-2131679502875111628-horse-40",
+      "horse_id": 40,
+      "date": "2026-12-12",
+      "published_at": "2026-12-12",
+      "published_at_jst": "2026-12-12T18:16:12.832+09:00",
+      "date_kind": "publication",
+      "date_basis": "按分享日期排列，原帖未注明拍摄日。",
+      "source_url": "https://x.com/arrowstud_staff/status/2131679502875111628",
+      "source_name": "アローの中の人（非官方） · @arrowstud_staff",
+      "source_handle": "@arrowstud_staff",
+      "category": "x",
+      "title": "Arrow Stud 的非官方账号分享了シュガークン在牧场的一个片段。它好奇地四处张望，这回安安静静，没有张口咬。",
+      "verified_at": "2026-12-16",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://uma-furusato.com/search_horse/entry-69674.html"
+      ],
+      "netkeiba_id": "2021102224"
+    },
+    {
+      "id": "x-2130926740235329993-horse-7",
+      "horse_id": 7,
+      "date": "2026-12-10",
+      "published_at": "2026-12-10",
+      "published_at_jst": "2026-12-10T16:25:00.233+09:00",
+      "date_kind": "publication",
+      "date_basis": "按探访帖的发布日期排列，原文未另署照片的拍摄日。",
+      "source_url": "https://x.com/Vasilopoulo1975/status/2130926740235329993",
+      "source_name": "真凛りんもろたん（牧场访客） · @Vasilopoulo1975",
+      "source_handle": "@Vasilopoulo1975",
+      "category": "x",
+      "title": "到北方牧场空港分场参观的访客分享了エネルジコ的近照，特别提到它身上的毛色很有光泽。",
+      "verified_at": "2026-12-16",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://silkhorseclub.jp/horse_info/shozoku/detail/2022013/view"
+      ],
+      "netkeiba_id": "2022104685"
+    },
+    {
+      "id": "x-2124834846724006322-horse-43",
+      "horse_id": 43,
+      "date": "2026-11-23",
+      "published_at": "2026-11-23",
+      "published_at_jst": "2026-11-23T20:57:59.638+09:00",
+      "date_kind": "event",
+      "date_basis": "日期取自原帖所述事项。",
+      "source_url": "https://x.com/tmr_ktf/status/2124834846724006322",
+      "source_name": "观赛者 the-allow · @tmr_ktf",
+      "source_handle": "@tmr_ktf",
+      "category": "x",
+      "title": "观赛者 the-allow 在东京赛马场拍下了インペリアルライン由工作人员牵行的样子。它戴着正中有白色字样的黑色眼罩，当天参加了第十场泥地赛。",
+      "verified_at": "2026-12-16",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "event_date": "2026-11-23",
+      "supporting_sources": [
+        "https://db.netkeiba.com/race/202605050610/"
+      ],
+      "netkeiba_id": "2019104953"
+    },
+    {
+      "id": "x-2124834846724006322-horse-184",
+      "horse_id": 184,
+      "date": "2026-11-23",
+      "published_at": "2026-11-23",
+      "published_at_jst": "2026-11-23T20:57:59.638+09:00",
+      "date_kind": "event",
+      "date_basis": "日期取自原帖所述事项。",
+      "source_url": "https://x.com/tmr_ktf/status/2124834846724006322",
+      "source_name": "观赛者 the-allow · @tmr_ktf",
+      "source_handle": "@tmr_ktf",
+      "category": "x",
+      "title": "东京第九场出赛当天，观赛者 the-allow 拍下了戴着黑色头罩的モルトマエストーソ。鞍上的木幡巧也穿着丝绸俱乐部的水蓝色红圆点彩衣。",
+      "verified_at": "2026-12-16",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "event_date": "2026-11-23",
+      "supporting_sources": [
+        "https://db.netkeiba.com/race/202605050609/"
+      ],
+      "netkeiba_id": "2021105838"
+    },
+    {
+      "id": "x-2130573170281451986-horse-151",
+      "horse_id": 151,
+      "date": "2026-12-09",
+      "published_at": "2026-12-09",
+      "published_at_jst": "2026-12-09T17:00:02.587+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，预定日期由来源披露。",
+      "source_url": "https://x.com/dmm_banusy/status/2130573170281451986",
+      "source_name": "DMM バヌーシー（俱乐部官方） · @dmm_banusy",
+      "source_handle": "@dmm_banusy",
+      "category": "x",
+      "title": "DMM 公布了グランデスフィーダ的下一场安排，预定 12 月 19 日由吉原寛人策骑，参加中京第三场、泥地 1200 米的一胜级赛。",
+      "verified_at": "2026-12-16",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "scheduled_for": "2026-12-19",
+      "netkeiba_id": "2020104913"
     }
   ]
 }
