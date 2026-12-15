@@ -392,7 +392,9 @@ def ingest(root, reviewed, today):
 
 
 def reviewed_records(root, reviewed, today):
-    targets = {r['horse_id']: r for r in queue(root)}
+    # Scan priority is not an editorial eligibility rule. A verified newspaper
+    # interview can refer to any catalogued runner with a stable identity.
+    targets = {r['id']: r for r in read(root / 'data/horses.json')}
     known = read(root / 'data/horse_news.json')['events']
 
     def fact_key(row):
@@ -414,12 +416,21 @@ def reviewed_records(root, reviewed, today):
         h = targets.get(item['horse_id'])
         if not h or not h['netkeiba_id'] or h['netkeiba_id'] != item['netkeiba_id']:
             raise ValueError('review does not match catalogue identity')
-        when = date.fromisoformat(item['event_date'])
+        kind = item.get('date_kind', 'event')
+        if kind not in ('event', 'publication'):
+            raise ValueError('unknown archive date kind')
+        publication = kind == 'publication'
+        if publication and (item.get('event_date') is not None or item.get('event_kind') != 'reported_update'):
+            raise ValueError('publication-only reports cannot assert a dated milestone')
+        day = item.get('published_at' if publication else 'event_date')
+        if not day:
+            raise ValueError('check event and publication dates')
+        when = date.fromisoformat(day)
         pub = date.fromisoformat(item['published_at']) if item.get('published_at') is not None else None
         if (
             when > today
             or (pub is not None and not when <= pub <= today)
-            or when.isoformat() != item['event_date']
+            or when.isoformat() != day
             or (pub is not None and pub.isoformat() != item['published_at'])
         ):
             raise ValueError('check event and publication dates')
@@ -436,11 +447,12 @@ def reviewed_records(root, reviewed, today):
             )
         ):
             raise ValueError('review needs an original source, identity, actual date and a news topic')
-        key = (h['horse_id'], link_key(url), item['event_date'])
-        if key in seen or fact_key(item) in facts:
+        key = (h['id'], link_key(url), day)
+        fact = fact_key(dict(item, date=day))
+        if key in seen or fact in facts:
             continue
-        seen.update((h['horse_id'], link_key(u), item['event_date']) for u in [url, *extra])
-        facts.add(fact_key(item))
+        seen.update((h['id'], link_key(u), day) for u in [url, *extra])
+        facts.add(fact)
         article = sha256(f"{h['netkeiba_id']}:{link_key(url)}:{when}".encode()).hexdigest()[:20]
         entry = {
             k: item[k]
@@ -449,13 +461,14 @@ def reviewed_records(root, reviewed, today):
                 'netkeiba_id',
                 'source_url',
                 'source_name',
-                'event_date',
                 'title',
                 'event_kind',
                 'identity_evidence',
                 'date_evidence',
             )
         }
+        if not publication:
+            entry['event_date'] = day
         if pub is not None:
             entry['published_at'] = pub.isoformat()
         if extra:
@@ -465,9 +478,9 @@ def reviewed_records(root, reviewed, today):
         entry.update(
             id='history-' + article,
             date=when.isoformat(),
-            date_kind='event',
+            date_kind=kind,
             category='career' if item['event_kind'] in CAREER_KINDS else 'news',
-            date_basis='按来源记载的事件日期。',
+            date_basis='按原文刊发日期，未确定具体发生日。' if publication else '按来源记载的事件日期。',
             verified_at=today.isoformat(),
             historical=(today - when).days > 30,
         )

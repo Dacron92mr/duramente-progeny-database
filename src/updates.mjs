@@ -28,7 +28,16 @@ function sourceLabel(e, url) {
   return host.replace(/^www\./, '');
 }
 
-export function filterUpdates(events, { date = '', horse = '', category = '', type = '', stream = 'all', history = false } = {}) {
+const archivedNews = e => e.historical && e.type === 'news' && ['news', 'x'].includes(categoryOf(e));
+const searchable = value => value.normalize('NFKC').toLowerCase().trim();
+
+export function filterUpdates(events, { date = '', horse = '', category = '', type = '', stream = 'all', history = false, year = '', q = '' } = {}) {
+  if (stream === 'archive') {
+    const keyword = searchable(q);
+    return events.filter(e => archivedNews(e) && (!year || dayOf(e).slice(0, 4) === year) &&
+      (!horse || String(e.horse_id) === String(horse)) &&
+      (!keyword || searchable([e.horse_name, e.title, e.source_name].join(' ')).includes(keyword)));
+  }
   return events.filter(e =>
     (history || !e.historical) && (!date || dayOf(e) === date) && (!horse || String(e.horse_id) === String(horse)) &&
     (!category || categoryOf(e) === category) && (!type || e.type === type) &&
@@ -58,7 +67,18 @@ export function datePages(events, maxRows = 30, maxDays = 5) {
   return pages;
 }
 
-export function updateRows(events) {
+function additionalSources(event, primary) {
+  const seen = new Set([primary?.href]);
+  return (event.supporting_sources || []).map(link => {
+    const url = evidenceUrl({source_url: link});
+    if (url?.protocol !== 'https:' || seen.has(url.href)) return '';
+    seen.add(url.href);
+    const label = url.hostname === 'uma-furusato.com' ? '牧场访谈' : sourceLabel({}, url);
+    return `<a class="update-source" data-link-purpose="source" href="${h(url.href)}" target="_blank" rel="noopener noreferrer">${h(label)} ${icon('external')}</a>`;
+  }).join('');
+}
+
+export function updateRows(events, { archive = false } = {}) {
   let lastDay;
   return events.map(e => {
     const day = dayOf(e), category = categoryOf(e), url = evidenceUrl(e), credit = sourceLabel(e, url);
@@ -71,11 +91,11 @@ export function updateRows(events) {
     const publication = published ? (published === day && !publicationOnly(e) ? '当日发布' : `${social ? '原帖' : '来源'}发布于 ${dateText(published)}`) : '';
     const recorded = !day && e.recorded_at ? `收录于 ${dateText(e.recorded_at.slice(0,10))}` : '';
     const planned = syncTime(e.scheduled_for)?.day;
-    const provenance = [credit, publication, planned ? `预定 · ${dateText(planned)}` : '', e.historical ? '新增历史资料' : '', e.status === 'announced' ? '已公布计划' : '', recorded].filter(Boolean).map(h).join(' · ');
+    const provenance = [credit, publication, planned ? `预定 · ${dateText(planned)}` : '', e.historical && !archive ? '新增历史资料' : '', e.status === 'announced' ? '已公布计划' : '', recorded].filter(Boolean).map(h).join(' · ');
     return `${heading}<article class="update-row" data-category="${h(category)}">
       <div class="update-row-meta"><a class="update-horse horse-link" data-link-purpose="drill" href="./?horse=${encodeURIComponent(e.horse_id)}&amp;profile=full">${h(e.horse_name || '单马档案')} ${icon('arrow-right')}</a><span class="update-type">${h(categories[category] || '现况')}</span></div>
       <p>${raceLabel(e.title)}</p>
-      <footer>${provenance ? `<span class="update-provenance">${sourceMark}${provenance}</span>` : ''}${source}</footer>
+      <footer>${provenance ? `<span class="update-provenance">${sourceMark}${provenance}</span>` : ''}${source}${additionalSources(e, url)}</footer>
     </article>`;
   }).join('');
 }
@@ -232,13 +252,18 @@ export function latestUpdateDates(events) {
 export function mountUpdateHistory(host, data) {
   const events = [...(data.events || [])].sort((a, b) => dayOf(b).localeCompare(dayOf(a)) || String(b.recorded_at || '').localeCompare(String(a.recorded_at || '')) || String(a.id).localeCompare(String(b.id)));
   const horses = [...new Map(events.map(e => [String(e.horse_id), e.horse_name]))].sort((a, b) => String(a[1]).localeCompare(String(b[1]), 'ja'));
+  const archive = events.filter(archivedNews);
+  const years = [...new Set(archive.map(e => dayOf(e).slice(0,4)).filter(Boolean))];
+  const archivedHorses = new Set(archive.map(e => String(e.horse_id)));
   host.innerHTML = `<header class="history-heading"><h1>马匹动态</h1>${submissionButton()}</header>
     <div class="update-tools"><library-segments class="stream-switch" role="group" aria-label="动态范围">
-      <button type="button" data-stream="all" aria-pressed="true">全部</button><button type="button" data-stream="featured" aria-pressed="false">精选</button><button type="button" data-stream="regular" aria-pressed="false">常规赛果</button>
+      <button type="button" data-stream="all" aria-pressed="true">全部</button><button type="button" data-stream="featured" aria-pressed="false">精选</button><button type="button" data-stream="regular" aria-pressed="false">常规赛果</button><button type="button" data-stream="archive" aria-pressed="false">历史新闻</button>
     </library-segments><button class="update-filter-button" type="button" aria-expanded="false" aria-controls="updateFilters">${icon('filter')} 筛选</button></div>
     <form id="updateFilters" class="updates-filters" hidden>
+      <label hidden>年份<select name="year"><option value="">全部年份</option>${years.map(y => `<option value="${h(y)}">${h(y)} 年</option>`).join('')}</select></label>
       <label>日期<input type="date" name="date"></label>
       <label>产驹<select name="horse"><option value="">全部产驹</option>${horses.map(([id, name]) => `<option value="${h(id)}">${h(name)}</option>`).join('')}</select></label>
+      <label hidden>关键词<input type="search" name="q" maxlength="80" placeholder="马名、报道内容或来源"></label>
       <label>类型<select name="category"><option value="">全部类型</option>${Object.entries(categories).map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select></label>
       <label class="show-history"><input type="checkbox" name="history">显示历史补录</label>
     </form>
@@ -248,7 +273,7 @@ export function mountUpdateHistory(host, data) {
   const pager = host.querySelector('.update-pages'), list = host.querySelector('[data-update-list]');
   const previous = pager.querySelector('[data-previous]'), next = pager.querySelector('[data-next]');
   const initial = new URLSearchParams(location.search);
-  for (const key of ['date', 'horse', 'category']) {
+  for (const key of ['date', 'horse', 'category', 'year', 'q']) {
     const input = form.elements.namedItem(key);
     if (initial.has(key)) input.value = initial.get(key);
   }
@@ -257,14 +282,31 @@ export function mountUpdateHistory(host, data) {
     form.hidden = false;
     filter.setAttribute('aria-expanded','true');
   }
-  let stream = ['featured', 'regular'].includes(initial.get('stream')) ? initial.get('stream') : 'all';
+  let stream = ['featured', 'regular', 'archive'].includes(initial.get('stream')) ? initial.get('stream') : 'all';
+  const setFilters = () => {
+    const browsing = stream === 'archive';
+    form.classList.toggle('archive-filters', browsing);
+    for (const key of ['date','category','history','year','q']) {
+      const field = form.elements[key];
+      field.disabled = ['year','q'].includes(key) !== browsing;
+      field.closest('label').hidden = field.disabled;
+    }
+    const horse = form.elements.horse;
+    for (const option of horse.options) option.hidden = browsing && !!option.value && !archivedHorses.has(option.value);
+    if (horse.selectedOptions[0]?.hidden) horse.value = '';
+    if (browsing) {
+      form.hidden = false;
+      filter.setAttribute('aria-expanded', 'true');
+    }
+  };
+  setFilters();
   let page = 0, pages = [];
   const renderPage = (url = new URL(location.href)) => {
     const items = pages[page] || [];
     if (page) url.searchParams.set('page', String(page + 1));
     else url.searchParams.delete('page');
     history.replaceState(null, '', url);
-    list.innerHTML = items.length ? updateRows(items) : '<p class="feed-empty">这组条件下还没有动态。</p>';
+    list.innerHTML = items.length ? updateRows(items, { archive: stream === 'archive' }) : '<p class="feed-empty">这组条件下还没有动态。</p>';
     pager.hidden = pages.length < 2;
     previous.disabled = page === 0;
     next.disabled = page + 1 >= pages.length;
@@ -272,9 +314,10 @@ export function mountUpdateHistory(host, data) {
   };
   const refresh = (requestedPage = 0) => {
     const values = Object.fromEntries(new FormData(form));
-    const selected = filterUpdates(events, { ...values, stream });
+    const browsing = stream === 'archive';
+    const selected = filterUpdates(browsing ? archive : events, { ...values, stream });
     const url = new URL(location.href);
-    for (const key of ['date','horse','category','history','stream']) {
+    for (const key of ['date','horse','category','history','stream','year','q']) {
       const value = key === 'stream' ? (stream === 'all' ? '' : stream) : key === 'history' ? (values.history ? '1' : '') : values[key];
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
@@ -283,17 +326,21 @@ export function mountUpdateHistory(host, data) {
     const active = Object.values(values).filter(Boolean).length;
     filter.innerHTML = `${icon('filter')} 筛选${active ? ' · ' + active : ''}`;
     host.querySelector('[data-update-count]').textContent = `${selected.length.toLocaleString('zh-CN')} 条动态`;
-    host.querySelector('[data-latest-dates]').textContent = latestUpdateDates(selected);
+    host.querySelector('[data-latest-dates]').textContent = browsing
+      ? `涉及 ${new Set(selected.map(e => e.horse_id)).size} 匹产驹` : latestUpdateDates(selected);
     pages = datePages(selected);
     page = Math.max(0, Math.min(requestedPage, pages.length - 1));
     renderPage(url);
   };
   filter.onclick = () => { form.hidden = !form.hidden; filter.setAttribute('aria-expanded', String(!form.hidden)); };
-  form.onchange = () => refresh();
+  form.onchange = e => { if (e.target.name !== 'q') refresh(); };
+  form.elements.q.oninput = () => refresh();
   form.onsubmit = e => e.preventDefault();
   host.querySelectorAll('[data-stream]').forEach(button => {
     button.onclick = () => {
+      if (stream === button.dataset.stream) return;
       stream = button.dataset.stream;
+      setFilters();
       refresh();
     };
   });

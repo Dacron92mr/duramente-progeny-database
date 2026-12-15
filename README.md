@@ -134,7 +134,9 @@ python3 scripts/backfill_horse_news.py review-lead --help
 python3 scripts/backfill_horse_news.py ingest reviewed.json
 ```
 
-`more_pages` 表示还有更早的归档，`archive_end` 表示该来源已到末页，`source_unavailable` 会保留原因和续查页码。检索同时保留展示会、闸试名单等群体标题。`status` 中 `pending` 优先列出标题具名的候选，`awaiting_identity` 单列仅在关联新闻中出现、尚待确认报道对象的候选。`awaiting_event_date` 保留已看过原文、仍缺发生日的线索。`--stallions` 可单独复查种牡马。`article_titles` 保存去重后的文章编号及标题，`article_pages` 记录每匹马每一页的编号，词表变动后可用 `recheck` 离线重筛。`scan --capture` 会按原速率补读旧页的缺失目录。编辑需打开原文，确认谈的是这匹马，并找出事情发生的日期。核发输入为 JSON 数组，每条含 `horse_id`、`netkeiba_id`、`source_url`、`source_name`、`event_date`、`published_at`、`title`、`event_kind`、`identity_evidence` 和 `date_evidence`，可附 `supporting_sources`。官方档案明确记载事件日期但未署发布日期时，`published_at` 留空。核准记录按发生日进入更新履历和单马档案，超过 30 天的记录归入历史补录。
+`more_pages` 表示还有更早的归档，`archive_end` 表示该来源已到末页，`source_unavailable` 会保留原因和续查页码。检索同时保留展示会、闸试名单等群体标题。`status` 中 `pending` 优先列出标题具名的候选，`awaiting_identity` 单列仅在关联新闻中出现、尚待确认报道对象的候选。`awaiting_event_date` 保留已看过原文、仍缺发生日的线索。`--stallions` 可单独复查种牡马。`article_titles` 保存去重后的文章编号及标题，`article_pages` 记录每匹马每一页的编号，词表变动后可用 `recheck` 离线重筛。`scan --capture` 会按原速率补读旧页的缺失目录。
+
+编辑需打开原文，核对马匹身份与日期。自动检索的优先级不限制人工补录，所有能核对 netkeiba 编号的在册产驹均可收录。核发输入为 JSON 数组，每条含 `horse_id`、`netkeiba_id`、`source_url`、`source_name`、`event_date`、`published_at`、`title`、`event_kind`、`identity_evidence` 和 `date_evidence`，可附 `supporting_sources`。官方档案明确记载事件日期但未署发布日期时，`published_at` 留空。若采访只有刊发日，将 `event_kind` 设为 `reported_update`，`date_kind` 设为 `publication`，填写 `published_at` 并省略 `event_date`。退役、转籍等具体事项仍须核实发生日期。核准记录按发生日或注明的刊发日进入更新履历与单马档案，超过 30 天的记录归入历史补录。
 
 ## 开发与维护
 
@@ -168,6 +170,8 @@ python3 -m http.server 8765 --bind 127.0.0.1
 练马师与马主筛选包含已核实的历史所属，每匹马在同一筛选内只计算一次。Full Profile 将所属、竞赛登记变化和退役后活动分别展示；来源确认日期不等于转厩日期，中央注销也不自动等于永久退役。任职胜场仅在有逐场来源依据时显示，详情见 [生涯资料说明](docs/CAREER_READING_REVIEW.md)。
 
 繁殖母马按配种年度阅读，次年生产结果单独标明；种牡马按供用年度查看配种费与生产数量。有记录的改配、无产驹与子嗣赛绩直接列在所属年份，来源集中在档案末端。桌面赛果保留表格，手机逐场展开完整信息，跨赛事体系仍按日期连续排列。
+
+[历史新闻](updates.html?stream=archive) 可按年份、马匹、关键词筛选补录的新闻和原帖。复制筛选后的链接即可分享当前结果。退役与繁殖档案可在「全部」中勾选「显示历史补录」查阅。
 
 首页「最近动态」连接 [完整更新履历](updates.html)，可按消息日期、马匹和类型筛选。事件日期与资料收录日期分别保存，补入旧资料明确标注。更新记录随相同网站版本发布，不以生成时间宣称上线时间。
 

@@ -217,6 +217,30 @@ class HistoryTests(unittest.TestCase):
         }
         self.assertEqual(archived, {'reported_update': 'news', 'progeny_sale': 'career'})
 
+    def test_interview_uses_publication_date_without_inventing_a_milestone(self):
+        # Reviewed interviews can also cover horses outside the automatic search queue.
+        history.save_json(self.data / 'horses.json', [dict(HORSE, breeding_role=None)])
+        self.assertEqual(history.queue(self.root), [])
+        report = dict(horse_id=1, netkeiba_id=HORSE['netkeiba_id'], published_at='2021-05-26',
+                      supporting_sources=['https://example.org/interview'],
+                      date_kind='publication', event_kind='reported_update', source_url=NEWS,
+                      source_name='通信社', title='德比赛前采访。', date_evidence='报道日期。',
+                      identity_evidence='采访中具名且赛历一致。')
+        for edit in [dict(netkeiba_id='123'), dict(event_date='2021-05-25'), dict(published_at=None), dict(date_kind='other'),
+                     dict(event_kind='retirement'), dict(published_at='2031-05-26')]:
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                history.ingest(self.root, [dict(report, **edit)], DAY)
+        self.assertEqual(history.ingest(self.root, [report, report], DAY), 1)
+        self.assertEqual(history.ingest(self.root, [report], DAY), 0)
+        (item,) = history.read(self.data / 'updates.json')['events']
+        self.assertIsNone(item['event_date'])
+        self.assertEqual(item['supporting_sources'], report['supporting_sources'])
+        self.assertEqual((item['date_kind'], item['published_at'], item['historical']),
+                         ('publication', '2021-05-26', True))
+        self.assertEqual(history.read(self.data / 'updates_recent.json')['events'], [])
+        (profile,) = history.read(self.data / 'horse_news/1.json')['1']
+        self.assertEqual((profile['date_kind'], profile['date']), ('publication', '2021-05-26'))
+
     def test_dated_official_record_can_omit_unknown_publication_date(self):
         report = dict(horse_id=1, netkeiba_id=HORSE['netkeiba_id'], event_date='2025-09-28',
                       event_kind='equestrian_result', source_url='https://example.org/result.pdf',
