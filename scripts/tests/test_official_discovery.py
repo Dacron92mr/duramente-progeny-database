@@ -76,3 +76,72 @@ class OfficialDiscoveryTests(unittest.TestCase):
                 self.assertEqual(signals, [])
                 self.assertEqual([row['status'] for row in sources], ['failed', 'partial'])
                 self.assertIn('response interrupted', sources[1]['documents'][0]['detail'])
+
+    def test_bad_character_map_uses_sire_index_only_for_the_matching_meeting(self):
+        from race_signals import SIRE_RESULTS
+        from sync_meta import summarize
+        damaged = '第５回 中山競馬 第１日\n' + '\ufffd(cid:23)' * 120
+        index = self.sire_table([('2026/12/05', '5中山1'), ('2026/12/05', '5阪神1'),
+                                 ('2026/11/29', '5東京9')])
+        self.client.get.side_effect = [CALENDAR, index]
+        self.client.get_bytes.side_effect = [archive(HEADER), b'%PDF-fixture']
+        horses = [dict(id=7, name='テストホース', netkeiba_id='2020101234')]
+        with patch.dict(sys.modules, {'pdfminer.high_level': Mock(extract_text=Mock(return_value=damaged))}):
+            signals, sources = discover(self.client, horses, DAY, window=1)
+        self.assertEqual([s['status'] for s in sources], ['ok', 'fallback', 'ok'])
+        self.assertEqual(signals, [dict(horse_id=7, source='netkeiba sire', url=SIRE_RESULTS+'2026',
+                                      date='2026-12-05', course='中山', race_id='202606050101', finish='4')])
+        report = dict(finished_at=DAY.isoformat(), batch_acceptable=True, changed_horses=[7],
+                      checked_horses=1, discovery_sources=sources, discovery_start=DAY.isoformat(),
+                      plan=dict(mode='incremental', as_of=DAY.isoformat(), selected=[7], hot=1, cold=0))
+        meta = summarize(report, {}, '')
+        self.assertEqual(meta['last_complete_race_discovery'], DAY.isoformat())
+        self.assertIn('乱码', meta['last_attempt_detail'])
+        self.assertEqual(next(r for r in meta['sources'] if r['name']=='JRA results')['status'], 'fallback')
+        sources[1]['status'] = sources[2]['status'] = 'partial'
+        partial = summarize(report, {}, '')
+        self.assertNotIn('last_complete_race_discovery', partial)
+        self.assertEqual(partial['last_attempt_status'], 'partial')
+
+    @staticmethod
+    def sire_table(dates):
+        return ('<h1>ドゥラメンテ</h1><h2>抽出[中央&nbsp;種牡馬 2026年度 出走レース]</h2>'
+                '<table summary="レース検索結果"><tr><th>馬名</th><th>開催</th><th>日付</th>'
+                '<th>レース名</th><th>着順</th></tr>' + ''.join(
+                f'<tr><td><a href="/horse/2020101234/">テストホース</a></td><td>{course}</td><td>{day}</td>'
+                '<td><a href="/race/202606050101/">特別</a></td><td>4</td></tr>'
+                for day, course in dates) + '</table>')
+
+    def test_sire_index_rejects_wrong_scope_and_keeps_partial_pages_open(self):
+        from race_signals import sire_starters
+        def parse(page):
+            return sire_starters(page, 2026, {('2026-12-05', '5中山1'):'中山'},
+                                 [dict(id=7, name='テストホース', netkeiba_id='2020101234')], 'url')
+        page = self.sire_table([('2026/12/05', '5中山1')])
+        for before, after in [('2020101234','2020101235'), ('テストホース','テスト'),
+                              ('ドゥラメンテ','別の父'), ('出走レース','ダート出走レース'),
+                              ('2026年度','2025年度'), ('着順','別項目')]:
+            with self.subTest(before=before), self.assertRaises(ValueError):
+                parse(page.replace(before, after))
+        self.assertFalse(parse(self.sire_table([('2026/12/05','5中山1')]*20))[1])
+        self.assertFalse(parse(self.sire_table([('2026/11/29','5東京9')]))[1])
+
+    def test_sire_index_spans_pages_and_requires_a_complete_window(self):
+        from html import escape
+        from race_signals import SIRE_RESULTS, sire_starters
+        url = SIRE_RESULTS + '2026'
+        second = url + '&page=2'
+        first = self.sire_table([('2026/12/06','5阪神2')]*20) + f'<a href="{escape(second)}">次</a>'
+        get = Mock(return_value=self.sire_table([('2026/12/05','5中山1'), ('2026/11/29','5東京9')]))
+        def parse():
+            return sire_starters(first, 2026, {('2026-12-05','5中山1'):'中山'},
+                                 [dict(id=7, name='テストホース', netkeiba_id='2020101234')], url, get)
+        rows, complete = parse()
+        get.assert_called_once_with(second)
+        self.assertTrue(complete)
+        self.assertEqual([r['url'] for r in rows], [second])
+        get.return_value = None
+        self.assertEqual(parse(), ([], False))
+        get.return_value = self.sire_table([('2026/12/12','5中山3')])
+        with self.assertRaisesRegex(ValueError, 'page order'):
+            parse()

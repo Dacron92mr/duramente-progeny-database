@@ -1,7 +1,7 @@
 {
-  "last_attempt_at": "2026-12-15T14:44:09.174293+09:00",
-  "last_attempt_status": "partial",
-  "last_success_at": "2026-12-13T09:36:13.900778+09:00",
+  "last_attempt_at": "2026-12-15T20:34:57.502055+09:00",
+  "last_attempt_status": "success",
+  "last_success_at": "2026-12-15T20:34:57.502055+09:00",
   "sources": [
     {
       "key": "media",
@@ -10,18 +10,18 @@
       "detail": "4/4 个检索窗口返回 · 3 次匹配。JRA、ラジオNIKKEI、ジェイエス・アロースタッド、関西大学スポーツ振興グループ",
       "attempts": 4,
       "ok": 4,
-      "entries": 118,
+      "entries": 119,
       "matched": 3
     },
     {
       "key": "keywords",
       "name": "Google News JP",
-      "status": "partial",
-      "detail": "89/91 个检索窗口返回 · 19 次匹配",
+      "status": "ok",
+      "detail": "91/91 个检索窗口返回 · 22 次匹配",
       "attempts": 91,
-      "ok": 89,
-      "entries": 177,
-      "matched": 19
+      "ok": 91,
+      "entries": 189,
+      "matched": 22
     },
     {
       "key": "x_rss",
@@ -35,6 +35,6 @@
     }
   ],
   "scanned_horses": 726,
-  "keyword_horses": 710,
-  "pending_count": 56
+  "keyword_horses": 726,
+  "pending_count": 51
 }

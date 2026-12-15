@@ -1,13 +1,16 @@
 """Discover recent starters in the official JRA meeting reports and NAR results CSV."""
 import csv
 from datetime import datetime, timedelta
+from html import escape
 from io import BytesIO, StringIO
 import re
 import unicodedata
 from zipfile import ZipFile
+from sync_sources import Tables, check_access_challenge, clean
 
 JRA = 'https://www.jra.go.jp/datafile/seiseki/report/'
 NAR = 'https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload'
+SIRE_RESULTS = 'https://db.netkeiba.com/horse/select.html?id=2012104511&mode=en&type=sire&year='
 JRA_COURSES = dict(sapporo='札幌', hakodate='函館', fukushima='福島', niigata='新潟', tokyo='東京',
                    nakayama='中山', chukyo='中京', kyoto='京都', hanshin='阪神', kokura='小倉')
 
@@ -94,9 +97,83 @@ def parse_source(name, url, parser, *args):
         raise ValueError(f'{name} {url}: {exc}') from exc
 
 
+class UnreadableMeeting(ValueError):
+    """A JRA meeting PDF with an unusable embedded character map."""
+
+
 def jra_pdf_starters(blob):
     from pdfminer.high_level import extract_text
+    # Some reports have a readable meeting heading but unmapped glyphs throughout
+    # the race tables. Do not mistake an arbitrary parser failure for this format.
+    first = extract_text(BytesIO(blob), maxpages=1)
+    if (re.search(r'第\d+回\s*\S+競馬\s*第\d+日', first)
+            and first.count('\ufffd') >= 100 and first.count('(cid:') >= 100
+            and not re.search('[牝牡]', first)):
+        raise UnreadableMeeting('JRA result PDF has an unreadable character map')
     return jra_starters(extract_text(BytesIO(blob), maxpages=64))
+
+
+def sire_page(page, year, meetings, by_id, url):
+    check_access_challenge(page)
+    headings = [clean(s) for s in re.findall(r'<h[12]\b[^>]*>(.*?)</h[12]>', page, re.S | re.I)]
+    if 'ドゥラメンテ' not in headings or f'抽出[中央種牡馬{year}年度出走レース]' not in headings:
+        raise ValueError('unexpected sire or race index')
+    parser = Tables()
+    parser.feed(page)
+    tables = [t['rows'] for t in parser.tables if t['attrs'].get('summary') == 'レース検索結果']
+    if len(tables) != 1 or len(tables[0]) < 2:
+        raise ValueError('sire result table missing')
+    header, *rows = tables[0]
+    fields = [clean(c['text']) for c in header]
+    if any(fields.count(k) != 1 for k in ('日付', '開催', '馬名', 'レース名', '着順')):
+        raise ValueError('sire result columns changed')
+    found, dates = [], []
+    for cells in rows:
+        if len(cells) != len(fields):
+            raise ValueError('sire result row length changed')
+        row = dict(zip(fields, cells))
+        day = datetime.strptime(clean(row['日付']['text']), '%Y/%m/%d').date().isoformat()
+        if not day.startswith(str(year)) or (dates and day > dates[-1]):
+            raise ValueError('unexpected sire index date order')
+        dates.append(day)
+        meeting = clean(row['開催']['text'])
+        if (day, meeting) not in meetings:
+            continue
+        horse_link = re.fullmatch(r'(?:https://db\.netkeiba\.com)?/horse/(\d{10})/', next(iter(row['馬名']['links']), ''))
+        race_link = re.fullmatch(r'(?:https://db\.netkeiba\.com)?/race/(\d{12})/', next(iter(row['レース名']['links']), ''))
+        horse = horse_link and by_id.get(horse_link[1])
+        if not horse or clean(horse['name']) != clean(row['馬名']['text']) or not race_link:
+            raise ValueError('sire result identity mismatch')
+        found.append(dict(horse_id=horse['id'], date=day, course=meetings[day, meeting],
+                          source='netkeiba sire', url=url, race_id=race_link[1],
+                          finish=clean(row['着順']['text'])))
+    return found, dates
+
+
+def sire_starters(page, year, meetings, horses, url, read_next=None):
+    """Use the sire index only to select profiles. Never import a result from it."""
+    by_id = {str(h['netkeiba_id']): h for h in horses if h.get('netkeiba_id')}
+    days = [day for day, _ in meetings]
+    found, previous, newest = [], None, None
+    current = url
+    for number in range(1, 11):
+        rows, dates = sire_page(page, year, meetings, by_id, current)
+        if previous and dates[0] > previous:
+            raise ValueError('unexpected sire index page order')
+        found.extend(rows)
+        newest = newest or dates[0]
+        previous = dates[-1]
+        if previous < min(days) or len(dates) < 20:
+            return found, newest >= max(days)
+        # Only request a known, same-year URL explicitly linked by the previous page.
+        current = f'{url}&page={number+1}'
+        if not read_next or number == 10 or f'href="{escape(current)}"' not in page:
+            break
+        page = read_next(current)
+        if not page:
+            break
+    # A truncated index can supply leads, but cannot move the checkpoint.
+    return found, False
 
 
 def discovery_window(today, meta):
@@ -131,16 +208,26 @@ def discover(client, horses, today, window=5):
         if calendar is None:
             continue
         meetings = parse_source(record['name'], url, jra_meetings, calendar, year, start, today)
+        unreadable = {}
         for day, pdf in meetings:
             doc = {'name': record['name'], 'date': day, 'url': pdf}
             record['documents'].append(doc)
             blob = read_source(doc, client.get_bytes)
             if blob is None:
                 continue
-            starters = parse_source(doc['name'], pdf, jra_pdf_starters, blob)
-            course_key = re.search(r'-\d+([a-z]+)\d+\.pdf$', pdf, re.I)[1].lower()
+            meet, course_key, number = re.search(r'-(\d+)([a-z]+)(\d+)\.pdf$', pdf, re.I).groups()
+            course_key = course_key.lower()
             if course_key not in JRA_COURSES:
                 raise ValueError(f"JRA results {pdf}: unknown racecourse {course_key}")
+            try:
+                starters = jra_pdf_starters(blob)
+            except UnreadableMeeting as exc:
+                course = JRA_COURSES[course_key]
+                unreadable[day, f'{int(meet)}{course}{int(number)}'] = course
+                doc.update(status='unreadable', detail=str(exc))
+                continue
+            except Exception as exc:
+                raise ValueError(f"JRA results {pdf}: {exc}") from exc
             selected = []
             for name, sex, age in sorted(starters):
                 horse = by_name.get(name)
@@ -151,4 +238,24 @@ def discover(client, horses, today, window=5):
             signals.extend(selected)
             doc.update(status='ok', starter_names=len(starters), matches=len(selected))
         record['status'] = 'partial' if any(d['status'] != 'ok' for d in record['documents']) else 'ok'
+        if unreadable:
+            index = SIRE_RESULTS + str(year)
+            fallback = {'name': 'netkeiba sire', 'url': index}
+            sources.append(fallback)
+            page = read_source(fallback, client.get)
+            if page is None:
+                continue
+            def read_next(next_url):
+                doc = {'name': fallback['name'], 'url': next_url}
+                fallback.setdefault('documents', []).append(doc)
+                body = read_source(doc, client.get)
+                if body:
+                    doc['status'] = 'ok'
+                return body
+            found, covered = parse_source(fallback['name'], index, sire_starters, page, year,
+                                          unreadable, horses, index, read_next)
+            signals.extend(found)
+            fallback.update(status='ok' if covered else 'partial', matches=len(found))
+            if covered and all(d['status'] in ('ok', 'unreadable') for d in record['documents']):
+                record['status'] = 'fallback'
     return signals, sources

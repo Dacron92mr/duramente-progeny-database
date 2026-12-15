@@ -51,6 +51,26 @@ def order_timestamp(value):
     return parsed if parsed.tzinfo is not None else parsed.replace(tzinfo=timezone.utc)
 
 
+def failure_detail(errors):
+    # Keep raw exceptions, filesystem paths and request URLs in the private report.
+    error = next(iter(errors), {})
+    reason = error.get('reason', '')
+    if reason.startswith('JRA results '):
+        if 'pdfminer' in reason:
+            return '无法加载 JRA 成绩表的 PDF 阅读组件。'
+        return '未能解析 JRA 成绩表，已保留原赛绩。'
+    if reason.startswith('NAR results '):
+        return '未能解析地方赛成绩表，已保留原赛绩。'
+    if reason.startswith('netkeiba sire '):
+        return '未能核实中央赛备用出赛名单，已保留原赛绩。'
+    return {
+        'JRA freshness check': 'JRA 重赏胜绩复核未通过，已保留原赛绩。',
+        'netkeiba': '逐马赛绩核对未通过，已保留原赛绩。',
+        'dataset validation': '赛绩与汇总统计校验未通过，已保留原赛绩。',
+        'publication': '未能发布本轮赛绩。',
+    }.get(error.get('source'), '赛绩同步未完成，已保留上次核对数据。')
+
+
 def summarize(report, previous, run_url, event=None):
     finished = report['finished_at']
     if previous.get('last_attempt_at') and order_timestamp(previous['last_attempt_at']) >= order_timestamp(finished):
@@ -79,13 +99,19 @@ def summarize(report, previous, run_url, event=None):
     else:
         jra = ('skipped', '本轮未核对官方赛果')
     sources.append({'name': 'JRA', 'status': jra[0], 'detail': jra[1]})
-    for name in ('JRA results', 'NAR results'):
+    for name in ('JRA results', 'NAR results', 'netkeiba sire'):
         items = [r for r in report.get('discovery_sources', []) if r['name'] == name]
         if not items: continue
         statuses = {r['status'] for r in items}
         status = 'ok' if statuses == {'ok'} else 'failed' if statuses == {'failed'} else 'partial'
         matches = sum(r.get('matches', sum(d.get('matches', 0) for d in r.get('documents', []))) for r in items)
         detail = f'官方成绩目录匹配 {matches} 条出赛记录' if status == 'ok' else '官方目录未完全取得，保留轮转复核'
+        if name == 'JRA results' and 'fallback' in statuses and statuses <= {'ok', 'fallback'}:
+            status = 'fallback'
+            count = sum(d.get('status') == 'unreadable' for r in items for d in r.get('documents', []))
+            detail = f'{count} 份成绩表文字无法识别，已按 JRA 赛程匹配备用出赛名单。'
+        if name == 'netkeiba sire':
+            detail = f'产驹出赛表匹配 {matches} 条，逐马复核后才收录。' if status == 'ok' else '备用名单覆盖不全，将在下轮补查。'
         sources.append({'name': name, 'status': status, 'detail': detail})
     meta = {
         **previous, 'last_attempt_at': finished, 'run_url': run_url, 'sources': sources,
@@ -93,6 +119,9 @@ def summarize(report, previous, run_url, event=None):
         'last_attempt_status': 'skipped' if report.get('skipped') else 'success' if accepted else 'failed',
     }
     meta.pop('last_attempt_detail', None)
+    meta.pop('race_review', None)
+    if not accepted and not report.get('skipped'):
+        meta['last_attempt_detail'] = failure_detail(errors)
     if event:
         meta['last_attempt_event'] = event
     else:
@@ -106,9 +135,13 @@ def summarize(report, previous, run_url, event=None):
     if 'plan' in report:
         plan = report['plan']
         directories = report.get('discovery_sources', [])
-        if (accepted and plan['mode'] == 'incremental' and report.get('discovery_start')
-                and directories and all(row.get('status') == 'ok' for row in directories)):
-            meta['last_complete_race_discovery'] = plan['as_of']
+        if accepted and plan['mode'] == 'incremental' and report.get('discovery_start') and directories:
+            if all(row.get('status') in ('ok', 'fallback') for row in directories):
+                meta['last_complete_race_discovery'] = plan['as_of']
+                if any(row.get('status') == 'fallback' for row in directories):
+                    meta['last_attempt_detail'] = 'JRA 成绩表有乱码，本轮用 netkeiba 产驹出赛表补查中央赛。'
+            elif not report.get('skipped'):
+                meta.update(last_attempt_status='partial', last_attempt_detail='部分出赛名单未能完整核对，下轮将从上次完整记录补查。')
         if accepted and report.get('deferred_official_results'):
             meta['last_attempt_status'] = 'partial'
         meta['race_review'] = {'mode':plan['mode'], 'hot':plan['hot'], 'cold':plan['cold'],

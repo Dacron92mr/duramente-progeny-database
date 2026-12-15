@@ -7,6 +7,7 @@ from http.client import HTTPException
 import json
 import os
 from pathlib import Path
+import time
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
@@ -42,12 +43,21 @@ def write(path, value):
 
 
 def checked_feed(job, download):
-    try:
-        body = download(job['url'])
-        entries = jra_entries(body) if job['label'] == 'JRA' else rss_entries(body)
-        return entries, ''
-    except (ValueError, OSError, HTTPException, SyntaxError) as exc:
-        return [], 'HTTP ' + str(exc.code) if isinstance(exc, HTTPError) else type(exc).__name__
+    # Count a search window once, even if a transient failure needs a second request.
+    # Never retry access restrictions, invalid feeds or optional private bridges.
+    delays = (2, 8) if job['key'] == 'keywords' else ()
+    for attempt in range(len(delays) + 1):
+        try:
+            body = download(job['url'])
+            entries = jra_entries(body) if job['label'] == 'JRA' else rss_entries(body)
+            return entries, '', attempt
+        except (ValueError, OSError, HTTPException, SyntaxError) as exc:
+            transient = (exc.code in (408, 500, 502, 503, 504) if isinstance(exc, HTTPError)
+                         else isinstance(exc, (OSError, HTTPException)))
+            if not transient or attempt == len(delays):
+                error = 'HTTP ' + str(exc.code) if isinstance(exc, HTTPError) else type(exc).__name__
+                return [], error, attempt
+            time.sleep(delays[attempt])
 
 
 def collect(root, raw_x='', *, download=fetch, now=None, days=7, horse_ids=None):
@@ -89,12 +99,15 @@ def collect(root, raw_x='', *, download=fetch, now=None, days=7, horse_ids=None)
     with ThreadPoolExecutor(max_workers=3) as pool:
         while jobs:
             followups = []
-            for job, (entries, error) in zip(jobs, pool.map(lambda job: checked_feed(job, download), jobs)):
+            for job, (entries, error, retries) in zip(jobs, pool.map(lambda job: checked_feed(job, download), jobs)):
                 key = job['key']
                 state = stats[key]
                 state['attempts'] += 1
                 state['entries'] += len(entries)
                 item = dict(source=job['label'], entries=len(entries), error=error)
+                if retries:
+                    item['retries'] = retries
+                    state['retries'] = state.get('retries', 0) + retries
                 if key == 'keywords':
                     item['horse_ids'] = job['members']
                 checks.append(item)
@@ -173,6 +186,12 @@ def collect(root, raw_x='', *, download=fetch, now=None, days=7, horse_ids=None)
                 for r in checks
                 if r['source'] in PUBLISHERS
             )
+        if key == 'keywords':
+            if s.get('retries'):
+                detail += f" · 重试 {s['retries']} 次"
+            failures = sorted({r['error'] for r in checks if r.get('horse_ids') and r['error']})
+            if failures:
+                detail += ' · 未返回原因 ' + '、'.join(failures)
         sources.append(dict(key=key, name=labels[key], status=status, detail=detail, **s))
     return dict(
         finished_at=(now if fixed_time else datetime.now(JST)).isoformat(),

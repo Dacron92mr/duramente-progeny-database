@@ -32,7 +32,7 @@
 .updates-filters input, .updates-filters select { min-width: 0; min-height: 36px; }
 .updates-filters .show-history { display: flex; align-items: center; gap: 6px; min-height: 36px; }
 .show-history input { height: 15px; min-height: 15px; width: 15px; accent-color: var(--accent); }
-.updates-count { margin-block: 12px 24px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.updates-count { display: flex; flex-wrap: wrap; gap: 5px 16px; justify-content: space-between; margin-block: 12px 24px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .update-day { color: var(--muted); font-size: 13px; font-weight: 600; margin: 26px 0 2px; padding-bottom: 8px; border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-height) + 16px); }
 .update-day:first-child { margin-top: 0; }
 .update-row { padding: 16px 0 17px; }
