@@ -21,7 +21,7 @@
 .news-submit-dialog footer { display: flex; justify-content: flex-end; margin-top: 20px; }
 .news-submit-dialog [type="submit"] { display: inline-flex; align-items: center; gap: 5px; border: 0; border-radius: 8px; padding: 9px 13px; background: var(--ink); color: var(--panel); font-size: 13px; font-weight: 600; }
 .news-submit-dialog [type="submit"] .ui-icon { width: 14px; height: 14px; }
-.update-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; scroll-margin-top: calc(var(--header-height) + 12px); }
+.update-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; scroll-margin-top: calc(var(--header-height) + 12px); }
 .stream-switch { display: inline-flex; padding: 3px; border-radius: 9px; background: var(--neutral-chip); }
 .stream-switch button { min-height: 30px; border: 0; border-radius: 7px; padding: 4px 15px; color: var(--muted); background: transparent; font-size: 13px; }
 .stream-switch button[aria-pressed="true"] { background: var(--panel); box-shadow: var(--selection-shadow); color: var(--ink); font-weight: 600; }
@@ -30,6 +30,8 @@
 .updates-filters { margin-block: 14px 0; display: grid; grid-template-columns: minmax(120px, 1fr) minmax(140px, 1.4fr) minmax(120px, 1fr) auto; align-items: end; gap: 12px; }
 .updates-filters label { display: grid; gap: 5px; min-width: 0; color: var(--muted); font-size: 12px; }
 .updates-filters input, .updates-filters select { min-width: 0; min-height: 36px; }
+.archive-filters { grid-template-columns: minmax(110px, .7fr) minmax(155px, 1fr) minmax(160px, 1.4fr); }
+.archive-filters input[type="search"] { appearance: none; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px; }
 .updates-filters .show-history { display: flex; align-items: center; gap: 6px; min-height: 36px; }
 .show-history input { height: 15px; min-height: 15px; width: 15px; accent-color: var(--accent); }
 .updates-count { display: flex; flex-wrap: wrap; gap: 5px 16px; justify-content: space-between; margin-block: 12px 24px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
@@ -81,6 +83,8 @@
   .news-submit-dialog input:not([type="hidden"]), .news-submit-dialog textarea { font-size: 16px; }
   .updates-filters { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .update-filter-button, .stream-switch button, .update-pages button { min-height: 40px; }
-  .stream-switch button { padding-inline: 12px; }
+  .archive-filters label:has(input[type="search"]) { grid-column: 1 / -1; }
+  .archive-filters input[type="search"] { font-size: 16px; }
+  .stream-switch button { padding-inline: clamp(6px, 2vw, 12px); }
   .update-row { padding-block: 13px; }
 }

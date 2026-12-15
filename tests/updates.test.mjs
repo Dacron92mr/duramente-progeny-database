@@ -115,3 +115,31 @@ test('latest published dates separate race days and news, ignoring backfill and 
   assert.match(newsSyncContent({pending_count:2}), /待审线索经核实/);
   assert.match(raceSyncSummary({last_attempt_status:'failed',last_attempt_detail:'<错误>'}), /&lt;错误&gt;/);
 });
+
+test('news archive searches by event year or publication year without leaking registrations or race rows', () => {
+  const interview = {type:'news', category:'news', horse_id:1, horse_name:'ドゥレッツァ',
+    date_kind:'publication', published_at:'2024-03-06', recorded_at:'2026-12-15',
+    historical:true, title:'赢下菊花赏后休整', source_name:'ラジオNIKKEI'};
+  const oldPost = {...interview, category:'x', horse_id:3, date_kind:'event', event_date:'2023-12-31'};
+  const rows = [interview, oldPost, {...interview, historical:false}, {...interview, category:'career'},
+    {...interview, type:'race', category:'race'}];
+  const stream = 'archive';
+  assert.deepEqual(filterUpdates(rows,{stream}), [interview, oldPost]);
+  assert.deepEqual(filterUpdates(rows,{stream,year:'2023'}), [oldPost]);
+  assert.deepEqual(filterUpdates(rows,{stream,year:'2024',q:'菊花赏'}), [interview]);
+  assert.deepEqual(filterUpdates(rows,{stream,horse:'1',q:' ｎｉｋｋｅｉ '}), [interview]);
+  assert.deepEqual(filterUpdates(rows,{stream,horse:'1',q:'ドゥレッツァ'}), [interview]);
+  assert.deepEqual(filterUpdates(rows,{stream,year:'2026'}), []);
+  assert.deepEqual(filterUpdates(rows,{q:'abc',year:'2020'}), [rows[2]]);
+});
+
+test('archived stories keep primary and secondary references with no duplicates or unsafe links', () => {
+  const source_url = 'https://www.radionikkei.jp/keiba_article/news/story.html';
+  const farm = 'https://uma-furusato.com/winner/story.html';
+  const story = { title:'赛后采访', historical:true, source_url, supporting_sources:[farm, farm, source_url, 'javascript:alert(1)'] };
+  const html = updateRows([story], {archive:true});
+  assert.equal(html.match(/data-link-purpose="source"/g).length, 2);
+  assert.match(html, /牧场访谈/);
+  assert.doesNotMatch(html, /javascript:|新增历史资料/);
+  assert.match(updateRows([story]), /新增历史资料/);
+});
