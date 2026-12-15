@@ -29240,7 +29240,10 @@
       "category": "news",
       "date_basis": "按来源记载的事件日期。",
       "verified_at": "2026-12-15",
-      "historical": true
+      "historical": true,
+      "supporting_sources": [
+        "https://x.com/HorseRacing_JPN/status/1840296122084143296"
+      ]
     },
     {
       "horse_id": 6,
@@ -31980,6 +31983,54 @@
       "category": "news",
       "date_basis": "按原文刊发日期，未确定具体发生日。",
       "verified_at": "2026-12-16",
+      "historical": true
+    },
+    {
+      "id": "x-1509361531095752707-horse-4",
+      "horse_id": 4,
+      "date": "2022-03-31",
+      "published_at": "2022-03-31",
+      "published_at_jst": "2022-03-31T11:46:46.251+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/korohitokuchi/status/1509361531095752707",
+      "source_name": "ころりんく（马名获选的投稿者） · @korohitokuchi",
+      "source_handle": "@korohitokuchi",
+      "category": "x",
+      "title": "ころりんく分享了 Sunday Racing 寄来的自由岛命名证书。这位投稿者在 3 月 4 日写过，自己给ヤンキーローズ这匹女儿提的名字获选了。",
+      "verified_at": "2026-12-16",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://jra.jp/JRADB/accessU.html?CNAME=pw01dud002020103656/B3",
+        "https://x.com/korohitokuchi/status/1499545282622914565"
+      ],
+      "netkeiba_id": "2020103656",
+      "historical": true
+    },
+    {
+      "id": "x-1509489137015222279-horse-4",
+      "horse_id": 4,
+      "date": "2022-03-31",
+      "published_at": "2022-03-31",
+      "published_at_jst": "2022-03-31T20:13:49.873+09:00",
+      "date_kind": "event",
+      "date_basis": "日期取自原帖所述事项。",
+      "source_url": "https://x.com/korohitokuchi/status/1509489137015222279",
+      "source_name": "ころりんく（马名获选的投稿者） · @korohitokuchi",
+      "source_handle": "@korohitokuchi",
+      "category": "x",
+      "title": "ころりんく写道，自由岛当天从北海道转往天荣中转，下一站是信乐。",
+      "verified_at": "2026-12-16",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "event_date": "2022-03-31",
+      "supporting_sources": [
+        "https://jra.jp/JRADB/accessU.html?CNAME=pw01dud002020103656/B3"
+      ],
+      "netkeiba_id": "2020103656",
       "historical": true
     }
   ]
