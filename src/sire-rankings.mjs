@@ -26,9 +26,12 @@ function yearChoices(years, history, key, selected) {
 }
 
 function categoryData(category, top, history) {
-  const results = top.rows.filter(r=>r.category===category);
+  // Only the 2018–2022 crops could have raced as two-year-olds.
+  const inScope = r => r.category === category &&
+    (!category.startsWith('two_year_') || (r.year >= 2020 && r.year <= 2024));
+  const results = top.rows.filter(inScope);
   const years = [...new Set(results.map(r=>r.year))].sort((a,b)=>a-b);
-  const ranks = history.history.filter(r=>r.category===category);
+  const ranks = history.history.filter(inScope);
   const championYear = ranks.find(r=>r.rank===1)?.year;
   return {results,years,ranks,defaultYear:years.includes(championYear) ? championYear : years.at(-1)};
 }
@@ -58,18 +61,19 @@ export function rankingExhibits(history, top) {
   }).join('');
 }
 
+const earningsFormat = new Intl.NumberFormat('en-US', {minimumFractionDigits:1, maximumFractionDigits:1});
 function metricValue(value, field) {
   if (!Number.isFinite(value)) return '—';
   if (field==='winner_rate') return formatNumber(value*100,1)+'%';
   if (field==='ei') return value.toFixed(2);
-  return formatNumber(value,field==='earnings'?1:0);
+  return field === 'earnings' ? earningsFormat.format(value) : formatNumber(value,0);
 }
 
 function rankTable(rows, metric) {
   if (!rows.length) return '<p>此年榜单尚待收录。</p>';
   const peak = Math.max(0,...rows.map(r=>r[metric] ?? 0));
   const heading = metrics[metric]+(unit[metric] && metric!=='winner_rate' ? ' · '+unit[metric] : '');
-  return `<table class="sire-board-table"><thead><tr><th scope="col">名次</th><th scope="col">种牡马</th><th scope="col">${heading}</th></tr></thead>
+  return `<table class="sire-board-table" data-metric="${metric}"><thead><tr><th scope="col">名次</th><th scope="col">种牡马</th><th scope="col">${heading}</th></tr></thead>
     <tbody>${rows.map(row=>{
       const value = row[metric];
       const fill = Number.isFinite(value) && peak>0 ? 100*value/peak : 0;

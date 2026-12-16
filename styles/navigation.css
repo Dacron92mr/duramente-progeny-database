@@ -21,7 +21,6 @@
 .command-kind {white-space:nowrap}
 .command-alias {display:block}
 .command-meta {display:flex; align-items:center; gap:10px; margin:3px 0; font-variant-numeric:tabular-nums}
-.command-grade {font-size:10px; font-weight:600; color:var(--ink); background:var(--neutral-chip); padding:1px 6px; border-radius:8px}
 .active-horse-dot {display:inline-block; flex:none; height:6px; width:6px; border-radius:50%; vertical-align:middle; background:#328566}
 [data-theme=dark] .active-horse-dot {background:#72c9a8}
 .horse-name .active-horse-dot {margin-inline-start:5px; vertical-align:.16em}

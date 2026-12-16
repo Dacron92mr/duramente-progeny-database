@@ -61,7 +61,7 @@ export function chartMaterials(input, theme, reduce) {
       next.areaStyle = {...item.areaStyle, color:gradient(color,false,true),opacity:1};
     }
     if (item.type === 'bar') {
-      next.barMaxWidth = Math.min(item.barMaxWidth || 18, 18);
+      next.barMaxWidth = item.stack && item.barWidth ? item.barMaxWidth : Math.min(item.barMaxWidth || 18, 18);
       // Rounded outer ends keep adjacent segments flush in a stacked distribution.
       const lastSegment = !item.stack || !input.series.slice(index+1).some(s => s.stack === item.stack);
       const radius = lastSegment ? (horizontal ? [0,9,9,0] : [9,9,0,0]) : 0;

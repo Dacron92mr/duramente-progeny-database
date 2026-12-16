@@ -9,7 +9,7 @@ test('class levels use compact labels and retain unrelated race parentheses',()=
  assert.doesNotMatch(majorWinLabel('条件不明'),/grade-pill/);
 });
 test('Icon Taylor JBC annotation is specific to verified horse/race',()=>{
- assert.match(majorWinLabel('JBCレディスクラシック',{id:8}),/JpnI/);
+ assert.match(majorWinLabel('JBCレディスクラシック',{id:8}),/Jpn1/);
  assert.doesNotMatch(majorWinLabel('JBCレディスクラシック',{id:99}),/grade-pill/);
 });
 import {renderNotableSiblings} from '../src/horse-profile.mjs';

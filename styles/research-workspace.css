@@ -4,7 +4,6 @@
 .map-canvas-card,.map-detail {scroll-margin-top:72px;}
 
 .rank-history {padding:12px 18px;}.rank-history-row {display:grid;grid-template-columns:60px 85px 1fr;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);font-size:13px;}.rank-champion {background:var(--selection);color:var(--accent);font-weight:700;}
-.graded-mobile-tabs {display:flex!important;}.graded-dual-timelines {display:block!important;}.graded-timeline-column {display:none!important;}.graded-timeline-column.is-active {display:block!important;}.graded-events {border-left:0!important;padding-left:0!important;}.graded-event::before {display:none!important;}
 
 /* Racecourse exhibits */
 .jurisdiction-cards {
@@ -54,5 +53,3 @@
   .overseas-horse li > div { grid-column: 1 / -1; grid-row: 2; }
   .course-analysis-heading { flex-wrap: wrap; gap: 8px; }
 }
-.graded-event .event-horse {background:transparent;border:0;border-radius:0;padding:0;color:var(--accent);text-decoration:underline;white-space:normal;text-align:left;}
-@media(min-width:900px){.graded-timeline-column .graded-event {grid-template-columns:44px 90px minmax(0,1.4fr) minmax(0,1fr) 130px;min-height:48px;}.graded-timeline-column .event-horse,.graded-timeline-column .event-meeting {grid-column:auto;}}

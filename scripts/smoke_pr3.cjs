@@ -16,11 +16,25 @@ const{chromium,webkit}=require('playwright'),assert=require('node:assert/strict'
   }
   const juvenile=page.locator('[data-rank-group="Juvenile"]');
   assert.equal(await juvenile.locator('[data-rank-year][aria-pressed=true]').getAttribute('data-rank-year'),'2022');
-  const verifiedYears=require('../data/analytics/leading_sire_top10.json').rows.filter(r=>r.category==='two_year_all').map(r=>String(r.year));
+  const verifiedYears=['2020','2021','2022','2023','2024'];
   assert.deepEqual(await juvenile.locator('[data-rank-year]').evaluateAll(buttons=>buttons.map(b=>b.dataset.rankYear)),[...new Set(verifiedYears)].sort());
-  await juvenile.locator('[data-rank-year="2026"]').click();
+  for(const scope of ['two_year_jra','two_year_all']){
+    await juvenile.locator('[data-rank-category="'+scope+'"]').click();
+    const axis=await juvenile.locator('.ranking-trend .chart-canvas').evaluate(el=>window.echarts.getInstanceByDom(el).getOption().xAxis[0].data.map(String));
+    assert.deepEqual(axis,verifiedYears);
+    assert.equal(await juvenile.locator('[data-rank-year]').count(),5);
+  }
+  const annual=page.locator('[data-rank-group="Annual"]');
+  assert(await annual.locator('[data-rank-year="2026"]').count());
+  const amounts=await annual.locator('.rank-value').allTextContents();
+  assert.deepEqual(amounts.slice(0,2),['446,028.8','439,925.0']);
+  assert(amounts.every(a=>/\.\d$/.test(a)));
+  const measures=await annual.locator('.rank-measure').evaluateAll(rows=>rows.map(r=>[...r.querySelectorAll('.rank-bar-meter,.rank-value,i')].map(el=>el.getBoundingClientRect().width)));
+  assert(measures.every(([track,fill,value])=>track>0 && track===measures[0][0] && value===measures[0][2]));
+  assert(measures[0][1]>measures[1][1]);
+  await juvenile.locator('[data-rank-year="2024"]').click();
   assert.equal(await juvenile.locator('tbody tr').count(),10);
-  assert.match(await juvenile.locator('[data-selected-season]').innerText(), /2026 年/);
+  assert.match(await juvenile.locator('[data-selected-season]').innerText(), /2024 年/);
   await juvenile.locator('[data-rank-year="2022"]').click();
   assert.match(await juvenile.locator('[data-selected-season]').innerText(), /2022 年.*冠军/s);
   assert.match(await juvenile.locator('tbody tr').first().innerText(),/ドゥラメンテ.*冠军/s);
@@ -41,6 +55,31 @@ const{chromium,webkit}=require('playwright'),assert=require('node:assert/strict'
   assert.equal(new URL(page.url()).searchParams.get('horse'),'15');
   await page.keyboard.press('Escape');
   if(width===1440){await page.locator('#cumulativeMilestoneTimeline').scrollIntoViewIfNeeded();await page.screenshot({path:`${out}/milestones-${theme}.png`});}
+  await page.locator('[data-sire-section="graded"]').click();
+  const timeline = page.locator('.graded-timeline-column.is-active');
+  await timeline.locator('.graded-event .grade-pill').first().waitFor();
+  assert(await timeline.locator('.grade-special').count()>0);
+  await page.locator('#gradedWinsMobileTabs [data-mode=horse]').click();
+  assert.equal(await timeline.getAttribute('data-graded-column'),'horse');
+  await page.goto(base+'?view=pedigree&pedigree=bms');
+  const shares=page.locator('#bmsCropShareChart');
+  await shares.locator('canvas').waitFor();
+  const options=await shares.evaluate(el=>{
+    const {series,xAxis,yAxis}=window.echarts.getInstanceByDom(el).getOption();
+    return {years:xAxis[0].data, max:yAxis[0].max,
+      types:series.map(s=>s.type+':'+s.stack),
+      totals:xAxis[0].data.map((_,i)=>series.reduce((n,s)=>n+s.data[i].count,0)),
+      sums:xAxis[0].data.map((_,i)=>series.reduce((n,s)=>n+s.data[i].value,0))};
+  });
+  assert.deepEqual(options.years,['2018','2019','2020','2021','2022']);
+  assert.deepEqual(options.types,Array(6).fill('bar:crop'));
+  assert.equal(options.max,100);
+  assert(options.sums.every(n=>Math.abs(n-100)<1e-8));
+  assert.deepEqual(options.totals,[189,202,122,118,95]);
+  await page.locator('#bmsShareView [value=trend]').click();
+  assert.equal(await shares.evaluate(el=>window.echarts.getInstanceByDom(el).getOption().series[0].type),'line');
+  await page.locator('#bmsShareView [value=stack]').click();
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.goto(base+'?view=production&production=club');await page.locator('#productionContent[data-loaded]').waitFor();assert.equal(await page.locator('#clubSankeyOwner').inputValue(),'all');
   const clubKpis = page.locator('.club-summary-band');
   assert(await clubKpis.evaluate(el => el.getBoundingClientRect().bottom <= document.querySelector('#clubFarmExhibit').getBoundingClientRect().top));
@@ -60,7 +99,7 @@ const{chromium,webkit}=require('playwright'),assert=require('node:assert/strict'
   assert(await farmChart.evaluate(el => el.parentElement.scrollHeight > el.parentElement.clientHeight));
 
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await page.goto(base+'?horse=8&profile=full');await page.locator('.profile-columns').waitFor();assert.match(await page.locator('.profile-highlight .grade-pill').innerText(),/JpnI/);await page.locator('[data-race-records] .race-open').first().waitFor();assert.match(await page.locator('#profile-racing .race-table').textContent(),/JpnI/);
+  await page.goto(base+'?horse=8&profile=full');await page.locator('.profile-columns').waitFor();assert.match(await page.locator('.profile-highlight .grade-pill').innerText(),/Jpn1/);await page.locator('[data-race-records] .race-open').first().waitFor();assert.match(await page.locator('#profile-racing .race-table').textContent(),/Jpn1/);
   await page.goto(base+'?horse=1&profile=full');await page.locator('.notable-siblings').waitFor();assert.match(await page.locator('.notable-siblings').innerText(),/Melody Lane/);
   await page.goto(base+'?horse=40');await page.locator('.profile-quick').waitFor();assert.match(await page.locator('#detail').innerText(),/富士/);
   assert(await page.locator('#drawerPanel').evaluate(e=>e.scrollWidth<=e.clientWidth));

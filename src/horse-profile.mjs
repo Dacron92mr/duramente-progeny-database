@@ -5,7 +5,7 @@ import {icon} from './icons.mjs';
 import {renderAffiliations,renderRegistration} from './life-records.mjs';
 import { labels, conceptIntro } from './ux-copy.mjs';
 import { escapeHtml as html, uiValue, careerSummaryText, prize, formatNumber } from './format.mjs';
-import { majorWinLabel, affiliationBadge } from './racing-ui.mjs';
+import { majorWinLabel, affiliationBadge, gradePill } from './racing-ui.mjs';
 const fact = (label,value) => {
   if (!value || String(value).trim() === '—') return '';
   return `<div class="profile-fact"><dt>${label}</dt><dd>${value}</dd></div>`;
@@ -204,7 +204,7 @@ function siblingRace(record) {
     ? `<a class="sibling-source" href="${html(record.designation_source)}" data-link-purpose="source" target="_blank" rel="noreferrer">国际编目 ${html(grade)} ${icon('external')}</a>`
     : '';
   return `<div class="sibling-result">
-    <span class="sibling-grade" data-grade="${html(grade)}">${html(record.grade)}</span>
+    <span class="sibling-grade">${gradePill(record.grade)}</span>
     <div class="sibling-race">
       <a href="${html(record.source_url)}" data-link-purpose="source" target="_blank" rel="noreferrer">${html(name)} ${icon('external')}</a>
       <div class="sibling-race-date"><time datetime="${dateKey(record.date)}">${html(record.date)}</time>${designation}</div>

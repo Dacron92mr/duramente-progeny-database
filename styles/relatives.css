@@ -35,13 +35,13 @@
 }
 .sibling-result {
   display: grid;
-  grid-template-columns: 3.1em minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: start;
   gap: 7px;
   margin-top: 10px;
   font-variant-numeric: tabular-nums;
 }
-.sibling-grade, .sibling-place {
+.sibling-place {
   justify-self: start;
   min-width: 32px;
   padding: 0 6px;
@@ -52,22 +52,6 @@
   text-align: center;
   white-space: nowrap;
   line-height: 20px;
-}
-.sibling-grade {
-  justify-self: center;
-  background: var(--neutral-chip);
-}
-.sibling-grade[data-grade="G1"] {
-  color: var(--gold);
-  background: color-mix(in srgb, var(--gold) 14%, var(--panel));
-}
-.sibling-grade[data-grade="G2"] {
-  color: color-mix(in srgb, #3b74b8 68%, var(--ink));
-  background: color-mix(in srgb, #3b74b8 12%, var(--panel));
-}
-.sibling-grade[data-grade="G3"] {
-  color: color-mix(in srgb, #26866a 66%, var(--ink));
-  background: color-mix(in srgb, #26866a 12%, var(--panel));
 }
 .sibling-place { box-shadow: inset 0 0 0 1px var(--hairline); }
 .sibling-place.is-win { background: var(--accent); color: var(--panel); box-shadow: none; }
@@ -99,5 +83,5 @@
 @container (max-width: 220px) {
   .sibling-result { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 5px; }
   .sibling-race > a { font-size: 12px; }
-  .sibling-grade, .sibling-place { padding-inline: 4px; }
+  .sibling-place { padding-inline: 4px; }
 }

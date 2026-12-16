@@ -91,7 +91,7 @@
 #clubFarmExhibit .sankey-viewport { max-height: 620px; overflow: auto; }
 #clubBreederSankeyChart { min-width: 0; width: 100%; }
 #productionContent .club-sankey-scroll > .chart-card { padding-inline: clamp(12px, 2vw, 20px); }
-#pedigree-bms > .strategy-card { min-height: 0; margin: 12px 0 16px; }
+#bmsCropShareChart { min-height: 318px; }
 #pedigree-bms .bms-family-card {
   transition: transform 240ms var(--easing), box-shadow 240ms var(--easing);
 }
@@ -141,4 +141,45 @@
 @container supply (max-width:699px) {
   .market-charts { grid-template-columns:minmax(0,1fr); }
   .market-switch button { white-space:normal; }
+}
+
+/* A continuous reading order for year and winner views. */
+.graded-timeline-card { container: milestones / inline-size; min-width: 0; }
+.graded-timeline-card .chart-card-head { align-items: center; }
+.graded-timeline-list { display: grid; gap: 18px; margin-top: 12px; }
+.graded-timeline-column:not(.is-active), .graded-timeline-column > h4 { display: none; }
+.graded-timeline-group {
+  min-width: 0; padding: 0 16px; background: var(--panel-soft); border-radius: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.graded-timeline-group > summary {
+  display: flex; align-items: center; gap: 10px; padding: 14px 0;
+  font-size: 17px; font-weight: 600; list-style: none; cursor: pointer;
+}
+.graded-timeline-group > summary::-webkit-details-marker { display: none; }
+.graded-timeline-group > summary .ui-icon { margin-left: auto; width: 14px; color: var(--muted); }
+.graded-timeline-group[open] > summary .ui-icon { transform: rotate(180deg); }
+.graded-timeline-group > summary em {
+  background: var(--selection); color: var(--accent); border-radius: 12px;
+  padding: 2px 8px; font-size: 12px; font-weight: 600; font-style: normal;
+}
+.graded-events { display: grid; gap: 6px; padding-bottom: 14px; }
+.graded-event {
+  display: grid; align-items: center; gap: 14px;
+  grid-template-columns: 45px 90px minmax(0,1.5fr) minmax(0,1fr) auto;
+  background: var(--panel); padding: 11px 14px; border-radius: 10px;
+  box-shadow: 0 1px 3px var(--hairline); font-size: 14px; overflow-wrap: anywhere;
+}
+.graded-event .grade-pill, .graded-event .event-horse { justify-self: start; }
+.event-date, .event-meeting { color: var(--muted); font-size: 12px; }
+.event-race a { color: var(--ink); text-decoration: none; font-weight: 550; }
+.event-race a:hover { color: var(--accent); }
+.event-race .ui-icon { width: 13px; height: 13px; color: var(--muted); vertical-align: middle; }
+.graded-event .event-horse { min-width: 0; white-space: normal; text-align: left; }
+@container milestones (max-width: 710px) {
+  .graded-timeline-group { padding-inline: 9px; }
+  .graded-timeline-group > summary { padding: 12px 4px; }
+  .graded-event { grid-template-columns: auto 1fr auto; gap: 7px; padding: 12px; }
+  .event-meeting { grid-row: 1; grid-column: 3; text-align: right; }
+  .event-race, .graded-event .event-horse { grid-column: 1 / -1; }
 }

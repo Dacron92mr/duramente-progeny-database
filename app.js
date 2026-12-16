@@ -1,5 +1,5 @@
 import { choiceField } from './src/segmented-control.mjs';
-import { cohortShares, pairingGroups } from './src/pedigree-pairings.mjs';
+import { matingShares, pairingGroups } from './src/pedigree-pairings.mjs';
 import { championBadge, mountSireRankings, rankingExhibits } from './src/sire-rankings.mjs';
 import { syncChoice } from './src/choice-controls.mjs';
 import { bindSidebar, renderLibraryShell, syncSidebarButton } from './src/library-shell.mjs';
@@ -15,7 +15,7 @@ import {jurisdictionOverview, mountCourseAnalysis} from './src/racecourse-analys
 import { conceptIntro, dosageCategories } from './src/ux-copy.mjs';
 import { atlasLoading, mountRacecourseMap } from './src/racecourse-map.mjs';
 import { paintChart } from './src/chart-materials.mjs';
-import { affiliationBadge, gradeClass } from './src/racing-ui.mjs';
+import { affiliationBadge, gradePill, achievementBadge } from './src/racing-ui.mjs';
 import { state, FILTER_META, FILTER_KEYS, VALID_VIEWS, VALID_PEDIGREE_SECTIONS, VALID_SIRE_SECTIONS, VALID_PRODUCTION_SECTIONS } from "./src/state.mjs";
 import { fmt, money, prize, escapeHtml, raceDateValue, uiValue, careerSummaryText, formatNumber, formatRate, horseDamAgeBucket } from "./src/format.mjs";
 import { createDataClient } from "./src/data.mjs";
@@ -442,7 +442,6 @@ function representativeNames(row) {
   return reps.map((rep) => [rep.name, rep.hkjc_name_zh ? `(${rep.hkjc_name_zh})` : "", rep.achievement_class].filter(Boolean).join(" ")).join(" / ");
 }
 
-function representativeGradeClass(value) { return gradeClass(value); }
 
 function representativeNameText(rep) {
   return [rep.name, rep.hkjc_name_zh ? `（${rep.hkjc_name_zh}）` : ""].filter(Boolean).join("");
@@ -453,12 +452,12 @@ function representativeItem(rep) {
   const horse = (staticData.horses || []).find((item) => item.name === rep.name);
   const content = `
       <span class="representative-horse-name">${escapeHtml(rep.name)}<small>${escapeHtml([horse?.name_en,rep.hkjc_name_zh||horse?.hkjc_name_zh].filter(Boolean).join(' · '))}</small></span>
-      ${grade ? `<span class="grade-pill ${representativeGradeClass(grade)}">${escapeHtml(uiValue(grade, "achievement"))}</span>` : ""}
+      ${grade ? achievementBadge(grade,uiValue(grade, "achievement")) : ""}
   `;
   return `
     ${horse
-      ? `<a class="representative-horse-item horse-link rep-${representativeGradeClass(grade)}" data-link-purpose="drill" href="${escapeHtml(`${window.location.pathname}?horse=${horse.id}&profile=full`)}" title="查看${escapeHtml(rep.name)}的产驹资料">${content}<span class="representative-arrow" aria-hidden="true">${icon('arrow-right')}</span></a>`
-      : `<span class="representative-horse-item rep-${representativeGradeClass(grade)}">${content}</span>`}
+      ? `<a class="representative-horse-item horse-link" data-link-purpose="drill" href="${escapeHtml(`${window.location.pathname}?horse=${horse.id}&profile=full`)}" title="查看${escapeHtml(rep.name)}的产驹资料">${content}<span class="representative-arrow" aria-hidden="true">${icon('arrow-right')}</span></a>`
+      : `<span class="representative-horse-item">${content}</span>`}
   `;
 }
 
@@ -1264,11 +1263,11 @@ function renderCropAchievementChart(crops) {
   window.DuramenteAnalysis.achievement(crops);
 }
 
-function gradedClass(grade) { return gradeClass(grade); }
 
 function renderGradedWinsTimelineList(rows, mode = "year", targetId = "gradedWinsEventList") {
   const target = document.querySelector(`#${targetId}`);
   if (!target) return;
+  const raceTitle = row => row.race_name.replace(/[(（](?:G|J\.?G|Jpn)(?:I{1,3}|[123])[)）]$/i, "");
   const sorted = [...rows].sort((a, b) => String(a.race_date || "").localeCompare(String(b.race_date || "")));
   const groups = new Map();
   for (const row of sorted) {
@@ -1283,15 +1282,15 @@ function renderGradedWinsTimelineList(rows, mode = "year", targetId = "gradedWin
         <details class="graded-timeline-group" open>
           <summary aria-expanded="true">
             <span>${escapeHtml(group)}</span>
-            <em>${formatNumber(events.length)}胜</em>
+            <em>${formatNumber(events.length)} 胜</em>${icon("chevron-down")}
           </summary>
           <div class="graded-events">
             ${events.map((row) => `
               <article class="graded-event">
-                <span class="grade-pill ${gradedClass(row.grade || row.grade_group)}">${escapeHtml(row.grade || row.grade_group || "G")}</span>
-                <span class="event-date">${escapeHtml(row.race_date)}</span>
-                <span class="event-race">${row.race_url ? `<a data-link-purpose="source" href="${escapeHtml(row.race_url)}" target="_blank" rel="noreferrer">${escapeHtml(row.race_name)} ${icon('external')}</a>` : escapeHtml(row.race_name)}</span>
-                <button type="button" class="link-button event-horse horse-link" data-link-purpose="drill" data-horse-name="${escapeHtml(row.horse)}">${escapeHtml(row.horse)} ${icon('arrow-right')}</button>
+                ${gradePill(row.grade || row.grade_group || "G")}
+                <time class="event-date" datetime="${escapeHtml(row.race_date.replaceAll("/", "-"))}">${escapeHtml(row.race_date)}</time>
+                <span class="event-race">${row.race_url ? `<a data-link-purpose="source" href="${escapeHtml(row.race_url)}" target="_blank" rel="noreferrer">${escapeHtml(raceTitle(row))} ${icon('external')}</a>` : escapeHtml(raceTitle(row))}</span>
+                <button type="button" class="event-horse horse-link" data-link-purpose="drill" data-horse-name="${escapeHtml(row.horse)}">${escapeHtml(row.horse)} ${icon('arrow-right')}</button>
                 <span class="event-meeting">${escapeHtml(row.distance_m ? `${row.meeting || "—"} ${row.distance_m}m` : row.meeting || "—")}</span>
               </article>
             `).join("")}
@@ -1786,12 +1785,12 @@ async function renderSireAnalysis() {
       `${renderResearchSection('graded')}
       <article class="chart-card graded-timeline-card">
         <div class="chart-card-head with-controls">
-          <div><h3>重赏胜利记录</h3></div>
-        </div>
+          <h3>重赏胜利记录</h3>
         <library-segments class="segment-control compact-control graded-mobile-tabs" id="gradedWinsMobileTabs" role="tablist" aria-label="重赏胜利查看方式">
           <button class="active" type="button" data-mode="year" role="tab" aria-selected="true">按年份</button>
           <button type="button" data-mode="horse" role="tab" aria-selected="false">按胜马</button>
         </library-segments>
+        </div>
         <div class="graded-dual-timelines">
           <section class="graded-timeline-column is-active" data-graded-column="year"><h4>按年份</h4><div id="gradedWinsEventListYear"></div></section>
           <section class="graded-timeline-column" data-graded-column="horse"><h4>按胜马</h4><div id="gradedWinsEventListHorse"></div></section>
@@ -1931,11 +1930,31 @@ function pedigreeRateCount(stats, metric) {
   return metric === "graded_foal_rate" ? stats.graded_winners : stats.winners;
 }
 
-function bmsTrendTable({lines, years}) {
-  return `<div class="cohort-share-wrap"><table class="cohort-shares">
-    <thead><tr><th scope="col">母父系</th>${years.map(row=>`<th scope="col">${row.year}</th>`).join('')}</tr></thead>
-    <tbody>${lines.map(line=>`<tr><th scope="row"><i style="--lineage-color:${BMS_CATEGORY_COLORS[line] || COLORS.muted}"></i>${escapeHtml(line)}</th>
-      ${years.map(row=>`<td title="${row.counts[line] || 0} / ${row.total} 匹">${formatRate((row.counts[line] || 0)/row.total)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+function renderMatingShares(horses) {
+  const rows = matingShares(horses, BMS_PRIMARY_LINES);
+  const trend = document.querySelector('#bmsShareView').value === 'trend';
+  const legend = BMS_PRIMARY_LINES.map(line => line === 'Other' ? '其他' : line);
+  renderChart('bmsCropShareChart', {
+    research:true,
+    color:BMS_PRIMARY_LINES.map(line => BMS_CATEGORY_COLORS[line]),
+    legend:{data:legend,top:0,itemWidth:11,itemHeight:8,itemGap:12,textStyle:{fontSize:11}},
+    grid:{left:5,right:10,top:64,bottom:6,containLabel:true},
+    __compact:{grid:{left:5,right:8,top:86,bottom:6,containLabel:true}},
+    xAxis:{type:'category',boundaryGap:!trend,data:rows.map(row=>String(row.year)),axisLabel:{interval:0,fontSize:11}},
+    yAxis:{type:'value',min:0,max:trend?undefined:100,interval:trend?undefined:25,axisLabel:{formatter:'{value}%'}},
+    tooltip:{trigger:'axis',axisPointer:{type:trend?'line':'shadow'},formatter:items=>{
+      const row = rows[items[0].dataIndex];
+      const notes = row.extra.map(([line,n])=>escapeHtml(line)+' '+n+' 匹').join('、');
+      return ['<strong>'+row.year+' 年 · '+row.total+' 匹</strong>', ...items.map(item=>
+        item.marker+escapeHtml(item.seriesName)+'　'+Number(item.value).toFixed(2)+'% · '+item.data.count+' 匹'
+      ), ...(notes ? ['其他含 '+notes] : [])].join('<br>');
+    }},
+    series:legend.map((name,i)=>({
+      name, type:trend?'line':'bar',
+      ...(!trend && {stack:'crop',barWidth:'57%',barMaxWidth:72}),
+      data:rows.map(row=>({count:row.grouped[i],total:row.total,value:100*row.grouped[i]/row.total})),
+    })),
+  });
 }
 
 function renderBmsSectionCharts(horses, broodmareSires, overallWinnerRate) {
@@ -1958,19 +1977,7 @@ function renderBmsSectionCharts(horses, broodmareSires, overallWinnerRate) {
     ],
   });
 
-  const {lines,years} = cohortShares(horses,BMS_PRIMARY_LINES);
-  renderChart("bmsCropShareChart", {
-    color: lines.map(line=>BMS_CATEGORY_COLORS[line] || COLORS.muted),
-    tooltip: { trigger: "axis", formatter: items => `${items[0].axisValue} 年 · ${items[0].data.total} 匹<br>${items.map(item=>`${item.marker}${escapeHtml(item.seriesName)}　${item.value}%（${item.data.count} 匹）`).join("<br>")}` },
-    legend: { top: 0, type: "scroll" },
-    grid: {left:12, right:18, top:55, bottom:24, containLabel:true},
-    xAxis: { type: "category", boundaryGap:false, data:years.map(row=>String(row.year)) },
-    yAxis: { type: "value", min:0, axisLabel:{formatter:"{value}%"} },
-    series: lines.map(line=>({name:line, type:"line", data:years.map(row=>({
-      value:ratePercent(row.counts[line] || 0,row.total), count:row.counts[line] || 0, total:row.total,
-    }))})),
-  });
-
+  renderMatingShares(horses);
   renderBmsOverviewCharts(broodmareSires, overallWinnerRate);
 }
 
@@ -2439,21 +2446,17 @@ async function renderPedigreeAnalysis() {
           </button>
         `).join("")}
       </div>
-      <article class="chart-card strategy-card">
-        <div class="chart-card-head"><h3>五年间的配种选择</h3><p>读每一列，看当年出生的产驹中，各母父系占了多少。</p></div>
-        ${bmsTrendTable(cohortShares(horses,BMS_PRIMARY_LINES))}
-      </article>
       <div class="chart-grid pedigree-feature-grid">
+        ${controlledChartBlock("五年间的配种选择", "从 2018 到 2022 年，看看每一代的母父系占比如何变化。", "bmsCropShareChart",
+          choiceField("bmsShareView", "母父系占比", [["stack","构成"], ["trend","趋势"]]))}
         ${controlledChartBlock("按性别表现", "同一个母父家族里，牡马、牝马和骟马各有多少赢家？", "bmsSexPerformanceChart", `
           ${choiceField("bmsSexMetric", "指标", [["winner_foal_rate", "胜马率"], ["graded_foal_rate", "重赏马率"]])}
         `)}
-        ${chartBlock("五个出生世代的母父系构成", "沿着同一条线，看母父系的份额怎样变化。", "bmsCropShareChart")}
 
       </div>
       ${sectionBlock("配合相性 · Nicking", "", `${conceptIntro('nicking',{heading:false})}
         ${sireSwitch('nickingStandard','配合入选标准',[['graded','多匹重赏验证'],['steady','高成材率稳定配合']])}
         <div class="nicking-highlight-grid" id="nickingPairs"></div>
-        <p class="section-inline-note">Motivator 的两匹产驹中有标题持有者，All American 的一匹是自由岛。这两组各有一匹 G1 马。</p>
         ${controlledChartBlock("Duramente × 具体母父", "横向读一行，1× 是全库平均。", "nickingSireChart",
           sireSwitch('nickingMatrixScope','矩阵范围',[['core','核心配合'],['largest','产驹规模前 12']]))}
       `)}
@@ -2519,7 +2522,7 @@ async function renderPedigreeAnalysis() {
   bindSireSwitch("nickingStandard", () => renderNickingCards(pairings));
   bindSireSwitch("nickingMatrixScope", () => renderNickingChart(pairings));
   const rerender = () => renderPedigreeCharts(pedigreeRuntime);
-  for (const id of ["crossPerformanceMetric", "crossMinFoals", "bmsMinSample", "bmsSexMetric", "familyMetric", "familyMinFoals", "familySexMetric", "dosageScatterGroup"]) {
+  for (const id of ["bmsShareView", "crossPerformanceMetric", "crossMinFoals", "bmsMinSample", "bmsSexMetric", "familyMetric", "familyMinFoals", "familySexMetric", "dosageScatterGroup"]) {
     els.pedigreeContent.querySelector(`#${id}`)?.addEventListener("change", rerender);
   }
   mountCrossExplorer(els.pedigreeContent.querySelector('.pedigree-explorer'), pedigree.charts, {

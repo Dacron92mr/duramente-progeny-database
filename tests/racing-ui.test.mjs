@@ -7,7 +7,9 @@ import { createRouter } from '../src/router.mjs';
 import { state as defaults } from '../src/state.mjs';
 test('explicit race grades never turn participation or local codes into horse achievements', () => {
   assert.equal(gradeClass('GⅠ'),'grade-g1');
-  for(const value of ['Jpn1','J.G1','Unknown','参加G1','Listed']) assert.equal(gradeClass(value),'grade-other');
+  for(const value of ['Jpn1','JpnIII','J.G1','JGII']) assert.equal(gradeClass(value),'grade-special');
+  for(const value of ['Listed','L','LR','Open','OP','地方重赏','重賞']) assert.equal(gradeClass(value),'grade-open');
+  for(const value of ['Unknown','参加G1','3胜级']) assert.equal(gradeClass(value),'grade-other');
   const gradedRace=raceLabel('有馬記念(GI)');
   assert.match(gradedRace,/class="grade-pill grade-g1" title="本场比赛的赛事等级">G1/);
   assert(!raceLabel('日本ダービー').includes('grade-g1'));

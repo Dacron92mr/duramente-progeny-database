@@ -421,51 +421,6 @@
   margin-top: 18px;
 }
 
-.strategy-card {
-  display: flex;
-  min-height: 0;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: stretch;
-  padding: 18px 0;
-  background: transparent;
-  text-align: left;
-}
-
-
-.cohort-shares {
-  width: 100%;
-  min-width: 0;
-  table-layout: fixed;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-.cohort-shares th, .cohort-shares td {
-  min-width: 0;
-  height: auto;
-  padding: 8px 3px;
-  border: 0;
-  border-bottom: 1px solid var(--hairline);
-  text-align: right;
-  font-size: clamp(10px, 1.4vw, 13px);
-  white-space: normal;
-}
-.cohort-shares tr > :first-child { width: 29%; text-align: left; }
-.cohort-shares th { position: static; background: transparent; }
-.cohort-shares tr { cursor: default; }
-.cohort-shares th[scope="row"] { font-weight: 550; }
-.cohort-shares thead th { color: var(--muted); }
-.cohort-shares tbody tr:last-child > * { border: 0; }
-.cohort-shares i {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-inline-end: 4px;
-  border-radius: 50%;
-  background: var(--lineage-color);
-}
-.cohort-share-wrap { min-width: 0; width: 100%; }
-
 .dosage-intro {
   padding-right: 18px;
 }
@@ -666,18 +621,20 @@
 .sire-board-table .champion-badge {margin-left:4px;vertical-align:middle;white-space:nowrap;font-size:10px;padding:1px 5px;}
 .sire-board-table .champion-badge svg {width:12px;height:12px;}
 .sire-board-table .is-duramente th,.sire-board-table .is-duramente td:first-child {color:var(--accent);font-weight:650;}
-.rank-measure {display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;column-gap:8px;}
+.sire-board-table { --rank-figure: 60px; }
+.sire-board-table[data-metric="earnings"] { --rank-figure: 84px; }
+.rank-measure {display:grid;grid-template-columns:minmax(0,1fr) var(--rank-figure);align-items:center;column-gap:8px;}
 .rank-bar-meter {display:block;min-width:0;height:5px;}
 .rank-bar-meter i {display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--muted) 24%,var(--panel)),var(--muted));}
 .is-duramente .rank-bar-meter i {background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 28%,var(--panel)),var(--accent));}
-.rank-value {white-space:nowrap;}
+.rank-value {text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
 @container sire-ranking (max-width: 900px) {
   .ranking-exhibit {grid-template-columns:minmax(0,1fr);}
   .ranking-trend .chart-canvas {flex-basis:190px;}
 }
 @media (max-width:600px) {
   .rank-choices >button {padding-inline:6px;font-size:11px;}
-  .rank-choices:has([data-rank-year]) {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;}
+  .rank-choices:has([data-rank-year]) {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;}
   .rank-choices [data-rank-year] {padding-inline:1px;white-space:nowrap;}
   .rank-year-award {margin-left:0;}
   .rank-year-award svg {width:10px;height:10px;}
@@ -686,7 +643,9 @@
   .ranking-board.chart-card,.ranking-trend.chart-card {padding:12px;}
   .sire-board-table tbody :is(td,th) {font-size:12px;}
   .sire-board-table th:first-child {width:3em;}
-  .sire-board-table thead th:nth-child(2) {width:50%;}
+  .sire-board-table thead th:nth-child(2) {width:46%;}
+  .sire-board-table[data-metric="earnings"] { --rank-figure: 69px; }
+  .rank-measure { column-gap:4px; }
 }
 @container sire-ranking (max-width:290px) {
   .rank-choices [data-rank-year] { flex-direction:column; }
@@ -877,7 +836,7 @@
 }
 .representative-horse-name { min-width: 0; font-size: 13px; line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
 .representative-horse-name small { display: block; color: var(--muted); margin-top: 3px; font-size: 11px; font-weight: 400; line-height: 1.45; }
-.representative-horse-item .grade-pill { flex: none; font-size: 10px; padding: 3px 6px; border-radius: 6px; }
+
 .representative-list .rep-toggle { align-self: flex-start; width: auto; height: auto; min-height: 30px; padding: 4px 8px; border-radius: 6px; background: var(--panel-soft); border: 1px solid var(--line); font-size: 12px; }
 
 .rep-more {
@@ -1027,36 +986,6 @@
   .awd-stat > strong,.club-summary-band strong {font-size:clamp(18px,5.8vw,25px)}
   .ruler-ends {font-size:8px}
 }
-.graded-event {
-  grid-template-columns: 44px 82px minmax(0, 1fr);
-}
-
-.graded-event .event-horse,
-.graded-event .event-meeting {
-  grid-column: 3;
-  justify-self: start;
-}
-
-.graded-mobile-tabs {
-  display: flex;
-}
-
-.graded-dual-timelines {
-  grid-template-columns: 1fr;
-}
-
-.graded-timeline-column {
-  display: none;
-}
-
-.graded-timeline-column.is-active {
-  display: block;
-}
-
-.graded-timeline-column > h4 {
-  display: none;
-}
-
 .dosage-summary-band {
   grid-template-columns: 1fr;
 }
@@ -1473,15 +1402,6 @@ details.analysis-block summary {
 
 .bms-family-card {
   min-height: 104px;
-}
-
-.strategy-card {
-  min-height: 250px;
-  padding: 22px;
-}
-
-.strategy-card > p {
-  font-size: 18px;
 }
 
 #breederGradedChart {

@@ -6,11 +6,13 @@ import {courseBubbleSize,clusterPoints} from '../src/racecourse-map.mjs';
 import {renderProgenyRows,renderHorseCards} from '../src/progeny-renderer.mjs';
 const data=async p=>JSON.parse(await readFile(new URL('../'+p,import.meta.url),'utf8'));
 test('major win badges retain explicit race systems and reconcile summaries to winning records',async()=>{
- for(const code of ['G1','G2','G3','JpnI','JpnII','JpnIII','J.G2','J.GIII'])assert.match(raceLabel(`Race(${code})`),new RegExp(`>${code.replace('.','\\.')}<`));
+ for(const [code,display] of Object.entries({GI:'G1',G2:'G2',GIII:'G3',JpnI:'Jpn1',JpnII:'Jpn2',JpnIII:'Jpn3','J.G2':'J.G2','J.GIII':'J.G3',JGⅡ:'J.G2'})){
+  assert(raceLabel('Race('+code+')').includes('>'+display+'<'));
+ }
  for(const text of ['',null,'Race','Race(G)'])assert(!majorWinLabel(text).includes('grade-pill'));
- for(const [id,grade] of [[15,'JpnIII'],[18,'JpnI']]){
+ for(const [id,grade,label] of [[15,'JpnIII','Jpn3'],[18,'JpnI','Jpn1']]){
   const detail=await data(`data/horses/${id}.json`);assert(detail.races.some(r=>r.finish===1&&r.race_name.includes(`(${grade})`)));
-  assert(majorWinLabel(detail.horse.major_win).includes(`>${grade}<`));
+  assert(majorWinLabel(detail.horse.major_win).includes(`>${label}<`));
  }
  const kokura=await data('data/horses/10.json');
  assert(kokura.races.some(r=>r.finish===1 && r.race_name==='小倉日経賞(OP)' && r.race_url.endsWith('/202510010611/')));

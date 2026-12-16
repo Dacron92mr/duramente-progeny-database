@@ -47,3 +47,15 @@ export function cohortShares(horses, primaryLines) {
   }
   return {lines:[...lines],years:[...years.values()].sort((a,b)=>a.year-b.year)};
 }
+
+// Keep the catalogue intact. Small lines outside the five named families are
+// included in Other here only, with their own counts available on hover.
+export function matingShares(horses, lines) {
+  const {years} = cohortShares(horses, lines);
+  return years.map(({year,total,counts}) => {
+    const extra = Object.entries(counts).filter(([line]) => !lines.includes(line));
+    const grouped = lines.map(line => (counts[line] || 0) +
+      (line === 'Other' ? extra.reduce((n,[,count]) => n+count,0) : 0));
+    return {year,total,extra,grouped};
+  });
+}

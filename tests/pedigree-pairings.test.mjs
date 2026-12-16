@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {cohortShares, pairingGroups} from '../src/pedigree-pairings.mjs';
+import {cohortShares, matingShares, pairingGroups} from '../src/pedigree-pairings.mjs';
 
 test('every foal belongs to its birth cohort, including uncommon and unknown lines',()=>{
   const report = cohortShares([
@@ -29,4 +29,13 @@ test('multiple graded winners and stable pairings use distinct criteria and real
   assert.equal(steady[0].established,2);
   assert.equal(core.length,2);
   assert.equal(largest[0].label,'Orpen');
+});
+
+test('the six plotted shares account for the whole cohort without changing rare lines',()=>{
+  const horses = [{birth_year:2019,bms_line:'Hampton'},{birth_year:2019,bms_line:'Other'},{birth_year:2019,bms_line:'Sunday Silence'}];
+  const [row] = matingShares(horses,['Northern Dancer','Sunday Silence','Native Dancer','Nasrullah','Turn-to','Other']);
+  assert.deepEqual(row.grouped,[0,1,0,0,0,2]);
+  assert.deepEqual(row.extra,[['Hampton',1]]);
+  assert.equal(row.grouped.reduce((a,b)=>a+b),row.total);
+  assert.equal(horses[0].bms_line,'Hampton');
 });

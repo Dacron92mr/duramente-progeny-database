@@ -3567,7 +3567,7 @@
       "horse_id": 675,
       "netkeiba_id": "2021101719",
       "date": "2026-02-08",
-      "title": "它生下了一匹小母驹，父亲是ジャックドール。",
+      "title": "它生下了一匹小母驹，父亲是ジャックドール。 东北牧场在 2 月 10 日分享了母女俩的近照，小母驹穿着绿色马衣，正由妈妈照料。",
       "category": "career",
       "event_kind": "foaling",
       "source_name": "日本血统书 · JAIRS",
@@ -3575,7 +3575,10 @@
       "verified_at": "2026-12-06",
       "historical": true,
       "source_registry": "JAIRS",
-      "sire_name": "ジャックドール(JPN)"
+      "sire_name": "ジャックドール(JPN)",
+      "supporting_sources": [
+        "https://x.com/Tohoku_bokujo/status/2021137699667837143"
+      ]
     },
     {
       "id": "jairs-cessation-676-2025-11-29",
@@ -3869,7 +3872,10 @@
       "verified_at": "2026-12-06",
       "historical": true,
       "source_registry": "JAIRS",
-      "sire_name": "モズアスコット(USA)"
+      "sire_name": "モズアスコット(USA)",
+      "supporting_sources": [
+        "https://x.com/masakage_pd/status/2128736275905806742"
+      ]
     },
     {
       "id": "jairs-cover-246-2026-03-13",
@@ -4284,11 +4290,14 @@
       "netkeiba_id": "2020100142",
       "date": "2026-05-06",
       "event_date": "2026-05-06",
-      "title": "5 月 6 日注销 JRA 竞赛登记。它曾在中山赢得泥地 1800 米的师走锦标。",
+      "title": "5 月 6 日注销 JRA 竞赛登记。它曾在中山赢得泥地 1800 米的师走锦标。 出资人ジュン后来回忆，它因屈腱炎退役。",
       "source_name": "JRA",
       "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102020100142%2FFC",
       "verified_at": "2026-12-06",
-      "category": "career"
+      "category": "career",
+      "supporting_sources": [
+        "https://x.com/Jun_Hitokuchi/status/2132836598110990517"
+      ]
     },
     {
       "id": "rrc-709-2026-12-04",
@@ -26834,7 +26843,8 @@
       "date_basis": "按来源披露的实际发生日期。",
       "event_date": "2026-12-05",
       "supporting_sources": [
-        "https://x.com/shelliemaxxna/status/2131399365604622491"
+        "https://x.com/shelliemaxxna/status/2131399365604622491",
+        "https://x.com/tmr_ktf/status/2129194233315893325"
       ]
     },
     {
@@ -32373,6 +32383,125 @@
       "date_basis": "按来源记载的事件日期。",
       "verified_at": "2026-12-16",
       "historical": true
+    },
+    {
+      "id": "x-2132836598110990517-horse-671",
+      "horse_id": 671,
+      "date": "2023-03-30",
+      "published_at": "2026-12-15",
+      "published_at_jst": "2026-12-15T22:54:05.834+09:00",
+      "date_kind": "event",
+      "date_basis": "按 JRA 注销登记日归档。出资人在 2026 年 12 月 15 日回顾时未注明受伤日期。",
+      "source_url": "https://x.com/Jun_Hitokuchi/status/2132836598110990517",
+      "source_name": "出资人ジュン · @Jun_Hitokuchi",
+      "source_handle": "@Jun_Hitokuchi",
+      "category": "x",
+      "title": "ソアヴィータ未出赛便注销了 JRA 赛籍。出资人ジュン回顾首批出资马时提到，它在出道前受了伤。",
+      "verified_at": "2026-12-16",
+      "event_kind": "retirement",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "event_date": "2023-03-30",
+      "supporting_sources": [
+        "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102020106871%2FAA"
+      ],
+      "netkeiba_id": "2020106871",
+      "historical": true
+    },
+    {
+      "id": "x-2129536603005800569-horse-68",
+      "horse_id": 68,
+      "date": "2026-11-29",
+      "published_at": "2026-12-06",
+      "published_at_jst": "2026-12-06T20:21:05.690+09:00",
+      "date_kind": "event",
+      "date_basis": "按原帖标注的 11 月 29 日归档，照片于 12 月 6 日发布。",
+      "source_url": "https://x.com/Nekomintneko/status/2129536603005800569",
+      "source_name": "Nekomint · @Nekomintneko",
+      "source_handle": "@Nekomintneko",
+      "category": "x",
+      "title": "东京ウェルカムS当天，Nekomint 拍下了杉山晴纪马房的カリーニョ。它看起来朝气十足，令拍摄者很难相信它已经五岁。",
+      "verified_at": "2026-12-16",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "event_date": "2026-11-29",
+      "supporting_sources": [
+        "https://db.netkeiba.com/race/202605050811/"
+      ],
+      "netkeiba_id": "2021105585"
+    },
+    {
+      "id": "x-2129517866139685127-horse-77",
+      "horse_id": 77,
+      "date": "2026-12-06",
+      "published_at": "2026-12-06",
+      "published_at_jst": "2026-12-06T19:06:38.473+09:00",
+      "date_kind": "event",
+      "date_basis": "原帖注明当天拍摄，比赛日期与阪神元町锦标记录一致。",
+      "source_url": "https://x.com/akijakeman/status/2129517866139685127",
+      "source_name": "akijake · @akijakeman",
+      "source_handle": "@akijakeman",
+      "category": "x",
+      "title": "阪神元町锦标当天，观众 akijake 拍下了シャハザマーン和アクセス。シャハザマーン在这场草地 1,800 米的比赛中跑获第二。",
+      "verified_at": "2026-12-16",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "event_date": "2026-12-06",
+      "supporting_sources": [
+        "https://db.netkeiba.com/race/202609050210/",
+        "https://x.com/NOUSAGI77/status/2129456034880393368"
+      ],
+      "netkeiba_id": "2021105680"
+    },
+    {
+      "id": "x-2129194233315893325-horse-23",
+      "horse_id": 23,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05",
+      "published_at_jst": "2026-12-05T21:40:38.395+09:00",
+      "date_kind": "event",
+      "date_basis": "原帖称当天在中山，另一位观众也注明了日期、场次和赛事名。",
+      "source_url": "https://x.com/tmr_ktf/status/2129194233315893325",
+      "source_name": "the-allow · @tmr_ktf",
+      "source_handle": "@tmr_ktf",
+      "category": "x",
+      "title": "the-allow 在中山拍下了当天出场的三匹大鸣大放产驹。ブレイヴロッカー在第 11 场挑战草地 3,600 米的长途锦标，观众みー也记录了它平安冲线的一刻。",
+      "verified_at": "2026-12-16",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "event_date": "2026-12-05",
+      "supporting_sources": [
+        "https://db.netkeiba.com/race/202606050111/",
+        "https://x.com/chiikawa_opan/status/2129145481964171768",
+        "https://x.com/tmr_ktf/status/2129141813328122169"
+      ],
+      "netkeiba_id": "2020102870"
+    },
+    {
+      "id": "x-2129194233315893325-horse-284",
+      "horse_id": 284,
+      "date": "2026-12-05",
+      "published_at": "2026-12-05",
+      "published_at_jst": "2026-12-05T21:40:38.395+09:00",
+      "date_kind": "event",
+      "date_basis": "按原帖所述中山现场日期归档，并与第 12 场出赛记录核对。",
+      "source_url": "https://x.com/tmr_ktf/status/2129194233315893325",
+      "source_name": "the-allow · @tmr_ktf",
+      "source_handle": "@tmr_ktf",
+      "category": "x",
+      "title": "中山最后一场，ラミアメンテ由莫雅策骑，跑的是草地 1,200 米。the-allow 把它和同日出赛的两匹同父伙伴一起收进了镜头。",
+      "verified_at": "2026-12-16",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "event_date": "2026-12-05",
+      "supporting_sources": [
+        "https://db.netkeiba.com/race/202606050112/"
+      ],
+      "netkeiba_id": "2022105858"
     }
   ]
 }

@@ -760,51 +760,6 @@ main.view { margin-left: var(--sidebar-width); min-width: 0; }
   margin-top: 18px;
 }
 
-.strategy-card {
-  display: flex;
-  min-height: 0;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: stretch;
-  padding: 18px 0;
-  background: transparent;
-  text-align: left;
-}
-
-
-.cohort-shares {
-  width: 100%;
-  min-width: 0;
-  table-layout: fixed;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-.cohort-shares th, .cohort-shares td {
-  min-width: 0;
-  height: auto;
-  padding: 8px 3px;
-  border: 0;
-  border-bottom: 1px solid var(--hairline);
-  text-align: right;
-  font-size: clamp(10px, 1.4vw, 13px);
-  white-space: normal;
-}
-.cohort-shares tr > :first-child { width: 29%; text-align: left; }
-.cohort-shares th { position: static; background: transparent; }
-.cohort-shares tr { cursor: default; }
-.cohort-shares th[scope="row"] { font-weight: 550; }
-.cohort-shares thead th { color: var(--muted); }
-.cohort-shares tbody tr:last-child > * { border: 0; }
-.cohort-shares i {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-inline-end: 4px;
-  border-radius: 50%;
-  background: var(--lineage-color);
-}
-.cohort-share-wrap { min-width: 0; width: 100%; }
-
 .dosage-intro {
   padding-right: 18px;
 }
@@ -1005,18 +960,20 @@ main.view { margin-left: var(--sidebar-width); min-width: 0; }
 .sire-board-table .champion-badge {margin-left:4px;vertical-align:middle;white-space:nowrap;font-size:10px;padding:1px 5px;}
 .sire-board-table .champion-badge svg {width:12px;height:12px;}
 .sire-board-table .is-duramente th,.sire-board-table .is-duramente td:first-child {color:var(--accent);font-weight:650;}
-.rank-measure {display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;column-gap:8px;}
+.sire-board-table { --rank-figure: 60px; }
+.sire-board-table[data-metric="earnings"] { --rank-figure: 84px; }
+.rank-measure {display:grid;grid-template-columns:minmax(0,1fr) var(--rank-figure);align-items:center;column-gap:8px;}
 .rank-bar-meter {display:block;min-width:0;height:5px;}
 .rank-bar-meter i {display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--muted) 24%,var(--panel)),var(--muted));}
 .is-duramente .rank-bar-meter i {background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 28%,var(--panel)),var(--accent));}
-.rank-value {white-space:nowrap;}
+.rank-value {text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
 @container sire-ranking (max-width: 900px) {
   .ranking-exhibit {grid-template-columns:minmax(0,1fr);}
   .ranking-trend .chart-canvas {flex-basis:190px;}
 }
 @media (max-width:600px) {
   .rank-choices >button {padding-inline:6px;font-size:11px;}
-  .rank-choices:has([data-rank-year]) {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;}
+  .rank-choices:has([data-rank-year]) {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;}
   .rank-choices [data-rank-year] {padding-inline:1px;white-space:nowrap;}
   .rank-year-award {margin-left:0;}
   .rank-year-award svg {width:10px;height:10px;}
@@ -1025,7 +982,9 @@ main.view { margin-left: var(--sidebar-width); min-width: 0; }
   .ranking-board.chart-card,.ranking-trend.chart-card {padding:12px;}
   .sire-board-table tbody :is(td,th) {font-size:12px;}
   .sire-board-table th:first-child {width:3em;}
-  .sire-board-table thead th:nth-child(2) {width:50%;}
+  .sire-board-table thead th:nth-child(2) {width:46%;}
+  .sire-board-table[data-metric="earnings"] { --rank-figure: 69px; }
+  .rank-measure { column-gap:4px; }
 }
 @container sire-ranking (max-width:290px) {
   .rank-choices [data-rank-year] { flex-direction:column; }
@@ -1216,7 +1175,7 @@ main.view { margin-left: var(--sidebar-width); min-width: 0; }
 }
 .representative-horse-name { min-width: 0; font-size: 13px; line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
 .representative-horse-name small { display: block; color: var(--muted); margin-top: 3px; font-size: 11px; font-weight: 400; line-height: 1.45; }
-.representative-horse-item .grade-pill { flex: none; font-size: 10px; padding: 3px 6px; border-radius: 6px; }
+
 .representative-list .rep-toggle { align-self: flex-start; width: auto; height: auto; min-height: 30px; padding: 4px 8px; border-radius: 6px; background: var(--panel-soft); border: 1px solid var(--line); font-size: 12px; }
 
 .rep-more {
@@ -1366,36 +1325,6 @@ main.view { margin-left: var(--sidebar-width); min-width: 0; }
   .awd-stat > strong,.club-summary-band strong {font-size:clamp(18px,5.8vw,25px)}
   .ruler-ends {font-size:8px}
 }
-.graded-event {
-  grid-template-columns: 44px 82px minmax(0, 1fr);
-}
-
-.graded-event .event-horse,
-.graded-event .event-meeting {
-  grid-column: 3;
-  justify-self: start;
-}
-
-.graded-mobile-tabs {
-  display: flex;
-}
-
-.graded-dual-timelines {
-  grid-template-columns: 1fr;
-}
-
-.graded-timeline-column {
-  display: none;
-}
-
-.graded-timeline-column.is-active {
-  display: block;
-}
-
-.graded-timeline-column > h4 {
-  display: none;
-}
-
 .dosage-summary-band {
   grid-template-columns: 1fr;
 }
@@ -1812,15 +1741,6 @@ details.analysis-block summary {
 
 .bms-family-card {
   min-height: 104px;
-}
-
-.strategy-card {
-  min-height: 250px;
-  padding: 22px;
-}
-
-.strategy-card > p {
-  font-size: 18px;
 }
 
 #breederGradedChart {
@@ -2880,15 +2800,22 @@ body.drawer-open {
 .region.miho { background: var(--affiliation-miho-bg); color: var(--affiliation-miho-ink); }
 .region.ritto { background: var(--affiliation-ritto-bg); color: var(--affiliation-ritto-ink); }
 .region.overseas { border: 1px dashed var(--muted); }
-.grade-pill { display: inline-flex; flex: 0 0 auto; vertical-align: middle; align-items: center; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; white-space: nowrap; }
-.grade-g1 { --badge-hue: var(--grade-g1, #367DB9); }
-.grade-g2 { --badge-hue: var(--grade-g2, #C42B45); }
-.grade-g3 { --badge-hue: var(--grade-g3, #31876C); }
-.grade-pill:is(.grade-g1,.grade-g2,.grade-g3) {
+.grade-pill {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  vertical-align: middle; white-space: nowrap; min-width: 28px;
+  padding: 2px 6px; border-radius: 6px;
+  font-size: 11px; line-height: 1.4; font-weight: 700; font-variant-numeric: tabular-nums;
+  color: var(--ink); background: var(--neutral-chip);
+}
+.grade-pill.grade-g1 { color: #fff; background: #2967aa; }
+.grade-g2 { --badge-hue: #C42B45; }
+.grade-g3 { --badge-hue: #31876C; }
+.grade-special { --badge-hue: #6D5BD0; }
+.grade-pill:is(.grade-g2,.grade-g3,.grade-special) {
   background: color-mix(in srgb, var(--badge-hue) 14%, var(--panel));
   color: color-mix(in srgb, var(--badge-hue) 52%, var(--ink));
 }
-.grade-other { background: var(--neutral-chip); color: var(--ink); }
+.grade-pill.grade-open { color: var(--gold); background: color-mix(in srgb, var(--gold) 11%, var(--panel)); }
 .relationship { border-inline-start: 2px solid var(--relationship-ink); padding-inline-start: 9px; }
 .relationship-sire { --relationship-ink: var(--relationship-sire-ink); }
 .relationship-dam { --relationship-ink: var(--relationship-dam-ink); }
@@ -2959,7 +2886,6 @@ body.drawer-open {
 .progeny-table .record-cell { min-width: 0; white-space: normal; font-size: 11px; overflow-wrap: anywhere; }
 .progeny-table .record-cell > .muted { display: block; }
 .major-win { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: baseline; column-gap: 7px; }
-.win-grade .grade-pill { justify-content: center; width: 100%; padding: 2px; border-radius: 5px; font-size: 10px; line-height: 1.4; }
 .win-name { font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
 .horse-heading { display: flex; align-items: center; gap: 8px; }
 .compact-affiliation { flex: none; }
@@ -3016,21 +2942,10 @@ body.drawer-open {
   min-width: 0; padding-top: 9px; border-top: 1px solid var(--line);
 }
 .horse-card-summary .win-grade:empty { display: none; }
-.horse-card-summary .grade-pill {
-  min-width: 28px; width: auto; font-size: 11px; padding: 2px 6px; border-radius: 6px;
-}
 .horse-card-summary .win-name { white-space: nowrap; font-size: 13px; }
 /* Very long sponsored race names can use the entire line below their grade. */
 .horse-card-summary .long-win { font-size: clamp(10px, 4.25cqi, 13px); }
 .horse-card-summary .win-grade:empty + .win-name { color: var(--muted); }
-.horse-card-summary .grade-g1 { color: #fff; background: #2967aa; }
-.win-grade:is([data-grade^="Jpn"], [data-grade^="J.G"]) .grade-pill {
-  color: color-mix(in srgb, #6d5bd0 56%, var(--ink));
-  background: color-mix(in srgb, #6d5bd0 13%, var(--panel));
-}
-.win-grade:is([data-grade="L"], [data-grade="OP"], [data-grade="地方重赏"]) .grade-pill {
-  color: var(--gold); background: color-mix(in srgb, var(--gold) 11%, var(--panel));
-}
 .horse-card-pedigree { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 12px; overflow-wrap: anywhere; }
 .horse-card-pedigree small { display: block; color: var(--muted); font-size: 10px; }
 
@@ -3310,13 +3225,13 @@ body.drawer-open {
 }
 .sibling-result {
   display: grid;
-  grid-template-columns: 3.1em minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: start;
   gap: 7px;
   margin-top: 10px;
   font-variant-numeric: tabular-nums;
 }
-.sibling-grade, .sibling-place {
+.sibling-place {
   justify-self: start;
   min-width: 32px;
   padding: 0 6px;
@@ -3327,22 +3242,6 @@ body.drawer-open {
   text-align: center;
   white-space: nowrap;
   line-height: 20px;
-}
-.sibling-grade {
-  justify-self: center;
-  background: var(--neutral-chip);
-}
-.sibling-grade[data-grade="G1"] {
-  color: var(--gold);
-  background: color-mix(in srgb, var(--gold) 14%, var(--panel));
-}
-.sibling-grade[data-grade="G2"] {
-  color: color-mix(in srgb, #3b74b8 68%, var(--ink));
-  background: color-mix(in srgb, #3b74b8 12%, var(--panel));
-}
-.sibling-grade[data-grade="G3"] {
-  color: color-mix(in srgb, #26866a 66%, var(--ink));
-  background: color-mix(in srgb, #26866a 12%, var(--panel));
 }
 .sibling-place { box-shadow: inset 0 0 0 1px var(--hairline); }
 .sibling-place.is-win { background: var(--accent); color: var(--panel); box-shadow: none; }
@@ -3374,7 +3273,7 @@ body.drawer-open {
 @container (max-width: 220px) {
   .sibling-result { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 5px; }
   .sibling-race > a { font-size: 12px; }
-  .sibling-grade, .sibling-place { padding-inline: 4px; }
+  .sibling-place { padding-inline: 4px; }
 }
 
 /* styles/research-workspace.css */
@@ -3384,7 +3283,6 @@ body.drawer-open {
 .map-canvas-card,.map-detail {scroll-margin-top:72px;}
 
 .rank-history {padding:12px 18px;}.rank-history-row {display:grid;grid-template-columns:60px 85px 1fr;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);font-size:13px;}.rank-champion {background:var(--selection);color:var(--accent);font-weight:700;}
-.graded-mobile-tabs {display:flex!important;}.graded-dual-timelines {display:block!important;}.graded-timeline-column {display:none!important;}.graded-timeline-column.is-active {display:block!important;}.graded-events {border-left:0!important;padding-left:0!important;}.graded-event::before {display:none!important;}
 
 /* Racecourse exhibits */
 .jurisdiction-cards {
@@ -3434,8 +3332,6 @@ body.drawer-open {
   .overseas-horse li > div { grid-column: 1 / -1; grid-row: 2; }
   .course-analysis-heading { flex-wrap: wrap; gap: 8px; }
 }
-.graded-event .event-horse {background:transparent;border:0;border-radius:0;padding:0;color:var(--accent);text-decoration:underline;white-space:normal;text-align:left;}
-@media(min-width:900px){.graded-timeline-column .graded-event {grid-template-columns:44px 90px minmax(0,1.4fr) minmax(0,1fr) 130px;min-height:48px;}.graded-timeline-column .event-horse,.graded-timeline-column .event-meeting {grid-column:auto;}}
 
 /* styles/analysis-exhibits.css */
 /* Named exhibitions and their chart-local controls. */
@@ -3531,7 +3427,7 @@ body.drawer-open {
 #clubFarmExhibit .sankey-viewport { max-height: 620px; overflow: auto; }
 #clubBreederSankeyChart { min-width: 0; width: 100%; }
 #productionContent .club-sankey-scroll > .chart-card { padding-inline: clamp(12px, 2vw, 20px); }
-#pedigree-bms > .strategy-card { min-height: 0; margin: 12px 0 16px; }
+#bmsCropShareChart { min-height: 318px; }
 #pedigree-bms .bms-family-card {
   transition: transform 240ms var(--easing), box-shadow 240ms var(--easing);
 }
@@ -3581,6 +3477,47 @@ body.drawer-open {
 @container supply (max-width:699px) {
   .market-charts { grid-template-columns:minmax(0,1fr); }
   .market-switch button { white-space:normal; }
+}
+
+/* A continuous reading order for year and winner views. */
+.graded-timeline-card { container: milestones / inline-size; min-width: 0; }
+.graded-timeline-card .chart-card-head { align-items: center; }
+.graded-timeline-list { display: grid; gap: 18px; margin-top: 12px; }
+.graded-timeline-column:not(.is-active), .graded-timeline-column > h4 { display: none; }
+.graded-timeline-group {
+  min-width: 0; padding: 0 16px; background: var(--panel-soft); border-radius: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.graded-timeline-group > summary {
+  display: flex; align-items: center; gap: 10px; padding: 14px 0;
+  font-size: 17px; font-weight: 600; list-style: none; cursor: pointer;
+}
+.graded-timeline-group > summary::-webkit-details-marker { display: none; }
+.graded-timeline-group > summary .ui-icon { margin-left: auto; width: 14px; color: var(--muted); }
+.graded-timeline-group[open] > summary .ui-icon { transform: rotate(180deg); }
+.graded-timeline-group > summary em {
+  background: var(--selection); color: var(--accent); border-radius: 12px;
+  padding: 2px 8px; font-size: 12px; font-weight: 600; font-style: normal;
+}
+.graded-events { display: grid; gap: 6px; padding-bottom: 14px; }
+.graded-event {
+  display: grid; align-items: center; gap: 14px;
+  grid-template-columns: 45px 90px minmax(0,1.5fr) minmax(0,1fr) auto;
+  background: var(--panel); padding: 11px 14px; border-radius: 10px;
+  box-shadow: 0 1px 3px var(--hairline); font-size: 14px; overflow-wrap: anywhere;
+}
+.graded-event .grade-pill, .graded-event .event-horse { justify-self: start; }
+.event-date, .event-meeting { color: var(--muted); font-size: 12px; }
+.event-race a { color: var(--ink); text-decoration: none; font-weight: 550; }
+.event-race a:hover { color: var(--accent); }
+.event-race .ui-icon { width: 13px; height: 13px; color: var(--muted); vertical-align: middle; }
+.graded-event .event-horse { min-width: 0; white-space: normal; text-align: left; }
+@container milestones (max-width: 710px) {
+  .graded-timeline-group { padding-inline: 9px; }
+  .graded-timeline-group > summary { padding: 12px 4px; }
+  .graded-event { grid-template-columns: auto 1fr auto; gap: 7px; padding: 12px; }
+  .event-meeting { grid-row: 1; grid-column: 3; text-align: right; }
+  .event-race, .graded-event .event-horse { grid-column: 1 / -1; }
 }
 
 /* styles/chart-materials.css */
@@ -3923,7 +3860,6 @@ body.drawer-open {
 .command-kind {white-space:nowrap}
 .command-alias {display:block}
 .command-meta {display:flex; align-items:center; gap:10px; margin:3px 0; font-variant-numeric:tabular-nums}
-.command-grade {font-size:10px; font-weight:600; color:var(--ink); background:var(--neutral-chip); padding:1px 6px; border-radius:8px}
 .active-horse-dot {display:inline-block; flex:none; height:6px; width:6px; border-radius:50%; vertical-align:middle; background:#328566}
 [data-theme=dark] .active-horse-dot {background:#72c9a8}
 .horse-name .active-horse-dot {margin-inline-start:5px; vertical-align:.16em}
