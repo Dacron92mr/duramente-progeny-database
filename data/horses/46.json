@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/fervore2",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "熱烈な（音楽用語）より",
+    "name_origin_zh": "取自意为“热烈地”的音乐术语。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "長澤茂",
         "affiliation": "地方"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018102910",
+      "url": "https://db.sp.netkeiba.com/horse/2018102910/",
+      "fetched_at": "2026-12-16T06:09:38+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

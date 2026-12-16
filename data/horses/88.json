@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/battle+harden",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Stud Record"
+    "breeding_role": "Stud Record",
+    "name_origin_ja": "百戦錬磨",
+    "name_origin_zh": "身经百战。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "サンデーレーシング",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "JRA",
+      "source_horse_id": "2020103664",
+      "url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud002020103664%2FDD",
+      "fetched_at": "2026-12-16T06:15:41+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋樫",
+    "name_origin_zh": "冠名加上“橡树”。"
   },
   "sources": [
     {
@@ -108,6 +110,13 @@
         "source_url": "https://db.netkeiba.com/horse/list.html?sire_id=2012104511&range=all&page=32",
         "trainer": ""
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019105122",
+      "url": "https://db.sp.netkeiba.com/horse/2019105122/",
+      "fetched_at": "2026-12-16T06:59:01+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [],

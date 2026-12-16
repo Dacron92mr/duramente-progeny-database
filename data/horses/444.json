@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "喉骨（ハングル）",
+    "name_origin_zh": "冠名加上“奥运会”。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "浦野和由",
         "affiliation": "浦和"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019106738",
+      "url": "https://db.sp.netkeiba.com/horse/2019106738/",
+      "fetched_at": "2026-12-16T06:43:37+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

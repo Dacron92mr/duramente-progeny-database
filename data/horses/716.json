@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "七子花",
+    "name_origin_zh": "七子花。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "吉田千津",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2022105277",
+      "url": "https://db.sp.netkeiba.com/horse/2022105277/",
+      "fetched_at": "2026-12-16T06:59:37+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [],

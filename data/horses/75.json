@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/teegarden",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "太陽から１２．５光年の距離に存在する赤色矮星",
+    "name_origin_zh": "一颗距离太阳 12.5 光年的红矮星。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "サンデーレーシング",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019105529",
+      "url": "https://db.sp.netkeiba.com/horse/2019105529/",
+      "fetched_at": "2026-12-16T06:11:34+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

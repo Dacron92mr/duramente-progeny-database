@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/diamantaire5",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "ダイヤモンドを扱う人（仏）",
+    "name_origin_zh": "法语中指从事钻石行业的人。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "サンデーレーシング",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018105127",
+      "url": "https://db.sp.netkeiba.com/horse/2018105127/",
+      "fetched_at": "2026-12-16T06:30:32+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

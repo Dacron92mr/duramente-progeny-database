@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/fu+laile",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "福来たる（中国語）",
+    "name_origin_zh": "取自中文“福来了”。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "組）パトリオット",
         "affiliation": "兵庫"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019100389",
+      "url": "https://db.sp.netkeiba.com/horse/2019100389/",
+      "fetched_at": "2026-12-16T06:39:00+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

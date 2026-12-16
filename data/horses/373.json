@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "喜びをもたらして",
+    "name_origin_zh": "给我带来喜悦。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "飯田良枝",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018104057",
+      "url": "https://db.sp.netkeiba.com/horse/2018104057/",
+      "fetched_at": "2026-12-16T06:38:56+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

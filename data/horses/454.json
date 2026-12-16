@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋利口な、賢い",
+    "name_origin_zh": "冠名加上“机灵、聪明”。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "（同）ＮＯＫＫＮ",
         "affiliation": "兵庫"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021106977",
+      "url": "https://db.sp.netkeiba.com/horse/2021106977/",
+      "fetched_at": "2026-12-16T06:44:21+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

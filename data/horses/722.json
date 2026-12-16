@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "熱心な（Ａｒｄｅｎｔ）と人名の組み合わせ",
+    "name_origin_zh": "由表示“热切”的英文单词 ardent 和人名组合而成。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "金野喜見男",
         "affiliation": "岩手"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2022105825",
+      "url": "https://db.sp.netkeiba.com/horse/2022105825/",
+      "fetched_at": "2026-12-16T06:57:03+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

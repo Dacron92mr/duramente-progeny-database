@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/red+fermata",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋ほどよく伸ばす（音楽用語）。血脈の発展を期待して",
+    "name_origin_zh": "冠名加上意为“适当延长”的音乐术语，期盼这一血脉延续壮大。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "東京ホースレーシング",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021102414",
+      "url": "https://db.sp.netkeiba.com/horse/2021102414/",
+      "fetched_at": "2026-12-16T07:07:25+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

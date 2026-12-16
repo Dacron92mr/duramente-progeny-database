@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "馬主名より+父名より",
+    "name_origin_zh": "从马主姓名和父名中各取一部分。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "辻子依旦",
         "affiliation": "岩手"
       }
+    },
+    {
+      "source": "JRA",
+      "source_horse_id": "2018101568",
+      "url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102018101568%2F76",
+      "fetched_at": "2026-12-16T06:50:16+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

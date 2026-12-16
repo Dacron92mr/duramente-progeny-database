@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "乾杯（伊）。優勝して乾杯。父名より連想",
+    "name_origin_zh": "意大利语中的“干杯”。盼它夺冠时能举杯庆祝，灵感来自父名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "山田弘",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019103132",
+      "url": "https://db.sp.netkeiba.com/horse/2019103132/",
+      "fetched_at": "2026-12-16T06:25:46+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

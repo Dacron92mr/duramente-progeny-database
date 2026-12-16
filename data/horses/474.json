@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "約束する＋冠名",
+    "name_origin_zh": "“我愿意、我承诺”加上冠名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "福永實",
         "affiliation": "笠松"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019101116",
+      "url": "https://db.sp.netkeiba.com/horse/2019101116/",
+      "fetched_at": "2026-12-16T06:48:21+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

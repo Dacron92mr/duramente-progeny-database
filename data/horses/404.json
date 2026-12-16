@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/allegrissimo2",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "もっとも快速に（伊）",
+    "name_origin_zh": "意大利语中“以最快的速度”之意。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "草間庸文",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018100386",
+      "url": "https://db.sp.netkeiba.com/horse/2018100386/",
+      "fetched_at": "2026-12-16T06:41:00+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "ブエノスアイレスの女性市民を指す言葉。母系より連想",
+    "name_origin_zh": "指布宜诺斯艾利斯的女性市民，灵感来自母系。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "Ｇ１レーシング",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019104551",
+      "url": "https://db.sp.netkeiba.com/horse/2019104551/",
+      "fetched_at": "2026-12-16T06:20:33+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

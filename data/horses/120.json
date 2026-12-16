@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/shonan+gachi",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋本気。相撲用語のガチンコより",
+    "name_origin_zh": "冠名加上“动真格的”，源自相扑术语“真刀真枪地较量”。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "国本哲秀",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021105434",
+      "url": "https://db.sp.netkeiba.com/horse/2021105434/",
+      "fetched_at": "2026-12-16T06:16:44+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

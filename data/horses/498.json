@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "首都（Ｍｅｔｒｏｐｏｌｉｔａｎ）より＋映画",
+    "name_origin_zh": "取自表示“首都的”一词 metropolitan，再加上“电影”。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "石川秀守",
         "affiliation": "岩手"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2020106584",
+      "url": "https://db.sp.netkeiba.com/horse/2020106584/",
+      "fetched_at": "2026-12-16T06:50:44+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

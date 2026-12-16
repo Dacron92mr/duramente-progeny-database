@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "済州島の方言で気分よく、あたたかい（ハングル）",
+    "name_origin_zh": "韩语济州岛方言，意为温暖又舒心。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "小林善一",
         "affiliation": "高知"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021105023",
+      "url": "https://db.sp.netkeiba.com/horse/2021105023/",
+      "fetched_at": "2026-12-16T06:39:24+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

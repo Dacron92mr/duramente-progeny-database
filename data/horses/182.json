@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/jasper+jet",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋噴射、勢い",
+    "name_origin_zh": "冠名加上“喷射、冲劲”。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "加藤和夫",
         "affiliation": "浦和"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019106854",
+      "url": "https://db.sp.netkeiba.com/horse/2019106854/",
+      "fetched_at": "2026-12-16T06:20:53+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

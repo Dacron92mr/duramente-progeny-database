@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/king+squall",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "王＋雨を伴う激しい突風。父父名、両親の名前より連想",
+    "name_origin_zh": "“王”与“挟雨而来的疾风”组合而成，灵感来自祖父和父母的名字。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "ＤＭＭドリームクラブ",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2022104207",
+      "url": "https://db.sp.netkeiba.com/horse/2022104207/",
+      "fetched_at": "2026-12-16T06:08:41+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

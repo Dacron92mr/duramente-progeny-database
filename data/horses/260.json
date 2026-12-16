@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "冠名＋美しい花輪（ハワイ語）",
+    "name_origin_zh": "冠名加上夏威夷语的“美丽花环”。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "上田江吏子",
         "affiliation": "浦和"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018102768",
+      "url": "https://db.sp.netkeiba.com/horse/2018102768/",
+      "fetched_at": "2026-12-16T06:28:11+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

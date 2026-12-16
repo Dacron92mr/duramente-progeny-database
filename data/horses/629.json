@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "新天地＋青。広大な新天地を駆け抜ける",
+    "name_origin_zh": "“新天地”加上“蓝色”，寓意驰骋在辽阔的新天地。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "三協ファーム",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019103982",
+      "url": "https://db.sp.netkeiba.com/horse/2019103982/",
+      "fetched_at": "2026-12-16T07:04:34+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

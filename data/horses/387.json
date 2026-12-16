@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "黒光り(伊)",
+    "name_origin_zh": "意大利语中的“乌黑光泽”。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "小濱正智",
         "affiliation": "佐賀"
       }
+    },
+    {
+      "source": "JRA",
+      "source_horse_id": "2020103404",
+      "url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102020103404%2F02",
+      "fetched_at": "2026-12-16T06:40:10+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

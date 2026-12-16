@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/dura4",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "父名より",
+    "name_origin_zh": "取自父名。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "サイプレスホールディングス",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2020106435",
+      "url": "https://db.sp.netkeiba.com/horse/2020106435/",
+      "fetched_at": "2026-12-16T06:07:49+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "乾杯（デンマーク語）",
+    "name_origin_zh": "丹麦语中的“干杯”。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "ロードホースクラブ",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019103003",
+      "url": "https://db.sp.netkeiba.com/horse/2019103003/",
+      "fetched_at": "2026-12-16T07:02:01+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

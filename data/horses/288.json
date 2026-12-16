@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "イタリア、ローマ市にある七丘のうちの一つ。母名より連想",
+    "name_origin_zh": "卡比托利欧山，意大利罗马七丘之一。灵感来自母名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "キャロットファーム",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2022105129",
+      "url": "https://db.sp.netkeiba.com/horse/2022105129/",
+      "fetched_at": "2026-12-16T06:30:04+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

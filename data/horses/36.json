@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/thermal+soaring",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "スカイスポーツ用語。熱上昇風を利用して高度を獲得するテクニック",
+    "name_origin_zh": "滑翔运动中的热气流爬升，指利用上升的热气流提升飞行高度的技巧。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "キャロットファーム",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2020102688",
+      "url": "https://db.sp.netkeiba.com/horse/2020102688/",
+      "fetched_at": "2026-12-16T06:08:57+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

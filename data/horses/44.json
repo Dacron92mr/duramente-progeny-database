@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/hibiki5",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "響き",
+    "name_origin_zh": "回响。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "上村勇人",
         "affiliation": "高知"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2020105517",
+      "url": "https://db.sp.netkeiba.com/horse/2020105517/",
+      "fetched_at": "2026-12-16T06:09:29+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

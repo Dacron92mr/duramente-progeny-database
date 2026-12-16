@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/navy+star3",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "濃紺の星",
+    "name_origin_zh": "深蓝色的星。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "保坂和孝",
         "affiliation": "船橋"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2020103795",
+      "url": "https://db.sp.netkeiba.com/horse/2020103795/",
+      "fetched_at": "2026-12-16T06:16:36+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

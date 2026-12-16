@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "独立+冠名",
+    "name_origin_zh": "“独立”加上冠名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "猪熊広次",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "JRA",
+      "source_horse_id": "2019102517",
+      "url": "https://sp.jra.jp/JRADB/accessU.html?CNAME=sj01ude102019102517%2FA3",
+      "fetched_at": "2026-12-16T06:46:05+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "海＋冠名（馬主名より）",
+    "name_origin_zh": "“海洋”加上取自马主名字的冠名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "辻子依旦",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019103561",
+      "url": "https://db.sp.netkeiba.com/horse/2019103561/",
+      "fetched_at": "2026-12-16T06:26:11+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

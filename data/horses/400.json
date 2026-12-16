@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "赤（伊）＋黒（伊）",
+    "name_origin_zh": "意大利语中的“红”与“黑”。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "（同）ＪＰＮ技研",
         "affiliation": "愛知"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018103763",
+      "url": "https://db.sp.netkeiba.com/horse/2018103763/",
+      "fetched_at": "2026-12-16T06:40:44+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

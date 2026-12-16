@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "二角獣",
+    "name_origin_zh": "双角兽。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "北原大史",
         "affiliation": "佐賀"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019103237",
+      "url": "https://db.sp.netkeiba.com/horse/2019103237/",
+      "fetched_at": "2026-12-16T06:32:11+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

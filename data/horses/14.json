@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/fauvisme",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "２０世紀初頭にフランスで起こった絵画運動。母名より連想",
+    "name_origin_zh": "野兽派，20 世纪初兴起于法国的绘画流派。取意于母名。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "キャロットファーム",
         "affiliation": "川崎"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018104919",
+      "url": "https://db.sp.netkeiba.com/horse/2018104919/",
+      "fetched_at": "2026-12-16T06:07:29+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

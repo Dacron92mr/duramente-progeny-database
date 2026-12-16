@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/variamente",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "色々変化させて（音楽用語）。父名および母名より連想",
+    "name_origin_zh": "音乐术语，意为富于变化地演奏。灵感来自父母之名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "Ｇ１レーシング",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018105478",
+      "url": "https://db.sp.netkeiba.com/horse/2018105478/",
+      "fetched_at": "2026-12-16T06:08:21+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

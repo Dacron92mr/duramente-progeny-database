@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋母名より",
+    "name_origin_zh": "冠名加上取自母名的部分。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "前田良平",
         "affiliation": "大井"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2022105575",
+      "url": "https://db.sp.netkeiba.com/horse/2022105575/",
+      "fetched_at": "2026-12-16T06:49:28+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/longing+baby",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "冠名＋赤ちゃん。待望の赤ちゃん",
+    "name_origin_zh": "冠名加上“宝宝”，寓意盼望已久的孩子。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "坂本直子",
         "affiliation": "岩手"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018102658",
+      "url": "https://db.sp.netkeiba.com/horse/2018102658/",
+      "fetched_at": "2026-12-16T06:42:49+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

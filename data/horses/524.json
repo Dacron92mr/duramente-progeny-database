@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "冠名＋ギリシャ語で強い、高貴な、働き者という意味を持つ人名",
+    "name_origin_zh": "冠名加上一个在希腊语中有“坚强、高贵、勤勉”之意的人名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "山下新一",
         "affiliation": "兵庫"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2020105150",
+      "url": "https://db.sp.netkeiba.com/horse/2020105150/",
+      "fetched_at": "2026-12-16T06:54:07+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

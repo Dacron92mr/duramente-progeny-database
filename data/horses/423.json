@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋響き渡る。名声が響き渡るような活躍を期待して",
+    "name_origin_zh": "冠名加上“回响”。愿它凭出色表现名声远扬。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "東京ホースレーシング",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021105052",
+      "url": "https://db.sp.netkeiba.com/horse/2021105052/",
+      "fetched_at": "2026-12-16T06:42:16+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

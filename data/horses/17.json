@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/arrivo5",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "到達する（伊）。父名より連想",
+    "name_origin_zh": "意大利语中“抵达”之意，取意于父名。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "シルクレーシング",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018104960",
+      "url": "https://db.sp.netkeiba.com/horse/2018104960/",
+      "fetched_at": "2026-12-16T06:07:42+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

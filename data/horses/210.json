@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/win+balius",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋英雄アキレウスの戦車を引いた不死の馬",
+    "name_origin_zh": "冠名加上巴利俄斯之名。它是为英雄阿喀琉斯拉战车的不死神马。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "ウイン",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019100195",
+      "url": "https://db.sp.netkeiba.com/horse/2019100195/",
+      "fetched_at": "2026-12-16T06:24:10+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

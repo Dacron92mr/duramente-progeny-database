@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋イージス艦の名前より",
+    "name_origin_zh": "冠名加上取自一艘宙斯盾舰的名字。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "国本哲秀",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018103165",
+      "url": "https://db.sp.netkeiba.com/horse/2018103165/",
+      "fetched_at": "2026-12-16T06:33:39+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

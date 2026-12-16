@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/reef+lagoon",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "礁湖",
+    "name_origin_zh": "礁湖。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "サンデーレーシング",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018105182",
+      "url": "https://db.sp.netkeiba.com/horse/2018105182/",
+      "fetched_at": "2026-12-16T07:06:38+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [],

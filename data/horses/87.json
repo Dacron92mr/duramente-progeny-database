@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/lyrids2",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "こと座流星群。ベガのこと座から何度も輝きが放たれることを願って",
+    "name_origin_zh": "天琴座流星雨。愿织女星所在的天琴座一次次绽放光芒。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "キャロットファーム",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019105354",
+      "url": "https://db.sp.netkeiba.com/horse/2019105354/",
+      "fetched_at": "2026-12-16T06:12:21+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "父名より＋流行（仏）。流行の馬",
+    "name_origin_zh": "取父名的一部分，配上法语的“风尚”，寓意引领潮流的赛马。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "北原大史",
         "affiliation": "笠松"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019106726",
+      "url": "https://db.sp.netkeiba.com/horse/2019106726/",
+      "fetched_at": "2026-12-16T06:55:35+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

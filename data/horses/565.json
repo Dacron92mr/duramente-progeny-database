@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/k+two+kuna",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋通貨名（クロアチア）",
+    "name_origin_zh": "冠名加上克罗地亚的货币名“库纳”。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "楠本勝美",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018100288",
+      "url": "https://db.sp.netkeiba.com/horse/2018100288/",
+      "fetched_at": "2026-12-16T07:00:13+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [],

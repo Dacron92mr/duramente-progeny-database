@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "響き渡る、高音の（音楽用語）",
+    "name_origin_zh": "音乐术语，意为响亮、高亢。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "シグラップ・マネジメ",
         "affiliation": "大井"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018102607",
+      "url": "https://db.sp.netkeiba.com/horse/2018102607/",
+      "fetched_at": "2026-12-16T06:28:19+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

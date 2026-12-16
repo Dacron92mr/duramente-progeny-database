@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/seiun+galleon",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋大航海時代の大型船名",
+    "name_origin_zh": "冠名加上大航海时代的大型帆船“盖伦船”。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "和氣竜彦",
         "affiliation": "高知"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019103158",
+      "url": "https://db.sp.netkeiba.com/horse/2019103158/",
+      "fetched_at": "2026-12-16T06:17:56+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "冠名＋ローマ神話の出産の女神",
+    "name_origin_zh": "冠名加上罗马神话中分娩女神的名字。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "芳賀美知子",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2020106730",
+      "url": "https://db.sp.netkeiba.com/horse/2020106730/",
+      "fetched_at": "2026-12-16T06:49:00+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

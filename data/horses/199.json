@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/danon+general",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋大将",
+    "name_origin_zh": "冠名加上“大将”。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "組）志士十二組合",
         "affiliation": "佐賀"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018105257",
+      "url": "https://db.sp.netkeiba.com/horse/2018105257/",
+      "fetched_at": "2026-12-16T06:22:07+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

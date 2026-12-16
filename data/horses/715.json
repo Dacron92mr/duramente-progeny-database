@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "オーストラリア東部沿岸に吹きつける激しい季節風の名称",
+    "name_origin_zh": "取自吹袭澳大利亚东部海岸的一种强劲季风的名字。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "キャロットファーム",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2022105088",
+      "url": "https://db.sp.netkeiba.com/horse/2022105088/",
+      "fetched_at": "2026-12-16T07:00:41+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

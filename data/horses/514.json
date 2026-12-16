@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "「速い」、「強い、丈夫な」、「虎」のイタリア語の組合わせより",
+    "name_origin_zh": "由意大利语中表示“迅速”“强壮”和“老虎”的词组合而成。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "小島章義",
         "affiliation": "北海道"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2020101351",
+      "url": "https://db.sp.netkeiba.com/horse/2020101351/",
+      "fetched_at": "2026-12-16T06:52:38+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

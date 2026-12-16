@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/grande+sfida",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "偉大な挑戦(伊)。偉大な父への挑戦の気概を込めて",
+    "name_origin_zh": "意大利语中“伟大的挑战”之意，寄托着向伟大的父亲发起挑战的豪情。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "ＤＭＭドリームクラブ",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "JRA",
+      "source_horse_id": "2020104913",
+      "url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102020104913%2F83",
+      "fetched_at": "2026-12-16T06:19:21+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

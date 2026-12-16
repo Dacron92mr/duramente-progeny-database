@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "兵士の鎧。鎧のような逞しい筋肉を纏った姿から連想",
+    "name_origin_zh": "士兵的铠甲。它一身健壮的肌肉，让人联想到披挂在身的铠甲。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "ライオンレースホース",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2020105676",
+      "url": "https://db.sp.netkeiba.com/horse/2020105676/",
+      "fetched_at": "2026-12-16T06:50:37+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

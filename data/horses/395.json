@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "フランスにある教会名。母系および近親の頭文字Ｖより連想",
+    "name_origin_zh": "取自法国一座教堂的名字，灵感来自母系和近亲马名字的首字母 V。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "森田裕樹",
         "affiliation": "愛知"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2022105736",
+      "url": "https://db.sp.netkeiba.com/horse/2022105736/",
+      "fetched_at": "2026-12-16T06:40:25+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

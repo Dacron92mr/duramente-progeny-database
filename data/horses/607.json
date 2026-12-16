@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/mater8",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "ローマ神話の女神マグナ・マーテルより",
+    "name_origin_zh": "取自罗马神话中大母神玛格娜·玛特的名字。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "広尾レース",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018106540",
+      "url": "https://db.sp.netkeiba.com/horse/2018106540/",
+      "fetched_at": "2026-12-16T07:05:25+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

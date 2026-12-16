@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/satono+beats",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋鼓動、一定のリズム",
+    "name_origin_zh": "冠名加上“心跳、有规律的节奏”。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "里見治",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2022104746",
+      "url": "https://db.sp.netkeiba.com/horse/2022104746/",
+      "fetched_at": "2026-12-16T06:33:24+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

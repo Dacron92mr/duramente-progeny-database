@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "カンボジア北端にある世界遺産の寺院名。母名より連想",
+    "name_origin_zh": "取自柬埔寨最北端的世界遗产柏威夏寺，灵感来自母名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "Ｇ１レーシング",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018105093",
+      "url": "https://db.sp.netkeiba.com/horse/2018105093/",
+      "fetched_at": "2026-12-16T06:33:07+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

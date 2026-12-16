@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/cherry+on+top9",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "色を添えるもの。何かを仕上げる際の最後のおまけ",
+    "name_origin_zh": "锦上添花之物，指收尾时额外添上的一笔。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "吉田ひとみ",
         "affiliation": "兵庫"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019105635",
+      "url": "https://db.sp.netkeiba.com/horse/2019105635/",
+      "fetched_at": "2026-12-16T06:43:53+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

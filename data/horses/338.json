@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/get+a+million",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "100万ドルを得る。母名より連想",
+    "name_origin_zh": "赢得一百万美元。灵感来自母名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "カカムーチョレーシング",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "JRA",
+      "source_horse_id": "2020104528",
+      "url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102020104528%2F0E",
+      "fetched_at": "2026-12-16T06:37:12+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

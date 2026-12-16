@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/forzando6",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "力強く（音楽用語）",
+    "name_origin_zh": "音乐术语，意为强有力地演奏。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "カナヤマホールディングス",
         "affiliation": "高知"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018103024",
+      "url": "https://db.sp.netkeiba.com/horse/2018103024/",
+      "fetched_at": "2026-12-16T06:19:24+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

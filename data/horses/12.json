@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/kingston+boy2",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "ジャマイカの都市名＋少年",
+    "name_origin_zh": "牙买加的城市名“金斯敦”，加上“少年”。"
   },
   "sources": [
     {
@@ -233,6 +235,13 @@
         "owner": "吉田和美",
         "affiliation": "大井"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018102657",
+      "url": "https://db.sp.netkeiba.com/horse/2018102657/",
+      "fetched_at": "2026-12-16T06:07:21+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

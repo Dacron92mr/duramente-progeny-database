@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "冠名＋歌姫",
+    "name_origin_zh": "冠名加上“歌姬”。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "里見治",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018100400",
+      "url": "https://db.sp.netkeiba.com/horse/2018100400/",
+      "fetched_at": "2026-12-16T06:21:29+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

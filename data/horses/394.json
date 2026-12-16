@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "母名の一部＋花火。日本の花火は素晴らしい。世界での活躍を期待",
+    "name_origin_zh": "母名的一部分加上“烟花”。愿它像日本的烟花一样绚丽，在世界舞台上绽放。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "ローレルレーシング",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2022107063",
+      "url": "https://db.sp.netkeiba.com/horse/2022107063/",
+      "fetched_at": "2026-12-16T06:40:21+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/annabelle22",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "「愛すべき」の意味を持つ人名より",
+    "name_origin_zh": "取自意为“惹人喜爱”的人名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "藤原牧場",
         "affiliation": "愛知"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019106620",
+      "url": "https://db.sp.netkeiba.com/horse/2019106620/",
+      "fetched_at": "2026-12-16T06:39:08+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

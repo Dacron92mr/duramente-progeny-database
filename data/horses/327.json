@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋宝石名",
+    "name_origin_zh": "冠名加上宝石名“珍珠”。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "大黒富美子",
         "affiliation": "岩手"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019105871",
+      "url": "https://db.sp.netkeiba.com/horse/2019105871/",
+      "fetched_at": "2026-12-16T06:33:28+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

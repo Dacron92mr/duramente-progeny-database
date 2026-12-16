@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "赤ちゃん+ようだ",
+    "name_origin_zh": "“宝宝”加上日语里表示“好像”的说法，合起来就是“像个宝宝”。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "村山光弘",
         "affiliation": "愛知"
       }
+    },
+    {
+      "source": "JRA",
+      "source_horse_id": "2021103681",
+      "url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102021103681%2F17",
+      "fetched_at": "2026-12-16T06:50:10+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

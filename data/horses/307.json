@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋心（西）",
+    "name_origin_zh": "冠名加上西班牙语的“心”。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "東京ホースレーシング",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021107242",
+      "url": "https://db.sp.netkeiba.com/horse/2021107242/",
+      "fetched_at": "2026-12-16T06:32:07+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

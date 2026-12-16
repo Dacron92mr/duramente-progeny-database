@@ -89,15 +89,8 @@ const path = require('node:path');
     await page.waitForFunction(()=>!new URL(location.href).searchParams.has('horse'));
     console.log('PASS profile',id,width,theme);
   }
-  // Use a fixture for future translations and force the same failure for both kinds of silk.
+  // Exercise both real source systems and a horse with no verified origin.
   await page.route('**/db/colours/*.gif', route => route.abort());
-  await page.route('**/horses/*.json*',async route => {
-    const response = await route.fetch();
-    const data = await response.json();
-    data.horse.name_origin_ja = '日本語の由来';
-    data.horse.name_origin_zh = '中文翻译';
-    await route.fulfill({response,json:data});
-  });
   for (const id of [1,4]) {
     await page.goto(`${process.env.TEST_BASE_URL || 'http://127.0.0.1:8765/'}?horse=${id}&profile=full`);
     await page.getByRole('link',{name:'身份与血统',exact:true}).click();
@@ -107,8 +100,20 @@ const path = require('node:path');
     const fallback = owner.locator('.owner-silk-color');
     assert.equal(await fallback.count(),id === 4 ? 1 : 0);
     if (id === 4) assert.equal(await fallback.evaluate(el => getComputedStyle(el).backgroundColor),'rgb(200, 36, 51)');
-    assert.equal(await page.locator('.name-origin [lang="ja"]').innerText(),'日本語の由来');
-    assert.equal(await page.locator('.name-origin [lang="zh-Hans"]').innerText(),'中文翻译');
+    const origin = page.locator('#profile-identity .name-origin');
+    if (id === 1) {
+      assert.match(await origin.locator('[lang="ja"]').innerText(), /父、母父、二代母父がダービー馬/);
+      assert.match(await origin.locator('[lang="zh-Hans"]').innerText(), /外祖母的父亲.*德比/);
+      assert.match(await origin.locator('a').getAttribute('href'), /jra\.go\.jp\/JRADB\/accessU.*2018103559/);
+    } else {
+      assert.match(await origin.locator('[lang="ja"]').innerText(), /自由の女神像/);
+      assert.match(await origin.locator('[lang="zh-Hans"]').innerText(), /自由女神像/);
+      assert.equal(await origin.locator('a').getAttribute('href'), 'https://db.sp.netkeiba.com/horse/2020103656/');
+      assert.equal(await page.locator('.source-section a[href="https://db.sp.netkeiba.com/horse/2020103656/"]').count(), 1);
+    }
   }
+  await page.goto(`${process.env.TEST_BASE_URL || 'http://127.0.0.1:8765/'}?horse=2371&profile=full`);
+  await page.locator('.profile-columns').waitFor();
+  assert.equal(await page.locator('.name-origin').count(),0);
   assert.deepEqual(errors,[]); await browser.close();
 })().catch(e=>{console.error(e);process.exit(1);});

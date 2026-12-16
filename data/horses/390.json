@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "前進する、進歩する（伊）。母名より連想",
+    "name_origin_zh": "意大利语中“前进、进步”之意，灵感来自母名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "ノルマンディーサラブレッドレーシング",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018109095",
+      "url": "https://db.sp.netkeiba.com/horse/2018109095/",
+      "fetched_at": "2026-12-16T06:40:04+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/danon+schneller",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "冠名＋どんどん速く（音楽用語）",
+    "name_origin_zh": "冠名加上意为“越来越快”的音乐术语。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "ダノックス",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018105325",
+      "url": "https://db.sp.netkeiba.com/horse/2018105325/",
+      "fetched_at": "2026-12-16T06:21:13+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

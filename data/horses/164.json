@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "色が徐々に変化していくさま",
+    "name_origin_zh": "色彩逐渐过渡、变化的样子。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "社台レースホース",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "JRA",
+      "source_horse_id": "2020102864",
+      "url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102020102864%2F37",
+      "fetched_at": "2026-12-16T06:21:32+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

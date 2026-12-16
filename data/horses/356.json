@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "美しい（伊）＋「神からの贈り物」という意味のイタリアの人名より",
+    "name_origin_zh": "意大利语的“美丽”加上一个意为“上天的礼物”的意大利人名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "加藤裕司",
         "affiliation": "大井"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019106393",
+      "url": "https://db.sp.netkeiba.com/horse/2019106393/",
+      "fetched_at": "2026-12-16T06:37:48+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

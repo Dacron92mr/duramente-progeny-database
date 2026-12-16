@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "静かなグルーヴ（高揚感）",
+    "name_origin_zh": "静谧而又令人振奋的律动。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "社台レースホース",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021105274",
+      "url": "https://db.sp.netkeiba.com/horse/2021105274/",
+      "fetched_at": "2026-12-16T06:21:05+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

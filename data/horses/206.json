@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/matenrono+kaze",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "摩天楼の風",
+    "name_origin_zh": "摩天楼间的风。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "寺田千代乃",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021107052",
+      "url": "https://db.sp.netkeiba.com/horse/2021107052/",
+      "fetched_at": "2026-12-16T06:23:54+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

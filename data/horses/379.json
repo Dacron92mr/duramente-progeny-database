@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名+ギリシャ神話の怪物",
+    "name_origin_zh": "冠名加上希腊神话中怪物美杜莎的名字。"
   },
   "sources": [
     {
@@ -206,6 +208,13 @@
         "owner": "大黒富美子",
         "affiliation": "岩手"
       }
+    },
+    {
+      "source": "JRA",
+      "source_horse_id": "2020101552",
+      "url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102020101552%2FBF",
+      "fetched_at": "2026-12-16T06:39:50+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

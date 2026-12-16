@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "父父名の一部＋母父名の一部",
+    "name_origin_zh": "从祖父和外祖父的名字中各取一部分组合而成。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "織田隆寛",
         "affiliation": "高知"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019105538",
+      "url": "https://db.sp.netkeiba.com/horse/2019105538/",
+      "fetched_at": "2026-12-16T06:27:03+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

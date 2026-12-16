@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "ブーケのような笑顔。母名より連想",
+    "name_origin_zh": "如花束般灿烂的笑容。灵感来自母名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "（株）ヒダカ・ブリー",
         "affiliation": "愛知"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2020104268",
+      "url": "https://db.sp.netkeiba.com/horse/2020104268/",
+      "fetched_at": "2026-12-16T06:49:04+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

@@ -45,10 +45,12 @@ export function createDetailContent({ finishBadge }) {
       const host = url.hostname.toLowerCase().replace(/^www\./, '');
       const labels = {
         'jbis.or.jp': 'JBIS', 'jbis.jp': 'JBIS', 'db.netkeiba.com': 'netkeiba',
+        'db.sp.netkeiba.com': 'netkeiba · 马名由来',
         'own.netkeiba.com': 'netkeiba · 配种履历', 'studbook.jp': 'Japan Stud Book',
         'studbook.org.au': 'Australian Stud Book', 'breednet.com.au': 'Breednet',
       };
-      const name = labels[host] || source.source || host;
+      const name = source.field === 'name_origin_ja' && source.source === 'JRA'
+        ? 'JRA · 马名由来' : labels[host] || source.source || host;
       // JBIS publishes matching /horse/ paths on both its Japanese and English sites.
       const canonicalHost = host === 'jbis.jp' && url.pathname.startsWith('/horse/') ? 'jbis.or.jp' : host;
       for (const parameter of [...url.searchParams.keys()]) {

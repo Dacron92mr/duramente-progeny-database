@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/keraunos3",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "ギリシャ神話の最高神ゼウスの持つ武器。母名より連想",
+    "name_origin_zh": "取自希腊神话中众神之王宙斯所持的雷霆，灵感来自母名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "Ｇ１レーシング",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019104494",
+      "url": "https://db.sp.netkeiba.com/horse/2019104494/",
+      "fetched_at": "2026-12-16T06:42:32+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

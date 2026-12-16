@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/hit+chart2",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "レコード売上枚数のランキング表",
+    "name_origin_zh": "按唱片销量排列的排行榜。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "中塚孝明",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021105188",
+      "url": "https://db.sp.netkeiba.com/horse/2021105188/",
+      "fetched_at": "2026-12-16T07:04:09+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

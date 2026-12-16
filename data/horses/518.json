@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/shorea+dolce",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "沙羅双樹（ラテン語）＋甘く柔らかに（音楽用語）",
+    "name_origin_zh": "娑罗树的拉丁语名称加上意为“甜美柔和地”的音乐术语。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "ＹＧＧホースクラブ",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018100167",
+      "url": "https://db.sp.netkeiba.com/horse/2018100167/",
+      "fetched_at": "2026-12-16T06:52:56+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

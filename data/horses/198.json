@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/evening+tide6",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "母名の一部＋潮流",
+    "name_origin_zh": "母名的一部分加上“潮流”。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "吉田千津",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2022105232",
+      "url": "https://db.sp.netkeiba.com/horse/2022105232/",
+      "fetched_at": "2026-12-16T06:22:05+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

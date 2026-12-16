@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/flower+drum5",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "中国の伝統的な踊り",
+    "name_origin_zh": "中国传统舞蹈花鼓舞。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "グリーンファーム",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018102084",
+      "url": "https://db.sp.netkeiba.com/horse/2018102084/",
+      "fetched_at": "2026-12-16T06:50:29+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

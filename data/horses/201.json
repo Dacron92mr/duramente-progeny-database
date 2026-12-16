@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/a+shin+dueler",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋勝利を目指して決闘する者",
+    "name_origin_zh": "冠名加上“为求胜利而决斗的人”。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "伊藤由次",
         "affiliation": "岩手"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019103495",
+      "url": "https://db.sp.netkeiba.com/horse/2019103495/",
+      "fetched_at": "2026-12-16T06:23:34+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

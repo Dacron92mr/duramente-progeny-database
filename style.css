@@ -3047,6 +3047,10 @@ body.drawer-open {
   border-radius: 5px; background: var(--silk, transparent); outline: 1px solid var(--card-border); outline-offset: -1px;
 }
 .owner-silk-color img { width: 100%; height: 100%; object-fit: cover; }
+.name-origin h4 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; }
+.name-origin h4 a { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; font-weight: 450; color: var(--muted); text-decoration: none; }
+.name-origin h4 a:hover { color: var(--accent); }
+.name-origin h4 svg { width: 12px; height: 12px; }
 .name-origin p { margin: 0; overflow-wrap: anywhere; font-size: 14px; line-height: 1.65; }
 .name-origin p + p { margin-top: 4px; color: var(--muted); font-size: 13px; }
 

@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/wellington+arch2",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "ロンドンの中心部にある凱旋門",
+    "name_origin_zh": "伦敦市中心的惠灵顿凯旋门。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "サンデーレーシング",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2022104659",
+      "url": "https://db.sp.netkeiba.com/horse/2022104659/",
+      "fetched_at": "2026-12-16T06:58:45+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [],

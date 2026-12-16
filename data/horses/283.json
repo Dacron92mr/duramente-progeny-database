@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/open+oneself",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "自ら切り開く",
+    "name_origin_zh": "靠自己开辟道路。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "岩崎伸道",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021105967",
+      "url": "https://db.sp.netkeiba.com/horse/2021105967/",
+      "fetched_at": "2026-12-16T06:29:43+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

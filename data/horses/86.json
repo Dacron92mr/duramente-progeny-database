@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/logi+mambo",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋父父父名より",
+    "name_origin_zh": "冠名加上父系曾祖父名字的一部分。"
   },
   "sources": [
     {
@@ -206,6 +208,13 @@
         "owner": "鈴木嘉憲",
         "affiliation": "岩手"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019105559",
+      "url": "https://db.sp.netkeiba.com/horse/2019105559/",
+      "fetched_at": "2026-12-16T06:12:18+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "最後の遺産。父の最後の遺産と呼ばれるほどの活躍を期待して",
+    "name_origin_zh": "最后的遗产。盼它以出色的表现，赢得“父亲留下的最后瑰宝”这一称誉。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "ＤＭＭドリームクラブ",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2022105556",
+      "url": "https://db.sp.netkeiba.com/horse/2022105556/",
+      "fetched_at": "2026-12-16T06:18:40+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

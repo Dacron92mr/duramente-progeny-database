@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/fairy+presto",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "母名の一部＋急速に（音楽用語）",
+    "name_origin_zh": "母名的一部分加上意为“急速地”的音乐术语。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "桑野隆司",
         "affiliation": "笠松"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2020105879",
+      "url": "https://db.sp.netkeiba.com/horse/2020105879/",
+      "fetched_at": "2026-12-16T06:41:32+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

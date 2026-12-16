@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/sound+vivace",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "冠名＋快速に（音楽用語）",
+    "name_origin_zh": "冠名加上意为“快速地”的音乐术语。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "増田雄一",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019104057",
+      "url": "https://db.sp.netkeiba.com/horse/2019104057/",
+      "fetched_at": "2026-12-16T06:08:17+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/badenweiler2",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "ドイツの行進曲。母名より連想",
+    "name_origin_zh": "德国的一首进行曲，灵感来自母名。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "キャロットファーム",
         "affiliation": "川崎"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018104951",
+      "url": "https://db.sp.netkeiba.com/horse/2018104951/",
+      "fetched_at": "2026-12-16T06:07:33+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

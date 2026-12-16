@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/nebra+disk",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "ドイツで発見された人類最古の天文盤",
+    "name_origin_zh": "在德国发现的内布拉星象盘，原文称其为人类最古老的星象盘。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "金子真人ホールディングス",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2022105140",
+      "url": "https://db.sp.netkeiba.com/horse/2022105140/",
+      "fetched_at": "2026-12-16T06:09:34+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

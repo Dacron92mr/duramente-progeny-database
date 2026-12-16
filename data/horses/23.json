@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/brave+rocker",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "勇敢なロックシンガー",
+    "name_origin_zh": "勇敢的摇滚歌手。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "吉田照哉",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "JRA",
+      "source_horse_id": "2020102870",
+      "url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102020102870%2F7B",
+      "fetched_at": "2026-12-16T06:15:21+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

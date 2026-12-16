@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/perfume+scent",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "香水の香り",
+    "name_origin_zh": "香水的芬芳。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "名古屋友豊",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021106100",
+      "url": "https://db.sp.netkeiba.com/horse/2021106100/",
+      "fetched_at": "2026-12-16T06:14:42+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

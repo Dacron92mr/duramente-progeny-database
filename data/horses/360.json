@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "焼き菓子の一つ",
+    "name_origin_zh": "一种烤制的点心，烤面包干。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "土田重実",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021100280",
+      "url": "https://db.sp.netkeiba.com/horse/2021100280/",
+      "fetched_at": "2026-12-16T06:38:04+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

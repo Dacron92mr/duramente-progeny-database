@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "山脈（西）＋父名より",
+    "name_origin_zh": "西班牙语的“山脉”加上父名的一部分。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "木部厳生",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019101462",
+      "url": "https://db.sp.netkeiba.com/horse/2019101462/",
+      "fetched_at": "2026-12-16T06:27:16+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

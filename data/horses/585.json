@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "アークトゥルス（うしかい座α星）の",
+    "name_origin_zh": "属于大角星的。大角星是牧夫座的 α 星。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "高橋貴士",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018104448",
+      "url": "https://db.sp.netkeiba.com/horse/2018104448/",
+      "fetched_at": "2026-12-16T06:56:43+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

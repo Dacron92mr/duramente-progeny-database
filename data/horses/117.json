@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/hidden+king2",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "隠された王",
+    "name_origin_zh": "隐藏的王者。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "高橋貴士",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019106716",
+      "url": "https://db.sp.netkeiba.com/horse/2019106716/",
+      "fetched_at": "2026-12-16T06:16:32+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

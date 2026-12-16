@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/titleholder2",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Stud Record"
+    "breeding_role": "Stud Record",
+    "name_origin_ja": "選手権保持者。父、母父、二代母父がダービー馬なので",
+    "name_origin_zh": "意为“冠军头衔保持者”。它的父亲、外祖父和外祖母的父亲都曾赢得德比大赛。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "山田弘",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "JRA",
+      "source_horse_id": "2018103559",
+      "url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud002018103559%2FD0",
+      "fetched_at": "2026-12-16T06:15:16+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/shah+zaman",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "千夜一夜物語に登場するシャフリヤールの弟",
+    "name_origin_zh": "《一千零一夜》中，国王山鲁亚尔的弟弟。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "サンデーレーシング",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021105680",
+      "url": "https://db.sp.netkeiba.com/horse/2021105680/",
+      "fetched_at": "2026-12-16T06:11:41+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

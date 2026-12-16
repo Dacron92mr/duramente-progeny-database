@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "父名より＋そのもの",
+    "name_origin_zh": "取父名的一部分，配上“本身”之意。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "藤田孟司",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2020102262",
+      "url": "https://db.sp.netkeiba.com/horse/2020102262/",
+      "fetched_at": "2026-12-16T06:17:44+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

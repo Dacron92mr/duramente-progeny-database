@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "生まれ変わり、再生、復活する",
+    "name_origin_zh": "重生、复苏、再度归来。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "北畑忍",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018101126",
+      "url": "https://db.sp.netkeiba.com/horse/2018101126/",
+      "fetched_at": "2026-12-16T07:06:25+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

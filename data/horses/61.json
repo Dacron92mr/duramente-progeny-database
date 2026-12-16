@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/empire+waist",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "ハイウエストで切り替える直線的なシルエットのデザイン",
+    "name_origin_zh": "指在高腰处分割、呈直线轮廓的帝政式服装设计。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "吉田勝己",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019105571",
+      "url": "https://db.sp.netkeiba.com/horse/2019105571/",
+      "fetched_at": "2026-12-16T06:10:37+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

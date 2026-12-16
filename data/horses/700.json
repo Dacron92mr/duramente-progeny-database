@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "調和(仏)",
+    "name_origin_zh": "法语中的“和谐”。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "下河辺牧場",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "JRA",
+      "source_horse_id": "2022101401",
+      "url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102022101401%2FE3",
+      "fetched_at": "2026-12-16T06:57:36+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

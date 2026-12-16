@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "アルハンブラの離宮",
+    "name_origin_zh": "阿尔罕布拉宫的夏宫赫内拉利费。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "森田和豊",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018106353",
+      "url": "https://db.sp.netkeiba.com/horse/2018106353/",
+      "fetched_at": "2026-12-16T06:30:23+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/rouge+viola",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "冠名＋すみれ色（伊）。誕生石アメジストよりイメージ",
+    "name_origin_zh": "冠名加上意大利语的“紫罗兰色”，灵感来自它的诞生石紫水晶。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "東京ホースレーシング",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2022104681",
+      "url": "https://db.sp.netkeiba.com/horse/2022104681/",
+      "fetched_at": "2026-12-16T07:07:05+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [],

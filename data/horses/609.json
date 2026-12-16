@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "青紫＋星。馬主の勝負服より",
+    "name_origin_zh": "“蓝紫色”与“星星”相结合，取意于马主的胜负服。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "井山登",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019100087",
+      "url": "https://db.sp.netkeiba.com/horse/2019100087/",
+      "fetched_at": "2026-12-16T07:03:37+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

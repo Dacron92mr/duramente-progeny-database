@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "感謝を込めて（音楽用語）。父名より連想",
+    "name_origin_zh": "取自音乐术语，寄意“满怀感激”。灵感来自父名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "チャンピオンズファーム",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021101719",
+      "url": "https://db.sp.netkeiba.com/horse/2021101719/",
+      "fetched_at": "2026-12-16T07:00:29+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [],

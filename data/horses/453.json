@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋星（伊）",
+    "name_origin_zh": "冠名加上意大利语的“星”。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "岡田龍太郎",
         "affiliation": "高知"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021101177",
+      "url": "https://db.sp.netkeiba.com/horse/2021101177/",
+      "fetched_at": "2026-12-16T06:44:17+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

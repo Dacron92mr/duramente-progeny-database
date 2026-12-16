@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/sol+de+mayo5",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "５月の太陽（西）。母系、母名から連想",
+    "name_origin_zh": "西班牙语中的“五月的太阳”，灵感来自母系和母名。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "江馬由将",
         "affiliation": "高知"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2022105049",
+      "url": "https://db.sp.netkeiba.com/horse/2022105049/",
+      "fetched_at": "2026-12-16T06:40:53+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

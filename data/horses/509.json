@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "私の青空。母は霧だが、息子の前途は青空",
+    "name_origin_zh": "我的蓝天。母亲名中有雾，愿儿子前路尽是蓝天。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "（株）ファーストビジ",
         "affiliation": "金沢"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018106375",
+      "url": "https://db.sp.netkeiba.com/horse/2018106375/",
+      "fetched_at": "2026-12-16T06:52:18+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

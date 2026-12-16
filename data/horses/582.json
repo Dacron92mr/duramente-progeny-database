@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "冠名＋明るい（仏）。本馬の美しく輝く馬体をイメージして",
+    "name_origin_zh": "冠名加上法语的“明亮”，取意于它光泽动人的身姿。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "東京ホースレーシング",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018104063",
+      "url": "https://db.sp.netkeiba.com/horse/2018104063/",
+      "fetched_at": "2026-12-16T07:07:09+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

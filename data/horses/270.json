@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/datto",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "脱兎の如し。孫子の兵法より",
+    "name_origin_zh": "取自《孙子兵法》，形容行动迅疾如脱兔。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "鈴木康弘",
         "affiliation": "岩手"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2020104961",
+      "url": "https://db.sp.netkeiba.com/horse/2020104961/",
+      "fetched_at": "2026-12-16T06:28:51+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

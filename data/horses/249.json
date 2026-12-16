@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "馬主名より",
+    "name_origin_zh": "取自马主的名字。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "植田信行",
         "affiliation": "岩手"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018103080",
+      "url": "https://db.sp.netkeiba.com/horse/2018103080/",
+      "fetched_at": "2026-12-16T06:27:28+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

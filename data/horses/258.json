@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/tiffany+donna",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "人名愛称＋素敵な女性（伊）",
+    "name_origin_zh": "人名的昵称加上意大利语中“迷人的女子”之意。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "三木正浩",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2020106860",
+      "url": "https://db.sp.netkeiba.com/horse/2020106860/",
+      "fetched_at": "2026-12-16T06:28:03+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

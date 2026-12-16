@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/molto+maestoso",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "とても堂々として（音楽用語）。母名より連想",
+    "name_origin_zh": "音乐术语，意为极其庄严雄壮地演奏。灵感来自母名。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "シルクレーシング",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021105838",
+      "url": "https://db.sp.netkeiba.com/horse/2021105838/",
+      "fetched_at": "2026-12-16T06:21:01+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "１０億年位前に存在したと推定されている超大陸名",
+    "name_origin_zh": "取自超大陆潘诺西亚的名字，命名说明将它追溯至约十亿年前。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "野田努",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018105515",
+      "url": "https://db.sp.netkeiba.com/horse/2018105515/",
+      "fetched_at": "2026-12-16T06:24:35+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

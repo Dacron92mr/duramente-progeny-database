@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "曲名。Ｂａｂｙ",
+    "name_origin_zh": "取自歌名，也有“宝贝”之意。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "谷口祐人",
         "affiliation": "船橋"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019101453",
+      "url": "https://db.sp.netkeiba.com/horse/2019101453/",
+      "fetched_at": "2026-12-16T06:32:15+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

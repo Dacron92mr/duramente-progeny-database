@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/exult7",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "歓喜する",
+    "name_origin_zh": "欢欣雀跃。"
   },
   "sources": [
     {
@@ -233,6 +235,13 @@
         "owner": "青山洋一",
         "affiliation": "大井"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019101741",
+      "url": "https://db.sp.netkeiba.com/horse/2019101741/",
+      "fetched_at": "2026-12-16T06:07:37+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

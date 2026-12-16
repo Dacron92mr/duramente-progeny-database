@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/touch+wood14",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "木を叩くおまじない",
+    "name_origin_zh": "轻敲木头以求好运的习俗。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "吉田和美",
         "affiliation": "大井"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2020105998",
+      "url": "https://db.sp.netkeiba.com/horse/2020105998/",
+      "fetched_at": "2026-12-16T06:12:33+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

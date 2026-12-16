@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋総合舞台芸術オペラ",
+    "name_origin_zh": "冠名加上综合舞台艺术“歌剧”。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "浅沼廣幸",
         "affiliation": "船橋"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2022105287",
+      "url": "https://db.sp.netkeiba.com/horse/2022105287/",
+      "fetched_at": "2026-12-16T06:43:09+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

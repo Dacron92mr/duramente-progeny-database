@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/avverare",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Progeny Record"
+    "breeding_role": "Progeny Record",
+    "name_origin_ja": "実現する（伊）。期待に応え、大きな夢を叶える",
+    "name_origin_zh": "意大利语中“实现”之意。愿它不负期待，实现远大的梦想。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "シルクレーシング",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018104910",
+      "url": "https://db.sp.netkeiba.com/horse/2018104910/",
+      "fetched_at": "2026-12-16T06:07:57+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

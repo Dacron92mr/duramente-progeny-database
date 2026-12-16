@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/martius5",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "ローマ神話の軍神",
+    "name_origin_zh": "罗马神话中的战神。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "太田勝久",
         "affiliation": "佐賀"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018106897",
+      "url": "https://db.sp.netkeiba.com/horse/2018106897/",
+      "fetched_at": "2026-12-16T06:30:35+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

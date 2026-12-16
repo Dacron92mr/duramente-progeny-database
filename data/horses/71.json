@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/men+at+work3",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "仕事中",
+    "name_origin_zh": "正在工作。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "千明牧場",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019109100",
+      "url": "https://db.sp.netkeiba.com/horse/2019109100/",
+      "fetched_at": "2026-12-16T06:11:17+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

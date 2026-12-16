@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/meisho+lanakila",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋勝利（ハワイ語）",
+    "name_origin_zh": "冠名加上夏威夷语的“胜利”。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "松本好雄",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019102820",
+      "url": "https://db.sp.netkeiba.com/horse/2019102820/",
+      "fetched_at": "2026-12-16T06:15:05+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

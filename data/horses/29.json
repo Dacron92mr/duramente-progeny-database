@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/kelly+fled+ask",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "人名より＋人名より＋冠名",
+    "name_origin_zh": "由两个人名和冠名组合而成。"
   },
   "sources": [
     {
@@ -233,6 +235,13 @@
         "owner": "廣崎利洋",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2022102296",
+      "url": "https://db.sp.netkeiba.com/horse/2022102296/",
+      "fetched_at": "2026-12-16T06:08:29+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

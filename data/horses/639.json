@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "強力に、荒々しく、タンゴのリズムを刻む（西）。父名より連想",
+    "name_origin_zh": "西班牙语中指强劲、粗犷地打出探戈节奏。灵感来自父名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "キャロットファーム",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019105295",
+      "url": "https://db.sp.netkeiba.com/horse/2019105295/",
+      "fetched_at": "2026-12-16T07:00:53+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [],

@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "調査",
+    "name_origin_zh": "探索、调查。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "伊藤弘泰",
         "affiliation": "岩手"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019100863",
+      "url": "https://db.sp.netkeiba.com/horse/2019100863/",
+      "fetched_at": "2026-12-16T06:33:43+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

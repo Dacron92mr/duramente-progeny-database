@@ -157,11 +157,14 @@ export function renderHorseNews(events=[]) {
   return `<section id="profile-news" class="profile-section horse-news"><h3>相关新闻</h3>${newsArticles(ordered.slice(0,preview))}${more}</section>`;
 }
 
-function renderNameOrigin(identity) {
+function renderNameOrigin(identity, sources) {
   const original = identity.nameOriginJa?.trim();
   const translation = identity.nameOriginZh?.trim();
   if (!original && !translation) return '';
-  return `<section class="profile-group name-origin"><h4>马名由来</h4>
+  const record = sources.find(s => s.field === 'name_origin_ja' && s.source_horse_id === identity.netkeibaId);
+  const source = record && /^https:\/\/(?:db\.sp\.netkeiba\.com|(?:(?:www|sp|app)\.)?jra\.(?:go\.)?jp)\//.test(record.url)
+    ? `<a href="${html(record.url)}" data-link-purpose="source" target="_blank" rel="noreferrer" aria-label="在 ${html(record.source)} 查看马名由来">${html(record.source)} ${icon('external')}</a>` : '';
+  return `<section class="profile-group name-origin"><h4>马名由来${source}</h4>
     ${original ? `<p lang="ja">${html(original)}</p>` : ''}
     ${translation ? `<p lang="zh-Hans">${html(translation)}</p>` : ''}
   </section>`;
@@ -348,7 +351,7 @@ export function renderProfile(vm,helpers) {
       <div class="profile-sidebar">
         ${news}
         <section class="profile-section" id="profile-identity" data-section="identity"><h3>身份与血统</h3>
-          ${renderNameOrigin(i)}${renderMaternalPedigree(vm,helpers)}${renderFemaleFamily(p,helpers,vm.sourceHorse)}
+          ${renderNameOrigin(i, vm.sources || [])}${renderMaternalPedigree(vm,helpers)}${renderFemaleFamily(p,helpers,vm.sourceHorse)}
           ${group('马主、练马师与牧场',fact('马主',owner)+fact('练马师',i.trainer ? `${i.region ? affiliationBadge(i.region) : ''} ${explore('trainer',i.trainer)}` : '')+fact('生产牧场',explore('breeder',i.breeder))+fact('产地',plain(i.birthplace)))}
           ${renderAffiliations(vm.affiliations,vm.raceAttributions)}${renderBlackType(vm.blackType)}${renderNotableSiblings(vm.notableSiblings)}
         </section>

@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "生き生きと速く（伊）",
+    "name_origin_zh": "意大利语中“活泼而快速地”之意。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "谷謙介",
         "affiliation": "岩手"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019105998",
+      "url": "https://db.sp.netkeiba.com/horse/2019105998/",
+      "fetched_at": "2026-12-16T06:32:47+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

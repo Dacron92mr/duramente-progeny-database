@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/gempachi+musashi2",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "冠名＋人名より",
+    "name_origin_zh": "冠名加上人名。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "平野武志",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2018102832",
+      "url": "https://db.sp.netkeiba.com/horse/2018102832/",
+      "fetched_at": "2026-12-16T06:12:41+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

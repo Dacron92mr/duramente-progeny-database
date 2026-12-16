@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/highland+lynx",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "猫の品種名",
+    "name_origin_zh": "一种猫的品种名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "吉田勝己",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "JRA",
+      "source_horse_id": "2020103595",
+      "url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud002020103595%2F4F",
+      "fetched_at": "2026-12-16T06:18:22+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

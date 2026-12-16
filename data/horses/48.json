@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/galaxy+knight2",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "銀河の騎士。宇宙の果てまで躍進して欲しい",
+    "name_origin_zh": "银河骑士。愿它一路飞驰，直至宇宙尽头。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "岩渕瑞生",
         "affiliation": "岩手"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019103586",
+      "url": "https://db.sp.netkeiba.com/horse/2019103586/",
+      "fetched_at": "2026-12-16T06:09:45+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

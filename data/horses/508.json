@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "風（西）＋１（仏）",
+    "name_origin_zh": "西班牙语的“风”加上法语的“一”。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "程田健司",
         "affiliation": "佐賀"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019101475",
+      "url": "https://db.sp.netkeiba.com/horse/2019101475/",
+      "fetched_at": "2026-12-16T06:52:14+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

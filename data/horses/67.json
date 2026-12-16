@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/dark+eclipse6",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "闇＋蝕",
+    "name_origin_zh": "“黑暗”与“日食或月食”组合而成。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "矢野秀春",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019106739",
+      "url": "https://db.sp.netkeiba.com/horse/2019106739/",
+      "fetched_at": "2026-12-16T06:11:01+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

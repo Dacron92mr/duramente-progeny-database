@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "映画のタイトル。人名より",
+    "name_origin_zh": "取自以人名命名的电影片名。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "Ｊ．ウー",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2019105093",
+      "url": "https://db.sp.netkeiba.com/horse/2019105093/",
+      "fetched_at": "2026-12-16T06:45:50+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

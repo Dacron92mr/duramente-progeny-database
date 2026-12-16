@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/sugar+kun",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 1,
-    "breeding_role": "Stud Record"
+    "breeding_role": "Stud Record",
+    "name_origin_ja": "母名の一部＋時（フィンランド語）",
+    "name_origin_zh": "取母名的一部分，配上芬兰语中表示“时”的词。"
   },
   "sources": [
     {
@@ -233,6 +235,13 @@
         "owner": "辻子依旦",
         "affiliation": "栗東"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021102224",
+      "url": "https://db.sp.netkeiba.com/horse/2021102224/",
+      "fetched_at": "2026-12-16T06:09:13+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

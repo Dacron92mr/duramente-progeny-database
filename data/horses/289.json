@@ -67,7 +67,9 @@
     "dosage_source_url": null,
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "植樹方法の一つ。別名プロヴィナージュ",
+    "name_origin_zh": "一种叫作压条的植物繁殖方法，另称 provignage。"
   },
   "sources": [
     {
@@ -157,6 +159,13 @@
         "owner": "社台レースホース",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021105225",
+      "url": "https://db.sp.netkeiba.com/horse/2021105225/",
+      "fetched_at": "2026-12-16T06:30:07+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [

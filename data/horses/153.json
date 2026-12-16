@@ -67,7 +67,9 @@
     "dosage_source_url": "https://www.pedigreequery.com/drake+passage4",
     "dosage_chef_version": "international-2026-04",
     "has_breeding": 0,
-    "breeding_role": "なし"
+    "breeding_role": "なし",
+    "name_origin_ja": "アルゼンチンと南極の間の海峡",
+    "name_origin_zh": "阿根廷与南极洲之间的德雷克海峡。"
   },
   "sources": [
     {
@@ -195,6 +197,13 @@
         "owner": "吉田勝己",
         "affiliation": "美浦"
       }
+    },
+    {
+      "source": "netkeiba",
+      "source_horse_id": "2021105626",
+      "url": "https://db.sp.netkeiba.com/horse/2021105626/",
+      "fetched_at": "2026-12-16T06:18:56+00:00",
+      "field": "name_origin_ja"
     }
   ],
   "races": [
