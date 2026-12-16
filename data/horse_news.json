@@ -23,7 +23,8 @@
       "category": "x",
       "supporting_sources": [
         "https://uma-furusato.com/news/entry-69404.html",
-        "https://umaichi-news.hatenablog.com/entry/2026/10/31/181611"
+        "https://umaichi-news.hatenablog.com/entry/2026/10/31/181611",
+        "https://x.com/bajitsuushin/status/2122232013155639726"
       ]
     },
     {
@@ -4223,7 +4224,10 @@
         "https://www.sanspo.com/race/article/general/20261130-I5OYO6CE7JJE7A5YJOQIPUNX6U/",
         "https://www.chunichi.co.jp/article/1346785",
         "https://hochi.news/articles/20261130-OHT1T51071.html",
-        "https://x.com/StayDream21/status/2127352166042194099"
+        "https://x.com/StayDream21/status/2127352166042194099",
+        "https://x.com/keibalab/status/2127323067655557222",
+        "https://x.com/thoroughbred_ma/status/2127537406903799994",
+        "https://x.com/keibalab/status/2127322807503925708"
       ]
     },
     {
@@ -4511,7 +4515,8 @@
       "published_at": "2026-11-23",
       "category": "x",
       "supporting_sources": [
-        "https://db.netkeiba.com/horse/result/2022102885/"
+        "https://db.netkeiba.com/horse/result/2022102885/",
+        "https://x.com/toku_kitaru/status/2124807206570745888"
       ],
       "event_kind": "racing_return"
     },
@@ -28571,7 +28576,9 @@
       "date_basis": "按报道发布日期，具体发生日未披露。",
       "supporting_sources": [
         "https://x.com/keiba_navi_com/status/2132331599761121623",
-        "https://x.com/keiba_navi_com/status/2132318553890251080"
+        "https://x.com/keiba_navi_com/status/2132318553890251080",
+        "https://x.com/Umaya_Daily/status/2131540001393635628",
+        "https://x.com/netkeiba/status/2132039743823339898"
       ]
     },
     {
@@ -31499,7 +31506,7 @@
       "source_name": "Arrow Stud（株式会社ジェイエス） · @JS_CompanyJP",
       "source_handle": "@JS_CompanyJP",
       "category": "x",
-      "title": "シュガークン抵达 Arrow Stud。牧场当天发出它入场的影像，确认它将从 2027 年开始配种，费用为确认受胎后 80 万日元。",
+      "title": "シュガークン抵达 Arrow Stud。牧场当天发出它入场的影像，确认它将从 2027 年开始配种，费用为确认受胎后 80 万日元。 《周刊 Gallop》采访的场方人员说，它进厩时很放松，个头比想象中还大，很像哥哥北部玄驹。",
       "verified_at": "2026-12-16",
       "event_kind": "stud_arrival",
       "ingest_origin": "manual",
@@ -31508,7 +31515,9 @@
       "supporting_sources": [
         "https://uma-furusato.com/news/entry-69706.html",
         "https://x.com/bajitsuushin/status/2132022721425097096",
-        "https://x.com/arrowstud_staff/status/2130468576574513472"
+        "https://x.com/arrowstud_staff/status/2130468576574513472",
+        "https://x.com/netkeiba/status/2130588262842425551",
+        "https://x.com/gallop_keiba/status/2130549239055106268"
       ],
       "netkeiba_id": "2021102224"
     },
@@ -31531,7 +31540,8 @@
       "source_review": "known_publisher",
       "event_date": "2026-11-15",
       "supporting_sources": [
-        "https://jra.jp/datafile/seiseki/g1/eliza/result/eliza2026.html"
+        "https://jra.jp/datafile/seiseki/g1/eliza/result/eliza2026.html",
+        "https://x.com/daidenkinko/status/2123881117162094830"
       ],
       "netkeiba_id": "2022102296",
       "historical": true
@@ -32451,7 +32461,8 @@
       "event_date": "2026-12-06",
       "supporting_sources": [
         "https://db.netkeiba.com/race/202609050210/",
-        "https://x.com/NOUSAGI77/status/2129456034880393368"
+        "https://x.com/NOUSAGI77/status/2129456034880393368",
+        "https://x.com/makotode5/status/2129529981822992715"
       ],
       "netkeiba_id": "2021105680"
     },
@@ -32502,6 +32513,241 @@
         "https://db.netkeiba.com/race/202606050112/"
       ],
       "netkeiba_id": "2022105858"
+    },
+    {
+      "id": "x-2124425495207145832-horse-217",
+      "horse_id": 217,
+      "date": "2026-11-22",
+      "published_at": "2026-11-22",
+      "published_at_jst": "2026-11-22T17:51:22.631+09:00",
+      "date_kind": "event",
+      "date_basis": "原帖写明当天在东京，场次与骑手据当日出赛记录。",
+      "source_url": "https://x.com/tmr_ktf/status/2124425495207145832",
+      "source_name": "the-allow · @tmr_ktf",
+      "source_handle": "@tmr_ktf",
+      "category": "x",
+      "title": "the-allow 分享了ロードアルディート当天在东京竞马场的照片。这天它在第 8 场出赛，由马昆策骑。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "event_date": "2026-11-22",
+      "supporting_sources": [
+        "https://db.netkeiba.com/race/202605050508/"
+      ],
+      "netkeiba_id": "2022100637"
+    },
+    {
+      "id": "x-1585505807273426944-horse-136",
+      "horse_id": 136,
+      "date": "2022-10-27",
+      "published_at": "2022-10-27",
+      "published_at_jst": "2022-10-27T14:36:56.384+09:00",
+      "date_kind": "publication",
+      "date_basis": "按回忆发帖日归档。探访只提到一岁时，JRA 登记注销日为次日。",
+      "source_url": "https://x.com/umappare/status/1585505807273426944",
+      "source_name": "うまっ晴 · @umappare",
+      "source_handle": "@umappare",
+      "category": "x",
+      "title": "向クリーンスイープ道别时，うまっ晴想起它一岁那年的牧场探访。那时工作人员夸它背部柔软、蹬地有力，盼它像母亲スイープトウショウ一样出色。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://jra.jp/JRADB/accessU.html?CNAME=pw01dud102018105090%2FD5"
+      ],
+      "netkeiba_id": "2018105090",
+      "historical": true
+    },
+    {
+      "id": "x-2132304308612034853-horse-96",
+      "horse_id": 96,
+      "date": "2026-12-13",
+      "published_at": "2026-12-14",
+      "published_at_jst": "2026-12-14T11:38:58.128+09:00",
+      "date_kind": "event",
+      "date_basis": "产地报道记载 12 月 13 日到场。JRA 注销在 10 日，競馬ラボ于 14 日发帖。",
+      "source_url": "https://x.com/keibalab/status/2132304308612034853",
+      "source_name": "競馬ラボ · @keibalab",
+      "source_handle": "@keibalab",
+      "category": "x",
+      "title": "エムズ抵达北海道浦河町的 East Stud，将从 2027 年起担任种牡马。据产地报道，熟悉大鸣大放的工作人员觉得，它的长相和柔韧的步伐都很像父亲。",
+      "verified_at": "2026-12-17",
+      "event_kind": "stud_arrival",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "event_date": "2026-12-13",
+      "supporting_sources": [
+        "https://uma-furusato.com/news/entry-69736.html",
+        "https://x.com/keiba_wire/status/2132426874945220741",
+        "https://x.com/thoroughbred_ma/status/2132412262740849001",
+        "https://x.com/gallop_keiba/status/2132373703828848831",
+        "https://x.com/sanspoyosouou/status/2132369999625154611",
+        "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102022105105%2FD8"
+      ],
+      "netkeiba_id": "2022105105"
+    },
+    {
+      "id": "x-2131321069676167194-horse-450",
+      "horse_id": 450,
+      "date": "2026-12-11",
+      "published_at": "2026-12-11",
+      "published_at_jst": "2026-12-11T18:31:55.698+09:00",
+      "date_kind": "event",
+      "date_basis": "原帖写明当天的主赛。名古屋两次出赛记录与转籍后的场次相符。",
+      "source_url": "https://x.com/ace_tamura/status/2131321069676167194",
+      "source_name": "S.Tamura（競馬エース） · @ace_tamura",
+      "source_handle": "@ace_tamura",
+      "category": "x",
+      "title": "转到名古屋后的第二战，サトノセレナーデ在最后一个弯追上领放马，在三匹马的缠斗中率先冲线。《競馬エース》的 S.Tamura 认为它很适应地方赛道，升班后也值得期待。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "event_date": "2026-12-11",
+      "supporting_sources": [
+        "https://db.netkeiba.com/race/202648121111/"
+      ],
+      "netkeiba_id": "2021103440"
+    },
+    {
+      "id": "x-2132195899506082094-horse-182",
+      "horse_id": 182,
+      "date": "2026-11-26",
+      "published_at": "2026-12-14",
+      "published_at_jst": "2026-12-14T04:28:11.383+09:00",
+      "date_kind": "event",
+      "date_basis": "水野马房于 12 月 14 日回顾 11 月 26 日浦和第 12 场。",
+      "source_url": "https://x.com/nIBCVlZ3mQp7oLT/status/2132195899506082094",
+      "source_name": "水野貴史马房 · @nIBCVlZ3mQp7oLT",
+      "source_handle": "@nIBCVlZ3mQp7oLT",
+      "category": "x",
+      "title": "休养四个多月后，ジャスパージェット在浦和重返赛场，由福原杏策骑。水野马房回顾这场第五名时说，期待它下一场的表现。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "event_date": "2026-11-26",
+      "supporting_sources": [
+        "https://www.keiba.go.jp/KeibaWeb/DataRoom/HorseMarkInfo?k_activeCode=2&k_lineageLoginCode=30028409766"
+      ],
+      "netkeiba_id": "2019106854"
+    },
+    {
+      "id": "x-2131963903467024783-horse-94",
+      "horse_id": 94,
+      "date": "2026-12-13",
+      "published_at": "2026-12-13",
+      "published_at_jst": "2026-12-13T13:06:19.217+09:00",
+      "date_kind": "event",
+      "date_basis": "俱乐部赛后帖与 JRA 档案相符。现场观众在 15 日补发了 13 日中山第 4 场的照片。",
+      "source_url": "https://x.com/InselTCofficial/status/2131963903467024783",
+      "source_name": "インゼルサラブレッドクラブ · @InselTCofficial",
+      "source_handle": "@InselTCofficial",
+      "category": "x",
+      "title": "跑过 20 场平地赛后，ドゥラエテルノ在中山第一次尝试障碍赛。小牧加矢太与它搭档跑获第五，马主俱乐部赛后向支持者致谢。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "event_date": "2026-12-13",
+      "supporting_sources": [
+        "https://app.jra.jp/JRADB/accessU.html?CNAME=sj01ude102022102722%2F6D",
+        "https://x.com/ma4_miyu/status/2132819952101167414"
+      ],
+      "netkeiba_id": "2022102722"
+    },
+    {
+      "id": "x-2131887304742703488-horse-11",
+      "horse_id": 11,
+      "date": "2026-12-13",
+      "published_at": "2026-12-13",
+      "published_at_jst": "2026-12-13T08:01:56.658+09:00",
+      "date_kind": "publication",
+      "date_basis": "原帖未注明拍摄日，按记者发帖日归档。",
+      "source_url": "https://x.com/morita_mina/status/2131887304742703488",
+      "source_name": "森田美菜（研究ニュース） · @morita_mina",
+      "source_handle": "@morita_mina",
+      "category": "x",
+      "title": "备战中山大障碍期间，《研究ニュース》记者森田美菜分享了ディナースタ来到坂道训练场的身影。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.normandyoc.com/horse/detail.aspx?mode=kinkyo&umacd=2019012"
+      ],
+      "netkeiba_id": "2019101507"
+    },
+    {
+      "id": "x-2131720650666410159-horse-31",
+      "horse_id": 31,
+      "date": "2026-12-12",
+      "published_at": "2026-12-12",
+      "published_at_jst": "2026-12-12T20:59:43.230+09:00",
+      "date_kind": "event",
+      "date_basis": "马主所述的高知第二战与 12 月 12 日第 11 场的记录相符。",
+      "source_url": "https://x.com/mission_shige/status/2131720650666410159",
+      "source_name": "马主出越茂毅 · @mission_shige",
+      "source_handle": "@mission_shige",
+      "category": "x",
+      "title": "马主出越茂毅说，エルゲルージ在高知还没被催策就拉开了六个马位。转来后两战两胜，他开始期待它明年在更高组别的表现。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "event_date": "2026-12-12",
+      "supporting_sources": [
+        "https://db.netkeiba.com/race/202654121211/"
+      ],
+      "netkeiba_id": "2019102044"
+    },
+    {
+      "id": "x-2127649518493868153-horse-241",
+      "horse_id": 241,
+      "date": "2026-12-01",
+      "published_at": "2026-12-01",
+      "published_at_jst": "2026-12-01T15:22:29.682+09:00",
+      "date_kind": "event",
+      "date_basis": "原帖写明当天探访。回栗东是当时的安排，未注明入厩日。",
+      "source_url": "https://x.com/kaztachi/status/2127649518493868153",
+      "source_name": "kazuchan · @kaztachi",
+      "source_handle": "@kaztachi",
+      "category": "x",
+      "title": "kazuchan 探访了パイオニアスクエア。据当时的介绍，它已经能顺利完成快跑训练，预计不久就会回到栗东。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "event_date": "2026-12-01",
+      "supporting_sources": [
+        "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102022105367%2F80"
+      ],
+      "netkeiba_id": "2022105367"
+    },
+    {
+      "id": "x-2111653510777307488-horse-221",
+      "horse_id": 221,
+      "date": "2026-10-18",
+      "published_at": "2026-10-18",
+      "published_at_jst": "2026-10-18T12:00:04.251+09:00",
+      "date_kind": "publication",
+      "date_basis": "按白老牧场发帖日归档。原帖点明两匹幼驹的母亲和出生年，未注明拍摄日。",
+      "source_url": "https://x.com/shiraoifarm/status/2111653510777307488",
+      "source_name": "白老牧场 · @shiraoifarm",
+      "source_handle": "@shiraoifarm",
+      "category": "x",
+      "title": "白老牧场分享了黄金巨匠两个女儿的合影。左边是ヴィスパメンテ在 2026 年生的小母驹，右边是キングスフィリア的女儿。牧场打趣说，这一对还是那么有默契，连眼睛也有点像。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%B4%E3%82%A3%E3%82%B9%E3%83%91%E3%83%A1%E3%83%B3%E3%83%86&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019104528",
+      "historical": true
     }
   ]
 }
