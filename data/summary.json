@@ -87,7 +87,7 @@
     "regions": [
       {
         "value": "地方",
-        "count": 292
+        "count": 293
       },
       {
         "value": "栗東",
@@ -95,7 +95,7 @@
       },
       {
         "value": "美浦",
-        "count": 179
+        "count": 178
       },
       {
         "value": "海外",
@@ -361,7 +361,7 @@
       {
         "value": "福永敏",
         "region": "地方",
-        "count": 2
+        "count": 3
       },
       {
         "value": "福田真広",

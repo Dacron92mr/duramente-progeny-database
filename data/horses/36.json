@@ -1480,13 +1480,28 @@
         {
           "label": "白老牧场原帖",
           "url": "https://x.com/shiraoifarm/status/2099052968498860142"
+        },
+        {
+          "label": "日本血统书 · 2026 年配种名录",
+          "url": "https://www.studbook.jp/users/ja/SearchChichiShushibaList?hid=3636647636944&tanetsukeYear=2026&page=4"
         }
       ],
       "source_name": "白老ファーム",
       "note": "白老牧场在 2026 年 9 月介绍了它和シングザットソング，期待两匹同父姊妹来年春天第一次当妈妈。",
       "fees": [],
       "stallion_stats": [],
-      "coverings": [],
+      "coverings": [
+        {
+          "cover_year": 2026,
+          "cover_date": "2026-02-25",
+          "due_date": "2027-01-25",
+          "stallion_name": "キズナ（ＪＰＮ）",
+          "keeper_location": "北海道白老郡白老町",
+          "keeper_name": "（有）社台コーポレーション白老ファーム",
+          "source_url": "https://www.studbook.jp/users/ja/SearchChichiShushibaList?hid=3636647636944&tanetsukeYear=2026&page=4",
+          "source_name": "日本血统书 · JAIRS"
+        }
+      ],
       "foals": [],
       "news": [
         {

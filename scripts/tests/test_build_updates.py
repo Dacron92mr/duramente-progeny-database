@@ -80,6 +80,32 @@ class EditorialUpdatesTests(unittest.TestCase):
         self.assertEqual(index['1:news:x-123']['supporting_sources'], [article])
         self.assertEqual(build(self.root,'2026-12-06')['events'],list(index.values()))
 
+    def test_club_roster_corroborates_news_without_dating_the_transfer(self):
+        roster = 'https://example.org/club/horse'
+        prior = dict(trainer='Old', observed_at='2026-10-01')
+        new = dict(trainer='New', affiliation='大井', kind='observation', observed_at='2026-12-17',
+                   source_url=roster, news_id='report')
+        history = {'horses': {'1': {'netkeiba_id':'123', 'affiliations':[prior, new]}}}
+        self.write('career_history.json', history)
+        report = dict(id='report', horse_id=1, netkeiba_id='123', date='2026-12-02',
+                      title='中央登记注销', source_url='https://x.com/racing/status/123',
+                      supporting_sources=[roster])
+        self.write('horse_news.json', {'events':[report]})
+        first = build(self.root, '2026-12-17')['events']
+        self.assertEqual([(e['type'], e['event_date']) for e in first], [('news', '2026-12-02')])
+        self.assertEqual(first, build(self.root, '2026-12-18')['events'])
+        self.write('horse_news.json', {'events':[dict(report, supporting_sources=[])]})
+        separate = build(self.root, '2026-12-18')['events']
+        observation, = [e for e in separate if e['type'] == 'affiliation']
+        self.assertIsNone(observation['event_date'])
+        self.assertNotIn('_news_id', observation)
+        self.write('horse_news.json', {'events':[report]})
+        self.assertEqual(build(self.root, '2026-12-18')['events'], first)
+        new.update(kind='transfer', date='2026-12-19')
+        self.write('career_history.json', history)
+        dated = build(self.root, '2026-12-20')['events']
+        self.assertEqual({e['event_date'] for e in dated}, {'2026-12-02', '2026-12-19'})
+
     def test_destination_announcement_points_to_news_with_its_own_publication_date(self):
         report = dict(id='shiga', horse_id=1, netkeiba_id='123', date='2026-05-08',
                       published_at='2026-05-11', title='注销后拟到滋贺做乘用马', source_url='https://example.org/notice')

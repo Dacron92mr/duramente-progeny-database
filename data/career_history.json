@@ -1168,9 +1168,27 @@
           "source_url": "https://db.netkeiba.com/horse/2019104953/",
           "source_name": "netkeiba",
           "kind": "observation"
+        },
+        {
+          "kind": "observation",
+          "observed_at": "2026-12-17",
+          "trainer": "福永敏",
+          "affiliation": "大井",
+          "source_name": "社台サラブレッドクラブ",
+          "source_url": "https://www.shadaitc.co.jp/search/detail?horseno=94019",
+          "news_id": "x-2127955780620128472-horse-43"
         }
       ],
-      "registration": [],
+      "registration": [
+        {
+          "id": "jra-20261202",
+          "date": "2026-12-02",
+          "title": "JRA 竞赛登记注销",
+          "summary": "注销前由美浦的中舘英二训练。",
+          "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud002019104953%2F5D",
+          "source_name": "JRA 日本中央竞马会"
+        }
+      ],
       "race_attributions": []
     },
     "44": {

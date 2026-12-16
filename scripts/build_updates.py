@@ -255,8 +255,11 @@ def affiliation_events(horse, entries):
         url = row.get('source_url')
         when = row.get('date')
         key = dated_key(url, when or row.get('observed_at'))
-        yield event(horse, 'affiliation', key, when, '所属变更 · ' + ' / '.join(current.values()), url,
-                    category='news', source=row.get('source_name'))
+        item = event(horse, 'affiliation', key, when, '所属变更 · ' + ' / '.join(current.values()), url,
+                     category='news', source=row.get('source_name'))
+        if item and not when and row.get('kind') == 'observation' and row.get('news_id'):
+            item['_news_id'] = row['news_id']
+        yield item
 
 
 def migrate(events):
@@ -425,6 +428,13 @@ def build(root, today=None, *, data_dir=None):
                 if not item:
                     continue
                 key = item['id']
+                # A club roster can confirm the new stable without dating the transfer.
+                # Fold only an explicitly linked, cited observation into the same horse's news.
+                if '_news_id' in item:
+                    linked = published_news.get(news_keys.get(item.pop('_news_id')))
+                    if linked and item['source_url'] in linked.get('supporting_sources', []):
+                        merge_evidence(key, linked, linked['id'] in explicit_backfills)
+                        continue
                 # Ignore transport/observation timestamps, full raw JSON, array order, odds and auxiliary fields.
                 signature = digest([item['title'], item['event_date'], item['category'], item['featured']])
                 after[key] = signature
