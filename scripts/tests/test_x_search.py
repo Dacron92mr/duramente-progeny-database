@@ -135,6 +135,28 @@ class SearchHTTPTests(unittest.TestCase):
             self.assertEqual(query("&from=other"), '("アイコンテーラー" OR "Icon Tailor") from:other')
         self.assertEqual(self.get("/verified?" + urlencode({"horse":"アイコンT"}))[0], 404)
 
+    def test_native_farm_captions_require_matching_account_and_url(self):
+        from x_observations import responses, horse_context
+        self.assertTrue(horse_context('アイコンT当歳(牝、父エピファネイア)', '@NXM7E'))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'batches').mkdir()
+            task = dict(i=1, kind='account', members=[], query='from:nxm7e')
+            (root / 'manifest.json').write_text(json.dumps([task]))
+            entries = [
+                dict(account=owner, url=f'https://x.com/{path}/status/{2034941631351464385+i}',
+                     text='アイコンＴ2026(牝、父エピファネイア)')
+                for i, (owner, path) in enumerate([('@NXM7E','nxm7e'), ('other','other'), ('nxm7e','other')])
+            ]
+            batch = dict(task, search_url='https://x.com/search?q=from%3Anxm7e', status='results',
+                         posts=entries, observed_at='2026-03-21T00:00:00+09:00')
+            (root/'batches/1.json').write_text(json.dumps(batch))
+            capture, = responses(root, {8: dict(name='アイコンテーラー')})
+            self.assertEqual([item['horse_ids'] for item in capture['posts']], [[8], [], []])
+            self.assertEqual(capture['aliases_by_post'], {'2034941631351464385': {'8':'アイコンT'}})
+            changed, = responses(root, {8: dict(name='別の馬')})
+            self.assertFalse(any(item['horse_ids'] for item in changed['posts']))
+
     def test_foal_photo_has_no_shoot_date_in_catalogue_or_portable_search(self):
         filters = "horse_id=8&from=nxm7e&start=2026-12-17&end=2026-12-17"
         with tempfile.TemporaryDirectory() as folder:

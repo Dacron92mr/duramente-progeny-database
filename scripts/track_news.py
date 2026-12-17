@@ -13,10 +13,12 @@ from urllib.parse import urlsplit
 
 from build_updates import build, save
 from news_kinds import EDITORIAL_KINDS
+from x_observations import FARM_CAPTIONS
 from news_feeds import (
     PUBLISHERS,
     JST,
     catalog_names,
+    farm_index_entries,
     feed_settings,
     fetch,
     jra_entries,
@@ -48,6 +50,8 @@ def checked_feed(job, download):
     delays = (2, 8) if job['key'] == 'keywords' else ()
     for attempt in range(len(delays) + 1):
         try:
+            if job['key'] == 'x_watch':
+                return farm_index_entries(job['handle'], download), '', attempt
             body = download(job['url'])
             entries = jra_entries(body) if job['label'] == 'JRA' else rss_entries(body)
             return entries, '', attempt
@@ -65,7 +69,8 @@ def collect(root, raw_x='', *, download=fetch, now=None, days=7, horse_ids=None)
     now = (now or datetime.now(JST)).astimezone(JST)
     start = now.date() - timedelta(days=days - 1)
     horses = read(root / 'data/horses.json', [])
-    names = catalog_names(horses, read(root / 'data/horse_news.json', {})['events'])
+    news = read(root / 'data/horse_news.json', {})['events']
+    names = catalog_names(horses, news)
     if horse_ids:
         unknown = set(horse_ids) - names.keys()
         if unknown:
@@ -95,6 +100,19 @@ def collect(root, raw_x='', *, download=fetch, now=None, days=7, horse_ids=None)
     )
 
     stats = {k: dict(attempts=0, ok=0, entries=0, matched=0) for k in ('media', 'keywords', 'x_rss')}
+    # Independent of private RSS configuration. Keep the publisher scope out of
+    # ordinary horse-name queries, where a shorthand could refer to anything.
+    from ingest_x_news import KNOWN_PUBLISHERS, archived_statuses
+    watches = {}
+    for (hid, name), captions in FARM_CAPTIONS.items():
+        if name in names.get(hid, ()):
+            for handle in captions.keys() & KNOWN_PUBLISHERS:
+                watches.setdefault(handle, []).append(hid)
+    known_posts = archived_statuses(news) if watches else set()
+    if watches:
+        stats['x_watch'] = dict(attempts=0, ok=0, entries=0, matched=0)
+        jobs.extend(dict(key='x_watch', label='@' + handle, handle=handle, members=members)
+                    for handle, members in watches.items())
     checks, media, social, queried = [], {}, {}, set()
     with ThreadPoolExecutor(max_workers=3) as pool:
         while jobs:
@@ -129,6 +147,16 @@ def collect(root, raw_x='', *, download=fetch, now=None, days=7, horse_ids=None)
                         or published[:10] > now.date().isoformat()
                         or (len(published) > 10 and datetime.fromisoformat(published) > now)
                     ):
+                        continue
+                    if key == 'x_watch':
+                        url = entry['url']
+                        if all((hid, url.rsplit('/', 1)[1]) in known_posts for hid in job['members']):
+                            continue
+                        # Original oEmbed text and author are required even when an
+                        # index claims a match. Reuse RSS deduplication and backoff.
+                        social.setdefault(url, dict(url=url, source_text='', horse_ids=[],
+                                                    published_at=published[:10], watch=True))
+                        state['matched'] += 1
                         continue
                     matches, topics = match_entry(entry, relevant)
                     if key == 'x_rss':
@@ -165,7 +193,8 @@ def collect(root, raw_x='', *, download=fetch, now=None, days=7, horse_ids=None)
     if config_error:
         stats['x_rss']['attempts'] = 1
         checks.append(dict(source='X RSS', error='invalid configuration', entries=0))
-    labels = {'media': '媒体、牧场与马术机构', 'keywords': 'Google News JP', 'x_rss': 'X RSS'}
+    labels = {'media': '媒体、牧场与马术机构', 'keywords': 'Google News JP', 'x_rss': 'X RSS',
+              'x_watch': 'X 关注账号'}
     sources = []
     for key, s in stats.items():
         status = (
@@ -180,6 +209,9 @@ def collect(root, raw_x='', *, download=fetch, now=None, days=7, horse_ids=None)
         )
         if key == 'x_rss' and status != 'not_configured':
             detail = f"{s['ok']}/{s['attempts']} 个订阅响应 · {s['matched']} 条原帖链接"
+        if key == 'x_watch':
+            accounts = '、'.join('@' + name for name in watches)
+            detail = f"{accounts} · {s['ok']}/{s['attempts']} 个公开索引返回 · {s['matched']} 条待比对链接"
         if key == 'media':
             detail += '。' + '、'.join(
                 r['source'] + ('（未取得）' if r['error'] else '')
@@ -247,17 +279,18 @@ def apply(root, scan):
         added, media_count = merge_media(root, scan['media'])
     statuses = {}
     sources = [dict(row) for row in scan['sources']]
-    source = next((row for row in sources if row['key'] == 'x_rss'), None)
-    if source and source['status'] != 'not_configured':
+    active = {s['key']: s for s in sources if s['key'] in ('x_rss', 'x_watch') and s['status'] != 'not_configured'}
+    if active:
         from rss_backlog import advance
 
-        statuses, remaining = advance(root, scan['x'], scan['finished_at'])
-        unavailable = statuses.get('invalid', 0) + statuses.get('metadata_unavailable', 0)
-        if unavailable:
-            source['status'] = 'partial'
-            source['detail'] += f' · {unavailable} 条原帖有待核对'
-        if remaining:
-            source['detail'] += f' · {remaining} 条待查原文'
+        statuses, queues = advance(root, scan['x'], scan['finished_at'])
+        for key, source in active.items():
+            unavailable, remaining = queues[key]
+            if unavailable:
+                source['status'] = 'partial'
+                source['detail'] += f' · {unavailable} 条原帖有待核对'
+            if remaining:
+                source['detail'] += f' · {remaining} 条待查原文'
     results = [s['status'] for s in sources if s['status'] != 'not_configured']
     state = (
         'success'

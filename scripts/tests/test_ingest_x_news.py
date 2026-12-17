@@ -18,6 +18,10 @@ from x_news_issue import eligible_event, parse_issue
 
 POST = 'https://x.com/shiraoifarm/status/2005111598365761627'
 ID = '2005111598365761627'
+ICON = dict(id=8, name='アイコンテーラー', netkeiba_id='2018104240')
+PHOTO = 'https://x.com/nxm7e/status/2133494713139483065'
+CAPTION = 'アイコンT当歳(牝、父エピファネイア)'
+BOOK = 'https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=Icon'
 HORSES = [
     dict(id=36, name='サーマルソアリング', name_en='Thermal Soaring', dam='トータルヒート',
          birth_year=2020, netkeiba_id='2020102688', hkjc_name_zh='熱力滑翔'),
@@ -49,6 +53,74 @@ class XNewsTests(unittest.TestCase):
     def run_post(self, url=POST, **kw):
         kw.setdefault('fetcher', official())
         return x.ingest_x_post(url, data_dir=self.data, **kw)
+
+    def icon_catalogue(self):
+        x.save_json(self.data / 'horses.json', HORSES + [ICON])
+        (self.data / 'horses').mkdir()
+        foal = dict(result_year=2026, birth_date='2026. 3.13', sex='♀', sire_name='エピファネイア（ＪＰＮ）')
+        book = dict(role='broodmare', source_name='Japan Stud Book', studbook_url=BOOK, foals=[foal])
+        x.save_json(self.data / 'horses/8.json', dict(horse=ICON, stud=[book]))
+
+    def test_farm_caption_resolves_from_verified_publisher_without_horse_hint(self):
+        self.icon_catalogue()
+        def author(url):
+            return dict(official(CAPTION, 'nxm7e')(url), author_name='Hokkaido Racing Partners LLC')
+        pending = self.run_post(PHOTO, origin='watch', require_horse_match=True, fetcher=author)
+        self.assertEqual((pending['matched_horse_ids'], pending['reasons']), ([8], ['editor_review_required']))
+        self.assertFalse(self.stored('horse_news.json', 'events'))
+        event = dict(action='opened', issue=dict(number=17, title='[X 近况] 近照', body='### 原帖链接\n' + PHOTO))
+        result = self.run_post(**parse_issue(event), reviewed=True, fetcher=author)
+        self.assertEqual(result['status'], 'published')
+        row, = self.stored('horse_news.json', 'events')
+        self.assertEqual((row['horse_id'], row['netkeiba_id'], row['source_review']), (8, '2018104240', 'known_publisher'))
+        self.assertEqual(row['source_name'], 'Hokkaido Racing Partners LLC · @nxm7e')
+        self.assertEqual(row['supporting_sources'], [BOOK])
+        self.assertEqual((row['date_kind'], row['published_at']), ('publication', '2026-12-17'))
+        self.assertNotIn('event_date', row)
+        self.assertFalse(self.stored('horse_news_pending.json', 'items'))
+        self.assertEqual(self.run_post(PHOTO, reviewed=True, fetcher=author)['status'], 'duplicate')
+
+    def test_alias_is_neither_a_global_name_nor_proof_of_authorship(self):
+        self.icon_catalogue()
+        for text, handle, reference in [
+            (CAPTION, 'shiraoifarm', False), (CAPTION, 'another_farm', False),
+            (CAPTION, 'nxm7e', True), ('アイコンTシャツを牧場で販売', 'nxm7e', False),
+            ('マイアイコンT当歳', 'nxm7e', False), ('母アイコンT、父エピファネイア', 'nxm7e', False),
+            ('アイコンTxコントレイル。', 'nxm7e', False), ('アイコンT', 'nxm7e', False),
+        ]:
+            with self.subTest(text=text, account=handle):
+                result = self.run_post(PHOTO.replace('nxm7e', handle), reviewed=True,
+                                       fetcher=official(text, handle, reference))
+                self.assertEqual((result['matched_horse_ids'], result['status']), ([], 'pending'))
+        for options in [dict(fetcher=unavailable, source_text=CAPTION),
+                        dict(fetcher=official('写真', 'nxm7e'), note=CAPTION),
+                        dict(fetcher=official(CAPTION, 'shiraoifarm'))]:
+            self.assertEqual(self.run_post(PHOTO, reviewed=True, **options)['matched_horse_ids'], [])
+        self.assertFalse(self.stored('horse_news.json', 'events'))
+
+    def test_foal_year_and_conflicting_stud_book_details(self):
+        self.icon_catalogue()
+        url = 'https://x.com/nxm7e/status/2034941631351464385'
+        text = 'アイコンＴ2026（牝、父エピファネイア、2026年3月13日生）'
+        for wrong in (text.replace('牝', '牡'), text.replace('エピファネイア', 'ドレフォン'), text.replace('13日', '12日')):
+            result = self.run_post(url, reviewed=True, fetcher=official(wrong, 'NXM7E'))
+            self.assertIn('foal_details_require_review', result['reasons'])
+        self.assertFalse(self.stored('horse_news.json', 'events'))
+        self.assertEqual(self.run_post(url, reviewed=True, fetcher=official(text, 'NXM7E'))['horse_id'], 8)
+        row, = self.stored('horse_news.json', 'events')
+        self.assertEqual((row['published_at'], row['supporting_sources']), ('2026-03-20', [BOOK]))
+        self.assertNotIn('event_date', row)
+
+    def test_same_thread_media_already_attached_is_not_new_news(self):
+        self.icon_catalogue()
+        reply = 'https://x.com/nxm7e/status/2034959260120227916'
+        prior = dict(horse_id=8, source_url='https://x.com/nxm7e/status/2034941631351464385',
+                     supporting_sources=[BOOK, reply], id='march')
+        x.save_json(self.data / 'horse_news.json', dict(events=[prior]))
+        result = self.run_post(reply, reviewed=True, fetcher=official('pic.twitter.com/example', 'nxm7e'))
+        self.assertEqual((result['status'], result['horse_id']), ('duplicate', 8))
+        self.assertEqual(self.stored('horse_news.json', 'events'), [prior])
+        self.assertFalse(self.stored('horse_news_pending.json', 'items'))
 
     def test_url_normalization_and_rejections(self):
         self.assertEqual(x.canonical_url('https://mobile.twitter.com/shiraoifarm/status/' + ID + '/photo/1?s=20'), POST)

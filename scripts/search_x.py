@@ -15,6 +15,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from x_observations import FARM_CAPTIONS
+
 # The same source runs inside a checkout and in a portable tool/data directory.
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data" if HERE.name == "scripts" else HERE / "data"
@@ -25,10 +27,6 @@ UTC = timezone.utc
 X_HOSTS = {"x.com", "www.x.com", "twitter.com", "www.twitter.com", "mobile.twitter.com"}
 HANDLE = re.compile(r"[A-Za-z0-9_]{1,15}")
 X_STATUS = re.compile(r"/([A-Za-z0-9_]{1,15})/status/([0-9]{1,19})(?:/|$)")
-# Search leads only. A farm's shorthand is not a catalogue name or proof of identity.
-FARM_CAPTIONS = {
-    (8, "アイコンテーラー"): {"nxm7e": "アイコンT"},  # Hokkaido Racing Partners LLC, 2133494713139483065
-}
 DOCS = {
     "query": "https://docs.x.com/x-api/posts/search/integrate/build-a-query",
     "archive": "https://docs.x.com/x-api/posts/search-all-posts",

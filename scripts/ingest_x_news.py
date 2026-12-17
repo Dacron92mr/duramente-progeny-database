@@ -17,7 +17,7 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from news_kinds import EDITORIAL_KINDS
-from x_observations import name_matcher, pedigree_mention
+from x_observations import farm_mentions, name_matcher, pedigree_mention
 
 ROOT = Path(__file__).resolve().parents[1]
 JST = timezone(timedelta(hours=9))
@@ -30,6 +30,7 @@ REFERENCE = re.compile(r'(?:https?://(?:www\.)?(?:mobile\.)?(?:twitter|x)\.com/[
 # Roles established from the catalogue's prior editorial review. New publishers can be
 # confirmed per submission with an independent identity/source reference and an editor's note.
 KNOWN_PUBLISHERS = {
+    'nxm7e',  # Hokkaido Racing Partners LLC
     'shiraoifarm', 'tanikawastud', 'dmm_banusy', 'tfc_koushiki', 'jra_special',
     'jra_niigata', 'sogafarm', 'kimurabokujo', 'keiba_kawasaki', 'sponichikeiba',
     'yanofarm1', 'fujisawa_eg', 'adachi_bokujo', 'shi_mo_ko_be', 'tohoku_bokujo',
@@ -190,18 +191,26 @@ def save_json(path, value):
     os.replace(temp.name, path)
 
 
-def x_identity(row):
+def x_identity(row, url=None):
     try:
-        return (int(row['horse_id']), post_id(row['source_url']))
+        return (int(row['horse_id']), post_id(url or row['source_url']))
     except (KeyError, TypeError, ValueError):
         return None
+
+
+def archived_statuses(rows):
+    """A follow-up photo cited in a story is already accounted for on that horse."""
+    return {
+        key for row in rows for url in [row.get('source_url'), *row.get('supporting_sources', [])]
+        if url and 'status/' in url and (key := x_identity(row, url))
+    }
 
 
 def _insert(data_dir, records):
     path = data_dir / 'horse_news.json'
     data = read_json(path, {'events': []})
     ids = {row['id']: row for row in data['events']}
-    social = {key for row in data['events'] if (key := x_identity(row))}
+    social = archived_statuses(data['events'])
     count = 0
     for row in records:
         if any(not row.get(key) for key in ('id', 'horse_id', 'date', 'title', 'source_url', 'source_name')):
@@ -219,8 +228,7 @@ def _insert(data_dir, records):
                 row['historical'] = True
         data['events'].append(row)
         ids[row['id']] = row
-        if key:
-            social.add(key)
+        social.update(archived_statuses([row]))
         count += 1
     if count:
         save_json(path, data)
@@ -320,6 +328,40 @@ def evidence_url(value):
     return value
 
 
+def foal_reference(data_dir, horse, caption, text, published):
+    """Consult the dam's own Stud Book snapshot, scoped to this foal and year."""
+    body = unicodedata.normalize('NFKC', text)
+    match = re.search(re.escape(caption) + r'\s*(?:の)?(当歳|当才|20\d{2})(?:\s*\(([^)]*)\))?', body, re.I)
+    if not match:
+        return '', False
+    year = int(match[1]) if match[1].isdigit() else published.year
+    detail = read_json(data_dir / 'horses' / f"{horse['id']}.json", {})
+    identity = detail.get('horse', {})
+    if not horse.get('netkeiba_id') or any(identity.get(k) != horse.get(k) for k in ('id', 'name', 'netkeiba_id')):
+        return '', False
+    records = [
+        (book['studbook_url'], foal)
+        for book in detail.get('stud', [])
+        if book.get('role') == 'broodmare' and book.get('source_name') == 'Japan Stud Book'
+        and book.get('studbook_url', '').startswith('https://www.studbook.jp/')
+        for foal in book.get('foals', []) if foal.get('result_year') == year
+    ]
+    if len(records) != 1:
+        return '', False
+    url, foal = records[0]
+    description = match[2] or ''
+    sex = re.search(r'[牡牝]', description)
+    sire = re.search(r'父\s*[:・]?\s*([ァ-ヺー]+)', description)
+    birth = re.search(r'(\d{4})年(\d{1,2})月(\d{1,2})日生', description)
+    registered = re.fullmatch(r'(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})', foal.get('birth_date') or '')
+    conflict = bool(
+        (sex and foal.get('sex') and foal['sex'] != {'牡': '♂', '牝': '♀'}[sex[0]])
+        or (sire and normalized(foal.get('sire_name')).split('(')[0].strip() != normalized(sire[1]))
+        or (birth and registered and tuple(map(int, birth.groups())) != tuple(map(int, registered.groups())))
+    )
+    return url, conflict
+
+
 def ingest_x_post(url, *, data_dir, note='', horse='', event_date='', reviewed=False,
                   source_text='', origin='manual', source_evidence='', event_kind='reported_update',
                   require_horse_match=False, rebuild=False, fetcher=None):
@@ -356,11 +398,25 @@ def ingest_x_post(url, *, data_dir, note='', horse='', event_date='', reviewed=F
     if note and not direct:
         hints_in_note = identify(horses, note, '', aliases)[0]
     author = metadata['handle'] if metadata else ''
+    # Only oEmbed can vouch for the author. A pasted URL, RSS caption, editor's
+    # note or quoted post must never activate another account's shorthand.
+    same_author = not supplied_handle or supplied_handle.casefold() == author.casefold()
+    roster = {int(h['id']): h for h in horses}
+    captions = {}
+    if metadata and same_author and author.casefold() in KNOWN_PUBLISHERS and not metadata.get('reference'):
+        captions = farm_mentions(text, author, roster)
+        direct.update(captions)
+        family.difference_update(direct)
     chosen = next(iter(hinted)) if hint and len(hinted) == 1 else next(iter(direct)) if not hint and len(direct) == 1 else None
     reasons = []
+    registry = ''
+    if chosen in captions:
+        registry, conflict = foal_reference(data_dir, roster[chosen], captions[chosen], text, published)
+        if conflict and not (reviewed and hint and note and source_evidence == registry):
+            reasons.append('foal_details_require_review')
     if failed:
         reasons.append(failed)
-    if metadata and supplied_handle and supplied_handle.lower() != author.lower():
+    if metadata and not same_author:
         reasons.append('submitted_author_mismatch')
     planning_language = re.search(r'予定|预定|預定|计划|計画|預計|planned|scheduled', note or text, re.I)
     planned = bool(event_date and planning_language)
@@ -397,14 +453,21 @@ def ingest_x_post(url, *, data_dir, note='', horse='', event_date='', reviewed=F
                       published_at_jst=published.isoformat(timespec='milliseconds'))
     else:
         result['id_timestamp_jst'] = published.isoformat(timespec='milliseconds')
+    if origin == 'watch' and (failed or not same_author):
+        # The retry queue handles outages. Never make an unverified index hit
+        # (including retweets of another account) into an editorial candidate.
+        return dict(result, status='pending' if failed else 'ignored', changed=False)
     with data_lock(data_dir):
         pending_path = data_dir / 'horse_news_pending.json'
         pending = read_json(pending_path, {'items': []})
         pending_id = f'x-{identifier}'
         previous = next((row for row in pending['items'] if row['id'] == pending_id), None)
-        existing = {key[0] for row in read_json(data_dir / 'horse_news.json', {'events': []})['events']
-                    if (key := x_identity(row)) and key[1] == identifier}
+        existing = {hid for hid, pid in archived_statuses(read_json(data_dir / 'horse_news.json', {'events': []})['events'])
+                    if pid == identifier}
         duplicate = (chosen is not None and chosen in existing) or (not hint and bool(direct) and direct <= existing)
+        if not hint and not direct and not family and metadata and same_author and len(existing) == 1:
+            chosen, = existing
+            duplicate = True
         if require_horse_match and metadata and not direct and not family and not existing:
             # Retire a failed automatic lookup once the actual original proves unrelated.
             # An editor's photo attribution can still be reviewed with supporting material.
@@ -462,8 +525,9 @@ def ingest_x_post(url, *, data_dir, note='', horse='', event_date='', reviewed=F
             if planned:
                 record['scheduled_for'] = event_date
                 record['date_basis'] = '按原帖发布日期排列，预定日期由来源披露。'
-            if source_evidence:
-                record['supporting_sources'] = [source_evidence]
+            references = list(dict.fromkeys(filter(None, (source_evidence, registry))))
+            if references:
+                record['supporting_sources'] = references
             if profile.get('netkeiba_id'):
                 record['netkeiba_id'] = profile['netkeiba_id']
             else:

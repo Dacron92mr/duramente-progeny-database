@@ -18,6 +18,11 @@ def advance(root: Path, posts, stamp, lookup=None):
     now = datetime.fromisoformat(stamp)
     blank = {'pending': {}, 'done': {}}
     counts = {}
+    unavailable = {'x_watch': 0, 'x_rss': 0}
+
+    def source_key(post):
+        return 'x_watch' if post.get('watch') else 'x_rss'
+
     with data_lock(data):
         state = read_json(file, blank)
         # Completed IDs remain while the feed still lists them, even on a quiet farm account.
@@ -46,7 +51,7 @@ def advance(root: Path, posts, stamp, lookup=None):
                 data_dir=data,
                 source_text=post['source_text'],
                 require_horse_match=not post['horse_ids'],
-                origin='rss',
+                origin='watch' if post.get('watch') else 'rss',
                 reviewed=False,
                 rebuild=False,
             )
@@ -61,6 +66,8 @@ def advance(root: Path, posts, stamp, lookup=None):
             result.get('metadata_status', '').startswith('oembed_')
             and result['metadata_status'] != 'oembed_verified'
         )
+        if retry or status == 'invalid':
+            unavailable[source_key(post)] += 1
         with data_lock(data):
             state = read_json(file, blank)
             key = post_id(post['url'])
@@ -76,4 +83,8 @@ def advance(root: Path, posts, stamp, lookup=None):
                 state['pending'].pop(key, None)
                 state['done'][key] = stamp
             save_json(file, state)
-    return counts, len(read_json(file, blank)['pending'])
+        if result.get('metadata_status') in ('oembed_http_401', 'oembed_http_403', 'oembed_http_429'):
+            break  # Keep the other links queued until a later scheduled run.
+    waiting = read_json(file, blank)['pending'].values()
+    return counts, {key: (failed, sum(source_key(row) == key for row in waiting))
+                    for key, failed in unavailable.items()}

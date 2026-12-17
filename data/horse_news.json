@@ -32843,11 +32843,130 @@
       "verified_at": "2026-12-17",
       "event_kind": "reported_update",
       "ingest_origin": "manual",
-      "source_review": "corroborated",
+      "source_review": "known_publisher",
       "supporting_sources": [
         "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%83%86%E3%83%BC%E3%83%A9%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
       ],
       "netkeiba_id": "2018104240"
+    },
+    {
+      "id": "x-1720439247361192319-horse-8",
+      "horse_id": 8,
+      "date": "2023-11-03",
+      "published_at": "2023-11-03",
+      "published_at_jst": "2023-11-03T22:54:15.443+09:00",
+      "date_kind": "publication",
+      "date_basis": "原帖只注明照片拍于一岁那年六月，按旧照发布日归档。",
+      "source_url": "https://x.com/nxm7e/status/1720439247361192319",
+      "source_name": "Hokkaido Racing Partners LLC · @nxm7e",
+      "source_handle": "@nxm7e",
+      "category": "x",
+      "title": "アイコンテーラー赢下 JBC 雌马经典赛那天，Hokkaido Racing Partners LLC 翻出她一岁那年六月的照片，回忆她当时蹬地就很有力。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%83%86%E3%83%BC%E3%83%A9%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+        "https://www.jbis.or.jp/race/result/20231103/220/09/"
+      ],
+      "netkeiba_id": "2018104240",
+      "historical": true
+    },
+    {
+      "id": "x-1859408906277224604-horse-8",
+      "horse_id": 8,
+      "date": "2024-11-21",
+      "published_at": "2024-11-21",
+      "published_at_jst": "2024-11-21T10:30:04.060+09:00",
+      "date_kind": "publication",
+      "date_basis": "按致意帖发布日归档。JRA 注销登记日另记为 11 月 15 日。",
+      "source_url": "https://x.com/nxm7e/status/1859408906277224604",
+      "source_name": "Hokkaido Racing Partners LLC · @nxm7e",
+      "source_handle": "@nxm7e",
+      "category": "x",
+      "title": "「辛苦了，好好休息吧。」Hokkaido Racing Partners LLC 晒出两张アイコンテーラー的照片，向这匹在草地和泥地都曾跻身一线的母马道别。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%83%86%E3%83%BC%E3%83%A9%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+        "https://news.netkeiba.com/?pid=news_view&no=281026"
+      ],
+      "netkeiba_id": "2018104240",
+      "historical": true
+    },
+    {
+      "id": "x-2034941631351464385-horse-8",
+      "horse_id": 8,
+      "date": "2026-03-20",
+      "published_at": "2026-03-20",
+      "published_at_jst": "2026-03-20T19:34:26.958+09:00",
+      "date_kind": "publication",
+      "date_basis": "3 月 13 日为血统书与原帖共同确认的出生日。影像按 3 月 20 日发帖日归档，同一账号在原帖下追加了母女合影和视频。",
+      "source_url": "https://x.com/nxm7e/status/2034941631351464385",
+      "source_name": "Hokkaido Racing Partners LLC · @nxm7e",
+      "source_handle": "@nxm7e",
+      "category": "x",
+      "title": "アイコンテーラー的初仔出生一周了。Hokkaido Racing Partners LLC 分享了母女俩的照片和视频，夸这匹神威启示的女儿动作柔软，很有弹性。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%83%86%E3%83%BC%E3%83%A9%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+        "https://x.com/nxm7e/status/2034959260120227916"
+      ],
+      "netkeiba_id": "2018104240",
+      "historical": true
+    },
+    {
+      "id": "x-2044959569236119595-horse-8",
+      "horse_id": 8,
+      "date": "2026-04-17",
+      "published_at": "2026-04-17",
+      "published_at_jst": "2026-04-17T11:02:09.474+09:00",
+      "date_kind": "publication",
+      "date_basis": "原帖未注明拍摄日，按发帖日归档。照片和视频所配的文字注明母马简称、雌性和父马エピファネイア。",
+      "source_url": "https://x.com/nxm7e/status/2044959569236119595",
+      "source_name": "Hokkaido Racing Partners LLC · @nxm7e",
+      "source_handle": "@nxm7e",
+      "category": "x",
+      "title": "アイコンテーラー的小母驹戴上粉色笼头，额前的白斑格外显眼。Hokkaido Racing Partners LLC 晒出照片和视频，配了一句北海道方言「めんこい」——真可爱。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%83%86%E3%83%BC%E3%83%A9%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2018104240",
+      "historical": true
+    },
+    {
+      "id": "x-2091414346832462070-horse-8",
+      "horse_id": 8,
+      "date": "2026-08-23",
+      "published_at": "2026-08-23",
+      "published_at_jst": "2026-08-23T15:36:51.541+09:00",
+      "date_kind": "publication",
+      "date_basis": "原帖的拍摄年份写作「2626」，按发布日归档。母马简称、出生年和性别与三月、四月的影像相符，父名的拼写以日本血统书为准。",
+      "source_url": "https://x.com/nxm7e/status/2091414346832462070",
+      "source_name": "Hokkaido Racing Partners LLC · @nxm7e",
+      "source_handle": "@nxm7e",
+      "category": "x",
+      "title": "照片里，アイコンテーラー的小母驹抬着头，两只耳朵朝后。Hokkaido Racing Partners LLC 说，已经能想象她载着人轻快跑起来的样子了。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%83%86%E3%83%BC%E3%83%A9%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+        "https://x.com/nxm7e/status/2034941631351464385"
+      ],
+      "netkeiba_id": "2018104240",
+      "historical": true
     }
   ]
 }

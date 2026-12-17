@@ -9,11 +9,13 @@ import re
 import unicodedata
 from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
+from urllib.robotparser import RobotFileParser
 import xml.etree.ElementTree as ET
 
 from x_observations import name_matcher
 
 JST = timezone(timedelta(hours=9))
+USER_AGENT = 'DuramenteProgenyLibrary/1.0 (public horse news feeds)'
 JRA = 'https://www.jra.go.jp/news/'
 RADIO = 'https://www.radionikkei.jp/keiba_article/rss.xml'
 PUBLISHERS = {
@@ -46,7 +48,7 @@ def safe_web(value):
 def fetch(url):
     if not safe_web(url):
         raise ValueError('invalid feed address')
-    request = Request(url, headers={'User-Agent': 'DuramenteProgenyLibrary/1.0 (public horse news feeds)'})
+    request = Request(url, headers={'User-Agent': USER_AGENT})
     with urlopen(request, timeout=15) as response:
         if not safe_web(response.geturl()):
             raise ValueError('unexpected redirect')
@@ -147,6 +149,46 @@ def x_permalink(entry, feed_url):
         except ValueError:
             pass
     return None
+
+
+def farm_index_entries(handle, download):
+    """Read one public profile as a source of candidate status IDs only, never as evidence."""
+    from ingest_x_news import disclosure_time
+
+    if not re.fullmatch(r'[a-z0-9_]{1,15}', handle):
+        raise ValueError('invalid profile')
+    origin = 'https://www.sotwe.com/'
+    url = origin + handle
+    rules = RobotFileParser()
+    policy = download(origin + 'robots.txt').decode('utf-8')
+    if not re.search(r'(?im)^user-agent:', policy):
+        raise ValueError('no robots policy')
+    rules.parse(policy.splitlines())
+    if not rules.can_fetch(USER_AGENT, url):
+        raise ValueError('profile unavailable')
+    page = download(url).decode('utf-8').replace(r'\u002F', '/')
+    if not re.search(r'<title>[^<]*@' + re.escape(handle) + r'\b', page, re.I):
+        raise ValueError('unexpected profile')
+    # Media links also cover replies where the timeline reuses a parent ID.
+    ids = set(re.findall(
+        rf'https://(?:x|twitter)\.com/{handle}/status/([1-9][0-9]{{12,18}})\b', page, re.I
+    ))
+    # Text-only posts have no media permalink. Require both a status record
+    # and its matching visible timestamp. Never run scripts from an index.
+    times = {
+        match[1] for match in re.finditer(r'<time datetime="([^"]+)"', page)
+        if plain(page[max(0, match.start() - 350):match.start()]).casefold().endswith('@' + handle)
+    }
+    for pid in re.findall(r'\{id:"([1-9][0-9]{12,18})",retweetCount:', page):
+        stamp = disclosure_time(pid).astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+        if stamp in times:
+            ids.add(pid)
+    if not ids:
+        raise ValueError('no status links on profile')
+    return [
+        dict(url=f'https://x.com/{handle}/status/{pid}', published_at=disclosure_time(pid).isoformat())
+        for pid in sorted(ids, key=int, reverse=True)[:24]
+    ]
 
 
 class JraIndex(HTMLParser):

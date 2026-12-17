@@ -36,6 +36,12 @@ EQUINE = re.compile(
     r"(?:東京|中山|京都|阪神|中京|札幌|函館|福島|小倉|新潟|大井|船橋|川崎|浦和|水沢|盛岡|高知|金沢|佐賀|園田|姫路|笠松|名古屋|門別|帯広)\s*[0-9]{1,2}\s*R|"
     r"(?i:\b(?:racehorse|thoroughbred|jockey|stallion|broodmare|colt|filly|foal|stud farm|horse racing)\b)|[🐎🏇🐴]"
 )
+# Farm captions are publisher-local, never catalogue aliases. The same keys drive
+# discovery, browser observations and the final check against the original author.
+FARM_CAPTIONS = {
+    (8, "アイコンテーラー"): {"nxm7e": "アイコンT"},  # Hokkaido Racing Partners LLC
+}
+
 # These accounts regularly show horses on the farm/at the stable with a name-only caption.
 EQUINE_PUBLISHERS = {
     "nxm7e",  # Hokkaido Racing Partners LLC, foal photographs
@@ -53,6 +59,28 @@ def horse_context(text, account=""):
         EQUINE.search(unicodedata.normalize("NFKC", text or ""))
         or (account or "").lstrip("@").lower() in EQUINE_PUBLISHERS
     )
+
+
+def farm_mentions(text, account, horses):
+    """Bind an anchored farm nickname to a horse or its explicitly described foal."""
+    author = (account or "").lstrip("@").casefold()
+    body = unicodedata.normalize("NFKC", text or "")
+    found = {}
+    for (hid, name), captions in FARM_CAPTIONS.items():
+        caption = captions.get(author)
+        if not caption or author not in EQUINE_PUBLISHERS or horses.get(hid, {}).get("name") != name:
+            continue
+        # Do not match e.g. a T-shirt, an account bio, an unrelated longer name,
+        # or just a dam in another horse's pedigree. Years can touch the final T.
+        pattern = r"(?:^|[\s、。！？!?「『(])#?" + re.escape(caption)
+        for match in re.finditer(pattern, body, re.I):
+            tail = body[match.end():].lstrip()
+            foal = re.match(r"(?:の)?(?:当歳|当才|初仔|仔馬|20\d{2}(?![0-9A-Za-z]))", tail)
+            mare = re.match(r"(?:[、。!！]|[はがのと])", tail)
+            if foal or (mare and re.search(r"お疲れ様|[0-9]歳|帰厩|放牧|出走|引退|繁殖|種付|出産|産駒|馬体|牧場", tail[:90])):
+                found[hid] = caption
+                break
+    return found
 
 
 def post_body(hit):
@@ -173,6 +201,11 @@ def responses(root, horses, include_excluded=False, curated=None):
                     and context
                     and any(name_matcher(word).search(text) for word in label.split(", ") if word)
                 }
+                account = (hit.get("account") or "").lstrip("@").casefold()
+                if account and url.path.casefold().startswith(f"/{account}/status/"):
+                    for hid, label in farm_mentions(text, account, horses).items():
+                        if hid in eligible:
+                            aliases[str(hid)] = label
                 if aliases:
                     aliases_by_post[pid[1]] = aliases
                 qualifying = sorted(set(matches if context else []).union(confirmed, map(int, aliases)))

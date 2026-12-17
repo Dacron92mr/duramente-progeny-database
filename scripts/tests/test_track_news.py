@@ -76,6 +76,78 @@ class NewsTrackingTests(unittest.TestCase):
         self.assertEqual(apply(self.root, scan)['media_added'], 0)
         self.assertEqual(len(read(self.root / 'data/horse_news.json', {})['events']), 1)
 
+    def test_watched_account_uses_original_without_rss_and_skips_known_and_unrelated_posts(self):
+        import ingest_x_news as x
+        write(self.root / 'data/horses.json', [dict(id=8, name='アイコンテーラー', netkeiba_id='2018104240')])
+        stamp = datetime(2026, 12, 17, 20, tzinfo=JST)
+        url = 'https://x.com/nxm7e/status/2133494713139483065'
+        page = ('<title>Hokkaido Racing Partners LLC @nxm7e - Twitter Profile</title>'
+                + url + '/photo/1 ' + url.replace('/', r'\u002F') + r'\u002Fphoto\u002F2 '
+                + 'https://x.com/other/status/2133494713139483064/photo/1 '
+                + 'https://x.com/nxm7e/status/2034941631351464385/video/1 '
+                + '<span>@nxm7e</span><time datetime="2026-12-08T09:53:49.000Z"></time>'
+                + '<span>@another</span><time datetime="2026-12-06T13:26:44.000Z"></time>'
+                + '{id:"2129568221808545866",retweetCount:1}'
+                + '{id:"2130239417801707556",retweetCount:0}').encode()
+        def download(link):
+            if link == 'https://www.sotwe.com/robots.txt':
+                return b'User-agent: *\nDisallow: /search/'
+            if link == 'https://www.sotwe.com/nxm7e':
+                return page
+            return self.fetch(link)
+        scan = collect(self.root, download=download, now=stamp)
+        self.assertEqual([item['url'] for item in scan['x']], [url])
+        self.assertEqual([s['status'] for s in scan['sources'][-2:]], ['not_configured', 'ok'])
+        self.assertIn('@nxm7e', scan['sources'][-1]['detail'])
+        self.assertTrue(all('アイコンT' not in str(parse_qs(urlsplit(u).query)) for u in self.requests))
+        post = dict(text='アイコンＴ当歳(牝、父エピファネイア)', handle='nxm7e', url=url,
+                    author_name='Hokkaido Racing Partners LLC')
+        with patch.object(x, 'fetch_metadata', return_value=post) as verify:
+            self.assertEqual(apply(self.root, scan)['x'], {'pending': 1})
+            self.assertEqual(apply(self.root, scan)['x'], {})
+            verify.assert_called_once_with(url)
+        pending, = read(self.root / 'data/horse_news_pending.json', {})['items']
+        self.assertEqual((pending['matched_horse_ids'], pending['origins']), ([8], ['watch']))
+        self.assertEqual(read(self.root / 'data/horse_news.json', {})['events'][0]['id'], 'old')
+        x.ingest_x_post(url, data_dir=self.root/'data', reviewed=True, fetcher=lambda u: post)
+        later = collect(self.root, download=download, now=stamp, days=15)
+        self.assertEqual([p['url'] for p in later['x']], ['https://x.com/nxm7e/status/2130239417801707556'])
+        with patch.object(x, 'fetch_metadata', return_value=dict(post, text='牧場で撮った風景')):
+            self.assertEqual(apply(self.root, later)['x'], {'ignored': 1})
+        self.assertFalse(read(self.root / 'data/horse_news_pending.json', {})['items'])
+
+    def test_watched_account_backoff_preserves_unchecked_links_and_rss_health(self):
+        import ingest_x_news as x
+        scan = collect(self.root, download=self.fetch, now=NOW)
+        scan['sources'][-1].update(status='ok', detail='one RSS feed')
+        scan['sources'].append(dict(key='x_watch', status='ok', detail='@nxm7e'))
+        scan['x'] = [dict(url='https://x.com/nxm7e/status/' + pid, source_text='', horse_ids=[], watch=True)
+                     for pid in ['2034941631351464385', '2044959569236119595']]
+        with patch.object(x, 'fetch_metadata', side_effect=x.MetadataUnavailable('oembed_http_429')) as verify:
+            self.assertEqual(apply(self.root, scan)['status'], 'partial')
+            self.assertEqual(verify.call_count, 1)
+        sources = read(self.root/'data/news_sync_meta.json', {})['sources']
+        self.assertEqual([s['status'] for s in sources[-2:]], ['ok', 'partial'])
+        self.assertIn('2 条待查原文', sources[-1]['detail'])
+        self.assertFalse((self.root/'data/horse_news_pending.json').exists())
+
+    def test_profile_restrictions_and_invalid_index_do_not_stop_news(self):
+        write(self.root / 'data/horses.json', [dict(id=8, name='アイコンテーラー')])
+        for denied in [True, False]:
+            calls = []
+            def gated(link):
+                if 'sotwe.com' not in link:
+                    return self.fetch(link)
+                calls.append(link)
+                if link.endswith('robots.txt'):
+                    return b'User-agent: *\nDisallow: /' if denied else b'User-agent: *\nAllow: /'
+                return b'<title>Challenge</title>'
+            scan = collect(self.root, download=gated, now=NOW)
+            self.assertEqual(len(calls), 1 if denied else 2)
+            self.assertFalse(scan['x'])
+            self.assertEqual(scan['sources'][-1]['status'], 'failed')
+            self.assertEqual(apply(self.root, scan)['status'], 'partial')
+
     def test_farm_republication_supplements_one_horse_without_duplicate_event(self):
         scan = collect(self.root, download=self.fetch, now=NOW)
         apply(self.root, scan)
