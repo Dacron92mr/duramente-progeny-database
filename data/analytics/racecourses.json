@@ -1,6 +1,6 @@
 {
   "summary": {
-    "valid_starts": 11134,
+    "valid_starts": 11137,
     "courses": 41,
     "main_chart_min_starts": 30
   },
@@ -922,30 +922,30 @@
       "raw_meetings": [
         "水沢"
       ],
-      "starts": 340,
+      "starts": 341,
       "wins_starts": 38,
       "seconds": 41,
       "thirds": 22,
       "top3": 101,
-      "win_start_rate": 0.1118,
-      "quinella_rate": 0.2324,
-      "top3_rate": 0.2971,
+      "win_start_rate": 0.1114,
+      "quinella_rate": 0.2317,
+      "top3_rate": 0.2962,
       "surface": {
         "ダ": {
-          "starts": 340,
+          "starts": 341,
           "wins": 38,
           "top3": 101,
-          "win_rate": 0.1118,
-          "top3_rate": 0.2971
+          "win_rate": 0.1114,
+          "top3_rate": 0.2962
         }
       },
       "distance": {
         "1400-1600": {
-          "starts": 316,
+          "starts": 317,
           "wins": 33,
           "top3": 92,
-          "win_rate": 0.1044,
-          "top3_rate": 0.2911
+          "win_rate": 0.1041,
+          "top3_rate": 0.2902
         },
         "1800-2000": {
           "starts": 4,
@@ -970,30 +970,30 @@
       "raw_meetings": [
         "金沢"
       ],
-      "starts": 340,
-      "wins_starts": 62,
+      "starts": 341,
+      "wins_starts": 63,
       "seconds": 46,
       "thirds": 34,
-      "top3": 142,
-      "win_start_rate": 0.1824,
-      "quinella_rate": 0.3176,
-      "top3_rate": 0.4176,
+      "top3": 143,
+      "win_start_rate": 0.1848,
+      "quinella_rate": 0.3196,
+      "top3_rate": 0.4194,
       "surface": {
         "ダ": {
-          "starts": 340,
-          "wins": 62,
-          "top3": 142,
-          "win_rate": 0.1824,
-          "top3_rate": 0.4176
+          "starts": 341,
+          "wins": 63,
+          "top3": 143,
+          "win_rate": 0.1848,
+          "top3_rate": 0.4194
         }
       },
       "distance": {
         "1400-1600": {
-          "starts": 329,
-          "wins": 62,
-          "top3": 140,
-          "win_rate": 0.1884,
-          "top3_rate": 0.4255
+          "starts": 330,
+          "wins": 63,
+          "top3": 141,
+          "win_rate": 0.1909,
+          "top3_rate": 0.4273
         },
         "1200以下": {
           "starts": 6,
@@ -1139,21 +1139,21 @@
       "raw_meetings": [
         "川崎"
       ],
-      "starts": 304,
+      "starts": 305,
       "wins_starts": 46,
       "seconds": 23,
       "thirds": 25,
       "top3": 94,
-      "win_start_rate": 0.1513,
-      "quinella_rate": 0.227,
-      "top3_rate": 0.3092,
+      "win_start_rate": 0.1508,
+      "quinella_rate": 0.2262,
+      "top3_rate": 0.3082,
       "surface": {
         "ダ": {
-          "starts": 304,
+          "starts": 305,
           "wins": 46,
           "top3": 94,
-          "win_rate": 0.1513,
-          "top3_rate": 0.3092
+          "win_rate": 0.1508,
+          "top3_rate": 0.3082
         }
       },
       "distance": {
@@ -1165,11 +1165,11 @@
           "top3_rate": 0.75
         },
         "1400-1600": {
-          "starts": 235,
+          "starts": 236,
           "wins": 36,
           "top3": 72,
-          "win_rate": 0.1532,
-          "top3_rate": 0.3064
+          "win_rate": 0.1525,
+          "top3_rate": 0.3051
         },
         "1200以下": {
           "starts": 39,
@@ -2113,30 +2113,30 @@
       "raw_meetings": [
         "金沢"
       ],
-      "starts": 340,
-      "wins_starts": 62,
+      "starts": 341,
+      "wins_starts": 63,
       "seconds": 46,
       "thirds": 34,
-      "top3": 142,
-      "win_start_rate": 0.1824,
-      "quinella_rate": 0.3176,
-      "top3_rate": 0.4176,
+      "top3": 143,
+      "win_start_rate": 0.1848,
+      "quinella_rate": 0.3196,
+      "top3_rate": 0.4194,
       "surface": {
         "ダ": {
-          "starts": 340,
-          "wins": 62,
-          "top3": 142,
-          "win_rate": 0.1824,
-          "top3_rate": 0.4176
+          "starts": 341,
+          "wins": 63,
+          "top3": 143,
+          "win_rate": 0.1848,
+          "top3_rate": 0.4194
         }
       },
       "distance": {
         "1400-1600": {
-          "starts": 329,
-          "wins": 62,
-          "top3": 140,
-          "win_rate": 0.1884,
-          "top3_rate": 0.4255
+          "starts": 330,
+          "wins": 63,
+          "top3": 141,
+          "win_rate": 0.1909,
+          "top3_rate": 0.4273
         },
         "1200以下": {
           "starts": 6,
@@ -2305,21 +2305,21 @@
       "raw_meetings": [
         "川崎"
       ],
-      "starts": 304,
+      "starts": 305,
       "wins_starts": 46,
       "seconds": 23,
       "thirds": 25,
       "top3": 94,
-      "win_start_rate": 0.1513,
-      "quinella_rate": 0.227,
-      "top3_rate": 0.3092,
+      "win_start_rate": 0.1508,
+      "quinella_rate": 0.2262,
+      "top3_rate": 0.3082,
       "surface": {
         "ダ": {
-          "starts": 304,
+          "starts": 305,
           "wins": 46,
           "top3": 94,
-          "win_rate": 0.1513,
-          "top3_rate": 0.3092
+          "win_rate": 0.1508,
+          "top3_rate": 0.3082
         }
       },
       "distance": {
@@ -2331,11 +2331,11 @@
           "top3_rate": 0.75
         },
         "1400-1600": {
-          "starts": 235,
+          "starts": 236,
           "wins": 36,
           "top3": 72,
-          "win_rate": 0.1532,
-          "top3_rate": 0.3064
+          "win_rate": 0.1525,
+          "top3_rate": 0.3051
         },
         "1200以下": {
           "starts": 39,
@@ -2591,21 +2591,21 @@
       "raw_meetings": [
         "水沢"
       ],
-      "starts": 340,
+      "starts": 341,
       "wins_starts": 38,
       "seconds": 41,
       "thirds": 22,
       "top3": 101,
-      "win_start_rate": 0.1118,
-      "quinella_rate": 0.2324,
-      "top3_rate": 0.2971,
+      "win_start_rate": 0.1114,
+      "quinella_rate": 0.2317,
+      "top3_rate": 0.2962,
       "surface": {
         "ダ": {
-          "starts": 340,
+          "starts": 341,
           "wins": 38,
           "top3": 101,
-          "win_rate": 0.1118,
-          "top3_rate": 0.2971
+          "win_rate": 0.1114,
+          "top3_rate": 0.2962
         }
       },
       "distance": {
@@ -2617,11 +2617,11 @@
           "top3_rate": 0.25
         },
         "1400-1600": {
-          "starts": 316,
+          "starts": 317,
           "wins": 33,
           "top3": 92,
-          "win_rate": 0.1044,
-          "top3_rate": 0.2911
+          "win_rate": 0.1041,
+          "top3_rate": 0.2902
         },
         "1200以下": {
           "starts": 20,
@@ -4497,21 +4497,21 @@
       "raw_meetings": [
         "水沢"
       ],
-      "starts": 340,
+      "starts": 341,
       "wins_starts": 38,
       "seconds": 41,
       "thirds": 22,
       "top3": 101,
-      "win_start_rate": 0.1118,
-      "quinella_rate": 0.2324,
-      "top3_rate": 0.2971,
+      "win_start_rate": 0.1114,
+      "quinella_rate": 0.2317,
+      "top3_rate": 0.2962,
       "surface": {
         "ダ": {
-          "starts": 340,
+          "starts": 341,
           "wins": 38,
           "top3": 101,
-          "win_rate": 0.1118,
-          "top3_rate": 0.2971
+          "win_rate": 0.1114,
+          "top3_rate": 0.2962
         }
       },
       "distance": {
@@ -4523,11 +4523,11 @@
           "top3_rate": 0.25
         },
         "1400-1600": {
-          "starts": 316,
+          "starts": 317,
           "wins": 33,
           "top3": 92,
-          "win_rate": 0.1044,
-          "top3_rate": 0.2911
+          "win_rate": 0.1041,
+          "top3_rate": 0.2902
         },
         "1200以下": {
           "starts": 20,
@@ -4545,30 +4545,30 @@
       "raw_meetings": [
         "金沢"
       ],
-      "starts": 340,
-      "wins_starts": 62,
+      "starts": 341,
+      "wins_starts": 63,
       "seconds": 46,
       "thirds": 34,
-      "top3": 142,
-      "win_start_rate": 0.1824,
-      "quinella_rate": 0.3176,
-      "top3_rate": 0.4176,
+      "top3": 143,
+      "win_start_rate": 0.1848,
+      "quinella_rate": 0.3196,
+      "top3_rate": 0.4194,
       "surface": {
         "ダ": {
-          "starts": 340,
-          "wins": 62,
-          "top3": 142,
-          "win_rate": 0.1824,
-          "top3_rate": 0.4176
+          "starts": 341,
+          "wins": 63,
+          "top3": 143,
+          "win_rate": 0.1848,
+          "top3_rate": 0.4194
         }
       },
       "distance": {
         "1400-1600": {
-          "starts": 329,
-          "wins": 62,
-          "top3": 140,
-          "win_rate": 0.1884,
-          "top3_rate": 0.4255
+          "starts": 330,
+          "wins": 63,
+          "top3": 141,
+          "win_rate": 0.1909,
+          "top3_rate": 0.4273
         },
         "1200以下": {
           "starts": 6,
@@ -4714,21 +4714,21 @@
       "raw_meetings": [
         "川崎"
       ],
-      "starts": 304,
+      "starts": 305,
       "wins_starts": 46,
       "seconds": 23,
       "thirds": 25,
       "top3": 94,
-      "win_start_rate": 0.1513,
-      "quinella_rate": 0.227,
-      "top3_rate": 0.3092,
+      "win_start_rate": 0.1508,
+      "quinella_rate": 0.2262,
+      "top3_rate": 0.3082,
       "surface": {
         "ダ": {
-          "starts": 304,
+          "starts": 305,
           "wins": 46,
           "top3": 94,
-          "win_rate": 0.1513,
-          "top3_rate": 0.3092
+          "win_rate": 0.1508,
+          "top3_rate": 0.3082
         }
       },
       "distance": {
@@ -4740,11 +4740,11 @@
           "top3_rate": 0.75
         },
         "1400-1600": {
-          "starts": 235,
+          "starts": 236,
           "wins": 36,
           "top3": 72,
-          "win_rate": 0.1532,
-          "top3_rate": 0.3064
+          "win_rate": 0.1525,
+          "top3_rate": 0.3051
         },
         "1200以下": {
           "starts": 39,
@@ -5971,21 +5971,21 @@
       "raw_meetings": [
         "水沢"
       ],
-      "starts": 340,
+      "starts": 341,
       "wins_starts": 38,
       "seconds": 41,
       "thirds": 22,
       "top3": 101,
-      "win_start_rate": 0.1118,
-      "quinella_rate": 0.2324,
-      "top3_rate": 0.2971,
+      "win_start_rate": 0.1114,
+      "quinella_rate": 0.2317,
+      "top3_rate": 0.2962,
       "surface": {
         "ダ": {
-          "starts": 340,
+          "starts": 341,
           "wins": 38,
           "top3": 101,
-          "win_rate": 0.1118,
-          "top3_rate": 0.2971
+          "win_rate": 0.1114,
+          "top3_rate": 0.2962
         }
       },
       "distance": {
@@ -5997,11 +5997,11 @@
           "top3_rate": 0.25
         },
         "1400-1600": {
-          "starts": 316,
+          "starts": 317,
           "wins": 33,
           "top3": 92,
-          "win_rate": 0.1044,
-          "top3_rate": 0.2911
+          "win_rate": 0.1041,
+          "top3_rate": 0.2902
         },
         "1200以下": {
           "starts": 20,
@@ -6019,30 +6019,30 @@
       "raw_meetings": [
         "金沢"
       ],
-      "starts": 340,
-      "wins_starts": 62,
+      "starts": 341,
+      "wins_starts": 63,
       "seconds": 46,
       "thirds": 34,
-      "top3": 142,
-      "win_start_rate": 0.1824,
-      "quinella_rate": 0.3176,
-      "top3_rate": 0.4176,
+      "top3": 143,
+      "win_start_rate": 0.1848,
+      "quinella_rate": 0.3196,
+      "top3_rate": 0.4194,
       "surface": {
         "ダ": {
-          "starts": 340,
-          "wins": 62,
-          "top3": 142,
-          "win_rate": 0.1824,
-          "top3_rate": 0.4176
+          "starts": 341,
+          "wins": 63,
+          "top3": 143,
+          "win_rate": 0.1848,
+          "top3_rate": 0.4194
         }
       },
       "distance": {
         "1400-1600": {
-          "starts": 329,
-          "wins": 62,
-          "top3": 140,
-          "win_rate": 0.1884,
-          "top3_rate": 0.4255
+          "starts": 330,
+          "wins": 63,
+          "top3": 141,
+          "win_rate": 0.1909,
+          "top3_rate": 0.4273
         },
         "1200以下": {
           "starts": 6,
@@ -6188,21 +6188,21 @@
       "raw_meetings": [
         "川崎"
       ],
-      "starts": 304,
+      "starts": 305,
       "wins_starts": 46,
       "seconds": 23,
       "thirds": 25,
       "top3": 94,
-      "win_start_rate": 0.1513,
-      "quinella_rate": 0.227,
-      "top3_rate": 0.3092,
+      "win_start_rate": 0.1508,
+      "quinella_rate": 0.2262,
+      "top3_rate": 0.3082,
       "surface": {
         "ダ": {
-          "starts": 304,
+          "starts": 305,
           "wins": 46,
           "top3": 94,
-          "win_rate": 0.1513,
-          "top3_rate": 0.3092
+          "win_rate": 0.1508,
+          "top3_rate": 0.3082
         }
       },
       "distance": {
@@ -6214,11 +6214,11 @@
           "top3_rate": 0.75
         },
         "1400-1600": {
-          "starts": 235,
+          "starts": 236,
           "wins": 36,
           "top3": 72,
-          "win_rate": 0.1532,
-          "top3_rate": 0.3064
+          "win_rate": 0.1525,
+          "top3_rate": 0.3051
         },
         "1200以下": {
           "starts": 39,
