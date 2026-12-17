@@ -16,6 +16,7 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from x_observations import FARM_CAPTIONS
+from x_watch import CALL_NAMES, WATCHES
 
 # The same source runs inside a checkout and in a portable tool/data directory.
 HERE = Path(__file__).resolve().parent
@@ -472,6 +473,16 @@ class Search:
                     variants.append(f'("{caption}" from:{handle})')
                 elif p["from"].lower() == handle:
                     variants.append(f'"{caption}"')
+            for handle, entries in CALL_NAMES.items():
+                if WATCHES[handle].get(h["id"]) != h["name"]:
+                    continue
+                for hid, label, _, _ in entries:
+                    if hid != h["id"]:
+                        continue
+                    if "from" not in p:
+                        variants.append(f'("{label}" from:{handle})')
+                    elif p["from"].lower() == handle:
+                        variants.append(f'"{label}"')
             terms.append("(" + " OR ".join(variants) + ")")
         if "from" in p:
             terms.append("from:" + p["from"])
@@ -683,6 +694,7 @@ if __name__ == "__main__":
         for source, filename in (
             (Path(__file__), "server.py"),
             (HERE / "x_observations.py", "x_observations.py"),
+            (HERE / "x_watch.py", "x_watch.py"),
         ):
             if source.resolve() != (target / filename).resolve():
                 shutil.copyfile(source, target / filename)

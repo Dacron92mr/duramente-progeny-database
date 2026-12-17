@@ -18,6 +18,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from news_kinds import EDITORIAL_KINDS
 from x_observations import farm_mentions, name_matcher, pedigree_mention
+from x_watch import WATCHES, call_name_leads
 
 ROOT = Path(__file__).resolve().parents[1]
 JST = timezone(timedelta(hours=9))
@@ -35,6 +36,8 @@ KNOWN_PUBLISHERS = {
     'jra_niigata', 'sogafarm', 'kimurabokujo', 'keiba_kawasaki', 'sponichikeiba',
     'yanofarm1', 'fujisawa_eg', 'adachi_bokujo', 'shi_mo_ko_be', 'tohoku_bokujo',
     'aiboku', 'nit_horse', 'kandai_uma', 'ous_vet_horse', 'ami_nsym',
+    'kmym_bokujo', 'thoroughb_ret', 'uma_fromnts', 'kyouwafarm', 'blooming_hc',
+    'qujoqifzqtronje', 'amb_hidaka', 'sakamotobokujo', 'maijifarm', 'inseltcofficial',
     'goku_uma', 'hochi_keiba', 'umakeiba_com', 'iwatekeiba', 'js_companyjp',
 }
 
@@ -403,6 +406,15 @@ def ingest_x_post(url, *, data_dir, note='', horse='', event_date='', reviewed=F
     same_author = not supplied_handle or supplied_handle.casefold() == author.casefold()
     roster = {int(h['id']): h for h in horses}
     captions = {}
+    leads = {}
+    media_only = False
+    if metadata and same_author and not metadata.get('reference'):
+        leads = call_name_leads(text, author, roster, published.date().isoformat())
+        family.update(leads.keys() - direct)
+        # A silent clip may be a follow-up to a named post. Surface the URL for
+        # thread review without inferring *any* horse from the account alone.
+        media_only = bool(origin == 'watch' and author.casefold() in WATCHES
+                          and re.fullmatch(r'(?:\s*(?:https?://)?pic\.(?:twitter|x)\.com/\w+\s*)+', text))
     if metadata and same_author and author.casefold() in KNOWN_PUBLISHERS and not metadata.get('reference'):
         captions = farm_mentions(text, author, roster)
         direct.update(captions)
@@ -424,6 +436,10 @@ def ingest_x_post(url, *, data_dir, note='', horse='', event_date='', reviewed=F
         reasons.append('future_event_requires_planned_note')
     if not reviewed:
         reasons.append('editor_review_required')
+    if leads and not direct and not (hint and note and source_evidence):
+        reasons.append('publisher_nickname_requires_evidence')
+    if media_only and not (hint and note and source_evidence):
+        reasons.append('media_requires_thread_review')
     if not hint and len(direct) > 1:
         reasons.append('multiple_horses')
     if hint and len(hinted) != 1:
@@ -468,7 +484,7 @@ def ingest_x_post(url, *, data_dir, note='', horse='', event_date='', reviewed=F
         if not hint and not direct and not family and metadata and same_author and len(existing) == 1:
             chosen, = existing
             duplicate = True
-        if require_horse_match and metadata and not direct and not family and not existing:
+        if require_horse_match and metadata and not direct and not family and not existing and not media_only:
             # Retire a failed automatic lookup once the actual original proves unrelated.
             # An editor's photo attribution can still be reviewed with supporting material.
             discard = bool(previous and set(previous.get('origins', [])) == {'rss'}

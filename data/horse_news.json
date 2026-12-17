@@ -3201,7 +3201,11 @@
       "verified_at": "2026-12-06",
       "historical": true,
       "source_registry": "JAIRS",
-      "sire_name": "ダノンキングリー(JPN)"
+      "sire_name": "ダノンキングリー(JPN)",
+      "supporting_sources": [
+        "https://x.com/kmym_bokujo/status/2026655074584551814"
+      ],
+      "date_basis": "上山牧场同日分享了母仔近况，小公驹身上没有白斑。"
     },
     {
       "id": "jairs-cover-622-2026-05-08",
@@ -6096,7 +6100,11 @@
       "source_registry": "JAIRS",
       "sire_name": "サトノジェネシス(JPN)",
       "foal_sex": "♀",
-      "foal_name": "サトノアリア(JPN)"
+      "foal_name": "サトノアリア(JPN)",
+      "supporting_sources": [
+        "https://x.com/Shi_mo_ko_be/status/1750695764077236436"
+      ],
+      "date_basis": "下河边牧场于 1 月 26 日分享了这匹母驹的影像。"
     },
     {
       "id": "archive-jairs-191-foaling-2026-03-14",
@@ -8015,7 +8023,12 @@
       "source_registry": "JAIRS",
       "sire_name": "タワーオブロンドン(JPN)",
       "foal_sex": "♀",
-      "foal_name": ""
+      "foal_name": "",
+      "supporting_sources": [
+        "https://x.com/fujiko_r_fujiko/status/2029569544252215459",
+        "https://x.com/fujisawa_EG/status/2029574370331668964"
+      ],
+      "date_basis": "藤泽亮辅于 3 月 5 日报喜，藤泽牧场次日发帖向「すしこ」道辛苦。"
     },
     {
       "id": "archive-jairs-297-covering-2025-05-23",
@@ -9288,7 +9301,11 @@
       "verified_at": "2026-12-06",
       "historical": true,
       "source_registry": "JAIRS",
-      "sire_name": "ダノンキングリー(JPN)"
+      "sire_name": "ダノンキングリー(JPN)",
+      "supporting_sources": [
+        "https://x.com/naoyauma/status/1918984398877171897"
+      ],
+      "date_basis": "共有马主提到当次的配种对象是ダノンキングリー。5 月 25 日与ミッキーアイル的配种另有登记。"
     },
     {
       "id": "archive-jairs-392-covering-2025-05-25",
@@ -9320,7 +9337,11 @@
       "source_registry": "JAIRS",
       "sire_name": "マテラスカイ(USA)",
       "foal_sex": "♂",
-      "foal_name": "トワリングブルー(JPN)"
+      "foal_name": "トワリングブルー(JPN)",
+      "supporting_sources": [
+        "https://x.com/naoyauma/status/1909803960200052963"
+      ],
+      "date_basis": "马主当天报喜，提到小公驹是栗毛，额前有白斑。"
     },
     {
       "id": "archive-jairs-392-foaling-2026-05-07",
@@ -9337,7 +9358,11 @@
       "source_registry": "JAIRS",
       "sire_name": "ミッキーアイル(JPN)",
       "foal_sex": "♂",
-      "foal_name": ""
+      "foal_name": "",
+      "supporting_sources": [
+        "https://x.com/naoyauma/status/2052595353200034017"
+      ],
+      "date_basis": "共有马主在 5 月 8 日发布消息，出生日期以血统书为准。"
     },
     {
       "id": "archive-jairs-393-covering-2024-04-12",
@@ -10473,7 +10498,12 @@
       "source_registry": "JAIRS",
       "sire_name": "イスラボニータ(JPN)",
       "foal_sex": "♂",
-      "foal_name": ""
+      "foal_name": "",
+      "supporting_sources": [
+        "https://x.com/fujisawa_EG/status/2030356980553208237",
+        "https://x.com/fujisawa_EG/status/2030593975070204262"
+      ],
+      "date_basis": "藤泽牧场当天连发两帖，记录这匹初仔的模样。"
     },
     {
       "id": "archive-jairs-443-covering-2022-04-13",
@@ -13959,7 +13989,11 @@
       "source_registry": "JAIRS",
       "sire_name": "カリフォルニアクローム(USA)",
       "foal_sex": "♀",
-      "foal_name": "コスモレッド(JPN)"
+      "foal_name": "コスモレッド(JPN)",
+      "supporting_sources": [
+        "https://x.com/QuJoQIfzQTrONjE/status/1638737981573070851"
+      ],
+      "date_basis": "冈田牧场同日报喜，介绍它的初仔是匹栗毛小母驹。"
     },
     {
       "id": "archive-jairs-577-foaling-2024-04-13",
@@ -16366,7 +16400,11 @@
       "source_registry": "JAIRS",
       "sire_name": "サリオス(JPN)",
       "foal_sex": "♀",
-      "foal_name": "ランゲ(JPN)"
+      "foal_name": "ランゲ(JPN)",
+      "supporting_sources": [
+        "https://x.com/kmym_bokujo/status/1769702882767753269"
+      ],
+      "date_basis": "出生日沿用日本血统书的 3 月 17 日。上山牧场报喜帖写作 3 月 18 日，原帖仅佐证母仔身份。"
     },
     {
       "id": "archive-jairs-617-foaling-2025-03-20",
@@ -18205,8 +18243,11 @@
       "verified_at": "2026-12-06",
       "historical": true,
       "supporting_sources": [
-        "https://www.jbis.or.jp/seri/2023/H9N1/sale/"
-      ]
+        "https://www.jbis.or.jp/seri/2023/H9N1/sale/",
+        "https://x.com/kyouwafarm/status/1716741794657116476",
+        "https://x.com/kyouwafarm/status/1720965875610923062"
+      ],
+      "date_basis": "协和牧场拍卖当日公布买入消息，11 月 5 日另发介绍，注明父母及全兄。"
     },
     {
       "id": "northern-broodmare-2023-167",
@@ -23829,7 +23870,7 @@
       "netkeiba_id": "2019106564",
       "date": "2026-03-13",
       "date_precision": "day",
-      "date_basis": "此日为发布者公开消息的日期。",
+      "date_basis": "此日为发布者公开消息的日期。 另附藤泽牧场同日的成长影像。",
       "published_at": "2026-03-13",
       "historical": true,
       "category": "career",
@@ -23840,7 +23881,10 @@
       "source_handle": "@fujisawa_EG",
       "verified_at": "2026-12-06",
       "sire_name": "タワーオブロンドン",
-      "foal_nickname": "かりん"
+      "foal_nickname": "かりん",
+      "supporting_sources": [
+        "https://x.com/fujisawa_EG/status/2032296807112589645"
+      ]
     },
     {
       "id": "x-2043660517202600326",
@@ -25540,7 +25584,7 @@
       "netkeiba_id": "2021105561",
       "date": "2026-11-07",
       "date_precision": "day",
-      "date_basis": "11 月 7 日为马术部公布训练情况的 JST 日期，属于本次近 30 天窗口；单道障碍高度由部员说明。",
+      "date_basis": "11 月 7 日为马术部公布训练情况的 JST 日期，属于本次近 30 天窗口；单道障碍高度由部员说明。 关西大学马术部同日另发一张「ミッキー」的照片。",
       "published_at": "2026-11-07",
       "historical": false,
       "category": "career",
@@ -25551,7 +25595,8 @@
       "source_handle": "@kandai_uma",
       "verified_at": "2026-12-06",
       "supporting_sources": [
-        "https://x.com/kandai_uma/status/2064604804606009483"
+        "https://x.com/kandai_uma/status/2064604804606009483",
+        "https://x.com/kandai_uma/status/2119047101304963465"
       ],
       "organization": "関西大学体育会馬術部"
     },
@@ -32966,6 +33011,1493 @@
         "https://x.com/nxm7e/status/2034941631351464385"
       ],
       "netkeiba_id": "2018104240",
+      "historical": true
+    },
+    {
+      "id": "x-2133540190996324570-horse-170",
+      "horse_id": 170,
+      "date": "2026-12-17",
+      "published_at": "2026-12-17",
+      "published_at_jst": "2026-12-17T21:29:55.450+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/kandai_uma/status/2133540190996324570",
+      "source_name": "関西大学体育会馬術部 · @kandai_uma",
+      "source_handle": "@kandai_uma",
+      "category": "x",
+      "title": "听着雨声，ミッキーラッキー发现有人在看它，想了想又睡了过去。关西大学马术部把这段回笼觉拍了下来。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://x.com/kandai_uma/status/2064604804606009483"
+      ],
+      "netkeiba_id": "2021105561"
+    },
+    {
+      "id": "x-2109795201162317859-horse-437",
+      "horse_id": 437,
+      "date": "2026-10-11",
+      "published_at": "2026-10-13",
+      "published_at_jst": "2026-10-13T08:55:48.713+09:00",
+      "date_kind": "event",
+      "date_basis": "比赛在 10 月 10 日至 11 日举行，整场成绩按闭幕日归档。名古屋工业大学马术部于 10 月 13 日公布各项名次。",
+      "source_url": "https://x.com/nit_horse/status/2109795201162317859",
+      "source_name": "名古屋工業大学馬術部 · @nit_horse",
+      "source_handle": "@nit_horse",
+      "category": "x",
+      "title": "在第 58 届爱知学生自马竞技会上，ララプロフォン和小山搭档赢了技巧赛，换上山中和村上，又分别拿到 30 厘米障碍第三、60 厘米障碍第四。",
+      "verified_at": "2026-12-17",
+      "event_kind": "equestrian_result",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "event_date": "2026-10-11",
+      "supporting_sources": [
+        "https://www.nitech.ac.jp/campus/student/club/horsemanship.html",
+        "https://jodhpurs.jp/contents/blog/20261011-32955/"
+      ],
+      "netkeiba_id": "2020105841",
+      "historical": true
+    },
+    {
+      "id": "x-1817468719259627818-horse-305",
+      "horse_id": 305,
+      "date": "2024-07-28",
+      "published_at": "2024-07-28",
+      "published_at_jst": "2024-07-28T16:54:44.264+09:00",
+      "date_kind": "event",
+      "date_basis": "马术部写明是当天拍摄。",
+      "source_url": "https://x.com/ous_vet_horse/status/1817468719259627818",
+      "source_name": "岡山理科大学今治キャンパス馬術部 · @ous_vet_horse",
+      "source_handle": "@ous_vet_horse",
+      "category": "x",
+      "title": "冈山理科大学今治校区马术部给福山乘马俱乐部的马儿拍了照片，ソクラテス和レッドウィズダム、晴吉都在这一组里。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "event_date": "2024-07-28",
+      "supporting_sources": [
+        "https://www.thoroughbret.org/retraininghorse/graduated/horse158.html"
+      ],
+      "netkeiba_id": "2019105647",
+      "historical": true
+    },
+    {
+      "id": "x-1760137267320893491-horse-305",
+      "horse_id": 305,
+      "date": "2024-02-21",
+      "published_at": "2024-02-21",
+      "published_at_jst": "2024-02-21T12:00:00.955+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/thoroughb_ret/status/1760137267320893491",
+      "source_name": "サラブリトレーニング・ジャパン · @thoroughb_ret",
+      "source_handle": "@thoroughb_ret",
+      "category": "x",
+      "title": "再训练中心晒出ソクラテス的近照，叫它「ソクちゃま」，还忍不住问了一句，额前这撮鬃毛怎么啦？",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.thoroughbret.org/retraininghorse/graduated/horse158.html"
+      ],
+      "netkeiba_id": "2019105647",
+      "historical": true
+    },
+    {
+      "id": "x-1784054869852360741-horse-305",
+      "horse_id": 305,
+      "date": "2024-04-27",
+      "published_at": "2024-04-27",
+      "published_at_jst": "2024-04-27T12:00:01.766+09:00",
+      "date_kind": "publication",
+      "date_basis": "4 月 27 日为再训练中心发布近况的日期，原帖未列首次参加活动的具体日子。",
+      "source_url": "https://x.com/thoroughb_ret/status/1784054869852360741",
+      "source_name": "サラブリトレーニング・ジャパン · @thoroughb_ret",
+      "source_handle": "@thoroughb_ret",
+      "category": "x",
+      "title": "二月从再训练项目毕业的ソクラテス，已经在福山乘马俱乐部第一次参加了马辅助治疗活动。中心分享了它工作时的影像。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.thoroughbret.org/retraininghorse/graduated/horse158.html"
+      ],
+      "netkeiba_id": "2019105647",
+      "historical": true
+    },
+    {
+      "id": "x-2106767379569205517-horse-689",
+      "horse_id": 689,
+      "date": "2026-10-05",
+      "published_at": "2026-10-05",
+      "published_at_jst": "2026-10-05T00:24:19.791+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/uma_fromnts/status/2106767379569205517",
+      "source_name": "茨城大学乗馬同好会 · @uma_fromnts",
+      "source_handle": "@uma_fromnts",
+      "category": "x",
+      "title": "茨城大学乘马同好会又拍到了「ルージュ大小姐」。照料ルージュグレイシア的同学打趣道，大小姐什么时候背着我们去插秧了？",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://jouba.nrca.or.jp/rrc/2026/assets/result/E1_r8_ibaraki_result.pdf"
+      ],
+      "netkeiba_id": "2021105314",
+      "historical": true
+    },
+    {
+      "id": "x-1511552782456696834-horse-584",
+      "horse_id": 584,
+      "date": "2022-04-06",
+      "published_at": "2022-04-06",
+      "published_at_jst": "2022-04-06T12:54:01.287+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/aiboku/status/1511552782456696834",
+      "source_name": "愛知牧場【公式】 · @aiboku",
+      "source_handle": "@aiboku",
+      "category": "x",
+      "title": "春日里，バスク睡得正香。爱知牧场说，旁边的老师还在等它醒来一起去运动。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://jouba.nrca.or.jp/assets/pdf/horse-list/12tokai.pdf#page=1"
+      ],
+      "netkeiba_id": "2018104419",
+      "historical": true
+    },
+    {
+      "id": "x-1527801473144197121-horse-617",
+      "horse_id": 617,
+      "date": "2022-05-21",
+      "published_at": "2022-05-21",
+      "published_at_jst": "2022-05-21T09:00:31.033+09:00",
+      "date_kind": "publication",
+      "date_basis": "上山牧场在这一天报平安，未注明具体抵达日。中央赛籍注销另记在 5 月 19 日。",
+      "source_url": "https://x.com/kmym_bokujo/status/1527801473144197121",
+      "source_name": "(有)上山牧場 · @kmym_bokujo",
+      "source_handle": "@kmym_bokujo",
+      "category": "x",
+      "title": "「ドゥラ子」回家了。上山牧场说，ジェルメ先要从赛时的身形慢慢养得圆润些，为当妈妈做准备。",
+      "verified_at": "2026-12-17",
+      "event_kind": "broodmare_arrival_report",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B8%E3%82%A7%E3%83%AB%E3%83%A1&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019102501",
+      "historical": true
+    },
+    {
+      "id": "x-1758780351349223496-horse-617",
+      "horse_id": 617,
+      "date": "2024-02-17",
+      "published_at": "2024-02-17",
+      "published_at_jst": "2024-02-17T18:08:06.977+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/kmym_bokujo/status/1758780351349223496",
+      "source_name": "(有)上山牧場 · @kmym_bokujo",
+      "source_handle": "@kmym_bokujo",
+      "category": "x",
+      "title": "临近第一次生产，上山牧场收到了马迷寄来的鲜草。牧场说，ジェルメ的身形已经越来越有准妈妈的样子了。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B8%E3%82%A7%E3%83%AB%E3%83%A1&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019102501",
+      "historical": true
+    },
+    {
+      "id": "x-1787075539666440347-horse-617",
+      "horse_id": 617,
+      "date": "2024-05-05",
+      "published_at": "2024-05-05",
+      "published_at_jst": "2024-05-05T20:03:05.571+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/kmym_bokujo/status/1787075539666440347",
+      "source_name": "(有)上山牧場 · @kmym_bokujo",
+      "source_handle": "@kmym_bokujo",
+      "category": "x",
+      "title": "上山牧场介绍这一年的小马，第三张照片里是「サリー」。这是ジェルメ和サリオス的女儿，后来取名ランゲ。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B8%E3%82%A7%E3%83%AB%E3%83%A1&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019102501",
+      "historical": true
+    },
+    {
+      "id": "x-1801933320244355292-horse-617",
+      "horse_id": 617,
+      "date": "2024-06-15",
+      "published_at": "2024-06-15",
+      "published_at_jst": "2024-06-15T20:02:36.505+09:00",
+      "date_kind": "publication",
+      "date_basis": "影像按 6 月 15 日发布日归档。上山牧场于 6 月 16 日在原帖下补图，写明幼名、父母和母父。",
+      "source_url": "https://x.com/kmym_bokujo/status/1801933320244355292",
+      "source_name": "(有)上山牧場 · @kmym_bokujo",
+      "source_handle": "@kmym_bokujo",
+      "category": "x",
+      "title": "「你上辈子是把水壶吗？」上山牧场给这段视频配了这样一句。第二天又来揭晓主角，原来是ジェルメ的头胎女儿「サリー」。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B8%E3%82%A7%E3%83%AB%E3%83%A1&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+        "https://x.com/kmym_bokujo/status/1802302009397432824"
+      ],
+      "netkeiba_id": "2019102501",
+      "historical": true
+    },
+    {
+      "id": "x-1957758397052277233-horse-617",
+      "horse_id": 617,
+      "date": "2025-08-19",
+      "published_at": "2025-08-19",
+      "published_at_jst": "2025-08-19T19:55:49.906+09:00",
+      "date_kind": "event",
+      "date_basis": "8 月 11 日的上拍介绍写明幼名和父母，8 月 19 日牧场公布当日成交结果。",
+      "source_url": "https://x.com/kmym_bokujo/status/1957758397052277233",
+      "source_name": "(有)上山牧場 · @kmym_bokujo",
+      "source_handle": "@kmym_bokujo",
+      "category": "x",
+      "title": "ジェルメ的初仔「サリー」登上北海道夏季拍卖会。上山牧场公布，这匹编号 262 的周岁母马由 KAJIMOTO Holdings 以 380 万日元拍下。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "event_date": "2025-08-19",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B8%E3%82%A7%E3%83%AB%E3%83%A1&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+        "https://x.com/kmym_bokujo/status/1954740984199422192"
+      ],
+      "netkeiba_id": "2019102501",
+      "historical": true
+    },
+    {
+      "id": "x-1973303646139064427-horse-617",
+      "horse_id": 617,
+      "date": "2025-10-01",
+      "published_at": "2025-10-01",
+      "published_at_jst": "2025-10-01T17:27:06.105+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/kmym_bokujo/status/1973303646139064427",
+      "source_name": "(有)上山牧場 · @kmym_bokujo",
+      "source_handle": "@kmym_bokujo",
+      "category": "x",
+      "title": "东京寄来的鲜草到了。ジェルメ把也想尝一口的女儿挤到一旁，自己先吃了起来。上山牧场特意请大家看第四张里「マイちゃん」的表情。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B8%E3%82%A7%E3%83%AB%E3%83%A1&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019102501",
+      "historical": true
+    },
+    {
+      "id": "x-1914998511495758098-horse-392",
+      "horse_id": 392,
+      "date": "2025-04-23",
+      "published_at": "2025-04-23",
+      "published_at_jst": "2025-04-23T20:03:18.749+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/naoyauma/status/1914998511495758098",
+      "source_name": "naoya@JRA馬主 · @naoyauma",
+      "source_handle": "@naoyauma",
+      "category": "x",
+      "title": "ニジイロノコマ和初仔「コマ太郎」一起朝同一个方向看。共有马主拍下母子俩，笑说连脸都长得一模一样。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%8B%E3%82%B8%E3%82%A4%E3%83%AD%E3%83%8E%E3%82%B3%E3%83%9E&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+        "https://x.com/naoyauma/status/1909803960200052963"
+      ],
+      "netkeiba_id": "2019101421",
+      "historical": true
+    },
+    {
+      "id": "x-1940246254875025591-horse-392",
+      "horse_id": 392,
+      "date": "2025-07-02",
+      "published_at": "2025-07-02",
+      "published_at_jst": "2025-07-02T12:08:49.851+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/naoyauma/status/1940246254875025591",
+      "source_name": "naoya@JRA馬主 · @naoyauma",
+      "source_handle": "@naoyauma",
+      "category": "x",
+      "title": "「コマ太郎」两个月里长大了不少。共有马主说，ニジイロノコマ的头胎儿子骨架结实，打算留下来招募共有马主，不送去拍卖。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%8B%E3%82%B8%E3%82%A4%E3%83%AD%E3%83%8E%E3%82%B3%E3%83%9E&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019101421",
+      "historical": true
+    },
+    {
+      "id": "x-2102239123822322051-horse-392",
+      "horse_id": 392,
+      "date": "2026-09-22",
+      "published_at": "2026-09-22",
+      "published_at_jst": "2026-09-22T12:30:39.490+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/naoyauma/status/2102239123822322051",
+      "source_name": "naoya@JRA馬主 · @naoyauma",
+      "source_handle": "@naoyauma",
+      "category": "x",
+      "title": "看到「コマ太郎」已经能驮着人，马主想起它还是小宝宝的模样。ニジイロノコマ的这匹周岁儿子，如今有了正式名字トワリングブルー。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%8B%E3%82%B8%E3%82%A4%E3%83%AD%E3%83%8E%E3%82%B3%E3%83%9E&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019101421",
+      "historical": true
+    },
+    {
+      "id": "x-2105863088692150453-horse-392",
+      "horse_id": 392,
+      "date": "2026-10-02",
+      "published_at": "2026-10-02",
+      "published_at_jst": "2026-10-02T12:31:00.045+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/naoyauma/status/2105863088692150453",
+      "source_name": "naoya@JRA馬主 · @naoyauma",
+      "source_handle": "@naoyauma",
+      "category": "x",
+      "title": "马主又分享了トワリングブルー的近照，听说它很亲人，还特别澄清了一句，镜头里摸它的那个人可不是自己。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%8B%E3%82%B8%E3%82%A4%E3%83%AD%E3%83%8E%E3%82%B3%E3%83%9E&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+        "https://x.com/naoyauma/status/2102239123822322051"
+      ],
+      "netkeiba_id": "2019101421",
+      "historical": true
+    },
+    {
+      "id": "x-2030182924910547358-horse-292",
+      "horse_id": 292,
+      "date": "2026-03-07",
+      "published_at": "2026-03-07",
+      "published_at_jst": "2026-03-07T16:25:02.930+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/fujiko_r_fujiko/status/2030182924910547358",
+      "source_name": "Ryosuke Fujisawa · @fujiko_r_fujiko",
+      "source_handle": "@fujiko_r_fujiko",
+      "category": "x",
+      "title": "スズカサンサン的芦毛女儿有了幼名「かりん」。藤泽亮辅晒出照片，盼它平安长大。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B9%E3%82%BA%E3%82%AB%E3%82%B5%E3%83%B3%E3%82%B5%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019106564",
+      "historical": true
+    },
+    {
+      "id": "x-2032043749682098370-horse-292",
+      "horse_id": 292,
+      "date": "2026-03-12",
+      "published_at": "2026-03-12",
+      "published_at_jst": "2026-03-12T19:39:18.128+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/fujiko_r_fujiko/status/2032043749682098370",
+      "source_name": "Ryosuke Fujisawa · @fujiko_r_fujiko",
+      "source_handle": "@fujiko_r_fujiko",
+      "category": "x",
+      "title": "藤泽亮辅拍下了小母驹「かりん」蹦蹦跳跳的样子。它是スズカサンサン和タワーオブロンドン的女儿。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B9%E3%82%BA%E3%82%AB%E3%82%B5%E3%83%B3%E3%82%B5%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019106564",
+      "historical": true
+    },
+    {
+      "id": "x-2040750729607164340-horse-292",
+      "horse_id": 292,
+      "date": "2026-04-05",
+      "published_at": "2026-04-05",
+      "published_at_jst": "2026-04-05T20:17:43.910+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/fujiko_r_fujiko/status/2040750729607164340",
+      "source_name": "Ryosuke Fujisawa · @fujiko_r_fujiko",
+      "source_handle": "@fujiko_r_fujiko",
+      "category": "x",
+      "title": "「かりん」满月了。藤泽亮辅说，スズカサンサン的女儿这一个月长了 50 公斤，还晒出了它的视频。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B9%E3%82%BA%E3%82%AB%E3%82%B5%E3%83%B3%E3%82%B5%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+        "https://x.com/fujisawa_EG/status/2040739731240362353"
+      ],
+      "netkeiba_id": "2019106564",
+      "historical": true
+    },
+    {
+      "id": "x-2114851609176097180-horse-292",
+      "horse_id": 292,
+      "date": "2026-10-27",
+      "published_at": "2026-10-27",
+      "published_at_jst": "2026-10-27T07:48:10.327+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/fujiko_r_fujiko/status/2114851609176097180",
+      "source_name": "Ryosuke Fujisawa · @fujiko_r_fujiko",
+      "source_handle": "@fujiko_r_fujiko",
+      "category": "x",
+      "title": "「简直和すしこ一模一样。」藤泽亮辅又拍了「かりん」，小母驹越长越像妈妈スズカサンサン了。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B9%E3%82%BA%E3%82%AB%E3%82%B5%E3%83%B3%E3%82%B5%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+        "https://x.com/fujiko_r_fujiko/status/2029569544252215459"
+      ],
+      "netkeiba_id": "2019106564",
+      "historical": true
+    },
+    {
+      "id": "x-2132052714456822099-horse-292",
+      "horse_id": 292,
+      "date": "2026-12-13",
+      "published_at": "2026-12-13",
+      "published_at_jst": "2026-12-13T18:59:13.407+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/fujiko_r_fujiko/status/2132052714456822099",
+      "source_name": "Ryosuke Fujisawa · @fujiko_r_fujiko",
+      "source_handle": "@fujiko_r_fujiko",
+      "category": "x",
+      "title": "藤泽亮辅分享了「かりん」的近照和体重。3 月 5 日出生的这匹芦毛小母驹，已经长到 285 公斤。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B9%E3%82%BA%E3%82%AB%E3%82%B5%E3%83%B3%E3%82%B5%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+        "https://x.com/fujiko_r_fujiko/status/2132057557204345007"
+      ],
+      "netkeiba_id": "2019106564"
+    },
+    {
+      "id": "x-2132330886259728578-horse-292",
+      "horse_id": 292,
+      "date": "2026-12-14",
+      "published_at": "2026-12-14",
+      "published_at_jst": "2026-12-14T13:24:34.733+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/fujiko_r_fujiko/status/2132330886259728578",
+      "source_name": "Ryosuke Fujisawa · @fujiko_r_fujiko",
+      "source_handle": "@fujiko_r_fujiko",
+      "category": "x",
+      "title": "这回镜头给了「かりん」的妈妈。藤泽亮辅晒出了スズカサンサン也分到胡萝卜的照片。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B9%E3%82%BA%E3%82%AB%E3%82%B5%E3%83%B3%E3%82%B5%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019106564"
+    },
+    {
+      "id": "x-2032293445466014145-horse-442",
+      "horse_id": 442,
+      "date": "2026-03-13",
+      "published_at": "2026-03-13",
+      "published_at_jst": "2026-03-13T12:11:30.242+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/fujisawa_EG/status/2032293445466014145",
+      "source_name": "エバグリーンセールスコンサインメント(藤沢牧場) · @fujisawa_EG",
+      "source_handle": "@fujisawa_EG",
+      "category": "x",
+      "title": "イシズエ的头胎儿子小名「らんぼ」。藤泽牧场说，它睡着时乖巧得很，一醒来就浑身是劲。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A4%E3%82%B7%E3%82%BA%E3%82%A8&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2021104808",
+      "historical": true
+    },
+    {
+      "id": "x-2032601050801385727-horse-442",
+      "horse_id": 442,
+      "date": "2026-03-14",
+      "published_at": "2026-03-14",
+      "published_at_jst": "2026-03-14T08:33:49.069+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/fujiko_r_fujiko/status/2032601050801385727",
+      "source_name": "Ryosuke Fujisawa · @fujiko_r_fujiko",
+      "source_handle": "@fujiko_r_fujiko",
+      "category": "x",
+      "title": "藤泽亮辅拍下小公驹「らんぼ」飞奔的模样，还给视频配上了一串咚咚咚的蹄声。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A4%E3%82%B7%E3%82%BA%E3%82%A8&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+        "https://x.com/fujisawa_EG/status/2032293445466014145"
+      ],
+      "netkeiba_id": "2021104808",
+      "historical": true
+    },
+    {
+      "id": "x-2034876580774949299-horse-442",
+      "horse_id": 442,
+      "date": "2026-03-20",
+      "published_at": "2026-03-20",
+      "published_at_jst": "2026-03-20T15:15:57.692+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/fujisawa_EG/status/2034876580774949299",
+      "source_name": "エバグリーンセールスコンサインメント(藤沢牧場) · @fujisawa_EG",
+      "source_handle": "@fujisawa_EG",
+      "category": "x",
+      "title": "藤泽牧场说，イシズエ的小公驹已经对饲料桶好奇得不得了。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A4%E3%82%B7%E3%82%BA%E3%82%A8&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2021104808",
+      "historical": true
+    },
+    {
+      "id": "x-2056317056090587184-horse-442",
+      "horse_id": 442,
+      "date": "2026-05-18",
+      "published_at": "2026-05-18",
+      "published_at_jst": "2026-05-18T19:12:45.352+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/fujiko_r_fujiko/status/2056317056090587184",
+      "source_name": "Ryosuke Fujisawa · @fujiko_r_fujiko",
+      "source_handle": "@fujiko_r_fujiko",
+      "category": "x",
+      "title": "藤泽亮辅分享了イシズエ初仔的步态视频。小家伙个头不大，他很喜欢它后肢往前踏的幅度。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A4%E3%82%B7%E3%82%BA%E3%82%A8&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2021104808",
+      "historical": true
+    },
+    {
+      "id": "x-2117497987505242511-horse-442",
+      "horse_id": 442,
+      "date": "2026-11-03",
+      "published_at": "2026-11-03",
+      "published_at_jst": "2026-11-03T15:03:56.088+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/fujiko_r_fujiko/status/2117497987505242511",
+      "source_name": "Ryosuke Fujisawa · @fujiko_r_fujiko",
+      "source_handle": "@fujiko_r_fujiko",
+      "category": "x",
+      "title": "「らんぼ」的前肢舒展得很。看着它走路，藤泽亮辅觉得越来越有父亲イスラボニータ的影子。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A4%E3%82%B7%E3%82%BA%E3%82%A8&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2021104808",
+      "historical": true
+    },
+    {
+      "id": "x-2132050488371949912-horse-442",
+      "horse_id": 442,
+      "date": "2026-12-13",
+      "published_at": "2026-12-13",
+      "published_at_jst": "2026-12-13T18:50:22.667+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/fujiko_r_fujiko/status/2132050488371949912",
+      "source_name": "Ryosuke Fujisawa · @fujiko_r_fujiko",
+      "source_handle": "@fujiko_r_fujiko",
+      "category": "x",
+      "title": "イシズエ的儿子「らんぼ」已经有 305 公斤了。藤泽亮辅还分享了它走路的影像，觉得它身上依然能看出外祖父大鸣大放的影子。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A4%E3%82%B7%E3%82%BA%E3%82%A8&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+        "https://x.com/fujiko_r_fujiko/status/2132057807973470442"
+      ],
+      "netkeiba_id": "2021104808"
+    },
+    {
+      "id": "x-2022506089275666653-horse-675",
+      "horse_id": 675,
+      "date": "2026-02-14",
+      "published_at": "2026-02-14",
+      "published_at_jst": "2026-02-14T12:00:02.686+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/Tohoku_bokujo/status/2022506089275666653",
+      "source_name": "東北牧場 · @Tohoku_bokujo",
+      "source_handle": "@Tohoku_bokujo",
+      "category": "x",
+      "title": "コンセンティメント守在身旁，出生不久的小母驹裹着绿色马衣，在垫草上安安稳稳地歇着。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%86%E3%82%A3%E3%83%A1%E3%83%B3%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2021101719",
+      "historical": true
+    },
+    {
+      "id": "x-2023593246253793446-horse-675",
+      "horse_id": 675,
+      "date": "2026-02-17",
+      "published_at": "2026-02-17",
+      "published_at_jst": "2026-02-17T12:00:01.108+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/Tohoku_bokujo/status/2023593246253793446",
+      "source_name": "東北牧場 · @Tohoku_bokujo",
+      "source_handle": "@Tohoku_bokujo",
+      "category": "x",
+      "title": "出生一周多，コンセンティメント的女儿忙着吃奶、睡觉、长身体。东北牧场拍下了小马的背影和一旁看着它的妈妈。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%86%E3%82%A3%E3%83%A1%E3%83%B3%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2021101719",
+      "historical": true
+    },
+    {
+      "id": "x-2081696107487523160-horse-675",
+      "horse_id": 675,
+      "date": "2026-07-27",
+      "published_at": "2026-07-27",
+      "published_at_jst": "2026-07-27T20:00:02.725+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/Tohoku_bokujo/status/2081696107487523160",
+      "source_name": "東北牧場 · @Tohoku_bokujo",
+      "source_handle": "@Tohoku_bokujo",
+      "category": "x",
+      "title": "东北牧场介绍了小母驹「コンセちゃん」的招牌表情。嘴边露出一点粉红色，看起来像吐舌头，其实是它的下唇。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%86%E3%82%A3%E3%83%A1%E3%83%B3%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2021101719",
+      "historical": true
+    },
+    {
+      "id": "x-2084840566962200919-horse-675",
+      "horse_id": 675,
+      "date": "2026-08-05",
+      "published_at": "2026-08-05",
+      "published_at_jst": "2026-08-05T12:15:00.285+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/Tohoku_bokujo/status/2084840566962200919",
+      "source_name": "東北牧場 · @Tohoku_bokujo",
+      "source_handle": "@Tohoku_bokujo",
+      "category": "x",
+      "title": "梅雨刚过，东北牧场的两匹小母驹先后从马房里探出头来。第一个露脸的是コンセンティメント的女儿。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%86%E3%82%A3%E3%83%A1%E3%83%B3%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2021101719",
+      "historical": true
+    },
+    {
+      "id": "x-2123657600302711056-horse-675",
+      "horse_id": 675,
+      "date": "2026-11-20",
+      "published_at": "2026-11-20",
+      "published_at_jst": "2026-11-20T15:00:02.219+09:00",
+      "date_kind": "event",
+      "date_basis": "原帖写明当天开始日间放牧。牧场 7 月的介绍写明母名、幼名和父马，11 月初的照片又注明了生日和性别。",
+      "source_url": "https://x.com/Tohoku_bokujo/status/2123657600302711056",
+      "source_name": "東北牧場 · @Tohoku_bokujo",
+      "source_handle": "@Tohoku_bokujo",
+      "category": "x",
+      "title": "「コンセちゃん」开始白天放牧了。东北牧场说，小母驹一路跟着照料它的人，还不忘亮出那一点粉红色的下唇。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "event_date": "2026-11-20",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%86%E3%82%A3%E3%83%A1%E3%83%B3%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+        "https://x.com/Tohoku_bokujo/status/2081696107487523160",
+        "https://x.com/Tohoku_bokujo/status/2117119513569161350"
+      ],
+      "netkeiba_id": "2021101719"
+    },
+    {
+      "id": "x-2130067333037293813-horse-675",
+      "horse_id": 675,
+      "date": "2026-12-08",
+      "published_at": "2026-12-08",
+      "published_at_jst": "2026-12-08T07:30:01.590+09:00",
+      "date_kind": "event",
+      "date_basis": "东北牧场写明是当天的模样。",
+      "source_url": "https://x.com/Tohoku_bokujo/status/2130067333037293813",
+      "source_name": "東北牧場 · @Tohoku_bokujo",
+      "source_handle": "@Tohoku_bokujo",
+      "category": "x",
+      "title": "东北牧场又拍到了「コンセちゃん」吐舌头似的表情。小母驹长大了，那片俏皮的下唇还是一眼就能认出来。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "event_date": "2026-12-08",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%86%E3%82%A3%E3%83%A1%E3%83%B3%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2021101719"
+    },
+    {
+      "id": "x-1989090898114945474-horse-221",
+      "horse_id": 221,
+      "date": "2025-11-14",
+      "published_at": "2025-11-14",
+      "published_at_jst": "2025-11-14T07:00:00.289+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/shiraoifarm/status/1989090898114945474",
+      "source_name": "白老ファーム · @shiraoifarm",
+      "source_handle": "@shiraoifarm",
+      "category": "x",
+      "title": "水灾后的修复工程结束，放牧地又迎来了马群。白老牧场在这一天分享了ヴィスパメンテ的身影。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%B4%E3%82%A3%E3%82%B9%E3%83%91%E3%83%A1%E3%83%B3%E3%83%86&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019104528",
+      "historical": true
+    },
+    {
+      "id": "x-2005398356659699849-horse-221",
+      "horse_id": 221,
+      "date": "2025-12-29",
+      "published_at": "2025-12-29",
+      "published_at_jst": "2025-12-29T07:00:01.384+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/shiraoifarm/status/2005398356659699849",
+      "source_name": "白老ファーム · @shiraoifarm",
+      "source_handle": "@shiraoifarm",
+      "category": "x",
+      "title": "离新年只剩三天，白老牧场给ヴィスパメンテ拍了张近照。第一次当妈妈的日子也快到了。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%B4%E3%82%A3%E3%82%B9%E3%83%91%E3%83%A1%E3%83%B3%E3%83%86&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019104528",
+      "historical": true
+    },
+    {
+      "id": "x-2016269993248461117-horse-221",
+      "horse_id": 221,
+      "date": "2026-01-28",
+      "published_at": "2026-01-28",
+      "published_at_jst": "2026-01-28T07:00:01.532+09:00",
+      "date_kind": "publication",
+      "date_basis": "小母驹在 1 月 26 日出生。这是白老牧场两天后发布的母女近况。",
+      "source_url": "https://x.com/shiraoifarm/status/2016269993248461117",
+      "source_name": "白老ファーム · @shiraoifarm",
+      "source_handle": "@shiraoifarm",
+      "category": "x",
+      "title": "白老牧场介绍了ヴィスパメンテ的头胎女儿，鼻尖的白斑尤其显眼。头一回当妈妈的ヴィスパメンテ，对小家伙格外温柔。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%B4%E3%82%A3%E3%82%B9%E3%83%91%E3%83%A1%E3%83%B3%E3%83%86&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019104528",
+      "historical": true
+    },
+    {
+      "id": "x-2074614437840052645-horse-221",
+      "horse_id": 221,
+      "date": "2026-07-08",
+      "published_at": "2026-07-08",
+      "published_at_jst": "2026-07-08T07:00:01.110+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/shiraoifarm/status/2074614437840052645",
+      "source_name": "白老ファーム · @shiraoifarm",
+      "source_handle": "@shiraoifarm",
+      "category": "x",
+      "title": "白老牧场分享了ヴィスパメンテ和女儿依偎的模样。这匹黄金巨匠的小女儿一直有妈妈悉心照料。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%B4%E3%82%A3%E3%82%B9%E3%83%91%E3%83%A1%E3%83%B3%E3%83%86&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019104528",
+      "historical": true
+    },
+    {
+      "id": "x-2089630883753959703-horse-221",
+      "horse_id": 221,
+      "date": "2026-08-18",
+      "published_at": "2026-08-18",
+      "published_at_jst": "2026-08-18T17:30:00.808+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/shiraoifarm/status/2089630883753959703",
+      "source_name": "白老ファーム · @shiraoifarm",
+      "source_handle": "@shiraoifarm",
+      "category": "x",
+      "title": "白老牧场说，ヴィスパメンテ的女儿神情愈发英气，脸上的小伤痕也像一枚勋章。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%B4%E3%82%A3%E3%82%B9%E3%83%91%E3%83%A1%E3%83%B3%E3%83%86&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019104528",
+      "historical": true
+    },
+    {
+      "id": "x-2095346054271049786-horse-221",
+      "horse_id": 221,
+      "date": "2026-09-03",
+      "published_at": "2026-09-03",
+      "published_at_jst": "2026-09-03T12:00:03.642+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/shiraoifarm/status/2095346054271049786",
+      "source_name": "白老ファーム · @shiraoifarm",
+      "source_handle": "@shiraoifarm",
+      "category": "x",
+      "title": "白老牧场拍下两匹眼睛很像的小伙伴。近处是ヴィスパメンテ的女儿，远处是キングスフィリア的女儿，爸爸都是黄金巨匠。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%B4%E3%82%A3%E3%82%B9%E3%83%91%E3%83%A1%E3%83%B3%E3%83%86&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019104528",
+      "historical": true
+    },
+    {
+      "id": "x-2033723874828030053-horse-191",
+      "horse_id": 191,
+      "date": "2026-03-17",
+      "published_at": "2026-03-17",
+      "published_at_jst": "2026-03-17T10:55:31.178+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/Shi_mo_ko_be/status/2033723874828030053",
+      "source_name": "下河辺牧場 · @Shi_mo_ko_be",
+      "source_handle": "@Shi_mo_ko_be",
+      "category": "x",
+      "title": "下河边牧场给サトノディーバ新生的小公驹配了一段对白。「还要睡到什么时候呀？」「再五分钟……」",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B5%E3%83%88%E3%83%8E%E3%83%87%E3%82%A3%E3%83%BC%E3%83%90&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2018100400",
+      "historical": true
+    },
+    {
+      "id": "x-2064523098234425676-horse-191",
+      "horse_id": 191,
+      "date": "2026-06-10",
+      "published_at": "2026-06-10",
+      "published_at_jst": "2026-06-10T10:40:38.260+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/Shi_mo_ko_be/status/2064523098234425676",
+      "source_name": "下河辺牧場 · @Shi_mo_ko_be",
+      "source_handle": "@Shi_mo_ko_be",
+      "category": "x",
+      "title": "下河边牧场又拍到了サトノディーバ的小儿子。这回给它配的台词是「你这里没有奶喝吗？」",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B5%E3%83%88%E3%83%8E%E3%83%87%E3%82%A3%E3%83%BC%E3%83%90&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2018100400",
+      "historical": true
+    },
+    {
+      "id": "x-1826084918348427633-horse-191",
+      "horse_id": 191,
+      "date": "2024-08-21",
+      "published_at": "2024-08-21",
+      "published_at_jst": "2024-08-21T11:32:26.208+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/Shi_mo_ko_be/status/1826084918348427633",
+      "source_name": "下河辺牧場 · @Shi_mo_ko_be",
+      "source_handle": "@Shi_mo_ko_be",
+      "category": "x",
+      "title": "サトノディーバ和サトノジェネシス的小女儿来到镜头前。下河边牧场打趣说，它是来报告早晨已经凉快多了。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B5%E3%83%88%E3%83%8E%E3%83%87%E3%82%A3%E3%83%BC%E3%83%90&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2018100400",
+      "historical": true
+    },
+    {
+      "id": "x-1906170456396439870-horse-660",
+      "horse_id": 660,
+      "date": "2025-03-30",
+      "published_at": "2025-03-30",
+      "published_at_jst": "2025-03-30T11:23:46.396+09:00",
+      "date_kind": "publication",
+      "date_basis": "3 月 28 日为血统书登记的出生日。3 月 30 日牧场分享育儿近况，提到的配种当时仍是计划。",
+      "source_url": "https://x.com/kyouwafarm/status/1906170456396439870",
+      "source_name": "協和牧場 · @kyouwafarm",
+      "source_handle": "@kyouwafarm",
+      "category": "x",
+      "title": "初次生产的サンサルテーション很会照顾小马。协和牧场晒出它和マテラスカイ的儿子，还透露当年打算让它与ヘニーヒューズ配种。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B5%E3%83%B3%E3%82%B5%E3%83%AB%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2020103584",
+      "historical": true
+    },
+    {
+      "id": "x-1532175726858084352-horse-53",
+      "horse_id": 53,
+      "date": "2022-06-02",
+      "published_at": "2022-06-02",
+      "published_at_jst": "2022-06-02T10:42:14.388+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/QuJoQIfzQTrONjE/status/1532175726858084352",
+      "source_name": "(有)岡田牧場 · @QuJoQIfzQTrONjE",
+      "source_handle": "@QuJoQIfzQTrONjE",
+      "category": "x",
+      "title": "ルース短暂回到了冈田牧场。它正为札幌的比赛做准备，牧场盼它趁这几天在家好好放松。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%AB%E3%83%BC%E3%82%B9&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2018103615",
+      "historical": true
+    },
+    {
+      "id": "x-2097278843904291312-horse-157",
+      "horse_id": 157,
+      "date": "2026-08-23",
+      "published_at": "2026-09-08",
+      "published_at_jst": "2026-09-08T20:00:16.600+09:00",
+      "date_kind": "event",
+      "date_basis": "俱乐部 9 月 8 日发帖，注明视频拍摄于 8 月 23 日的全马检查。",
+      "source_url": "https://x.com/Blooming_HC/status/2097278843904291312",
+      "source_name": "Blooming Horse Club(ブルーミングホースクラブ) (公式) · @Blooming_HC",
+      "source_handle": "@Blooming_HC",
+      "category": "x",
+      "title": "在 Blooming 俱乐部每月一次的全马检查中，スノームーン和スワーヴリチャード的周岁女儿留下了一段步态视频。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "event_date": "2026-08-23",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B9%E3%83%8E%E3%83%BC%E3%83%A0%E3%83%BC%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2018100929",
+      "historical": true
+    },
+    {
+      "id": "x-1933121336391704627-horse-593",
+      "horse_id": 593,
+      "date": "2025-06-12",
+      "published_at": "2025-06-12",
+      "published_at_jst": "2025-06-12T20:16:56.910+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/lQGVlzbdBMGYSCo/status/1933121336391704627",
+      "source_name": "前野牧場 · @lQGVlzbdBMGYSCo",
+      "source_handle": "@lQGVlzbdBMGYSCo",
+      "category": "x",
+      "title": "前野牧场公布了ヒシエレノア与リアルスティール所生小公驹的展示视频。它列在七月精选拍卖会的当岁马名册里，编号 513。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%92%E3%82%B7%E3%82%A8%E3%83%AC%E3%83%8E%E3%82%A2&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2018105142",
+      "historical": true
+    },
+    {
+      "id": "x-1807761108264243632-horse-259",
+      "horse_id": 259,
+      "date": "2024-07-01",
+      "published_at": "2024-07-01",
+      "published_at_jst": "2024-07-01T22:00:09.444+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/9zzF4/status/1807761108264243632",
+      "source_name": "絵笛牧場 · @9zzF4",
+      "source_handle": "@9zzF4",
+      "category": "x",
+      "title": "绘笛牧场分享了ラヴィエント的女儿。镜头里的小母驹生于这一年四月，父亲是ホットロッドチャーリー。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%A9%E3%83%B4%E3%82%A3%E3%82%A8%E3%83%B3%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2018105330",
+      "historical": true
+    },
+    {
+      "id": "x-1943633908463014230-horse-259",
+      "horse_id": 259,
+      "date": "2025-07-11",
+      "published_at": "2025-07-11",
+      "published_at_jst": "2025-07-11T20:30:09.406+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/9zzF4/status/1943633908463014230",
+      "source_name": "絵笛牧場 · @9zzF4",
+      "source_handle": "@9zzF4",
+      "category": "x",
+      "title": "一年后，绘笛牧场再度晒出ラヴィエント和ホットロッドチャーリー的女儿，这时它已经是周岁马了。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%A9%E3%83%B4%E3%82%A3%E3%82%A8%E3%83%B3%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2018105330",
+      "historical": true
+    },
+    {
+      "id": "x-2016405094280155500-horse-253",
+      "horse_id": 253,
+      "date": "2026-01-28",
+      "published_at": "2026-01-28",
+      "published_at_jst": "2026-01-28T15:56:52.128+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/AMB_Hidaka/status/2016405094280155500",
+      "source_name": "天羽牧場 · @AMB_Hidaka",
+      "source_handle": "@AMB_Hidaka",
+      "category": "x",
+      "title": "天羽牧场晒出今年的「长女」。这匹回头望向镜头的小母驹，妈妈是アカデミー，爸爸是ナダル。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A2%E3%82%AB%E3%83%87%E3%83%9F%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019105068",
+      "historical": true
+    },
+    {
+      "id": "x-2018490160560918869-horse-24",
+      "horse_id": 24,
+      "date": "2026-02-03",
+      "published_at": "2026-02-03",
+      "published_at_jst": "2026-02-03T10:02:10.668+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/ami_nsym/status/2018490160560918869",
+      "source_name": "西山牧場阿見 · @ami_nsym",
+      "source_handle": "@ami_nsym",
+      "category": "x",
+      "title": "冬休结束，西山牧场阿见给「ティアちゃん」看了纪念它赢下福岛纪念的卡片。接下来，ニシノティアモ将回训练中心准备中山牝马锦标。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.jbis.or.jp/horse/0001338873/"
+      ],
+      "netkeiba_id": "2021100244",
+      "historical": true
+    },
+    {
+      "id": "x-2031633238188601783-horse-24",
+      "horse_id": 24,
+      "date": "2026-03-11",
+      "published_at": "2026-03-11",
+      "published_at_jst": "2026-03-11T16:28:04.561+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/ami_nsym/status/2031633238188601783",
+      "source_name": "西山牧場阿見 · @ami_nsym",
+      "source_handle": "@ami_nsym",
+      "category": "x",
+      "title": "跑完中山牝马锦标，ニシノティアモ平安回到了西山牧场阿见。照料它的人还透露了一个小习惯，它的嘴巴常常微微张开。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.jbis.or.jp/horse/0001338873/"
+      ],
+      "netkeiba_id": "2021100244",
+      "historical": true
+    },
+    {
+      "id": "x-1779115118028304419-horse-679",
+      "horse_id": 679,
+      "date": "2024-04-13",
+      "published_at": "2024-04-13",
+      "published_at_jst": "2024-04-13T20:51:13.155+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/umaya55/status/1779115118028304419",
+      "source_name": "(有)酒井牧場 · @umaya55",
+      "source_handle": "@umaya55",
+      "category": "x",
+      "title": "酒井牧场为レッドアウェイク打气。换马房后的第一次出赛，预定就在第二天。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.jbis.or.jp/horse/0001339972/"
+      ],
+      "netkeiba_id": "2021102785",
+      "historical": true
+    },
+    {
+      "id": "x-1805587358961877261-horse-8",
+      "horse_id": 8,
+      "date": "2024-06-25",
+      "published_at": "2024-06-25",
+      "published_at_jst": "2024-06-25T22:02:27.224+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/nxm7e/status/1805587358961877261",
+      "source_name": "Hokkaido Racing Partners LLC · @nxm7e",
+      "source_handle": "@nxm7e",
+      "category": "x",
+      "title": "Hokkaido Racing Partners LLC 说起アイコンテーラー的秋季安排，打算留在日本备战 JBC 雌马经典赛和年末的大井大赛。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%83%86%E3%83%BC%E3%83%A9%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2018104240",
+      "historical": true
+    },
+    {
+      "id": "x-1825290721919992092-horse-8",
+      "horse_id": 8,
+      "date": "2024-08-19",
+      "published_at": "2024-08-19",
+      "published_at_jst": "2024-08-19T06:56:35.024+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/nxm7e/status/1825290721919992092",
+      "source_name": "Hokkaido Racing Partners LLC · @nxm7e",
+      "source_handle": "@nxm7e",
+      "category": "x",
+      "title": "アイコンテーラー回到了马房。Hokkaido Racing Partners LLC 当时把十月的レディスプレリュード、十一月的 JBC 雌马经典赛和年末的东京大赏典列为目标。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%83%86%E3%83%BC%E3%83%A9%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2018104240",
+      "historical": true
+    },
+    {
+      "id": "x-1871675841694027943-horse-442",
+      "horse_id": 442,
+      "date": "2024-12-25",
+      "published_at": "2024-12-25",
+      "published_at_jst": "2024-12-25T06:54:29.372+09:00",
+      "date_kind": "publication",
+      "date_basis": "按藤泽牧场发布照片的日期归档，未注明拍摄日。",
+      "source_url": "https://x.com/fujisawa_EG/status/1871675841694027943",
+      "source_name": "エバグリーンセールスコンサインメント(藤沢牧場) · @fujisawa_EG",
+      "source_handle": "@fujisawa_EG",
+      "category": "x",
+      "title": "イシズエ退役后的第一个圣诞节，藤泽牧场发来一声早安。它披着浅蓝色马衣，在马房里竖着耳朵望向镜头。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A4%E3%82%B7%E3%82%BA%E3%82%A8&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2021104808",
+      "historical": true
+    },
+    {
+      "id": "x-1982566823704011041-horse-292",
+      "horse_id": 292,
+      "date": "2025-10-27",
+      "published_at": "2025-10-27",
+      "published_at_jst": "2025-10-27T06:55:39.738+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/fujisawa_EG/status/1982566823704011041",
+      "source_name": "エバグリーンセールスコンサインメント(藤沢牧場) · @fujisawa_EG",
+      "source_handle": "@fujisawa_EG",
+      "category": "x",
+      "title": "藤泽牧场这天的早安照里，スズカサンサン戴着黑色笼头，从木栏上探出脸来，鼻尖露着一点粉红。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B9%E3%82%BA%E3%82%AB%E3%82%B5%E3%83%B3%E3%82%B5%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2019106564",
+      "historical": true
+    },
+    {
+      "id": "x-1904822917520908440-horse-617",
+      "horse_id": 617,
+      "date": "2025-03-26",
+      "published_at": "2025-03-26",
+      "published_at_jst": "2025-03-26T18:09:08.092+09:00",
+      "date_kind": "publication",
+      "date_basis": "视频只写了幼名，按发帖日归档。上山牧场在母女合照及次年公告里把「マイちゃん」与ジェルメ的 2025 年生女儿对应起来。",
+      "source_url": "https://x.com/kmym_bokujo/status/1904822917520908440",
+      "source_name": "(有)上山牧場 · @kmym_bokujo",
+      "source_handle": "@kmym_bokujo",
+      "category": "x",
+      "title": "上山牧场的短片里，「マイちゃん」把脑袋枕在人腿上，任人轻轻抚着脸。它是ジェルメ和シュネルマイスター的小女儿。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B8%E3%82%A7%E3%83%AB%E3%83%A1&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2",
+        "https://x.com/kmym_bokujo/status/2093232167346426087",
+        "https://x.com/kmym_bokujo/status/1973303646139064427"
+      ],
+      "netkeiba_id": "2019102501",
+      "historical": true
+    },
+    {
+      "id": "x-2104350589543194714-horse-170",
+      "horse_id": 170,
+      "date": "2026-09-28",
+      "published_at": "2026-09-28",
+      "published_at_jst": "2026-09-28T08:20:52.147+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/kandai_uma/status/2104350589543194714",
+      "source_name": "関西大学体育会馬術部 · @kandai_uma",
+      "source_handle": "@kandai_uma",
+      "category": "x",
+      "title": "「什么事呀？」关西大学马术部连发两张ミッキーラッキー的特写。第二张里它凑得更近，粉白的鼻尖几乎贴上了镜头。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://x.com/kandai_uma/status/2064604804606009483"
+      ],
+      "netkeiba_id": "2021105561",
+      "historical": true
+    },
+    {
+      "id": "x-2056932941742092466-horse-675",
+      "horse_id": 675,
+      "date": "2026-05-20",
+      "published_at": "2026-05-20",
+      "published_at_jst": "2026-05-20T12:00:03.934+09:00",
+      "date_kind": "event",
+      "date_basis": "东北牧场写明是当天的放牧场景。",
+      "source_url": "https://x.com/Tohoku_bokujo/status/2056932941742092466",
+      "source_name": "東北牧場 · @Tohoku_bokujo",
+      "source_handle": "@Tohoku_bokujo",
+      "category": "x",
+      "title": "青森吹起凉风，コンセンティメント的女儿和好朋友ディックカントウ家的小母驹，就在妈妈们身边跑起了比赛。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "event_date": "2026-05-20",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%86%E3%82%A3%E3%83%A1%E3%83%B3%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2021101719",
+      "historical": true
+    },
+    {
+      "id": "x-2057944600510370165-horse-675",
+      "horse_id": 675,
+      "date": "2026-05-23",
+      "published_at": "2026-05-23",
+      "published_at_jst": "2026-05-23T07:00:02.180+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/Tohoku_bokujo/status/2057944600510370165",
+      "source_name": "東北牧場 · @Tohoku_bokujo",
+      "source_handle": "@Tohoku_bokujo",
+      "category": "x",
+      "title": "东北牧场给コンセンティメント的女儿道早安，镜头里的小家伙却还有点睡眼惺忪。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%86%E3%82%A3%E3%83%A1%E3%83%B3%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2021101719",
+      "historical": true
+    },
+    {
+      "id": "x-2070341282065764545-horse-675",
+      "horse_id": 675,
+      "date": "2026-06-26",
+      "published_at": "2026-06-26",
+      "published_at_jst": "2026-06-26T12:00:01.382+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/Tohoku_bokujo/status/2070341282065764545",
+      "source_name": "東北牧場 · @Tohoku_bokujo",
+      "source_handle": "@Tohoku_bokujo",
+      "category": "x",
+      "title": "看到小马们照常在草场上活动，东北牧场说总算放下心来。先走来的是ジェットフォイル的儿子，跟着过来的是コンセンティメント的女儿。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%86%E3%82%A3%E3%83%A1%E3%83%B3%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2021101719",
+      "historical": true
+    },
+    {
+      "id": "x-2076860484448346292-horse-675",
+      "horse_id": 675,
+      "date": "2026-07-14",
+      "published_at": "2026-07-14",
+      "published_at_jst": "2026-07-14T11:45:00.351+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/Tohoku_bokujo/status/2076860484448346292",
+      "source_name": "東北牧場 · @Tohoku_bokujo",
+      "source_handle": "@Tohoku_bokujo",
+      "category": "x",
+      "title": "东北牧场本想拍小母驹，妈妈コンセンティメント却一个劲地往镜头跟前凑。拍摄的人只好哄它，等一会儿也给妈妈拍。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%86%E3%82%A3%E3%83%A1%E3%83%B3%E3%83%88&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2021101719",
       "historical": true
     }
   ]

@@ -5,6 +5,7 @@ import re
 import unicodedata
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
+from x_watch import call_name_leads
 
 
 def name_matcher(name):
@@ -51,6 +52,10 @@ EQUINE_PUBLISHERS = {
     "tfc_koushiki",
     "dmm_banusy",
     "keiba_kawasaki",
+    "kmym_bokujo", "tohoku_bokujo", "fujisawa_eg", "kyouwafarm", "shi_mo_ko_be",
+    "nit_horse", "kandai_uma", "ous_vet_horse", "uma_fromnts", "thoroughb_ret",
+    "aiboku", "ami_nsym", "blooming_hc", "qujoqifzqtronje", "amb_hidaka",
+    "sakamotobokujo", "maijifarm", "inseltcofficial",
 }
 
 
@@ -202,8 +207,13 @@ def responses(root, horses, include_excluded=False, curated=None):
                     and any(name_matcher(word).search(text) for word in label.split(", ") if word)
                 }
                 account = (hit.get("account") or "").lstrip("@").casefold()
+                leads = {}
                 if account and url.path.casefold().startswith(f"/{account}/status/"):
+                    leads = call_name_leads(text, account, horses, stamp.astimezone(jst).date().isoformat())
                     for hid, label in farm_mentions(text, account, horses).items():
+                        if hid in eligible:
+                            aliases[str(hid)] = label
+                    for hid, label in leads.items():
                         if hid in eligible:
                             aliases[str(hid)] = label
                 if aliases:
@@ -212,6 +222,8 @@ def responses(root, horses, include_excluded=False, curated=None):
                 relations = {
                     h: hint for h in qualifying if (hint := pedigree_mention(text, horses[h]["name"]))
                 }
+                for hid in (leads.keys() & set(qualifying)) - set(matches):
+                    relations[hid] = "账号内昵称，待核对原帖与马匹身份"
                 hits.append(
                     dict(
                         hit,

@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 
 from build_updates import build, save
 from news_kinds import EDITORIAL_KINDS
-from x_observations import FARM_CAPTIONS
+from x_watch import watch_batch
 from news_feeds import (
     PUBLISHERS,
     JST,
@@ -64,6 +64,30 @@ def checked_feed(job, download):
             time.sleep(delays[attempt])
 
 
+def checked_jobs(jobs, pool, download):
+    # One index host, one policy check. Don't fan out profile requests or
+    # continue down the watchlist through a rate limit. Media/RSS are independent.
+    regular = [job for job in jobs if job['key'] != 'x_watch']
+    yield from zip(regular, pool.map(lambda job: checked_feed(job, download), regular))
+    cache = {}
+    stopped = ''
+
+    def profile_download(url):
+        if url not in cache:
+            if cache and download is fetch:
+                time.sleep(2)
+            cache[url] = download(url)
+        return cache[url]
+
+    for job in jobs:
+        if job['key'] != 'x_watch':
+            continue
+        result = ([], stopped, 0) if stopped else checked_feed(job, profile_download)
+        if result[1] in ('HTTP 401', 'HTTP 403', 'HTTP 429') or not cache:
+            stopped = result[1] or 'policy unavailable'
+        yield job, result
+
+
 def collect(root, raw_x='', *, download=fetch, now=None, days=7, horse_ids=None):
     fixed_time = now is not None
     now = (now or datetime.now(JST)).astimezone(JST)
@@ -102,12 +126,8 @@ def collect(root, raw_x='', *, download=fetch, now=None, days=7, horse_ids=None)
     stats = {k: dict(attempts=0, ok=0, entries=0, matched=0) for k in ('media', 'keywords', 'x_rss')}
     # Independent of private RSS configuration. Keep the publisher scope out of
     # ordinary horse-name queries, where a shorthand could refer to anything.
-    from ingest_x_news import KNOWN_PUBLISHERS, archived_statuses
-    watches = {}
-    for (hid, name), captions in FARM_CAPTIONS.items():
-        if name in names.get(hid, ()):
-            for handle in captions.keys() & KNOWN_PUBLISHERS:
-                watches.setdefault(handle, []).append(hid)
+    from ingest_x_news import archived_statuses
+    watches = watch_batch(names, now, targeted=bool(horse_ids))
     known_posts = archived_statuses(news) if watches else set()
     if watches:
         stats['x_watch'] = dict(attempts=0, ok=0, entries=0, matched=0)
@@ -117,7 +137,7 @@ def collect(root, raw_x='', *, download=fetch, now=None, days=7, horse_ids=None)
     with ThreadPoolExecutor(max_workers=3) as pool:
         while jobs:
             followups = []
-            for job, (entries, error, retries) in zip(jobs, pool.map(lambda job: checked_feed(job, download), jobs)):
+            for job, (entries, error, retries) in checked_jobs(jobs, pool, download):
                 key = job['key']
                 state = stats[key]
                 state['attempts'] += 1

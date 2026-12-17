@@ -135,6 +135,16 @@ class SearchHTTPTests(unittest.TestCase):
             self.assertEqual(query("&from=other"), '("アイコンテーラー" OR "Icon Tailor") from:other')
         self.assertEqual(self.get("/verified?" + urlencode({"horse":"アイコンT"}))[0], 404)
 
+    def test_owner_call_names_are_not_global_search_terms(self):
+        with patch.dict(os.environ, {"X_BEARER_TOKEN": ""}):
+            def query(extra):
+                status, error, _ = self.get("/search?horse_id=392" + extra)
+                self.assertEqual(status, 503)
+                return parse_qs(urlsplit(error["web_search_url"]).query)["q"][0]
+            self.assertIn('("コマ太郎" from:naoyauma)', query(''))
+            self.assertIn('"コマ次郎"', query('&from=naoyauma'))
+            self.assertNotIn('コマ太郎', query('&from=other'))
+
     def test_native_farm_captions_require_matching_account_and_url(self):
         from x_observations import responses, horse_context
         self.assertTrue(horse_context('アイコンT当歳(牝、父エピファネイア)', '@NXM7E'))

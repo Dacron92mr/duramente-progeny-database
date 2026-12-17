@@ -1,5 +1,5 @@
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 import sys
 import tempfile
@@ -75,6 +75,46 @@ class NewsTrackingTests(unittest.TestCase):
         self.assertEqual(apply(self.root, scan)['media_added'], 3)
         self.assertEqual(apply(self.root, scan)['media_added'], 0)
         self.assertEqual(len(read(self.root / 'data/horse_news.json', {})['events']), 1)
+
+    def test_watch_rotation_stays_within_the_lookback_and_scopes_manual_searches(self):
+        from x_watch import WATCHES, CALL_NAMES, watch_batch
+        catalogue = read(Path(__file__).resolve().parents[2] / 'data/horses.json', [])
+        names = {r['id']: [r['name']] for r in catalogue}
+        visited = set()
+        for step in range(14):
+            batch = watch_batch(names, NOW + timedelta(hours=step * 12))
+            self.assertLessEqual(len(batch), 5)
+            self.assertEqual(batch['nxm7e'], [8])
+            visited.update(batch)
+        self.assertEqual(visited, WATCHES.keys())
+        self.assertEqual(set(watch_batch({292: names[292]}, NOW, targeted=True)),
+                         {'fujisawa_eg', 'fujiko_r_fujiko'})
+        self.assertFalse(watch_batch({292: ['別の馬']}, NOW))
+        for handle, members in WATCHES.items():
+            for hid, name in members.items():
+                self.assertEqual(names[hid], [name])
+            for hid, *_ in CALL_NAMES.get(handle, ()):
+                self.assertIn(hid, members)
+
+    def test_watch_uses_one_policy_and_stops_other_profile_calls_on_rate_limit(self):
+        write(self.root / 'data/horses.json', [dict(id=292, name='スズカサンサン'),
+                                              dict(id=442, name='イシズエ'), dict(id=305, name='ソクラテス')])
+        calls = []
+        def limited(url):
+            if 'sotwe.com' not in url:
+                return self.fetch(url)
+            calls.append(url)
+            if url.endswith('robots.txt'):
+                return b'User-agent: *\nAllow: /'
+            if len(calls) == 2:
+                return b'<title>unknown</title>'
+            raise HTTPError(url, 429, 'limited', {}, None)
+        scan = collect(self.root, download=limited, now=NOW)
+        self.assertEqual(len(calls), 3)
+        self.assertTrue(calls[0].endswith('robots.txt'))
+        self.assertFalse(calls[2].endswith('robots.txt'))
+        self.assertEqual(scan['sources'][-1]['status'], 'failed')
+        self.assertEqual(scan['keyword_horses'], 3)
 
     def test_watched_account_uses_original_without_rss_and_skips_known_and_unrelated_posts(self):
         import ingest_x_news as x

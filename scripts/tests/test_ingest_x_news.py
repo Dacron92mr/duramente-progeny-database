@@ -61,6 +61,59 @@ class XNewsTests(unittest.TestCase):
         book = dict(role='broodmare', source_name='Japan Stud Book', studbook_url=BOOK, foals=[foal])
         x.save_json(self.data / 'horses/8.json', dict(horse=ICON, stud=[book]))
 
+    def test_foal_call_name_is_related_only_and_bound_to_verified_original(self):
+        mare = dict(id=675, name='コンセンティメント', netkeiba_id='1234')
+        x.save_json(self.data / 'horses.json', [mare])
+        text = 'コンセちゃん🐴💕 今日から日中放牧がスタート！ #ジャックドール産駒'
+        handle = 'tohoku_bokujo'
+        url = 'https://x.com/tohoku_bokujo/status/2123657600302711056'
+        result = self.run_post(url, fetcher=official(text, handle), reviewed=True, require_horse_match=True)
+        self.assertEqual((result['status'], result['matched_horse_ids'], result['related_horse_ids']),
+                         ('pending', [], [675]))
+        self.assertIn('publisher_nickname_requires_evidence', result['reasons'])
+        for author, caption, ref, link in [
+            ('shiraoifarm', text, False, url.replace(handle, 'shiraoifarm')),
+            (handle, text, False, url.replace(handle, 'other')),
+            (handle, text, True, url), (handle, 'コンセちゃん🐴', False, url),
+            (handle, 'ニセコンセちゃん #ジャックドール産駒', False, url),
+            (handle, text, False, url.replace('2123657600302711056', '1801933320244355292')),
+        ]:
+            with self.subTest(author=author, caption=caption, ref=ref, link=link):
+                row = self.run_post(link, fetcher=official(caption, author, ref), origin='watch',
+                                    require_horse_match=True)
+                self.assertEqual(row['status'], 'ignored')
+                self.assertFalse(row['related_horse_ids'])
+        self.assertFalse(self.stored('horse_news.json', 'events'))
+
+    def test_nickname_only_farm_video_needs_an_independent_link(self):
+        mare = dict(id=617, name='ジェルメ', netkeiba_id='2019102501')
+        x.save_json(self.data / 'horses.json', [mare])
+        url = 'https://x.com/kmym_bokujo/status/1904822917520908440'
+        kwargs = dict(fetcher=official('マイちゃん pic.twitter.com/clip', 'kmym_bokujo'),
+                      origin='watch', require_horse_match=True)
+        lead = self.run_post(url, **kwargs)
+        self.assertEqual((lead['status'], lead['matched_horse_ids'], lead['related_horse_ids']),
+                         ('pending', [], [617]))
+        self.assertEqual(self.run_post(url, horse='617', reviewed=True, note='母女近况', **kwargs)['status'],
+                         'pending')
+        self.assertFalse(self.stored('horse_news.json', 'events'))
+
+    def test_unlabelled_watch_media_waits_for_thread_evidence_without_guessing(self):
+        url = 'https://x.com/ous_vet_horse/status/1833420895492215186'
+        args = dict(origin='watch', require_horse_match=True,
+                    fetcher=official('pic.twitter.com/PncW2aT0Ef', 'ous_vet_horse'))
+        first = self.run_post(url, **args)
+        self.assertEqual(first['status'], 'pending')
+        self.assertIn('media_requires_thread_review', first['reasons'])
+        self.assertFalse(self.run_post(url, **args)['changed'])
+        row, = self.stored('horse_news_pending.json', 'items')
+        self.assertEqual((row['matched_horse_ids'], row['related_horse_ids']), ([], []))
+        self.assertEqual(row['source_url'], url)
+        unknown = self.run_post(url.replace('ous_vet_horse', 'other'), origin='watch',
+                                require_horse_match=True, fetcher=official('pic.twitter.com/ab', 'other'))
+        self.assertEqual(unknown['status'], 'ignored')
+        self.assertFalse(self.stored('horse_news.json', 'events'))
+
     def test_farm_caption_resolves_from_verified_publisher_without_horse_hint(self):
         self.icon_catalogue()
         def author(url):
