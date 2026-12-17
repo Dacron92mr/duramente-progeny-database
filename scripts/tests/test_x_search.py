@@ -123,6 +123,32 @@ class SearchHTTPTests(unittest.TestCase):
             self.assertEqual(self.get("/observed?horse_id=" + str(hid))[1]["count"], 0)
         self.assertEqual(self.get("/observed?horse_id=40&end=2026-11-06")[1]["count"], 0)
 
+    def test_farm_shorthand_is_scoped_to_its_publisher(self):
+        def query(extra):
+            status, reason, _ = self.get("/search?horse_id=8" + extra)
+            self.assertEqual(status, 503)
+            return parse_qs(urlsplit(reason["web_search_url"]).query)["q"][0].split(" since:")[0]
+
+        with patch.dict(os.environ, {"X_BEARER_TOKEN": ""}):
+            self.assertEqual(query(""), '("アイコンテーラー" OR "Icon Tailor" OR ("アイコンT" from:nxm7e))')
+            self.assertEqual(query("&from=%40NXM7E"), '("アイコンテーラー" OR "Icon Tailor" OR "アイコンT") from:NXM7E')
+            self.assertEqual(query("&from=other"), '("アイコンテーラー" OR "Icon Tailor") from:other')
+        self.assertEqual(self.get("/verified?" + urlencode({"horse":"アイコンT"}))[0], 404)
+
+    def test_foal_photo_has_no_shoot_date_in_catalogue_or_portable_search(self):
+        filters = "horse_id=8&from=nxm7e&start=2026-12-17&end=2026-12-17"
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            export_snapshot(self.app, path)
+            for app in (self.app, Search(path, path)):
+                posts = app.request("/verified", filters)["data"]
+                post, = [p for p in posts if p["id"] == "2133494713139483065"]
+                article, = post["articles"]
+                self.assertEqual((article["date_kind"], article["published_at"]), ("publication", "2026-12-17"))
+                self.assertIsNone(article["event_date"])
+                self.assertIsNone(article["event_period"])
+                self.assertTrue(any(url.startswith("https://www.studbook.jp/") for url in article["supporting_sources"]))
+
     def test_portable_snapshot_excludes_source_text_and_works_without_raw_capture(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)

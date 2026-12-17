@@ -25,6 +25,10 @@ UTC = timezone.utc
 X_HOSTS = {"x.com", "www.x.com", "twitter.com", "www.twitter.com", "mobile.twitter.com"}
 HANDLE = re.compile(r"[A-Za-z0-9_]{1,15}")
 X_STATUS = re.compile(r"/([A-Za-z0-9_]{1,15})/status/([0-9]{1,19})(?:/|$)")
+# Search leads only. A farm's shorthand is not a catalogue name or proof of identity.
+FARM_CAPTIONS = {
+    (8, "アイコンテーラー"): {"nxm7e": "アイコンT"},  # Hokkaido Racing Partners LLC, 2133494713139483065
+}
 DOCS = {
     "query": "https://docs.x.com/x-api/posts/search/integrate/build-a-query",
     "archive": "https://docs.x.com/x-api/posts/search-all-posts",
@@ -45,6 +49,7 @@ USAGE = {
         "シュガークン · 通过官方 API 查询这 30 天": "/search?"
         + urlencode({"horse": "シュガークン", "start": "2026-11-07", "end": "2026-12-06"}),
         "单查 Arrow Stud 账号": "/verified?from=JS_CompanyJP",
+        "北海道当岁驹 · @nxm7e 的アイコンテーラー与简称アイコンT": "/search?horse_id=8&from=nxm7e",
     },
     "X文档": DOCS,
 }
@@ -287,6 +292,8 @@ def export_snapshot(app, directory):
         "horse_id",
         "event_date",
         "event_period",
+        "date_kind",
+        "published_at",
         "date_precision",
         "date",
         "verified_at",
@@ -378,13 +385,16 @@ class Search:
                     and filtered(period, post["created_at"])
                 ):
                     v = by_id.setdefault(post["id"], dict(post, articles=[]))
+                    # A publication-only photo has no observed event day, even if its archive key is a full date.
+                    dated = n.get("date") if n.get("date_kind") != "publication" else None
                     v["articles"].append(
                         dict(
                             horse_id=n["horse_id"],
                             event_id=n["id"],
-                            event_date=n.get("event_date")
-                            or (n.get("date") if len(n.get("date") or "") == 10 else None),
-                            event_period=n.get("event_period") or n.get("date"),
+                            date_kind=n.get("date_kind"),
+                            published_at=n.get("published_at"),
+                            event_date=n.get("event_date") or (dated if len(dated or "") == 10 else None),
+                            event_period=n.get("event_period") or dated,
                             summary=n["title"],
                             source=n["source_name"],
                             verified_at=n["verified_at"],
@@ -458,7 +468,13 @@ class Search:
         if "horse_id" in p:
             h = self.horses[p["horse_id"]]
             names = dict.fromkeys(n for n in (h["name"], h.get("name_en")) if n and n.strip())
-            terms.append("(" + " OR ".join('"' + n.replace('"', " ").strip() + '"' for n in names) + ")")
+            variants = ['"' + n.replace('"', " ").strip() + '"' for n in names]
+            for handle, caption in FARM_CAPTIONS.get((h["id"], h["name"]), {}).items():
+                if "from" not in p:
+                    variants.append(f'("{caption}" from:{handle})')
+                elif p["from"].lower() == handle:
+                    variants.append(f'"{caption}"')
+            terms.append("(" + " OR ".join(variants) + ")")
         if "from" in p:
             terms.append("from:" + p["from"])
         query = " ".join(terms)

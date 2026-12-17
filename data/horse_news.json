@@ -32826,6 +32826,28 @@
         "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud002019106342%2F92"
       ],
       "netkeiba_id": "2019106370"
+    },
+    {
+      "id": "x-2133494713139483065-horse-8",
+      "horse_id": 8,
+      "date": "2026-12-17",
+      "published_at": "2026-12-17",
+      "published_at_jst": "2026-12-17T18:29:12.684+09:00",
+      "date_kind": "publication",
+      "date_basis": "原帖未注明拍摄日，按发帖日归档。帖中的「アイコンT」为母马简称。日本血统书载明，这匹小母驹出生于 2026 年 3 月 13 日。",
+      "source_url": "https://x.com/nxm7e/status/2133494713139483065",
+      "source_name": "Hokkaido Racing Partners LLC · @nxm7e",
+      "source_handle": "@nxm7e",
+      "category": "x",
+      "title": "Hokkaido Racing Partners LLC 分享了アイコンテーラー初仔的近照。这匹栗毛小母驹生于 2026 年 3 月，父亲是神威启示（エピファネイア）。",
+      "verified_at": "2026-12-17",
+      "event_kind": "reported_update",
+      "ingest_origin": "manual",
+      "source_review": "corroborated",
+      "supporting_sources": [
+        "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%83%86%E3%83%BC%E3%83%A9%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+      ],
+      "netkeiba_id": "2018104240"
     }
   ]
 }

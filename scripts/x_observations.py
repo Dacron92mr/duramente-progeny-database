@@ -38,6 +38,7 @@ EQUINE = re.compile(
 )
 # These accounts regularly show horses on the farm/at the stable with a name-only caption.
 EQUINE_PUBLISHERS = {
+    "nxm7e",  # Hokkaido Racing Partners LLC, foal photographs
     "shiraoifarm",
     "tanikawastud",
     "js_companyjp",
