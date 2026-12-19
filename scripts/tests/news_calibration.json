@@ -1,0 +1,376 @@
+[
+  {
+    "group": "official",
+    "horse_id": 8,
+    "source_url": "https://x.com/nxm7e/status/2133494713139483065",
+    "published_at": "2026-12-17",
+    "source_handle": "@nxm7e",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "アイコンT当歳(牝、父エピファネイア)",
+    "has_media": true,
+    "expected": [
+      48,
+      48
+    ]
+  },
+  {
+    "group": "official",
+    "horse_id": 170,
+    "source_url": "https://x.com/kandai_uma/status/2133540190996324570",
+    "published_at": "2026-12-17",
+    "source_handle": "@kandai_uma",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "もう一度寝に入る…#ミッキーラッキー",
+    "has_media": true,
+    "expected": [
+      50,
+      44
+    ]
+  },
+  {
+    "group": "official",
+    "horse_id": 170,
+    "source_url": "https://x.com/kandai_uma/status/2119044636857807250",
+    "published_at": "2026-11-07",
+    "source_handle": "@kandai_uma",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "#ミッキーラッキー 号の障害飛越練習…単発110cm",
+    "has_media": true,
+    "expected": [
+      50,
+      48
+    ]
+  },
+  {
+    "group": "official",
+    "horse_id": 40,
+    "source_url": "https://x.com/JS_CompanyJP/status/2130467665508790724",
+    "published_at": "2026-12-09",
+    "source_handle": "@JS_CompanyJP",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "本日、シュガークン号が アロースタッドへ到着",
+    "has_media": true,
+    "expected": [
+      50,
+      48
+    ]
+  },
+  {
+    "group": "official",
+    "horse_id": 151,
+    "source_url": "https://x.com/dmm_banusy/status/2130573170281451986",
+    "published_at": "2026-12-09",
+    "source_handle": "@dmm_banusy",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "所属馬の次のレース予定が決まりました…グランデスフィーダ 12月19日(土) 中京競馬場",
+    "has_media": false,
+    "expected": [
+      50,
+      48
+    ]
+  },
+  {
+    "group": "official",
+    "horse_id": 32,
+    "source_url": "https://x.com/dmm_banusy/status/2128041499342573935",
+    "published_at": "2026-12-02",
+    "source_handle": "@dmm_banusy",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "所属馬の次のレース予定が決まりました…キングスコール 12月12日(土) 中京競馬場",
+    "has_media": false,
+    "expected": [
+      50,
+      48
+    ]
+  },
+  {
+    "group": "official",
+    "horse_id": 34,
+    "source_url": "https://x.com/sponichikeiba/status/2132666201876619519",
+    "published_at": "2026-12-15",
+    "source_handle": "@sponichikeiba",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "【ターコイズS】ミアネーロ 自在性出てきた 林師「スタート",
+    "has_media": false,
+    "expected": [
+      50,
+      48
+    ]
+  },
+  {
+    "group": "official",
+    "horse_id": 47,
+    "source_url": "https://x.com/sponichikeiba/status/2124073755626356800",
+    "published_at": "2026-11-21",
+    "source_handle": "@sponichikeiba",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "重賞初制覇…撮影…#マリアイリダータ",
+    "has_media": true,
+    "expected": [
+      50,
+      48
+    ]
+  },
+  {
+    "group": "official",
+    "horse_id": 67,
+    "source_url": "https://x.com/yanofarm1/status/2114552849350918493",
+    "published_at": "2026-10-26",
+    "source_handle": "@yanofarm1",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "ダークエクリプスが引退しました。 31戦3勝",
+    "has_media": true,
+    "expected": [
+      50,
+      48
+    ]
+  },
+  {
+    "group": "official",
+    "horse_id": 5,
+    "title": "【香港カップ】地元香港の伏兵マッシヴソヴリンが勝利 ドゥレッツァ5着",
+    "source_name": "ラジオNIKKEI",
+    "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39297.html",
+    "published_at": "2026-12-13",
+    "expected": [
+      50,
+      48
+    ]
+  },
+  {
+    "group": "field",
+    "horse_id": 40,
+    "source_url": "https://x.com/arrowstud_staff/status/2131679502875111628",
+    "published_at": "2026-12-12",
+    "source_handle": "@arrowstud_staff",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "キョロキョロはしてるものの…シュガークン…#アロースタッド",
+    "has_media": true,
+    "expected": [
+      50,
+      25
+    ]
+  },
+  {
+    "group": "field",
+    "horse_id": 7,
+    "source_url": "https://x.com/Vasilopoulo1975/status/2130926740235329993",
+    "published_at": "2026-12-10",
+    "source_handle": "@Vasilopoulo1975",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "空港牧場見学…エネルジコ 12/10 512キロ…天皇賞春？宝塚記念？",
+    "has_media": true,
+    "expected": [
+      50,
+      19
+    ]
+  },
+  {
+    "group": "field",
+    "horse_id": 43,
+    "source_url": "https://x.com/tmr_ktf/status/2124834846724006322",
+    "published_at": "2026-11-23",
+    "source_handle": "@tmr_ktf",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "本日、東京競馬場にいた…#インペリアルライン",
+    "has_media": true,
+    "expected": [
+      50,
+      25
+    ]
+  },
+  {
+    "group": "field",
+    "horse_id": 23,
+    "source_url": "https://x.com/tmr_ktf/status/2129194233315893325",
+    "published_at": "2026-12-05",
+    "source_handle": "@tmr_ktf",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "本日、中山競馬場にいた…#ブレイヴロッカー",
+    "has_media": true,
+    "expected": [
+      50,
+      25
+    ]
+  },
+  {
+    "group": "field",
+    "horse_id": 217,
+    "source_url": "https://x.com/tmr_ktf/status/2124425495207145832",
+    "published_at": "2026-11-22",
+    "source_handle": "@tmr_ktf",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "本日、東京競馬場にいた…#ロードアルディート",
+    "has_media": true,
+    "expected": [
+      50,
+      25
+    ]
+  },
+  {
+    "group": "field",
+    "horse_id": 671,
+    "source_url": "https://x.com/Jun_Hitokuchi/status/2132836598110990517",
+    "published_at": "2026-12-15",
+    "source_handle": "@Jun_Hitokuchi",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "出資馬がみんな引退…ソアヴィータはデビュー前の怪我で引退",
+    "has_media": true,
+    "expected": [
+      50,
+      29
+    ]
+  },
+  {
+    "group": "noise",
+    "horse_id": 253,
+    "source_name": "ｄメニューニュース",
+    "title": "女子大生ドライバー、来季「F1アカデミー」参戦決定",
+    "published_at": "2026-12-17",
+    "id": "media-1f326db07db6019bd76284d2",
+    "discovered_via": "keywords",
+    "expected": [
+      0,
+      0
+    ],
+    "source_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE50R3ljWnJ4bzkxS0hvczhBWE5oR1hZd1lNSXZIQ2tBYnlWR2xLTy0yOVFiSVJmcVpQbUtpUk9oVjdhZ2t0aVJuM2NLbnYwVGFseW5vMFdyN0h5aUltaS1xYkROR2lKT3V6ZGdRM2NfUWthbV9KS0930gF8QVVfeXFMTjlYY1hVaGk5Q3ppcGVpU0lTU2VCNDl3bHNrb0FhN1ZWTnlNRlRFakw4M3RwQnQtRXE5WG1qaFE3NFNLdXo1VHl5ekJPSE5kdzNtODNMNXpsdUszMWlPTHZoNlY5WlZpSzhLbmdJczBYWlVGV1lEa1ZKa2pRaA?oc=5"
+  },
+  {
+    "group": "noise",
+    "horse_id": 122,
+    "source_name": "ｄメニューニュース",
+    "title": "インテルDFストーンズにプレミア復帰の可能性",
+    "published_at": "2026-12-15",
+    "id": "media-a6d419060377df384f6f7c85",
+    "discovered_via": "keywords",
+    "expected": [
+      0,
+      0
+    ],
+    "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQmh4enVaS3pSbFV6bDFNb29xT3JKdG9PRkJEc3N5UGxwOUhOXzhrcWRqYThjMFB4amw5aVBqSWM4OVdYMXlXT25JOFl1YkszMlRaSVIxbElRUm12TU1CNkpUMVgyZzlhcFFFYWdVWmx1NVAwS21vbkVCaERySFl3Yk0xdkZFd3RvbUFFZXdLZUXSAZYBQVVfeXFMT1hSTU1hbEJMTTFiUnAyd1NJMDZMamlBMTNJOUtHV29mRl9UR19sMG0wQXkxMFJpcjhhQzJBdTFjY0M0a1VTcTF5azljOE44WHRJcy1ZSU5CUUVaU21SY1RlRDJDNHBNQlpvMm40WHhySENUU1RnSGxhQ3BfaUVvOVNvQXB3S0tjMkM0SWJ5T0w2Z0FwMFpR?oc=5"
+  },
+  {
+    "group": "noise",
+    "horse_id": 3,
+    "source_name": "ｄメニューニュース",
+    "title": "マスカレードボール半妹ベルオナチュレルが初陣へ",
+    "published_at": "2026-12-18",
+    "id": "media-0d2f747f19f44ef373122a7f",
+    "discovered_via": "keywords",
+    "expected": [
+      0,
+      0
+    ],
+    "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPUkNhQ1M3bk1oQzE4SnBIS3hrRE5VNFZlRHg5b1ZqclpRRUdBS0VPQ3I2RUtQVWJyY2lIdzB1cUFlc2MtZ1BFVkFDMWw1NWNmc0Y4V1FzS1d1RXAyRk56eVk2Wk15UnpGcXFsNDRsY1k1ZDlmd0VWUk4zVVhSUGxLStIBhgFBVV95cUxNeEZaUlBCRF9Uc2I5VUQ1aXRwTUYwdEhscTl6cE9fWmltM0lIUjVIX0JMNkwxWUtzSEFGN1daMG94cHdZeEhpelZpSkRjN3AwY2RIN3dVN3JCcmktOWMyS2w1S0x3RVVxM2s3Rk9wRWM1MGQ0VHdCSVNUazNJSG85YUU5MGNadw?oc=5"
+  },
+  {
+    "group": "noise",
+    "horse_id": 3,
+    "source_name": "日刊スポーツ",
+    "title": "マスカレードボールの半妹ベルオナチュレルは土曜阪神でデビュー予定",
+    "published_at": "2026-12-16",
+    "id": "media-fba7f004f9c983c01e608f19",
+    "discovered_via": "keywords",
+    "expected": [
+      0,
+      0
+    ],
+    "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1yVzJ4Mkw5T3p6MEZ6WnJXOU5RRDFYRWY3M3Z6VTRhVEpBZjVfVXBlTkJRT3FCc3pRUlVGQUNfNnhPVHltSnlBem90T1AxLWthMVJnVXRqZzNIOGV4U09rem80SE50QmdXWnBhdtIBdEFVX3lxTFBraEFYTUE2OGp1WjFwOV9PUHZnU09NbnNKS2ZuRnpjcjFfUnRyelVZQjhhRFFBb19kSi1PVGFqSk5MYmk2dGkwdVVzRC1yc25KYjJRVXd2T1c0SkNVaDUwbURkOGg3UGo5c1NYcFdTR24yYjhp?oc=5"
+  },
+  {
+    "group": "noise",
+    "horse_id": 7,
+    "source_url": "https://x.com/y_inazi/status/2128508880774938739",
+    "published_at": "2026-12-04",
+    "source_handle": "@y_inazi",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "愛馬エネルジコ…復帰は来年だろな",
+    "has_media": true,
+    "expected": [
+      50,
+      0
+    ]
+  },
+  {
+    "group": "noise",
+    "horse_id": 98,
+    "source_url": "https://x.com/tororo1213/status/2128104890392305706",
+    "published_at": "2026-12-02",
+    "source_handle": "@tororo1213",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "ウィープディライトの更新あいかわらずおもしろい おもしろすぎる ただ出資馬",
+    "has_media": false,
+    "expected": [
+      50,
+      0
+    ]
+  },
+  {
+    "group": "noise",
+    "horse_id": 7,
+    "source_url": "https://x.com/kussu_keiba/status/2129912338077880692",
+    "published_at": "2026-12-07",
+    "source_handle": "@kussu_keiba",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "エネルジコ…一口…復活して…後継種牡馬になって欲しい",
+    "has_media": false,
+    "expected": [
+      50,
+      0
+    ]
+  },
+  {
+    "group": "noise",
+    "horse_id": 137,
+    "source_url": "https://x.com/nabepro_baken/status/2128349596158132498",
+    "published_at": "2026-12-03",
+    "source_handle": "@nabepro_baken",
+    "metadata_status": "oembed_verified",
+    "source_excerpt": "元出資馬ヴィルトブリーゼ…なんとかしてくれないだろうか",
+    "has_media": true,
+    "expected": [
+      50,
+      0
+    ]
+  },
+  {
+    "group": "noise",
+    "horse_id": 40,
+    "source_name": "netkeiba",
+    "title": "シュガークンがアロースタッドに到着",
+    "published_at": "2026-12-09",
+    "id": "media-004eb471c7be587aef4b0420",
+    "previous": {
+      "id": "x-2130467665508790724-horse-40",
+      "horse_id": 40,
+      "date": "2026-12-09",
+      "title": "抵达 Arrow Stud"
+    },
+    "discovered_via": "keywords",
+    "expected": [
+      50,
+      0
+    ],
+    "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5GM3VEMy14bnhDQjBveV9YZmFpcXVJNjZFaFBnekdxbmpBNjFWVGQ4bjVDWEN4VzJvMDktT0xQLUoyUmQ3TWVEd1pEa2pCRWxuSUYwTndpWENMTklaZWdfLXV2SjdSZ3hjUGtiU3QzUF9QSWd2U29UY3IyZ9IBdkFVX3lxTE8yLWpPb21TNW5wTTRERHVLSXprOFBEeXR5cS04Q2F3UW5GVy0xbXRVLXVkYVpZOUdsc1JBV1JCWG1LOWNUZWd6ZFZZV0tHZ2Zra3dYdUl2NlpZSzFzNG5hb0k0d254QWtQb25QNWRnUEJIbldIbkE?oc=5"
+  },
+  {
+    "group": "noise",
+    "horse_id": 96,
+    "source_name": "netkeiba",
+    "title": "エムズがイーストスタッドで種牡馬入り",
+    "published_at": "2026-12-16",
+    "id": "media-5ca4a8747c952f50de385175",
+    "previous": {
+      "id": "x-2132304308612034853-horse-96",
+      "horse_id": 96,
+      "date": "2026-12-13",
+      "title": "将从 2027 年起担任种牡马"
+    },
+    "discovered_via": "keywords",
+    "expected": [
+      50,
+      0
+    ],
+    "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE45UnhGSk40REVLUTVlZUVJamVxWUl2dE5IcTcwUkhHM2lCMU8yQzRTRUpocHdGQUgwQjJMLUZmaUF6eVhFczZ5SkhIZW05S3l2N0lnYUwtLTMzVVdyaWlBQzlsa0ZOOFVvSWk2YjhrY1FXM3ZlUlHSAXZBVV95cUxOOVJ4RkpONERFS1E1ZWVFSWplcVlJdnROSHE3MFJIRzNpQjFPMkM0U0VKaHB3RkFIMEIyTC1GZmlBenlYRXM2eUpISGVtOUt5djdJZ2FMLS0zM1VXcmlpQUM5bGtGTjhVb0lpNmI4a2NRVzN2ZVJR?oc=5"
+  }
+]

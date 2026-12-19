@@ -1,0 +1,2352 @@
+{
+  "media-004eb471c7be587aef4b0420:40": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2130467665508790724-horse-40",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5GM3VEMy14bnhDQjBveV9YZmFpcXVJNjZFaFBnekdxbmpBNjFWVGQ4bjVDWEN4VzJvMDktT0xQLUoyUmQ3TWVEd1pEa2pCRWxuSUYwTndpWENMTklaZWdfLXV2SjdSZ3hjUGtiU3QzUF9QSWd2U29UY3IyZ9IBdkFVX3lxTE8yLWpPb21TNW5wTTRERHVLSXprOFBEeXR5cS04Q2F3UW5GVy0xbXRVLXVkYVpZOUdsc1JBV1JCWG1LOWNUZWd6ZFZZV0tHZ2Zra3dYdUl2NlpZSzFzNG5hb0k0d254QWtQb25QNWRnUEJIbldIbkE?oc=5",
+    "published_at": "2026-12-09"
+  },
+  "media-09c0f3b7fb71267a9a92598a:34": {
+    "status": "auto_rejected",
+    "reason": "preview",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "preview": -35
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdmljNzJLTnppWGFubjJxYjRod2lZbFdtMnhxeEEwYVlPdjlQeEN3cFE3YUIyaDZwdHhSQllndEM2MWNVNHhUaC15QU5KbXQ1Y25hQ3RkeXBzR2tnQjM0Mmg5UE96RTFyeDc2bjVwNjNpVURsRlJ5Smo3ak5ZS1p4OENBOW1ZaFFkbmdoOXF3?oc=5",
+    "published_at": "2026-12-15"
+  },
+  "media-09fecbca14665bba197d0e0c:34": {
+    "status": "auto_rejected",
+    "reason": "preview",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "preview": -35
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQTEhPYUpKcTJRVjJFY3IxSVk0N1BZcDRRNjE3NUxUb1Nkdkh4aXJlMExfX0R6QkV5Vm5LSkhKcWRWazZvdmd5REJNU293VTBUT3czUmpTVUxDYzVHeEE0ZUlEd0pSVXYwTHJmU3JuSVAweTg5VWI1enNOeHhhY1VqRnUzZEg1dnVy?oc=5",
+    "published_at": "2026-12-15"
+  },
+  "media-0d2f747f19f44ef373122a7f:3": {
+    "status": "auto_rejected",
+    "reason": "relative_only, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16,
+        "relative_only": -55
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPUkNhQ1M3bk1oQzE4SnBIS3hrRE5VNFZlRHg5b1ZqclpRRUdBS0VPQ3I2RUtQVWJyY2lIdzB1cUFlc2MtZ1BFVkFDMWw1NWNmc0Y4V1FzS1d1RXAyRk56eVk2Wk15UnpGcXFsNDRsY1k1ZDlmd0VWUk4zVVhSUGxLStIBhgFBVV95cUxNeEZaUlBCRF9Uc2I5VUQ1aXRwTUYwdEhscTl6cE9fWmltM0lIUjVIX0JMNkwxWUtzSEFGN1daMG94cHdZeEhpelZpSkRjN3AwY2RIN3dVN3JCcmktOWMyS2w1S0x3RVVxM2s3Rk9wRWM1MGQ0VHdCSVNUazNJSG85YUU5MGNadw?oc=5",
+    "published_at": "2026-12-18"
+  },
+  "media-164f23ae4e61ae34d22b5aeb:34": {
+    "status": "auto_rejected",
+    "reason": "preview",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "preview": -35
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE93RGk1NGlEM2dmaXJqcnk2Z1lhOExfYjFwS1dnMm1aYVpzVHYzemlvU1VZRktFV0l1S3lOQ2RlT1JCcVF6X3ZfV3lrLVA4YmFILW13?oc=5",
+    "published_at": "2026-12-15"
+  },
+  "media-1f326db07db6019bd76284d2:253": {
+    "status": "auto_rejected",
+    "reason": "wrong_domain, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16,
+        "wrong_domain": -60
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE50R3ljWnJ4bzkxS0hvczhBWE5oR1hZd1lNSXZIQ2tBYnlWR2xLTy0yOVFiSVJmcVpQbUtpUk9oVjdhZ2t0aVJuM2NLbnYwVGFseW5vMFdyN0h5aUltaS1xYkROR2lKT3V6ZGdRM2NfUWthbV9KS0930gF8QVVfeXFMTjlYY1hVaGk5Q3ppcGVpU0lTU2VCNDl3bHNrb0FhN1ZWTnlNRlRFakw4M3RwQnQtRXE5WG1qaFE3NFNLdXo1VHl5ekJPSE5kdzNtODNMNXpsdUszMWlPTHZoNlY5WlZpSzhLbmdJczBYWlVGV1lEa1ZKa2pRaA?oc=5",
+    "published_at": "2026-12-17"
+  },
+  "media-2a9d4dd6e5d99658882f054c:3": {
+    "status": "auto_rejected",
+    "reason": "preview",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "preview": -35
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9zck9LUFVaVzRqWEQ2bjI4Mk01NkRselMzRkhZTVpkejRWZTdDVDViajk3UWZzRHFRbUJWWElGVjJQSlU3b1RaLUJxUGFZS1RBTXN3dg?oc=5",
+    "published_at": "2026-12-14"
+  },
+  "media-2acc6d3b08395e6e250e230a:40": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2130467665508790724-horse-40",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5HdVN2Z2wzT3FsR0tjb3lTNEFWNW1VeTk3RUdMZnZoYTZfQVhfWHZnaVVnbElaczE3YnlUb1o5RW9NT0hfdWN4dlJGNDZ0dERFSlllS2hkREw5MVlpNi05VVFwRzBZT0JESmdOLXk0aXhCdmdibU5FVGVn?oc=5",
+    "published_at": "2026-12-09"
+  },
+  "media-30e869eb019e81c41970cf8b:40": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2130467665508790724-horse-40",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5TWENfYkh5TG1ic21DTWRLNENaRXpxaUNzT1BKSWR4RjhSR3NkQlNjcmdhd0V1aDdVVDY4?oc=5",
+    "published_at": "2026-12-09"
+  },
+  "media-30fe09955b054ae9fb680623:96": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2132304308612034853-horse-96",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAyY2ZiWlFGb1Q5MFl5OHJFRUtqcFBxWm9jQlNVemhHeFpBTzBSTVgzZENkQzRoTGczb1V2ZEVkZGM3c19SUzRuY1oyR1FjMFdGemNmYnYwWTV4SGFndkNV?oc=5",
+    "published_at": "2026-12-16"
+  },
+  "media-34ccffa09b07f9744d8d2ebd:96": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2132304308612034853-horse-96",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE80aEZGX3JyeU9GM3o4VmI5UUh0VDM0X1F5ZHRoVUdIdEZheXN5LW5FZVIxUTc5c0lCWnpKOC1HRHJUSl9OWlhTOXQwaGJHazhpTlBybzNJVktvRjROS1E?oc=5",
+    "published_at": "2026-12-16"
+  },
+  "media-3932aaa49b77994a5550c9e7:5": {
+    "status": "auto_rejected",
+    "reason": "preview",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "preview": -35
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5KeHFuMDJzREFfeTVFYzAyeUdFOVFKN0JLMWR1WE1iUlFXVE9UOXFKX2pyc29BOFBCTVFjUlY2QjJkbks2U1I5Uy1acGlzc1VXTXgzQmVuYmtIUQ?oc=5",
+    "published_at": "2026-12-08"
+  },
+  "media-3fbabbbf2e0eb2acf067d6ba:5": {
+    "status": "auto_rejected",
+    "reason": "preview",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "preview": -35
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9jMThKTlZWV2JVRGZadkpDUnVYaFhGNjVuelRVTzVTendUOE1qdGIwWDdGWE0xNnRHWnlDRDBUMjFXQl9XMEszTzBfZEpVMDlsTFFvR3I4QzZMVFRaWUEw?oc=5",
+    "published_at": "2026-12-02"
+  },
+  "media-4c4f40b9118f6248dbbb71f2:3": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2128640434696327405",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE40aFdJdjZiaW15US05OEZyS2FyMnluZnJHS1ZaTGhjM29SeXFuSGEtZVlPWmVWUGpLdXl5TlRhajRtX2MxVTMyZXdRbVFSTXJoanpVSTJZbnNwVmdUcXdhS2lNcVhwV21lTjlFSGItYw?oc=5",
+    "published_at": "2026-12-04"
+  },
+  "media-5aeb8f6ddeedf8b19b16a8b6:5": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "media-9ddbcbdd2fbf9bc4b56a95b4-5",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOQXh1dUpyTnNSYTR0WHVGdWN3Y3h3b25EdXdVcUd1eWZCTmJpcnF6T3Q4azliU3dLUWtTSVdCQWZBdWc5U0RrbWFCUUkteGd5NFpBdllZUmZNbmFmazRFRjliNk1jSTJmUjVtOWN4UldoSHRUUm9QSUdBeGp2UmxmYzNfMUU2eXM?oc=5",
+    "published_at": "2026-12-13"
+  },
+  "media-5ca4a8747c952f50de385175:96": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2132304308612034853-horse-96",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE45UnhGSk40REVLUTVlZUVJamVxWUl2dE5IcTcwUkhHM2lCMU8yQzRTRUpocHdGQUgwQjJMLUZmaUF6eVhFczZ5SkhIZW05S3l2N0lnYUwtLTMzVVdyaWlBQzlsa0ZOOFVvSWk2YjhrY1FXM3ZlUlHSAXZBVV95cUxOOVJ4RkpONERFS1E1ZWVFSWplcVlJdnROSHE3MFJIRzNpQjFPMkM0U0VKaHB3RkFIMEIyTC1GZmlBenlYRXM2eUpISGVtOUt5djdJZ2FMLS0zM1VXcmlpQUM5bGtGTjhVb0lpNmI4a2NRVzN2ZVJR?oc=5",
+    "published_at": "2026-12-16"
+  },
+  "media-5da3145e9da7b457b1aaafc9:253": {
+    "status": "auto_rejected",
+    "reason": "wrong_domain, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16,
+        "wrong_domain": -60
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMDhfNkRrc3l4R2Ixb2pyRmJCSGl3UEpBc1NyVjFJOFNpTDhRQVJiUWdOM3hLRWRwR3hWWF9jbVpHbmNRVTNDVDd2UkU2SDN1X0hiUTR5WlFMSk02Y1VHdjFrcXU4WWJqbG16MjBrNFJiUUtnUmFPc0g1X09uY3ZuQtIBhgFBVV95cUxQMXVmUnNYSzQ3MHJUODZ1MVl4Qmd6N3pLSkpkdDFTTUwzNEVXWnlPVTdTcUZiMEhsM1FTNGJSQ3o0elRVN0hHaXNxUm9uRVR1WWQ3NldINVMxczFBT3FCQmNKczFhNmFmVk9hQUQtTGR2S0RtYjhsQjhOQV9TVzl3MnB3TDdRUQ?oc=5",
+    "published_at": "2026-12-18"
+  },
+  "media-6059b8ed360737918915a1df:40": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2130467665508790724-horse-40",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE1mdmE0X3g4amdwWTBDMDN1VW02Ym5ySjh5RlJGeHYzclZpOWUxcHBGYjd3c2RXb1hUM3VudFJramgwYWJjaHZB?oc=5",
+    "published_at": "2026-12-09"
+  },
+  "media-625885785f06f0e087be45c2:40": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2130467665508790724-horse-40",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5sMHZmR3M4M1VURHhyX0p4Wk5KUFFacXBwNGlzVm1OLUtkMVZJOFUzbXRfRHotemxmSTFSS1JVZG55ektLZ0lvWjQtMUFSalFfQ3hsb3dGenRGVmptbzdCTTNYUThES0YtTHZVSkNhalg4Qk02NUROR1A2Smw4Z2M?oc=5",
+    "published_at": "2026-12-09"
+  },
+  "media-6e6450ec8a7fcfb99fed4ff3:96": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2132304308612034853-horse-96",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBqTmlRUVFGN3ljWWxZU0pDOU54c3VsQTdzTXpJWW50UHdnNUw2V0F3ZHoyTjJUUV9IcFo0RDdqeE0tcVFaaU52aVhzNUkwNFJaVC01UlA2SERtTzBhMzRMbERuZFNDVVVtS2dsdTJERXbSAXZBVV95cUxOOVJ4RkpONERFS1E1ZWVFSWplcVlJdnROSHE3MFJIRzNpQjFPMkM0U0VKaHB3RkFIMEIyTC1GZmlBenlYRXM2eUpISGVtOUt5djdJZ2FMLS0zM1VXcmlpQUM5bGtGTjhVb0lpNmI4a2NRVzN2ZVJR?oc=5",
+    "published_at": "2026-12-16"
+  },
+  "media-716ebab923f2360ec876d670:3": {
+    "status": "auto_rejected",
+    "reason": "relative_only, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16,
+        "relative_only": -55
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5zN1VfdDVobWhNd2N1VHdJMk9SLUptdVcycENqbDdsbG0xQ2ItQUJ3NnVkZWtuMGtIRzRzcU1zVklrS0F5NXZhY3hWRENLNnpkUllQUFNvRExRSHpsSmpzbUZXSFllQlRQMlVNb3B5R0pKYWNYMmdMMmdRRExkYTg?oc=5",
+    "published_at": "2026-12-18"
+  },
+  "media-71b694c237d47cbb4758d8ea:5": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "media-0e6b4bd891b4111f550ec91c-5",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQd2FSc2dDVFVFX25nTnEyZmJmMU1RRGRzQVhQV09tLS1FNUxvUnVabVhKUWoyWkJZSGFSdDVBMzdvWkdNZzVscGU2dlQ5dmdDN0ppVGxTX2hVRXJvcy1KbGNFSk1zYUxwYzE4cThzZzlINy1jUWZrZi16cmxDNkdqZmM5aEUyWVRiX0thSUxwNWZISjE3aUpKX196WWxDV2RteUk1aW1jMkl2Z0ZGTWZHUkln?oc=5",
+    "published_at": "2026-12-10"
+  },
+  "media-74dbff41f1b294059bc8ffca:5": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2128097526989438979",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB3WF91VGRBU3pOd1V1dEhldm44eTRfTHdiREdRNDRraGZValZ0ZGM1UTBtZ0kyanVSNHVXbi1GRUhaY19hbmhCOXVUUWF3WnlIYjF1Ng?oc=5",
+    "published_at": "2026-12-02"
+  },
+  "media-7b477b4781738cecf2a8beb1:5": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "media-0e6b4bd891b4111f550ec91c-5",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOdnZnX2xBd0FETGdPU3RFS2pNOXk2WlN1QnJ3OU5GcTdnaVVKSHhSU3c3UTJPX213RlBNMmVYdE4waHJZalRkRmJXWTY3WW5wOGN5RThkcGRhMmI2MUtZMERjWmlVaXFybGNEOFBURXZjcWFiWC02eGlQbzg2dmY0Q25GVTBXOEd2YS1ma25lQmwxMHRjSGU2NXM3MWk2NHd3MDFmc1VkR3JoRERsY2lfSVI0dw?oc=5",
+    "published_at": "2026-12-10"
+  },
+  "media-97b02aa9072a81aa06f0e9d3:3": {
+    "status": "auto_rejected",
+    "reason": "preview",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "detail": 6,
+        "preview": -35
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBueTdmSThnQi1VdElzam0ySUZsbGpCcGt5QTQtZjdwamNhclk0cFNlZWluc1FHUERmLTdpM1IzVG1aZ3NEWUxKMlZUNFA2NEt0SWtqbGNnX0NNdmlFbFJrV1piMzVwd1nSAWxBVV95cUxOa2xoRzRyeTgxQk55Nkhza1p3a1ZBUlRtLUpqQVkzUHdiM1loY0lpVDk0dTl6SEtvLU1mbzBKcERITmRHRkFzWU81Q0xUR2lIcnctZnQycktkZXc2eDdsOFFYZHFkWDFib0ZSVng?oc=5",
+    "published_at": "2026-12-19"
+  },
+  "media-996abbe303dd8cbcf6dd65f1:40": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2130467665508790724-horse-40",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBmVXJuc3JDRDBhemJMX3F0ZEg3VU5VYXpBbnRUOTRzNlJvSHh5bWUwRlgwRU9PRHpZUV9GckdqMmVXdHQybHd1U3NqbDZubTFBMXZsams1M0c5VU0zS1VyQ1ZSX2I0Y0lRUFRDamVBT0M0THhpcjRPUzZRY3E?oc=5",
+    "published_at": "2026-12-09"
+  },
+  "media-a04b306bfe16705e7941a190:5": {
+    "status": "auto_rejected",
+    "reason": "preview",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "preview": -35
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAxaWNWamllRGxSRVJBeEhIUXc2ZzJNSXg5UGM4LXBsbWFQdUxDMUM4U1BBSk16dF9MQXhBbDNaTlZYZ1lfbFU1ZWxQdWwwSFluZ2w4NHVTZDF2bVBUZlhJ?oc=5",
+    "published_at": "2026-12-03"
+  },
+  "media-a18ae0af7ca10d6c42bfac73:34": {
+    "status": "auto_rejected",
+    "reason": "preview",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "preview": -35
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1RQ0x2My03OEpSQ25nQkJaNmRkQ1lNREI1NnhDMjlNREdpWl9HM1VZYzRvNzc5ZENZb1NrWjVzdUFVMG1aUmo5S3ExS3lERTlDa004VzF6TVk5cVNHQW5hSVFHQmJFOUZaLXlPb3pUNTBqRkNHRnc1dHZPZ0JINUk?oc=5",
+    "published_at": "2026-12-15"
+  },
+  "media-a3ffe4e5d39b1d2b3b5b9199:5": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "media-0e6b4bd891b4111f550ec91c-5",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUFg2OVRVb3ptaDM5cU1XMW13SDh0TEQwT2V1Yld0U2tneHVtVS1EUjRXcTVXM3VuVm9XVEJlT0xSVVJ6b2xzVFNPVU1IQzVVMl8tWTlkdzZFLWxRSVZkZGF1MVRDM3BDNjVTeXdiT1dnUkRnRjlWbjRBd1pjWGtfRnpHRGV5SDQ?oc=5",
+    "published_at": "2026-12-10"
+  },
+  "media-a543d7dd60a90ca5142d3821:40": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2130467665508790724-horse-40",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8tMVZTZkRBVkNWZVhjblNIRFlxbU91cUV2X3dta0duWEN3QjdVQjFNZF8yNUF5bGt5RXhYZE1DYkpSbm81ajRZemJvNUpmNFQ4OVgxQWRhV3FFa3lJWnMw?oc=5",
+    "published_at": "2026-12-09"
+  },
+  "media-a6d419060377df384f6f7c85:122": {
+    "status": "auto_rejected",
+    "reason": "wrong_domain, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "full_name": 34,
+        "wrong_domain": -60
+      },
+      "information_rules": {
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQmh4enVaS3pSbFV6bDFNb29xT3JKdG9PRkJEc3N5UGxwOUhOXzhrcWRqYThjMFB4amw5aVBqSWM4OVdYMXlXT25JOFl1YkszMlRaSVIxbElRUm12TU1CNkpUMVgyZzlhcFFFYWdVWmx1NVAwS21vbkVCaERySFl3Yk0xdkZFd3RvbUFFZXdLZUXSAZYBQVVfeXFMT1hSTU1hbEJMTTFiUnAyd1NJMDZMamlBMTNJOUtHV29mRl9UR19sMG0wQXkxMFJpcjhhQzJBdTFjY0M0a1VTcTF5azljOE44WHRJcy1ZSU5CUUVaU21SY1RlRDJDNHBNQlpvMm40WHhySENUU1RnSGxhQ3BfaUVvOVNvQXB3S0tjMkM0SWJ5T0w2Z0FwMFpR?oc=5",
+    "published_at": "2026-12-15"
+  },
+  "media-a8cd5798f203d322bd242f3a:3": {
+    "status": "auto_rejected",
+    "reason": "preview",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "preview": -35
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBPMUtabHRoVDFvR3BfUzVGbElxRHY5SHVCWTRUYmhkTE1KYzZuOE5ucUdrcDFja2JMS0xTT0R1WFVJMy1icF9TblUwUGJvQ1ZrSThpTWFkdzk1TkFOWXVCS3ZrWWNicVU0Ti1GdTE0WXFlNERlV3FxMnFGWFdiT2M?oc=5",
+    "published_at": "2026-12-14"
+  },
+  "media-b1f56f72b7bd4751454bf2ff:122": {
+    "status": "auto_rejected",
+    "reason": "wrong_domain, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "full_name": 34,
+        "wrong_domain": -60
+      },
+      "information_rules": {
+        "detail": 6,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBObDhOQXBnV2otY2FLZ1l3NG11cW5vZm9BVGVLNWhybmxjTmNxVHg4Q0M3cHRaSy1VNldDVjBjQjdmS0t0ZXFPOUstNDVTWUYtcnB3aThTMnk4dnhncnAyZXVveUE?oc=5",
+    "published_at": "2026-12-14"
+  },
+  "media-b97328b0c0b47033c6f3558f:96": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2132304308612034853-horse-96",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5jTS11R01YTUlPcTZ4dk5qNlFyT1FwU0tfSk9lZlAzM1VCZld0d1lUTEM3REZDSnY2RFA1S3RjazYwRmMzUlpidXJPUnIzSjVrVTE3T0g0dmJoeTVvYllMU1NyVUo1RWsxZTN0Qi1QMkM5eGlWRDJ0M0l1bUY?oc=5",
+    "published_at": "2026-12-16"
+  },
+  "media-b9a86c598c52a507ed4b07b1:5": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2129399965978161507",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNRFJTck1zQnFnMWVlM2RxWWd0TE9iRFRBOVZBaTh2R3NVN080U3pVTG5scWRLRWx0ZVZfTmdCTXBDT3lyR0MxNGpKdEMtM080Wk84V1ZWWWZERlhwbngyWUpjT3BJQzRVanB3QkZQQTZUT2tqTzJKal81VXhYMmVrOWY3cmp1Nk9ZYWZ2Qg?oc=5",
+    "published_at": "2026-12-07"
+  },
+  "media-c33062b4738df96451502dba:34": {
+    "status": "auto_rejected",
+    "reason": "preview",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "preview": -35
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQdzBuOXJYNVotWnA1U2toTldUUF8tV19oeVpFNXBvWjZ1dDdWWkdwbU1EZ1R6RC1IWkI5eUlISHJ2SlNVaUtleXRxVXladF84Q0pUeXdZRmtxVGptVDBzTjhOVDgxZEpxVW5WXzB1RTlCR3hVTDVuSTk2VWxPRzdPcmpWR1k?oc=5",
+    "published_at": "2026-12-15"
+  },
+  "media-c59194bb7c11c83dcb4a5c0d:253": {
+    "status": "auto_rejected",
+    "reason": "wrong_domain, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16,
+        "wrong_domain": -60
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBHcXctempfaFV5a3o0cDMzQTVuaVhITTVlYVBvUHBDYlJ4c2hsWlBUcU9hQ3ZZbTZHb0hDT2oxbFpVT1JMaGtJSmlFdEU2TGJZWVF0bldoSzVWdU5NVUpMY20teWJ5azR1Q196ZDZIcm5HMF9xNzZ4dmdB0gF_QVVfeXFMTXFwdjN0eUxLTl9sa0RHVEMybVNhT0RDSDN2dzlpc0pOOTFDaGYwakVpdld1cU1mVURJTVRuUVBJZjAzMlJKb0tHN1BWUEkzaWdJekV6MXdHdzJmUmtFNXRtOURPdzBNV05KM2praEt5Rlo0WmdMYjJObWctMDJlTQ?oc=5",
+    "published_at": "2026-12-17"
+  },
+  "media-d873d54c67d5428e788979c2:96": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2132304308612034853-horse-96",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8yQ1JVRkxIckhNWTJWNFJodjhmeE14UEJyeTZabjVHS2NoSkJHWUxEcGZmLW5uS2RUMnktMnNDS0hKWk9DNjl4aXJyMUJ5LXpFZlV0dFJ1UFJuZWpfVzEwSlNYc21qS1Q3MjM0NnkweGhtNVViZ0JyRGl4QkJuOHc?oc=5",
+    "published_at": "2026-12-14"
+  },
+  "media-df75b2dd7c80a4212defcd29:5": {
+    "status": "auto_rejected",
+    "reason": "preview",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "preview": -35
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9qZHBxNzZqcWhoM2tCMlVrNjNhNGE3SzdyMTRUUURBdWFZaXNHOENDdkFjb1BGUm9lZFZ2SHdjVTBwOFhxRmM3UmkzMGpJc0RmbXJZbG14YjdWMUdfVWc?oc=5",
+    "published_at": "2026-12-03"
+  },
+  "media-df8ea2f51070eaedd4edf5a8:96": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2132304308612034853-horse-96",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBpNjZDZ18tODBOY29Pc1RQQVdDX3RHZHJfQmNJeXFTejJkYmNKRFdQWWJOQkthdE5IcUN6RjVBZGN5MXQycGR6UlZ4a0pSZVhFbjAzZG5veU9oY3N2TlhR?oc=5",
+    "published_at": "2026-12-16"
+  },
+  "media-ed9c386b475a0d045e2b2465:40": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2130467665508790724-horse-40",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBnZzIxV0NWWHFXaS0xMGpUalU5aTJnSmtwM0lsVFo4NG5KaDAtZjdGcThPOXBOQ1BucDBFWEItVUFqNlEyaXlEb1B5ZUFpTkFaOXNwR3k1a2MzZDFtMlJB?oc=5",
+    "published_at": "2026-12-09"
+  },
+  "media-f0143e1dcd13d57999434b33:96": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "x-2132304308612034853-horse-96",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSmZRc1QtcWlKdVl3c0NBaEpfZ2I2QmJhdS1ZWEVDNGE5QUJ3UUxxS3lxTnhZTDJERms2QzhfVDBPVkhPRnZQbndXRV82bVB0bWlxN2RkRmpnazlrRENoQnBDOEZWVll2RnNCZzJGUnFwbF9XYU1vczkwamVoMWlQNW8wQk15aTJKZHFiejBR?oc=5",
+    "published_at": "2026-12-14"
+  },
+  "media-fba7f004f9c983c01e608f19:3": {
+    "status": "auto_rejected",
+    "reason": "relative_only, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16,
+        "relative_only": -55
+      },
+      "information_rules": {
+        "publisher": 19,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1yVzJ4Mkw5T3p6MEZ6WnJXOU5RRDFYRWY3M3Z6VTRhVEpBZjVfVXBlTkJRT3FCc3pRUlVGQUNfNnhPVHltSnlBem90T1AxLWthMVJnVXRqZzNIOGV4U09rem80SE50QmdXWnBhdtIBdEFVX3lxTFBraEFYTUE2OGp1WjFwOV9PUHZnU09NbnNKS2ZuRnpjcjFfUnRyelVZQjhhRFFBb19kSi1PVGFqSk5MYmk2dGkwdVVzRC1yc25KYjJRVXd2T1c0SkNVaDUwbURkOGg3UGo5c1NYcFdTR24yYjhp?oc=5",
+    "published_at": "2026-12-16"
+  },
+  "x-2132090558026056043:360": {
+    "status": "auto_rejected",
+    "reason": "relative_only, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "equine_context": 16,
+        "relative_only": -55
+      },
+      "information_rules": {
+        "publisher": 19,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://x.com/Blooming_HC/status/2132090558026056043",
+    "published_at": "2026-12-13"
+  },
+  "x-2132096405498142930:360": {
+    "status": "auto_rejected",
+    "reason": "relative_only, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "equine_context": 16,
+        "relative_only": -55
+      },
+      "information_rules": {
+        "publisher": 19,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://x.com/Blooming_HC/status/2132096405498142930",
+    "published_at": "2026-12-13"
+  },
+  "x-2131878409496330569:138": {
+    "status": "auto_rejected",
+    "reason": "relative_only, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "equine_context": 16,
+        "relative_only": -55
+      },
+      "information_rules": {
+        "publisher": 19,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://x.com/fujisawa_EG/status/2131878409496330569",
+    "published_at": "2026-12-13"
+  },
+  "x-2131878409496330569:256": {
+    "status": "auto_rejected",
+    "reason": "relative_only, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "equine_context": 16,
+        "relative_only": -55
+      },
+      "information_rules": {
+        "publisher": 19,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://x.com/fujisawa_EG/status/2131878409496330569",
+    "published_at": "2026-12-13"
+  },
+  "x-2131878409496330569:382": {
+    "status": "auto_rejected",
+    "reason": "relative_only, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "equine_context": 16,
+        "relative_only": -55
+      },
+      "information_rules": {
+        "publisher": 19,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://x.com/fujisawa_EG/status/2131878409496330569",
+    "published_at": "2026-12-13"
+  },
+  "media-299a8c3bbc636271307c127c:3": {
+    "status": "auto_rejected",
+    "reason": "relative_only, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16,
+        "relative_only": -55
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOeGVjQWhrV0dZR25wc0xuNlB1NlNFTVlreVZ6SmNwb2FxS3NfdGhuUkVEQ2Nxd0NscXdQZUdveVVmSGtqSDJfV1N5M3E5U0hOT2lHSW9jV3FFTzlmekQ2VnB6dFNhM1haQ3ZLaUNrN245RzFfOHFEMzBCNFZYZm1XS291T3h5eWZGZFJlUU9R?oc=5",
+    "published_at": "2026-12-18"
+  },
+  "media-18b4cad8ed985c9656ce69e5:3": {
+    "status": "corroborated",
+    "reason": "media-43416edb3c19c13b7ce6a1c9-3",
+    "rating": {
+      "identity": 50,
+      "objectivity": 42,
+      "score": 92,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "auto_ready"
+    },
+    "source_url": "https://www.nikkansports.com/keiba/news/202612110001332.html",
+    "published_at": "2026-12-11"
+  },
+  "media-856a8be06c30628b844cca2d:3": {
+    "status": "published",
+    "reason": "verified_original",
+    "rating": {
+      "identity": 50,
+      "objectivity": 42,
+      "score": 92,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 100,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 50,
+      "score": 100,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "verified_fact": 38
+      },
+      "status": "auto_ready"
+    },
+    "source_url": "https://www.nikkansports.com/keiba/news/202612120000653.html?mode=all",
+    "published_at": "2026-12-12"
+  },
+  "media-cc24a6bdd10a882470bf3d88:3": {
+    "status": "published",
+    "reason": "verified_original",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 100,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 50,
+      "score": 100,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "verified_fact": 38
+      },
+      "status": "auto_ready"
+    },
+    "source_url": "https://www.nikkansports.com/keiba/news/202612130001150.html",
+    "published_at": "2026-12-13"
+  },
+  "media-2edcde810bbffd4855e3d17d:3": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "media-55b8ab083c70e5de082cf2d0-3",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE82MW9VR3UzdERra2t5bnJaeEUwR1RpNTllV2IzLVFFbnV0NU1QdDVueTJXWnhiQW4ycE1jRmNhUzQ2bFlQUkdKQnBuVXcyTlpQMEtoaC1CWmU3V2NmT0Q3YXNEdHdVZHNUVERocXQ5Yw?oc=5",
+    "published_at": "2026-12-13"
+  },
+  "media-3a7145c072e86150736cf7d8:3": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "media-55b8ab083c70e5de082cf2d0-3",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1IeC1hRTBlcXV3cnJDbVc5RnF6SVZnY1dueEFsa0NMWFZ6bDlVdDFQNjRHTUFiOW1FN0ZxTFBhN0dpaTRCY3l0LWdoSFhKTGx1QjByWUdhQW55ZFVFRWVzRGNzdEhIWnF0UkpSMThHQk5WU2szU1HSAXZBVV95cUxNSHgtYUUwZXF1d3JyQ21XOUZxeklWZ2NXbnhBbGtDTFhWemw5VXQxUDY0R01BYjltRTdGcUxQYTdHaWk0QmN5dC1naEhYSkxsdUIwcllHYUFueWRVRUVlc0Rjc3RISFpxdFJKUjE4R0JOVlNrM1NR?oc=5",
+    "published_at": "2026-12-13"
+  },
+  "media-6ad6cdda88732bf9d0d41f11:3": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "media-55b8ab083c70e5de082cf2d0-3",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOdkNady1XOENoaXpvRTIzUUhLbi14ZGl6eUtncm83Znpjb21HMDFSQWVlTFR0and4ZVJmNDdoOG15ZDJ6MVlPM2JHNDVENnVaMUgya2NEeEpKUUNud3hXNVJWOXV1WHNmYkVkOGZ5dXdlZHY4RjRpa01PaDNnVjB0WGxISldsb3FhajBxNw?oc=5",
+    "published_at": "2026-12-13"
+  },
+  "media-ce383172eca016b5a4742a98:3": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "media-55b8ab083c70e5de082cf2d0-3",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9HSGxRdExoTGZvM3R2SDRORkNoVnU3UmJ4aEN0WkNXYURIUnhYYjJQSWVhbHVqZ2FkalkyMGlNaEcxTTVjQkRqY0Q3Z3IxTFlZUmZscllYSWJpNkprMWYyMEZiUG55TURlek94RGluZnVSU0xWNXfSAXZBVV95cUxPR0hsUXRMaExmbzN0dkg0TkZDaFZ1N1JieGhDdFpDV2FESFJ4WGIyUEllYWx1amdhZGpZMjBpTWhHMU01Y0JEamNEN2dyMUxZWVJmbHJZWEliaTZKazFmMjBGYlBueU1EZXpPeERpbmZ1UlNMVjV3?oc=5",
+    "published_at": "2026-12-13"
+  },
+  "media-77069a7c7562b7b86efa6e88:5": {
+    "status": "published",
+    "reason": "verified_original",
+    "rating": {
+      "identity": 50,
+      "objectivity": 42,
+      "score": 92,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 100,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 50,
+      "score": 100,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "verified_fact": 38
+      },
+      "status": "auto_ready"
+    },
+    "source_url": "https://news.netkeiba.com/?pid=news_view&no=352303",
+    "published_at": "2026-12-16"
+  },
+  "media-982e2361142b4603a06a45c8:5": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "media-bc8870f7f52ef365442e014c-5",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA1TmRvV25DSFBKckJqMWRDUGF4RzJmY3RseXl2bnFsMDg4OWcxN1A2QjVla2ZHMlA0Rks5NHRPTTVXeVhKeHozdklwSFMzSW5VblJzcXFCNnhzSTJjVVpn?oc=5",
+    "published_at": "2026-12-16"
+  },
+  "media-7c3b72848b5c055a6c4bfe21:34": {
+    "status": "published",
+    "reason": "verified_original",
+    "rating": {
+      "identity": 50,
+      "objectivity": 42,
+      "score": 92,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 92,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 42,
+      "score": 92,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "auto_ready"
+    },
+    "source_url": "https://tospo-keiba.jp/breaking_news/79021",
+    "published_at": "2026-12-16"
+  },
+  "media-9d34e99da0d74cd2790b8d76:34": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "media-72dd8c61cc506d4c094902fd-34",
+      "status": "auto_rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNa3o4Y0JCcTZuRXEzcjJsc0VtNUlDeEhfenRFTW1lUkpxY28xNXVVbll4ZkNTWmNhTndra2hxSVBKZFdFRlQ4S3VlbTNSa0IzdXo3bDlNU3E5d0ZJaEI2WXNKVlRIY0VVRVFuTnVrZnd6M21jX3pROUNxLUhLWXhQV1dmSmxwbWk2aF9oQ2ZR?oc=5",
+    "published_at": "2026-12-16"
+  },
+  "media-6b694b773fbd0dcd7b26acda:3": {
+    "status": "published",
+    "reason": "verified_original",
+    "rating": {
+      "identity": 50,
+      "objectivity": 42,
+      "score": 92,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 92,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 42,
+      "score": 92,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "auto_ready"
+    },
+    "source_url": "https://tospo-keiba.jp/breaking_news/79041",
+    "published_at": "2026-12-17"
+  },
+  "media-d1c318e2491af9b87ba1ea6f:34": {
+    "status": "published",
+    "reason": "verified_original",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 100,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 50,
+      "score": 100,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "verified_fact": 38
+      },
+      "status": "auto_ready"
+    },
+    "source_url": "https://tospo-keiba.jp/breaking_news/79159",
+    "published_at": "2026-12-19"
+  },
+  "media-59ca56e75a709f669e173fa8:58": {
+    "status": "published",
+    "reason": "verified_original",
+    "rating": {
+      "identity": 50,
+      "objectivity": 42,
+      "score": 92,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 100,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 50,
+      "score": 100,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "verified_fact": 38
+      },
+      "status": "auto_ready"
+    },
+    "source_url": "https://own.netkeiba.com/news/news_detail.html?id=352653",
+    "published_at": "2026-12-19"
+  },
+  "media-9c818d25b1e941c05295f7f8:163": {
+    "status": "published",
+    "reason": "verified_original",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 100,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 50,
+      "score": 100,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "verified_fact": 38
+      },
+      "status": "auto_ready"
+    },
+    "source_url": "https://tospo-keiba.jp/breaking_news/79152",
+    "published_at": "2026-12-19"
+  },
+  "media-09e99e130fa4b89a4a91e3cc:3": {
+    "status": "rejected",
+    "reason": "有马纪念参赛决定已有俱乐部消息佐证，归厩和备战进展另录。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5UeDhFUFhNbXIxREJmMHphSk8wTnBmbUYzRmxuX1JobXRXVFl1TnRQUExmaXNTS0IyeTRJWWJ1M1A3VmNmb05JV245bjh6cUZJSkl4NFVNODFDWkI2ZU5ybWlrTFk3RlQ0TGV1OFA0bUk0X2k2cWfSAXZBVV95cUxOVHg4RVBYTW1yMURCZjB6YUpPME5wZm1GM0Zsbl9SaG10V1RZdU50UFBMZmlzU0tCMnk0SVlidTNQN1ZjZm9OSVduOW44enFGSUpJeDRVTTgxQ1pCNmVOcm1pa0xZN0ZUNExldThQNG1JNF9pNnFn?oc=5",
+    "published_at": "2026-12-11"
+  },
+  "media-0d5d82c7de2760a5a3ad0fee:5": {
+    "status": "rejected",
+    "reason": "香港杯前国内快操及练马师回应已收录于 12 月 2 日。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1pZ1h6Z0llRDlueEEwbGxJb3pmWnNHU1hFNjJ5V0xUSTZ1LXprQ0owYnlKWWZWUHlDajhNOWR3bEI0NFpIdHRkZ19oZVZKa0JhTGRyMWE3VGhFeTU1b3JlSXpEUTFVYjBJWXc?oc=5",
+    "published_at": "2026-12-03"
+  },
+  "media-359d6abd08c81608fc9129dc:3": {
+    "status": "rejected",
+    "reason": "有马纪念参赛决定已有俱乐部消息佐证，归厩和备战进展另录。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9nejdvRG8tSnpzanRTT2ZyQ1FFdUUyT1J2N29Md1dyRF9TcmFOTG1VaktRdTVTNGZDVHJKbVlCZVBrTDc3T3IwOFJRcVJIQUVaNVlxR1BNNkItMHYtMG5yRk5VMEdGLWEzNW1obXdaMmppQmpUazBHLWtfUEtBeDA?oc=5",
+    "published_at": "2026-12-11"
+  },
+  "media-913f404148ef06dce6c92399:3": {
+    "status": "rejected",
+    "reason": "有马纪念参赛决定已有俱乐部消息佐证，归厩和备战进展另录。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNLXVUcWhUd013cEZJcHFCTWw0a0dpQmxrTFVtaHNOSDZwQUtJM2VRdExaVGVvckQ1RjNkRGdDU0w1YUNBcGluN3pJT2pkVW80ejAtV2xBOXhQQ1A4UTY0S0lqT2VtY0h6bHNSZGhrV0JZRDJTNTFYRjFFcmRWXzBHZFg0NVNVRzh0VTFxc0RJcFg1cG5NRWlfTjRJTm1pV0RORXhzZXlzRm42eFp4Tnc?oc=5",
+    "published_at": "2026-12-11"
+  },
+  "media-94fa2086f3164aaa5c66f7de:3": {
+    "status": "rejected",
+    "reason": "有马纪念参赛决定已有俱乐部消息佐证，归厩和备战进展另录。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQc3UteVd5UWx1cjZkTmFaSThnZ2FqSFM0RTBXYW5hNkU3X2pPbVVUcVRncXBMcHFndDloNk9GSFRwbGxfaWRHVEZPRXF2aU5aaDBfNHpEenBxYXFLQnl3MkhnRVVrTVdmdlZ4ME90dTJHcTFPcElwQ2p4elVTbUh2Z21EeEplTE5YemJ6bw?oc=5",
+    "published_at": "2026-12-11"
+  },
+  "media-9e4cea00c2a990ac0b5fa2bb:34": {
+    "status": "rejected",
+    "reason": "绿松石锦标前谈跑法和期待，12 月 15 日采访已有同一信息。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBCZHhXdzBNSFV2UHFnN0twUTdqWlVnVExlTFV0TEdQUXhMRF9RZm1KeFNfODlNbFdBbFN5N0tjVGUzLUpvZmlFRGpOWEx2eF91TnpFQXRITjRKeWhmcDFwSlRRbmU0N1ZiaDdHUnZB?oc=5",
+    "published_at": "2026-12-16"
+  },
+  "media-af9677254c4d718d6dddf1a6:3": {
+    "status": "rejected",
+    "reason": "有马纪念参赛决定已有俱乐部消息佐证，归厩和备战进展另录。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8za0lzUEhCTW11b01meFJZNjhIcXZrV3VWc29pbndFT3RUTXBXTVhVSjFmcTFuaW90RUJhbjI4MGtjMHV5Nk9YaVNFN1g1TExDaDhMVjVuN3VKM1cyajI0M2lxTE5CYTNScVE?oc=5",
+    "published_at": "2026-12-11"
+  },
+  "media-d3105b66faaceaa4a1ef288e:3": {
+    "status": "rejected",
+    "reason": "有马纪念参赛决定已有俱乐部消息佐证，归厩和备战进展另录。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdGVjcUtVeE9McEdzYm5Ea0dwY3JUeXM2Z3lSV2t4TTRVMUVxanJxWERXQXBnWmhtd18xUE9fc2hTMkZONGp5S3l1N2lTM3Y0aFNwdXotMDZZOTAtdVhKamFyRlhIQjhGYllZNy1lVW4zVHI5YjFWVm5CZDN2ME16TFNpQmVQbE5LUkdWNThqTGZqbnpHQVdTZDhMWnVhSnhlcmx3S2JadGFmYkM4ZEF3OWd3?oc=5",
+    "published_at": "2026-12-11"
+  },
+  "media-f3b71b7922a093999db310a4:5": {
+    "status": "rejected",
+    "reason": "香港杯前国内快操及练马师回应已收录于 12 月 2 日。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPc0tKUXdWQ3pvM25feWFrUElnN0ZjcWpPbmRTcGNGc0hjcFFDaHRkSjVWZHBsTS16ZWI5UmR2Y2FfdGIzdlpPRjBZY1FPSFNfNkc1MXVLcVlnc2hJTndpOTBZZ3NDdkRrcVlla1VwaHB3NU83VlFEYXY4MDdLNDRLdjdvRzBSc0Q5M3FyQm9IQm9BZw?oc=5",
+    "published_at": "2026-12-03"
+  },
+  "media-feaa3209238559ad8e72f3a1:3": {
+    "status": "rejected",
+    "reason": "有马纪念参赛决定已有俱乐部消息佐证，归厩和备战进展另录。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPalEyZkxOTTIyRC1ySzVjcUFSek1zUlI3RzhBblVsLTM3YXphVnZhVUxFSEJ5UFdqQWRWTXROSmEyOERNRHlyb1NROUg4d1l0UkNVbUFQYXJ5R2ZjTUt0LUVBc0VSSmdxZzhUMUFEUlo5YzVxLV9Ga0xqajVGRGZPNUdGY09QaUdkWmlDUnNn?oc=5",
+    "published_at": "2026-12-11"
+  },
+  "media-05e3a332b349d05978838ded:3": {
+    "status": "rejected",
+    "reason": "有马纪念参赛决定已有俱乐部消息佐证，归厩和备战进展另录。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 42,
+      "score": 92,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9NN0p5SVRKUTRXMVRnRE1IZmwyODFhdVN6X3liSFd3WEY3MV91NXd1UDZ4eThMZUo5d200Q0dlczNQX2xpZXhldjhXcGVuUUp1VGFBTjVCaHNYRnVUTTloek5tTThmSHk5SE5RZkJ2YzY4QnZwREHSAXZBVV95cUxPTTdKeUlUSlE0VzFUZ0RNSGZsMjgxYXVTel95YkhXd1hGNzFfdTV3dVA2eHk4TGVKOXdtNENHZXMzUF9saWV4ZXY4V3BlblFKdVRhQU41QmhzWEZ1VE05aHpObU04Zkh5OUhOUWZCdmM2OEJ2cERB?oc=5",
+    "published_at": "2026-12-12"
+  },
+  "media-202735442ffdef450f53fa99:3": {
+    "status": "rejected",
+    "reason": "有马纪念参赛决定已有俱乐部消息佐证，归厩和备战进展另录。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 42,
+      "score": 92,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPaWc5c0dSWVhSM0gxLW9IUUs5MnAyRTYwcE5ubGM0cW5JUHNrVF9MZlhHMlJYbzNBZE9mMkhWemFfSFZ3a1gyVVZQWHhsVV9OLWpBLWlwbFZwaUp1YzVGV19Vd0NHV1d5cnVSMmdUVGd3bXVDbUJueGVUS0YtSWJISXlFUXlfREFCNWxrOA?oc=5",
+    "published_at": "2026-12-12"
+  },
+  "media-aeac1b04156794accf98959e:3": {
+    "status": "rejected",
+    "reason": "有马纪念参赛决定已有俱乐部消息佐证，归厩和备战进展另录。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 42,
+      "score": 92,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMlhfZ2Vua2Y2XzctRVNqMjV4eTBxak1XR041MkpubXBuMm1lM2VTWk9fOWtPVmk5bXBKa2hFblVGX0NJRjB3U2doRmh5S1FsLXBaMWliZjV0S0hWalBnb1JCYVJZNm85eWZMTTlLdW5GMVRQemYyRmRIMEZZR0VEVTU3bC01X2dMNDdXUlpWY3JTUQ?oc=5",
+    "published_at": "2026-12-12"
+  },
+  "media-ec92414be2ce81bc460e5375:3": {
+    "status": "rejected",
+    "reason": "有马纪念参赛决定已有俱乐部消息佐证，归厩和备战进展另录。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 42,
+      "score": 92,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9qTGhTRGpUUjA0c2FXZV93YmYzbFFhY214WGFvZ2RZRkJ2bkdyYTVvcHc4bkdIYVJ1R1pVNjdRNFhsY2JZWFE3QTc1MVlYS2FERXNQbzF5NHItZ2JsN0k2dGQzSXI5OFc2Ynd5RXNNQQ?oc=5",
+    "published_at": "2026-12-12"
+  },
+  "media-ef409401b6e303b4ec490563:3": {
+    "status": "rejected",
+    "reason": "有马纪念参赛决定已有俱乐部消息佐证，归厩和备战进展另录。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 42,
+      "score": 92,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNT0o1Nm95bzR3VVpHN3NVM0FTMTJUUVlHa3pqTDJCT3BscTlBd0o0WDBfRTFMVVJwVElfcXFuNzBSZnFYNkZYdjI4bjJZWGVsbllxczFMXzFJdTZ3bThUY3ZvQjBCbkwzX0FDV3dWOUV2M3U5NHp4UmJzUjFSc3hsaGh5M1FLbHJUY1ZB?oc=5",
+    "published_at": "2026-12-11"
+  },
+  "media-6759649fed4061ed140e32dc:34": {
+    "status": "rejected",
+    "reason": "绿松石锦标前谈跑法和期待，12 月 15 日采访已有同一信息。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 29,
+      "score": 79,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "needs_review"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPa0VYMGtDS3hGOGNLdDl0V1J2cjFoc1hmUnN6dmpGMWJpSnhBN2o1VzFrZjRZVmN1dzhnTlRqc1pyMFFVaGJqSWJ0UEl3NWRQTlc4MHo5UEF6dGtqQ2Q1WlBQVHhDcXNnQ0sxWlJhc21vdnlkMTN0SERyVTluTFNLdVdiYmLSAYoBQVVfeXFMUE84Mkxsck9XMHNMWUkyR1BpQkE2RE5JTE0waFpVU3VtaUlzVGxyX0V3eVBReXBXZ2hTUG4tVzJFSHFmckc1UDdySW95aTNGMTk2V0NFVE0wc280WFFocDdFVFFmQ09qd1B4TjVXc0FsZjM1MEdGbVhnSFdBN3N6TnJzc0Q0dGVUWnpR?oc=5",
+    "published_at": "2026-12-16"
+  },
+  "media-93625f5b0d74fb21be8b23d0:3": {
+    "status": "rejected",
+    "reason": "有马纪念参赛决定已有俱乐部消息佐证，归厩和备战进展另录。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 29,
+      "score": 79,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "needs_review"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFB4QzJKNHRnZmtaRTByd3d2OFBCLXE4bFREUl9xV2tiSi1oS3ZsZElTRXhLczBLc3Zfeko1SXM4TWdRVDZEMnRQTEhaLTRtTUdyOVpsek16dDFkWWs1REE?oc=5",
+    "published_at": "2026-12-12"
+  },
+  "media-b5a719f104293676ed6a16af:3": {
+    "status": "rejected",
+    "reason": "日本杯前训练旧图，非有马纪念新操练。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 29,
+      "score": 79,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "needs_review"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE8yVm9nUm1zYVNXdldpTERybHlSejVTNjNSaGxJb2dzMnppUTlLUktDUDB1R1BSSFhpYkU0UWdtVEdpU3NaYk04RGRIX3NSZy1PczVaLWxmVGo0c1lxVTVkUDZlVmk?oc=5",
+    "published_at": "2026-12-15"
+  },
+  "media-cba173335f57315f724415d8:5": {
+    "status": "rejected",
+    "reason": "香港杯前国内快操及练马师回应已收录于 12 月 2 日。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 29,
+      "score": 79,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "needs_review"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1VNWN4cjg2amEtZWl0T2ZKek9EZWdHRUxHMmx2Z0dIMWZHTHAwdGMzV3Atcjl2THA3Qk9xdnluWVdkcXBRT0dTNGlUcndCejdOUEtXZFpHNDNLODVmeEE?oc=5",
+    "published_at": "2026-12-03"
+  },
+  "media-28d394a5ae5ccf3b372646dc:3": {
+    "status": "rejected",
+    "reason": "有马纪念参赛决定已有俱乐部消息佐证，归厩和备战进展另录。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 23,
+      "score": 73,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23
+      },
+      "status": "needs_review"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1IVVlJa0g4alJiNXhlTUV0akZNckZ0cnFsMGRCYmdiSlMzSHVnNGhMdUY3MjhURm10T3BvQkJ4ektoaGU1TkxGTGhjNVBMTUd3T2luNGtQYVZGTWhveXdF?oc=5",
+    "published_at": "2026-12-12"
+  },
+  "media-38c898afd314705979842f9b:3": {
+    "status": "rejected",
+    "reason": "有马纪念参赛决定已有俱乐部消息佐证，归厩和备战进展另录。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 23,
+      "score": 73,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23
+      },
+      "status": "needs_review"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE51YTJQdV9ZRmxYLTlibVlqT2FsaFpxYTc2Y3U0MzRxY1BxcnJiVDV6T0diUkdSdmYzVkY4d0ZtRnhhYnFKbzItUVFIZXdnTEU?oc=5",
+    "published_at": "2026-12-11"
+  },
+  "media-4127ae3b1f4162d10bf37d07:3": {
+    "status": "rejected",
+    "reason": "女皇杯旧排位和赛程汇总，索引时间较新。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 13,
+      "score": 63,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "preview": -35
+      },
+      "status": "needs_review"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "preview": -35,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5RWThBNHVxZ3FCV1c3SUNlUUgwYjBxTnNxcGc3T2w3OGNhaTJZWVBjYkxYVFV3UV9STnJPWi0tSVN2RHhqRG81UjJPRU5DX3BMXzljUmYwRkhVLXlHeXk3bzIzN3FqXzTSAWxBVV95cUxQYXdxYXh1ZDR6Wm50RnlKMmNzZTNsd3ZtUUp5VzduXzZQcjlPdm45emRWRGhiakoxcDhlQnJkbTBHNTQtSERsVDRlLUNoRlJFR05HOEJGcUpsRDYxVEFVS09PVWRZSFYtaEx0N0o?oc=5",
+    "published_at": "2026-12-08"
+  },
+  "media-bcabd6329dabacccc228bb9b:3": {
+    "status": "rejected",
+    "reason": "女皇杯旧排位和赛程汇总，索引时间较新。",
+    "rating": {
+      "identity": 50,
+      "objectivity": 13,
+      "score": 63,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "preview": -35
+      },
+      "status": "needs_review"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "preview": -35,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE83NDN0ZHFOQndiOHd4ZXlrMU15bm1xZ1llWlk4ZHdJY1FqU0dGZkFoQ19NNHV4b25MaHRZUS1tVU5HMFExRTFmcFl1YmQwd0IxUFZodFo1S1pGT19uWE1FVmRwZ3c0c1HSAWxBVV95cUxOVWViQmEweENGb3IxeEdnY0JLZnVLU1czb0VhNU1xVFhjMktLYkpmajRvVU5ybE9RNGJEU0c2RkNXb3dkMFU0b1ZzZVpELVU5RHBUZ0pLREY4a3FJbTVqUHhkRlJjQUN2b19NSXI?oc=5",
+    "published_at": "2026-12-16"
+  }
+}

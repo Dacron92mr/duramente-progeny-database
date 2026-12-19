@@ -81,7 +81,7 @@
       "graded_winners": 10,
       "stakes_winners": 12,
       "g1_winners": 4,
-      "total_earnings": 669422.7,
+      "total_earnings": 669504.7,
       "representatives": [
         {
           "name": "タイトルホルダー",
@@ -125,8 +125,8 @@
       "graded_foal_rate": 0.0332,
       "graded_runner_rate": 0.0376,
       "g1_foal_rate": 0.0133,
-      "avg_earnings_per_foal": 2224.0,
-      "avg_earnings_per_runner": 2516.6,
+      "avg_earnings_per_foal": 2224.3,
+      "avg_earnings_per_runner": 2516.9,
       "median_earnings_per_runner": 605.2,
       "earnings_q25": 46.4,
       "earnings_q75": 2019.0,
@@ -199,7 +199,7 @@
       "graded_winners": 4,
       "stakes_winners": 5,
       "g1_winners": 1,
-      "total_earnings": 187738.9,
+      "total_earnings": 189636.2,
       "representatives": [
         {
           "name": "エネルジコ",
@@ -234,7 +234,7 @@
           "hkjc_name_zh": "跑車男兒",
           "achievement_class": "Listed",
           "major_win": "24'若葉S(L)",
-          "earnings": 5876.1
+          "earnings": 7773.4
         }
       ],
       "runner_rate": 0.9011,
@@ -243,8 +243,8 @@
       "graded_foal_rate": 0.044,
       "graded_runner_rate": 0.0488,
       "g1_foal_rate": 0.011,
-      "avg_earnings_per_foal": 2063.1,
-      "avg_earnings_per_runner": 2289.5,
+      "avg_earnings_per_foal": 2083.9,
+      "avg_earnings_per_runner": 2312.6,
       "median_earnings_per_runner": 448.4,
       "earnings_q25": 0.0,
       "earnings_q75": 1565.2,
@@ -2017,7 +2017,7 @@
       "graded_winners": 1,
       "winner_rate": 0.5714,
       "graded_rate": 0.0714,
-      "total_earnings": 56026.8,
+      "total_earnings": 57924.1,
       "horses": [
         {
           "id": 11,
@@ -4311,7 +4311,7 @@
       "graded_winners": 0,
       "winner_rate": 0.64,
       "graded_rate": 0.0,
-      "total_earnings": 91156.2,
+      "total_earnings": 91238.2,
       "horses": [
         {
           "id": 30,
@@ -6617,7 +6617,7 @@
           "graded_winners": 1,
           "winner_rate": 0.5714,
           "graded_rate": 0.0714,
-          "total_earnings": 56026.8,
+          "total_earnings": 57924.1,
           "horses": [
             {
               "id": 11,
@@ -8911,7 +8911,7 @@
           "graded_winners": 0,
           "winner_rate": 0.64,
           "graded_rate": 0.0,
-          "total_earnings": 91156.2,
+          "total_earnings": 91238.2,
           "horses": [
             {
               "id": 30,
@@ -11231,7 +11231,7 @@
           "graded_winners": 0,
           "winner_rate": 0.5833,
           "graded_rate": 0.0,
-          "total_earnings": 33602.3,
+          "total_earnings": 35499.6,
           "horses": [
             {
               "id": 45,
@@ -13539,7 +13539,7 @@
           "graded_winners": 1,
           "winner_rate": 0.6812,
           "graded_rate": 0.0145,
-          "total_earnings": 136168.3,
+          "total_earnings": 136250.3,
           "horses": [
             {
               "id": 5,

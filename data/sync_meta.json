@@ -26,6 +26,11 @@
       "name": "NAR results",
       "status": "ok",
       "detail": "官方成绩目录匹配 7 条出赛记录"
+    },
+    {
+      "name": "netkeiba 赛场",
+      "status": "ok",
+      "detail": "另核对 12 月 19 日中山、阪神和中京的 6 匹出赛马，等待逐马档案复核"
     }
   ],
   "last_attempt_status": "success",

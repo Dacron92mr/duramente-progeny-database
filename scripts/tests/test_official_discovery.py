@@ -34,6 +34,34 @@ class OfficialDiscoveryTests(unittest.TestCase):
         self.client = Mock()
         self.client.get.return_value = CALENDAR
 
+    def test_sunday_before_meeting_pdf_uses_only_completed_older_horse_races(self):
+        program = ('<h1>2026年12月19日（土曜）　競馬番組</h1><div class="main">5回中山5日</div>'
+                   '<tr><th scope="row" class="num">1<span>レース</span></th><p class="race_class">2歳新馬</p></tr>'
+                   '<tr><th scope="row" class="num">2<span>レース</span></th><p class="race_class">3歳以上</p></tr>')
+        page = ('2026年12月19日 中山2R<table summary="全着順"><tr><th>着順</th><th>枠</th>'
+                '<th>馬番</th><th>馬名</th><th>性齢</th></tr><tr><td>7</td><td>1</td><td>1</td>'
+                '<td><a href="https://db.netkeiba.com/horse/2021105801">ミアネーロ</a></td>'
+                '<td>牝5</td></tr></table>')
+        horse = dict(id=34, name='ミアネーロ', birth_year=2021, netkeiba_id='2021105801')
+        def check(card):
+            self.client.get_bytes.side_effect = [archive(HEADER), program.encode(), card.encode()]
+            return discover(self.client, [horse], date(2026, 12, 20))
+        signals, sources = check(page)
+        self.assertEqual(sources[-1]['matches'], 1)
+        self.assertEqual((signals[0]['race_id'], signals[0]['horse_id'], signals[0]['finish']),
+                         ('202606050502', 34, '7'))
+        self.assertFalse(check(page.replace('>7<', '>取消<'))[0])
+        for wrong in ['ミアネーロ', '牝5', '中山2R', '全着順']:
+            with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                check(page.replace(wrong, '別'))
+
+    def test_available_pdf_skips_extra_weekend_lookups(self):
+        self.client.get_bytes.side_effect = [archive(HEADER), b'PDF']
+        with patch('race_signals.jra_pdf_starters', return_value=[]):
+            _, sources = discover(self.client, [], date(2026, 12, 6))
+        self.assertEqual([s['name'] for s in sources], ['NAR results', 'JRA results'])
+        self.assertEqual(self.client.get_bytes.call_count, 2)
+
     def test_changed_nar_columns_fail_with_download_url(self):
         self.client.get_bytes.return_value = archive(HEADER.replace('着順', '別項目'))
         with self.assertRaises(ValueError) as caught:

@@ -633,7 +633,19 @@
     "34": {
       "attempted": "2026-12-07",
       "checked": "2026-12-07",
-      "result_date": "2026-10-11"
+      "result_date": "2026-10-11",
+      "pending": [
+        {
+          "horse_id": 34,
+          "date": "2026-12-19",
+          "course": "中山",
+          "finish": "7",
+          "race_no": "11",
+          "source": "netkeiba race",
+          "race_id": "202606050511",
+          "url": "https://race.netkeiba.com/race/result.html?race_id=202606050511"
+        }
+      ]
     },
     "37": {
       "attempted": "2026-12-07",
@@ -714,7 +726,19 @@
     "58": {
       "attempted": "2026-12-07",
       "checked": "2026-12-07",
-      "result_date": "2026-10-04"
+      "result_date": "2026-10-04",
+      "pending": [
+        {
+          "horse_id": 58,
+          "date": "2026-12-19",
+          "course": "中京",
+          "finish": "1",
+          "race_no": "11",
+          "source": "netkeiba race",
+          "race_id": "202607040511",
+          "url": "https://race.netkeiba.com/race/result.html?race_id=202607040511"
+        }
+      ]
     },
     "59": {
       "attempted": "2026-12-07",
@@ -1138,7 +1162,19 @@
     "126": {
       "attempted": "2026-12-07",
       "checked": "2026-12-07",
-      "result_date": "2026-10-25"
+      "result_date": "2026-10-25",
+      "pending": [
+        {
+          "horse_id": 126,
+          "date": "2026-12-19",
+          "course": "阪神",
+          "finish": "7",
+          "race_no": "12",
+          "source": "netkeiba race",
+          "race_id": "202609050512",
+          "url": "https://race.netkeiba.com/race/result.html?race_id=202609050512"
+        }
+      ]
     },
     "190": {
       "attempted": "2026-12-08",
@@ -1354,7 +1390,19 @@
     "151": {
       "attempted": "2026-12-08",
       "checked": "2026-12-08",
-      "result_date": "2026-10-10"
+      "result_date": "2026-10-10",
+      "pending": [
+        {
+          "horse_id": 151,
+          "date": "2026-12-19",
+          "course": "中京",
+          "finish": "10",
+          "race_no": "3",
+          "source": "netkeiba race",
+          "race_id": "202607040503",
+          "url": "https://race.netkeiba.com/race/result.html?race_id=202607040503"
+        }
+      ]
     },
     "153": {
       "attempted": "2026-12-08",
@@ -1389,7 +1437,19 @@
     "163": {
       "attempted": "2026-12-08",
       "checked": "2026-12-08",
-      "result_date": "2026-08-29"
+      "result_date": "2026-08-29",
+      "pending": [
+        {
+          "horse_id": 163,
+          "date": "2026-12-19",
+          "course": "中京",
+          "finish": "5",
+          "race_no": "3",
+          "source": "netkeiba race",
+          "race_id": "202607040503",
+          "url": "https://race.netkeiba.com/race/result.html?race_id=202607040503"
+        }
+      ]
     },
     "164": {
       "attempted": "2026-12-08",
@@ -1794,7 +1854,19 @@
     "223": {
       "attempted": "2026-12-11",
       "checked": "2026-12-11",
-      "result_date": "2026-10-24"
+      "result_date": "2026-10-24",
+      "pending": [
+        {
+          "horse_id": 223,
+          "date": "2026-12-19",
+          "course": "中京",
+          "finish": "16",
+          "race_no": "7",
+          "source": "netkeiba race",
+          "race_id": "202607040507",
+          "url": "https://race.netkeiba.com/race/result.html?race_id=202607040507"
+        }
+      ]
     },
     "225": {
       "attempted": "2026-12-11",

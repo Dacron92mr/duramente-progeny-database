@@ -52,6 +52,10 @@ class XNewsTests(unittest.TestCase):
 
     def run_post(self, url=POST, **kw):
         kw.setdefault('fetcher', official())
+        if kw.get('reviewed') and 'note' not in kw:
+            name = ('アイコンテーラー' if '/nxm7e/' in url else 'リバーライト' if kw.get('horse') == '#41'
+                    else 'Daiya' if kw.get('horse') == 'Daiya' else '热力滑翔')
+            kw['note'] = name + '在牧场的近照。'
         return x.ingest_x_post(url, data_dir=self.data, **kw)
 
     def icon_catalogue(self):
@@ -122,7 +126,11 @@ class XNewsTests(unittest.TestCase):
         self.assertEqual((pending['matched_horse_ids'], pending['reasons']), ([8], ['editor_review_required']))
         self.assertFalse(self.stored('horse_news.json', 'events'))
         event = dict(action='opened', issue=dict(number=17, title='[X 近况] 近照', body='### 原帖链接\n' + PHOTO))
-        result = self.run_post(**parse_issue(event), reviewed=True, fetcher=author)
+        issue = parse_issue(event)
+        issue.setdefault('note', '')
+        self.assertIn('missing_summary', self.run_post(**issue, reviewed=True, fetcher=author)['reasons'])
+        issue['note'] = '牧场分享了アイコンテーラー初仔的近照。'
+        result = self.run_post(**issue, reviewed=True, fetcher=author)
         self.assertEqual(result['status'], 'published')
         row, = self.stored('horse_news.json', 'events')
         self.assertEqual((row['horse_id'], row['netkeiba_id'], row['source_review']), (8, '2018104240', 'known_publisher'))
@@ -239,7 +247,7 @@ class XNewsTests(unittest.TestCase):
         self.assertEqual(x.read_json(self.data / 'horse_news/4.json', {})['36'][0]['date_kind'], 'publication')
         result = self.run_post(POST[:-1] + '3', reviewed=True, event_date='2026-01-05')
         self.assertIn('future_event_requires_planned_note', result['reasons'])
-        planned = self.run_post(POST[:-1] + '3', reviewed=True, event_date='2026-01-05', note='牧场预定在 1 月 5 日开放参观。')
+        planned = self.run_post(POST[:-1] + '3', reviewed=True, event_date='2026-01-05', note='热力滑翔所在牧场预定在 1 月 5 日开放参观。')
         self.assertEqual(planned['status'], 'published')
         scheduled = self.stored('horse_news.json', 'events')[-1]
         self.assertEqual((scheduled['date_kind'], scheduled['date'], scheduled['scheduled_for']), ('publication', '2025-12-28', '2026-01-05'))
@@ -266,7 +274,7 @@ class XNewsTests(unittest.TestCase):
         self.assertEqual(self.stored('horse_news_pending.json', 'items'), [])
 
     def test_duplicate_preserves_prior_editorial_and_legacy_id(self):
-        legacy = dict(id='phase-two-key', horse_id=36, date='2025-12-28', title='既有编辑稿',
+        legacy = dict(id='phase-two-key', horse_id=36, date='2025-12-28', netkeiba_id=HORSES[0]['netkeiba_id'], title='热力滑翔既有编辑稿',
                       source_url=POST.replace('x.com', 'twitter.com') + '?s=20', source_name='牧场')
         self.assertEqual(x.upsert_news(self.data, [legacy, legacy]), 1)
         self.assertEqual(self.run_post(reviewed=True, note='新备注')['status'], 'duplicate')
@@ -306,7 +314,7 @@ class XNewsTests(unittest.TestCase):
         self.assertIn('publisher_role_unverified', self.run_post(url, fetcher=fetcher, reviewed=True)['reasons'])
         bad = self.run_post(url, fetcher=fetcher, reviewed=True, horse='36', note='归属已核。', source_evidence=url+'?s=20')
         self.assertIn('independent_source_required', bad['reasons'])
-        good = self.run_post(url, fetcher=fetcher, reviewed=True, horse='36', note='照料方发表了它的放牧记录。',
+        good = self.run_post(url, fetcher=fetcher, reviewed=True, horse='36', note='照料方发表了热力滑翔的放牧记录。',
                              source_evidence='https://farm.example.jp/horse/36')
         self.assertEqual(good['status'], 'published')
         self.assertEqual(self.stored('horse_news.json', 'events')[0]['supporting_sources'], ['https://farm.example.jp/horse/36'])
@@ -314,7 +322,7 @@ class XNewsTests(unittest.TestCase):
     def test_only_original_body_can_bind_horse_and_verified_original_is_authority(self):
         result = self.run_post(fetcher=official('牧場です'), note='サーマルソアリング', horse='36', reviewed=True)
         self.assertIn('horse_attribution_unconfirmed', result['reasons'])
-        corroborated = self.run_post(POST[:-1] + '9', fetcher=official('牧場です'), note='牧场官网正文点名照片里的马。',
+        corroborated = self.run_post(POST[:-1] + '9', fetcher=official('牧場です'), note='牧场官网照片里的马是热力滑翔。',
                                      horse='36', source_evidence='https://farm.example.test/report', reviewed=True)
         self.assertEqual(corroborated['status'], 'published')
         bad = self.run_post(POST.replace('shiraoifarm', 'other'), reviewed=True)
@@ -339,9 +347,9 @@ class XNewsTests(unittest.TestCase):
                       reviewed=True, event_date='2025-12-27', rebuild=True)
         self.assertEqual(self.stored('updates.json', 'events')[0]['event_kind'], 'retirement')
         self.run_post(POST[:-1] + '1', event_kind='retirement', reviewed=True, event_date='2026-01-05',
-                      note='牧场预定在1月5日让它退役。')
+                      note='牧场预定在1月5日让热力滑翔退役。')
         self.assertEqual(self.stored('horse_news.json', 'events')[-1]['event_kind'], 'reported_update')
-        self.run_post(POST[:-1] + '2', event_kind='stud_arrival', reviewed=True, note='预定移往种马场。')
+        self.run_post(POST[:-1] + '2', event_kind='stud_arrival', reviewed=True, note='热力滑翔预定移往种马场。')
         self.assertEqual(self.stored('horse_news.json', 'events')[-1]['event_kind'], 'reported_update')
         with self.assertRaises(ValueError):
             self.run_post(event_kind='arbitrary')
@@ -352,8 +360,8 @@ class XNewsTests(unittest.TestCase):
         alias = dict(horse_id=36, netkeiba_id=HORSES[0]['netkeiba_id'], riding_name='ポケットロケット',
                      verified_at='2025-10-10', id='riding-36', title='馬術名の登録', date='2025-10-10',
                      source_url='https://riding.example.org/entry', source_name='馬術団体')
-        x.upsert_news(self.data, [alias, dict(alias, id='wrong-identity', riding_name='ミズイロ', netkeiba_id='wrong'),
-                                  dict(alias, id='unverified', riding_name='アオゾラ', verified_at=None)])
+        x.save_json(self.data / 'horse_news.json', dict(events=[alias, dict(alias, id='wrong-identity', riding_name='ミズイロ', netkeiba_id='wrong'),
+                                  dict(alias, id='unverified', riding_name='アオゾラ', verified_at=None)]))
         args = dict(source_text='Photo update', origin='rss', require_horse_match=True)
         matched = self.run_post(fetcher=official('ポケットロケットと障害飛越に参加しました。'), **args)
         self.assertEqual((matched['status'], matched['matched_horse_ids']), ('pending', [36]))
@@ -363,7 +371,7 @@ class XNewsTests(unittest.TestCase):
         self.assertEqual(len(self.stored('horse_news_pending.json', 'items')), 1)
         related = self.run_post(POST[:-1]+'1', fetcher=official('母：サーマルソアリング'), **args)
         self.assertIn(36, related['related_horse_ids'])
-        self.assertEqual(related['status'], 'pending')
+        self.assertEqual(related['status'], 'auto_rejected')
         default = self.run_post(POST[:-1]+'4', fetcher=official('名前のない写真です。'))
         self.assertEqual(default['status'], 'pending')
 

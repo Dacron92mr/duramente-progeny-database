@@ -172,7 +172,7 @@ class HistoryTests(unittest.TestCase):
             event_date='2025-01-02',
             published_at='2025-01-05',
             event_kind='reported_update',
-            title='练马师带它在草场散步。',
+            title='テストホース练马师带它在草场散步。',
             identity_evidence='名称、母马和本地编号吻合。',
             date_evidence='原文明记1月2日。',
             supporting_sources=['https://stud.example/notice'],
@@ -209,7 +209,7 @@ class HistoryTests(unittest.TestCase):
             rec,
             source_url='https://stud.example/auction',
             event_kind='progeny_sale',
-            title='首批孩子来到拍卖场。',
+            title='テストホース首批孩子来到拍卖场。',
         )
         self.assertEqual(history.ingest(self.root, [sale], DAY), 1)
         archived = {
@@ -224,7 +224,7 @@ class HistoryTests(unittest.TestCase):
         report = dict(horse_id=1, netkeiba_id=HORSE['netkeiba_id'], published_at='2021-05-26',
                       supporting_sources=['https://example.org/interview'],
                       date_kind='publication', event_kind='reported_update', source_url=NEWS,
-                      source_name='通信社', title='德比赛前采访。', date_evidence='报道日期。',
+                      source_name='通信社', title='テストホース德比赛前采访。', date_evidence='报道日期。',
                       identity_evidence='采访中具名且赛历一致。')
         for edit in [dict(netkeiba_id='123'), dict(event_date='2021-05-25'), dict(published_at=None), dict(date_kind='other'),
                      dict(event_kind='retirement'), dict(published_at='2031-05-26')]:
@@ -244,7 +244,7 @@ class HistoryTests(unittest.TestCase):
     def test_dated_official_record_can_omit_unknown_publication_date(self):
         report = dict(horse_id=1, netkeiba_id=HORSE['netkeiba_id'], event_date='2025-09-28',
                       event_kind='equestrian_result', source_url='https://example.org/result.pdf',
-                      source_name='赛事主办方', title='首次参加盛装舞步。', date_evidence='赛会日期见成绩表。',
+                      source_name='赛事主办方', title='テストホース首次参加盛装舞步。', date_evidence='赛会日期见成绩表。',
                       identity_evidence='竞赛原名与父母皆相符。')
         self.assertEqual(history.ingest(self.root, [report], DAY), 1)
         (entry,) = history.read(self.data / 'horse_news.json')['events']

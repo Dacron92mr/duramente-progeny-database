@@ -1,8 +1,10 @@
 import {historyNames} from './life-records.mjs';
 import { horseDamAgeBucket } from "./format.mjs";
 
+export const normalizeSearch = value => String(value ?? '').normalize('NFKC').toLowerCase().trim();
+
 export function searchText(horse) {
-  return [
+  return normalizeSearch([
     horse.name,
     horse.name_en,
     horse.hkjc_name_zh,
@@ -13,7 +15,7 @@ export function searchText(horse) {
     ...historyNames(horse,"owner"),
     ...historyNames(horse,"trainer"),
     horse.breeder,
-  ].filter(Boolean).join(" ").toLowerCase();
+  ].filter(Boolean).join(" "));
 }
 
 // The pedigree index sorts sire positions first, then dam positions by generation.
@@ -66,7 +68,7 @@ export function matchesQuickFilter(horse, quick) {
   return true;
 }
 export function filterAndSortHorses(horses, params) {
-  const search = (params.get("q") || "").trim().toLowerCase();
+  const search = normalizeSearch(params.get("q"));
   const matchesSearch = search && matchQuery(search);
   const sort = params.get("sort") || "earnings_netkeiba";
   const direction = params.get("dir") === "asc" ? "asc" : "desc";

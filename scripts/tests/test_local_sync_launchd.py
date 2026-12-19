@@ -65,6 +65,7 @@ esac
         job = plistlib.loads(self.plist.read_bytes())
         self.assertEqual(job['Label'], LABEL)
         self.assertEqual(job['StartCalendarInterval'], [
+            {'Weekday': 0, 'Hour': 11, 'Minute': 0},
             {'Weekday': 1, 'Hour': 11, 'Minute': 0}, {'Weekday': 4, 'Hour': 11, 'Minute': 0}])
         self.assertNotIn('RunAtLoad', job)
         self.assertEqual(Path(job['WorkingDirectory']), self.repo.resolve())

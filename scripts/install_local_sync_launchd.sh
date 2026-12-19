@@ -58,7 +58,7 @@ job = {
         "PATH": f"{git_dir}:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
     },
     "StartCalendarInterval": [
-        {"Weekday": day, "Hour": 11, "Minute": 0} for day in (1, 4)
+        {"Weekday": day, "Hour": 11, "Minute": 0} for day in (0, 1, 4)
     ],
     "StandardOutPath": log,
     "StandardErrorPath": log,
@@ -76,7 +76,7 @@ if [[ $loaded == true ]]; then launchctl bootout "$service"; fi
 mv -- "$stage/new" "$plist"
 if launchctl enable "$service" && launchctl bootstrap "$domain" "$plist"; then
   launchctl print "$service" >/dev/null
-  echo "Installed $service for Monday and Thursday at 11:00 local time. Log: $log"
+  echo "Installed $service for Sunday, Monday and Thursday at 11:00 local time. Log: $log"
 else
   if [[ -f $stage/previous ]]; then
     mv -- "$stage/previous" "$plist"

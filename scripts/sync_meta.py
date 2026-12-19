@@ -99,7 +99,7 @@ def summarize(report, previous, run_url, event=None):
     else:
         jra = ('skipped', '本轮未核对官方赛果')
     sources.append({'name': 'JRA', 'status': jra[0], 'detail': jra[1]})
-    for name in ('JRA results', 'NAR results', 'netkeiba sire'):
+    for name in ('JRA results', 'NAR results', 'netkeiba sire', 'netkeiba race'):
         items = [r for r in report.get('discovery_sources', []) if r['name'] == name]
         if not items: continue
         statuses = {r['status'] for r in items}
@@ -110,6 +110,8 @@ def summarize(report, previous, run_url, event=None):
             status = 'fallback'
             count = sum(d.get('status') == 'unreadable' for r in items for d in r.get('documents', []))
             detail = f'{count} 份成绩表文字无法识别，已按 JRA 赛程匹配备用出赛名单。'
+        if name == 'netkeiba race':
+            detail = f'赛场完赛页匹配 {matches} 条，逐马复核后收录。' if status == 'ok' else '部分周末完赛页尚未取得，保留后续复核。'
         if name == 'netkeiba sire':
             detail = f'产驹出赛表匹配 {matches} 条，逐马复核后才收录。' if status == 'ok' else '备用名单覆盖不全，将在下轮补查。'
         sources.append({'name': name, 'status': status, 'detail': detail})

@@ -13,6 +13,7 @@ for attempt in 1 2 3 4 5; do
   echo "收录结果 · $status" >> "$GITHUB_STEP_SUMMARY"
   jq -c '{post_id,source_url,horse_id,matched_horse_ids,reasons}' "$RUNNER_TEMP/x-result.json" >> "$GITHUB_STEP_SUMMARY"
   git add -- data
+  if [[ -f .github/sync/news_decisions.json ]]; then git add -- .github/sync/news_decisions.json; fi
   if git diff --cached --quiet; then break; fi
   python -m unittest discover -s scripts/tests -p 'test_ingest_x_news.py' -q
   git diff --cached --check

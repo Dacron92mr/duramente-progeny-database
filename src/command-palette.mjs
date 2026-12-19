@@ -1,3 +1,4 @@
+import { normalizeSearch as normalize } from './filtering.mjs';
 import { escapeHtml } from './format.mjs';
 import { historyNames } from './life-records.mjs';
 import { achievementBadge } from './racing-ui.mjs';
@@ -7,7 +8,7 @@ const views = [
   ['产驹列表', 'progeny'], ['种牡马生涯', 'sire'], ['血统分析', 'pedigree'],
   ['生产与繁殖', 'production'], ['赛马场', 'racecourse'],
 ];
-const normalize = value => String(value ?? '').normalize('NFKC').toLowerCase().trim();
+
 
 const courseAliases = {
   '東京':'东京 東京競馬場 Tokyo', '中山':'Nakayama', '京都':'Kyoto', '阪神':'Hanshin',

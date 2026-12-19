@@ -1,13 +1,13 @@
 {
   "summary": {
-    "overall_awd": 1587.2,
+    "overall_awd": 1587.4,
     "turf_awd": 1884.9,
-    "dirt_awd": 1460.0,
-    "overall_wins": 1284,
+    "dirt_awd": 1460.4,
+    "overall_wins": 1285,
     "synthetic_wins": 1,
     "synthetic_awd": 1600.0,
     "turf_wins": 384,
-    "dirt_wins": 899
+    "dirt_wins": 900
   },
   "by_crop": [
     {
@@ -33,10 +33,10 @@
     },
     {
       "label": "2021",
-      "overall_awd": 1622.0,
+      "overall_awd": 1623.0,
       "turf_awd": 1943.9,
-      "dirt_awd": 1455.2,
-      "wins": 167
+      "dirt_awd": 1458.3,
+      "wins": 168
     },
     {
       "label": "2022",
@@ -197,9 +197,9 @@
       "dirt_awd": 2000.0,
       "di": 1.93,
       "cd": 0.64,
-      "race_stamina_percentile": 0.879,
+      "race_stamina_percentile": 0.88,
       "pedigree_stamina_percentile": 0.04,
-      "stamina_gap": 0.83878505
+      "stamina_gap": 0.84034268
     },
     {
       "horse_id": 74,
@@ -211,9 +211,9 @@
       "dirt_awd": null,
       "di": 2.16,
       "cd": 0.6,
-      "race_stamina_percentile": 0.879,
+      "race_stamina_percentile": 0.88,
       "pedigree_stamina_percentile": 0.04,
-      "stamina_gap": 0.83800623
+      "stamina_gap": 0.83956386
     },
     {
       "horse_id": 44,
@@ -295,9 +295,9 @@
       "dirt_awd": null,
       "di": 1.93,
       "cd": 0.59,
-      "race_stamina_percentile": 0.843,
+      "race_stamina_percentile": 0.844,
       "pedigree_stamina_percentile": 0.059,
-      "stamina_gap": 0.7834891
+      "stamina_gap": 0.78504673
     },
     {
       "horse_id": 358,
@@ -365,9 +365,9 @@
       "dirt_awd": null,
       "di": 1.89,
       "cd": 0.46,
-      "race_stamina_percentile": 0.879,
+      "race_stamina_percentile": 0.88,
       "pedigree_stamina_percentile": 0.136,
-      "stamina_gap": 0.74221184
+      "stamina_gap": 0.74376947
     },
     {
       "horse_id": 318,
@@ -608,6 +608,20 @@
       "stamina_gap": 0.66510903
     },
     {
+      "horse_id": 2,
+      "name": "スターズオンアース",
+      "hkjc_name_zh": "星映天下",
+      "wins": 3,
+      "overall_awd": 1933.3,
+      "turf_awd": 1933.3,
+      "dirt_awd": null,
+      "di": 1.6,
+      "cd": 0.46,
+      "race_stamina_percentile": 0.844,
+      "pedigree_stamina_percentile": 0.191,
+      "stamina_gap": 0.65342679
+    },
+    {
       "horse_id": 474,
       "name": "アイドゥーテーラー",
       "hkjc_name_zh": null,
@@ -620,20 +634,6 @@
       "race_stamina_percentile": 0.251,
       "pedigree_stamina_percentile": 0.903,
       "stamina_gap": -0.65264798
-    },
-    {
-      "horse_id": 2,
-      "name": "スターズオンアース",
-      "hkjc_name_zh": "星映天下",
-      "wins": 3,
-      "overall_awd": 1933.3,
-      "turf_awd": 1933.3,
-      "dirt_awd": null,
-      "di": 1.6,
-      "cd": 0.46,
-      "race_stamina_percentile": 0.843,
-      "pedigree_stamina_percentile": 0.191,
-      "stamina_gap": 0.65186916
     },
     {
       "horse_id": 152,
@@ -939,9 +939,9 @@
       "dirt_awd": null,
       "di": 1.57,
       "cd": 0.39,
-      "race_stamina_percentile": 0.843,
+      "race_stamina_percentile": 0.844,
       "pedigree_stamina_percentile": 0.298,
-      "stamina_gap": 0.54517134
+      "stamina_gap": 0.54672897
     },
     {
       "horse_id": 153,
@@ -953,9 +953,9 @@
       "dirt_awd": null,
       "di": 1.55,
       "cd": 0.36,
-      "race_stamina_percentile": 0.879,
+      "race_stamina_percentile": 0.88,
       "pedigree_stamina_percentile": 0.336,
-      "stamina_gap": 0.54283489
+      "stamina_gap": 0.54439252
     },
     {
       "horse_id": 35,
@@ -967,9 +967,9 @@
       "dirt_awd": null,
       "di": 1.33,
       "cd": 0.43,
-      "race_stamina_percentile": 0.879,
+      "race_stamina_percentile": 0.88,
       "pedigree_stamina_percentile": 0.337,
-      "stamina_gap": 0.54127726
+      "stamina_gap": 0.54283489
     },
     {
       "horse_id": 159,
@@ -1429,9 +1429,9 @@
       "dirt_awd": null,
       "di": 1.22,
       "cd": 0.4,
-      "race_stamina_percentile": 0.879,
+      "race_stamina_percentile": 0.88,
       "pedigree_stamina_percentile": 0.429,
-      "stamina_gap": 0.44937695
+      "stamina_gap": 0.45093458
     },
     {
       "horse_id": 173,
@@ -1499,9 +1499,9 @@
       "dirt_awd": 1933.3,
       "di": 1.4,
       "cd": 0.33,
-      "race_stamina_percentile": 0.843,
+      "race_stamina_percentile": 0.844,
       "pedigree_stamina_percentile": 0.422,
-      "stamina_gap": 0.42056075
+      "stamina_gap": 0.42211838
     },
     {
       "horse_id": 473,
@@ -1980,6 +1980,20 @@
       "stamina_gap": 0.34579439
     },
     {
+      "horse_id": 89,
+      "name": "ジョイエッロ",
+      "hkjc_name_zh": null,
+      "wins": 2,
+      "overall_awd": 2000.0,
+      "turf_awd": 2000.0,
+      "dirt_awd": null,
+      "di": 1.15,
+      "cd": 0.36,
+      "race_stamina_percentile": 0.88,
+      "pedigree_stamina_percentile": 0.535,
+      "stamina_gap": 0.34501558
+    },
+    {
       "horse_id": 22,
       "name": "ファイアンクランツ",
       "hkjc_name_zh": "祝福花環",
@@ -2020,20 +2034,6 @@
       "race_stamina_percentile": 0.537,
       "pedigree_stamina_percentile": 0.193,
       "stamina_gap": 0.34423676
-    },
-    {
-      "horse_id": 89,
-      "name": "ジョイエッロ",
-      "hkjc_name_zh": null,
-      "wins": 2,
-      "overall_awd": 2000.0,
-      "turf_awd": 2000.0,
-      "dirt_awd": null,
-      "di": 1.15,
-      "cd": 0.36,
-      "race_stamina_percentile": 0.879,
-      "pedigree_stamina_percentile": 0.535,
-      "stamina_gap": 0.34345794
     },
     {
       "horse_id": 164,
@@ -2148,6 +2148,20 @@
       "stamina_gap": 0.31697819
     },
     {
+      "horse_id": 169,
+      "name": "オヤノナナヒカリ",
+      "hkjc_name_zh": null,
+      "wins": 2,
+      "overall_awd": 1950.0,
+      "turf_awd": null,
+      "dirt_awd": 1950.0,
+      "di": 1.18,
+      "cd": 0.33,
+      "race_stamina_percentile": 0.855,
+      "pedigree_stamina_percentile": 0.539,
+      "stamina_gap": 0.31619938
+    },
+    {
       "horse_id": 300,
       "name": "サユリバナ",
       "hkjc_name_zh": null,
@@ -2216,20 +2230,6 @@
       "race_stamina_percentile": 0.405,
       "pedigree_stamina_percentile": 0.718,
       "stamina_gap": -0.31308411
-    },
-    {
-      "horse_id": 169,
-      "name": "オヤノナナヒカリ",
-      "hkjc_name_zh": null,
-      "wins": 2,
-      "overall_awd": 1950.0,
-      "turf_awd": null,
-      "dirt_awd": 1950.0,
-      "di": 1.18,
-      "cd": 0.33,
-      "race_stamina_percentile": 0.852,
-      "pedigree_stamina_percentile": 0.539,
-      "stamina_gap": 0.31308411
     },
     {
       "horse_id": 76,
@@ -2596,20 +2596,6 @@
       "stamina_gap": -0.25389408
     },
     {
-      "horse_id": 58,
-      "name": "ミスタージーティー",
-      "hkjc_name_zh": "跑車男兒",
-      "wins": 2,
-      "overall_awd": 2000.0,
-      "turf_awd": 2000.0,
-      "dirt_awd": null,
-      "di": 1.09,
-      "cd": 0.29,
-      "race_stamina_percentile": 0.879,
-      "pedigree_stamina_percentile": 0.625,
-      "stamina_gap": 0.25389408
-    },
-    {
       "horse_id": 71,
       "name": "メンアットワーク",
       "hkjc_name_zh": null,
@@ -2874,6 +2860,20 @@
       "race_stamina_percentile": 0.472,
       "pedigree_stamina_percentile": 0.251,
       "stamina_gap": 0.2211838
+    },
+    {
+      "horse_id": 58,
+      "name": "ミスタージーティー",
+      "hkjc_name_zh": "跑車男兒",
+      "wins": 3,
+      "overall_awd": 1933.3,
+      "turf_awd": 2000.0,
+      "dirt_awd": 1800.0,
+      "di": 1.09,
+      "cd": 0.29,
+      "race_stamina_percentile": 0.844,
+      "pedigree_stamina_percentile": 0.625,
+      "stamina_gap": 0.21962617
     },
     {
       "horse_id": 392,
@@ -3347,9 +3347,9 @@
       "dirt_awd": null,
       "di": 1.0,
       "cd": 0.25,
-      "race_stamina_percentile": 0.879,
+      "race_stamina_percentile": 0.88,
       "pedigree_stamina_percentile": 0.718,
-      "stamina_gap": 0.16043614
+      "stamina_gap": 0.16199377
     },
     {
       "horse_id": 113,
@@ -3408,6 +3408,20 @@
       "stamina_gap": 0.14485981
     },
     {
+      "horse_id": 47,
+      "name": "マリアイリダータ",
+      "hkjc_name_zh": "冠軍戰衣",
+      "wins": 5,
+      "overall_awd": 1960.0,
+      "turf_awd": 1960.0,
+      "dirt_awd": null,
+      "di": 1.0,
+      "cd": 0.25,
+      "race_stamina_percentile": 0.86,
+      "pedigree_stamina_percentile": 0.718,
+      "stamina_gap": 0.14174455
+    },
+    {
       "horse_id": 179,
       "name": "ミッキーストライク",
       "hkjc_name_zh": "覓奇好球",
@@ -3448,20 +3462,6 @@
       "race_stamina_percentile": 0.57,
       "pedigree_stamina_percentile": 0.429,
       "stamina_gap": 0.14096573
-    },
-    {
-      "horse_id": 47,
-      "name": "マリアイリダータ",
-      "hkjc_name_zh": "冠軍戰衣",
-      "wins": 5,
-      "overall_awd": 1960.0,
-      "turf_awd": 1960.0,
-      "dirt_awd": null,
-      "di": 1.0,
-      "cd": 0.25,
-      "race_stamina_percentile": 0.857,
-      "pedigree_stamina_percentile": 0.718,
-      "stamina_gap": 0.13862928
     },
     {
       "horse_id": 107,
@@ -3590,6 +3590,20 @@
       "stamina_gap": -0.12694704
     },
     {
+      "horse_id": 43,
+      "name": "インペリアルライン",
+      "hkjc_name_zh": "皇統",
+      "wins": 3,
+      "overall_awd": 1966.7,
+      "turf_awd": null,
+      "dirt_awd": 1966.7,
+      "di": 1.1,
+      "cd": 0.18,
+      "race_stamina_percentile": 0.863,
+      "pedigree_stamina_percentile": 0.738,
+      "stamina_gap": 0.12461059
+    },
+    {
       "horse_id": 158,
       "name": "フレーズメーカー",
       "hkjc_name_zh": null,
@@ -3632,18 +3646,18 @@
       "stamina_gap": 0.12305296
     },
     {
-      "horse_id": 43,
-      "name": "インペリアルライン",
-      "hkjc_name_zh": "皇統",
-      "wins": 3,
-      "overall_awd": 1966.7,
-      "turf_awd": null,
-      "dirt_awd": 1966.7,
-      "di": 1.1,
-      "cd": 0.18,
-      "race_stamina_percentile": 0.86,
-      "pedigree_stamina_percentile": 0.738,
-      "stamina_gap": 0.12149533
+      "horse_id": 129,
+      "name": "ワンデイモア",
+      "hkjc_name_zh": null,
+      "wins": 2,
+      "overall_awd": 2000.0,
+      "turf_awd": 2000.0,
+      "dirt_awd": null,
+      "di": 1.0,
+      "cd": 0.21,
+      "race_stamina_percentile": 0.88,
+      "pedigree_stamina_percentile": 0.758,
+      "stamina_gap": 0.12227414
     },
     {
       "horse_id": 154,
@@ -3658,20 +3672,6 @@
       "race_stamina_percentile": 0.62,
       "pedigree_stamina_percentile": 0.741,
       "stamina_gap": -0.12149533
-    },
-    {
-      "horse_id": 129,
-      "name": "ワンデイモア",
-      "hkjc_name_zh": null,
-      "wins": 2,
-      "overall_awd": 2000.0,
-      "turf_awd": 2000.0,
-      "dirt_awd": null,
-      "di": 1.0,
-      "cd": 0.21,
-      "race_stamina_percentile": 0.879,
-      "pedigree_stamina_percentile": 0.758,
-      "stamina_gap": 0.12071651
     },
     {
       "horse_id": 10,
@@ -3716,20 +3716,6 @@
       "stamina_gap": 0.1152648
     },
     {
-      "horse_id": 61,
-      "name": "エンパイアウエスト",
-      "hkjc_name_zh": "帝國高腰",
-      "wins": 4,
-      "overall_awd": 1950.0,
-      "turf_awd": 1950.0,
-      "dirt_awd": null,
-      "di": 0.66,
-      "cd": -0.13,
-      "race_stamina_percentile": 0.852,
-      "pedigree_stamina_percentile": 0.967,
-      "stamina_gap": -0.11448598
-    },
-    {
       "horse_id": 117,
       "name": "ヒドゥンキング",
       "hkjc_name_zh": null,
@@ -3742,6 +3728,20 @@
       "race_stamina_percentile": 0.653,
       "pedigree_stamina_percentile": 0.539,
       "stamina_gap": 0.11370717
+    },
+    {
+      "horse_id": 61,
+      "name": "エンパイアウエスト",
+      "hkjc_name_zh": "帝國高腰",
+      "wins": 4,
+      "overall_awd": 1950.0,
+      "turf_awd": 1950.0,
+      "dirt_awd": null,
+      "di": 0.66,
+      "cd": -0.13,
+      "race_stamina_percentile": 0.855,
+      "pedigree_stamina_percentile": 0.967,
+      "stamina_gap": -0.11137072
     },
     {
       "horse_id": 449,
@@ -3893,9 +3893,9 @@
       "dirt_awd": null,
       "di": 1.0,
       "cd": 0.17,
-      "race_stamina_percentile": 0.879,
+      "race_stamina_percentile": 0.88,
       "pedigree_stamina_percentile": 0.798,
-      "stamina_gap": 0.08099688
+      "stamina_gap": 0.08255452
     },
     {
       "horse_id": 105,

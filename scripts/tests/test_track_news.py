@@ -149,7 +149,7 @@ class NewsTrackingTests(unittest.TestCase):
         pending, = read(self.root / 'data/horse_news_pending.json', {})['items']
         self.assertEqual((pending['matched_horse_ids'], pending['origins']), ([8], ['watch']))
         self.assertEqual(read(self.root / 'data/horse_news.json', {})['events'][0]['id'], 'old')
-        x.ingest_x_post(url, data_dir=self.root/'data', reviewed=True, fetcher=lambda u: post)
+        x.ingest_x_post(url, data_dir=self.root/'data', reviewed=True, note='アイコンテーラー初仔的近照。', fetcher=lambda u: post)
         later = collect(self.root, download=download, now=stamp, days=15)
         self.assertEqual([p['url'] for p in later['x']], ['https://x.com/nxm7e/status/2130239417801707556'])
         with patch.object(x, 'fetch_metadata', return_value=dict(post, text='牧場で撮った風景')):
@@ -335,7 +335,7 @@ class NewsTrackingTests(unittest.TestCase):
         scan = collect(self.root, download=self.fetch, now=NOW)
         apply(self.root, scan)
         row = next(r for r in scan['media'] if 'google.com' in r['source_url'])
-        args = (self.root, row['id'], 1, '牧场确认种牡马已到场。')
+        args = (self.root, row['id'], 1, '牧场确认シュガークン已到场。')
         with self.assertRaises(ValueError):
             review(*args, event_date='2026-12-01')
         with self.assertRaises(ValueError):
@@ -366,7 +366,7 @@ class NewsTrackingTests(unittest.TestCase):
                     self.root,
                     row['id'],
                     2,
-                    '繁殖牧场发来近照。',
+                    '繁殖牧场发来サーマルソアリング的近照。',
                     publication_only=True,
                     source_url='https://stud.test/notice',
                     source_name='牧场',

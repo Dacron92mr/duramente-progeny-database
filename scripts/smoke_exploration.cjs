@@ -11,7 +11,8 @@ const { chromium } = require('playwright');
     await page.goto(base);
     await page.locator('#horseRows [data-id]').first().waitFor();
     const input = page.getByRole('combobox', { name: '搜索马名、页面或筛选' });
-    for (const [term, expected] of [['Titleholder', 'タイトルホルダー'], ['更新履历', '更新履历']]) {
+    for (const [term, expected] of [['Titleholder', 'タイトルホルダー'], ['アイコンＴ', 'アイコンテーラー'],
+                                    ['ﾎﾟｹｯﾄﾛｹｯﾄ', 'ケルボヌール'], ['ソクちゃま', 'ソクラテス'], ['更新履历', '更新履历']]) {
       await page.keyboard.press('Control+k');
       await input.fill(term);
       await page.getByRole('option').filter({ hasText: expected }).first().waitFor();

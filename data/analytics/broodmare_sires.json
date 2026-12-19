@@ -782,14 +782,14 @@
     "graded_winners": 0,
     "stakes_winners": 1,
     "g1_winners": 0,
-    "total_earnings": 11720.6,
+    "total_earnings": 13617.9,
     "representatives": [
       {
         "name": "ミスタージーティー",
         "hkjc_name_zh": "跑車男兒",
         "achievement_class": "Listed",
         "major_win": "24'若葉S(L)",
-        "earnings": 5876.1
+        "earnings": 7773.4
       }
     ],
     "runner_rate": 0.8,
@@ -798,12 +798,12 @@
     "graded_foal_rate": 0.0,
     "graded_runner_rate": 0.0,
     "g1_foal_rate": 0.0,
-    "avg_earnings_per_foal": 2344.1,
-    "avg_earnings_per_runner": 2930.2,
+    "avg_earnings_per_foal": 2723.6,
+    "avg_earnings_per_runner": 3404.5,
     "median_earnings_per_runner": 2922.2,
     "earnings_q25": 0.0,
     "earnings_q75": 5763.7,
-    "max_earnings": 5876.1
+    "max_earnings": 7773.4
   },
   {
     "label": "Tapit",
@@ -2124,7 +2124,7 @@
     "graded_winners": 0,
     "stakes_winners": 0,
     "g1_winners": 0,
-    "total_earnings": 4392.0,
+    "total_earnings": 4474.0,
     "representatives": [],
     "runner_rate": 1.0,
     "winner_foal_rate": 1.0,
@@ -2132,12 +2132,12 @@
     "graded_foal_rate": 0.0,
     "graded_runner_rate": 0.0,
     "g1_foal_rate": 0.0,
-    "avg_earnings_per_foal": 2196.0,
-    "avg_earnings_per_runner": 2196.0,
-    "median_earnings_per_runner": 2196.0,
-    "earnings_q25": 1919.0,
-    "earnings_q75": 2473.0,
-    "max_earnings": 2750.0
+    "avg_earnings_per_foal": 2237.0,
+    "avg_earnings_per_runner": 2237.0,
+    "median_earnings_per_runner": 2237.0,
+    "earnings_q25": 1939.5,
+    "earnings_q75": 2534.5,
+    "max_earnings": 2832.0
   },
   {
     "label": "Curlin",

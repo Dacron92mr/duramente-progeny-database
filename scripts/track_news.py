@@ -14,6 +14,8 @@ from urllib.parse import urlsplit
 from build_updates import build, save
 from news_kinds import EDITORIAL_KINDS
 from x_watch import watch_batch
+from news_names import validate_brief
+from news_rating import DECISIONS, assess, bucket, decision_key, record_decision, score_post
 from news_feeds import (
     PUBLISHERS,
     JST,
@@ -258,6 +260,15 @@ def collect(root, raw_x='', *, download=fetch, now=None, days=7, horse_ids=None)
     )
 
 
+def candidates(root):
+    """Names for discovery may include a documented riding name, never search-only nicknames."""
+    from ingest_x_news import riding_aliases
+    horses = read(root / 'data/horses.json', [])
+    catalog = read(root / 'data/horse_news.json', {})['events']
+    aliases = riding_aliases(horses, catalog)
+    return {h['id']: dict(h, riding_names=aliases.get(h['id'], ())) for h in horses}
+
+
 def merge_media(root, entries):
     catalog = read(root / 'data/horse_news.json', {})['events']
     known = {
@@ -278,17 +289,79 @@ def merge_media(root, entries):
             prior['topics'] = sorted(set(prior['topics']) | set(row['topics']))
     # On replay, an article already reviewed for one horse may still be about another.
     result = []
+    roster = candidates(root)
+    log = read(root / DECISIONS, {})
+    initial = len(log)
     for row in queue.values():
-        ids = [
-            hid
-            for hid in row['horse_ids']
-            if (hid, row['source_url']) not in known and hid not in resolved.get(row['id'], [])
-        ]
-        if ids:
-            result.append(dict(row, horse_ids=ids))
-    previous['items'] = sorted(result, key=lambda r: r['id'])
+        ratings = {}
+        for hid in row['horse_ids']:
+            if ((hid, row['source_url']) in known or hid in resolved.get(row['id'], [])
+                    or decision_key(row, hid) in log):
+                continue
+            rating = assess(row, roster[hid], catalog)
+            if rating['status'] == 'auto_rejected':
+                record_decision(log, row, hid, rating)
+            else:
+                ratings[str(hid)] = rating
+        if ratings:
+            result.append(bucket(dict(row, horse_ids=list(map(int, ratings))), ratings))
+    if len(log) != initial:
+        write(root / DECISIONS, log)
+    previous['items'] = sorted(result, key=lambda r: (-r['score'], r['id']))
     write(root / MEDIA_QUEUE, previous)
     return len({r['id'] for r in result} - before), len(result)
+
+
+def rescore(root):
+    """Reclassify both existing queues without a network request or a public news write."""
+    from ingest_x_news import data_lock, refresh_pending_count
+    from collections import Counter
+    data = root / 'data'
+    with data_lock(data):
+        before = set(read(root / DECISIONS, {}))
+        merge_media(root, [])
+        roster = candidates(root)
+        events = read(data / 'horse_news.json', {})['events']
+        log = read(root / DECISIONS, {})
+        pending = read(data / 'horse_news_pending.json', {'items': []})
+        pending['items'] = [kept for r in pending['items'] if (kept := score_post(r, roster, events, log))]
+        if set(log) != before:
+            write(root / DECISIONS, log)
+        write(data / 'horse_news_pending.json', pending)
+        refresh_pending_count(data, pending['items'])
+        rows = read(root / MEDIA_QUEUE, {})['items'] + pending['items']
+        return dict(Counter(r.get('status', 'awaiting_source') for r in rows),
+                    auto_rejected=len(set(log) - before))
+
+
+def reject(root, key, horse_id, reason, *, second=None):
+    """Resolve only the reviewed horse. Siblings and shared posts remain independent."""
+    from ingest_x_news import data_lock, refresh_pending_count
+    if not reason.strip():
+        raise ValueError('provide a review reason')
+    path = root / ('data/horse_news_pending.json' if key.startswith('x-') else MEDIA_QUEUE)
+    with data_lock(root / 'data'):
+        log = read(root / DECISIONS, {})
+        if f'{key}:{horse_id}' in log:
+            return 'duplicate'
+        state = read(path, {'items': []})
+        row = next((r for r in state['items'] if r['id'] == key), None)
+        if not row or str(horse_id) not in row.get('ratings', {}):
+            raise ValueError('unknown candidate and horse')
+        first = row['ratings'].pop(str(horse_id))
+        second = second or assess(row, candidates(root).get(horse_id, {}),
+                        read(root / 'data/horse_news.json', {})['events'], reject_reason=reason)
+        record_decision(log, row, horse_id, first, second=second, reason=reason)
+        if not row['ratings']:
+            state['items'].remove(row)
+        else:
+            field = 'unreviewed_horse_ids' if key.startswith('x-') else 'horse_ids'
+            row[field] = list(map(int, row['ratings']))
+            row.update(bucket(row, row['ratings']))
+        write(root / DECISIONS, log)
+        write(path, state)
+        refresh_pending_count(root / 'data', read(root / 'data/horse_news_pending.json', {'items': []})['items'])
+    return 'rejected'
 
 
 def apply(root, scan):
@@ -363,7 +436,7 @@ def review(
     queue_state = read(root / MEDIA_QUEUE, {'items': []})
     queue = queue_state['items']
     existing = read(root / 'data/horse_news.json', {})['events']
-    if horse_id in queue_state.get('resolved', {}).get(key, []) or any(
+    if f'{key}:{horse_id}' in read(root / DECISIONS, {}) or horse_id in queue_state.get('resolved', {}).get(key, []) or any(
         e.get('discovery_id') == key and e['horse_id'] == horse_id for e in existing
     ):
         build(root, datetime.now(JST).date().isoformat())
@@ -378,7 +451,7 @@ def review(
         raise ValueError('provide a summary and either the actual event date or publication-only')
     pub = published_at or row['published_at']
     url = source_url or row['source_url']
-    if not safe_web(url) or urlsplit(url).scheme != 'https' or urlsplit(url).hostname == 'news.google.com':
+    if not safe_web(url) or urlsplit(url).scheme != 'https' or urlsplit(url).hostname in {'news.google.com', 'news.yahoo.co.jp'}:
         raise ValueError('enter the original publisher URL after checking the article')
     day = date.fromisoformat(pub if publication_only else event_date)
     today = datetime.now(JST).date()
@@ -391,6 +464,13 @@ def review(
         and not source_name.strip()
     ):
         raise ValueError('name the publisher of the verified original')
+    validate_brief(summary, h, catalogue=read(root / 'data/horses.json', []))
+    if urlsplit(url).hostname in ('x.com','twitter.com','www.x.com','www.twitter.com'):
+        raise ValueError('verify X originals via the X importer')
+    first = row.get('ratings', {}).get(str(horse_id)) or assess(row, h, existing)
+    second = assess(row, h, existing, checked=summary, evidence=True)
+    if second['status'] != 'auto_ready':
+        return reject(root, key, horse_id, '复核后未达到发布分数', second=second)
     entry = dict(
         id=f'{lead_id(url)}-{horse_id}',
         horse_id=horse_id,
@@ -428,6 +508,11 @@ def review(
         inserted = 0
     else:
         inserted = upsert_news(root / 'data', [entry])
+    with data_lock(root / 'data'):
+        log = read(root / DECISIONS, {})
+        record_decision(log, row, horse_id, first, second=second, reason='verified_original',
+                        status='published' if inserted else 'duplicate', url=url)
+        write(root / DECISIONS, log)
     build(root, today.isoformat())
     finish_review(root)
     return 'published' if inserted else 'duplicate'
@@ -453,13 +538,18 @@ def corroborate(root, key, horse_id, existing_id, source_url=''):
             if (
                 not safe_web(url)
                 or urlsplit(url).scheme != 'https'
-                or urlsplit(url).hostname == 'news.google.com'
+                or urlsplit(url).hostname in {'news.google.com', 'news.yahoo.co.jp'}
             ):
                 raise ValueError('verify and provide the original publisher URL')
             changed = url not in links
             if changed:
                 entry.setdefault('supporting_sources', []).append(url)
                 write(data / 'horse_news.json', news)
+            log = read(root / DECISIONS, {})
+            first = candidate.get('ratings', {}).get(str(horse_id))
+            if first:
+                record_decision(log, candidate, horse_id, first, status='corroborated', reason=existing_id, url=url)
+                write(root / DECISIONS, log)
             if url != candidate['source_url']:
                 resolutions = state.setdefault('resolved', {})
                 resolutions[key] = sorted(set(resolutions.get(key, [])) | {horse_id})
@@ -493,6 +583,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT)
     commands = parser.add_subparsers(dest='command', required=True)
+    commands.add_parser('rescore')
+    exclude = commands.add_parser('reject')
+    exclude.add_argument('--candidate', required=True)
+    exclude.add_argument('--horse-id', type=int, required=True)
+    exclude.add_argument('--reason', required=True)
     scan = commands.add_parser('collect')
     scan.add_argument('--out', required=True, type=Path)
     scan.add_argument('--days', type=int, default=7)
@@ -522,6 +617,10 @@ def main():
         )
         write(args.out, result)
         result = {k: result[k] for k in ('start', 'end', 'scanned_horses', 'keyword_horses', 'sources')}
+    elif args.command == 'rescore':
+        result = rescore(args.root)
+    elif args.command == 'reject':
+        result = reject(args.root, args.candidate, args.horse_id, args.reason)
     elif args.command == 'apply':
         result = apply(args.root, read(args.input, {}))
     elif args.command == 'corroborate':

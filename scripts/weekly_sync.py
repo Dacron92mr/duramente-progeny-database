@@ -342,12 +342,12 @@ def refresh(args):
                     if mode != 'manual':
                         for signal in ledger.get(str(horse['id']), {}).get('pending', []):
                             matches = [r for r in races if (r.get('race_date') or '').replace('/','-') == signal['date']]
-                            if signal.get('source') == 'netkeiba sire':
+                            if signal.get('source') in ('netkeiba sire', 'netkeiba race'):
                                 race_id = signal['race_id']
                                 matches = [r for r in matches if r['race_id'] == race_id]
                                 if matches and not all(any(r['race_id'] == race_id for r in rows)
                                                        for rows in (races_static, dynamic)):
-                                    raise PendingOfficialResult('sire index race missing from one horse history')
+                                    raise PendingOfficialResult('indexed race missing from one horse history')
                             if signal.get('course'):
                                 matches = [r for r in matches if signal['course'] in (r.get('meeting') or '')]
                             if signal.get('finish', '').isdigit():

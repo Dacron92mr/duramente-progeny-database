@@ -19,6 +19,8 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from news_kinds import EDITORIAL_KINDS
 from x_observations import farm_mentions, name_matcher, pedigree_mention
 from x_watch import WATCHES, call_name_leads
+from news_names import validate_brief
+from news_rating import DECISIONS, PHOTO, assess, record_decision, score_post, source_digest
 
 ROOT = Path(__file__).resolve().parents[1]
 JST = timezone(timedelta(hours=9))
@@ -212,6 +214,7 @@ def archived_statuses(rows):
 def _insert(data_dir, records):
     path = data_dir / 'horse_news.json'
     data = read_json(path, {'events': []})
+    roster = {h['id']: h for h in read_json(data_dir / 'horses.json', [])}
     ids = {row['id']: row for row in data['events']}
     social = archived_statuses(data['events'])
     count = 0
@@ -224,6 +227,11 @@ def _insert(data_dir, records):
         key = x_identity(row)
         if old or key and key in social:
             continue
+        profile = roster.get(row['horse_id'])
+        if not profile or (profile.get('netkeiba_id') and profile['netkeiba_id'] != row.get('netkeiba_id')):
+            raise ValueError('news identity mismatch')
+        validate_brief(row['title'], profile, catalogue=roster.values(),
+                       personal=row.get('category') == 'x' and row.get('source_handle', '').lstrip('@').lower() not in KNOWN_PUBLISHERS)
         row = dict(row)
         if row.get('date_kind') in ('event', 'publication') and 'historical' not in row and row.get('verified_at'):
             when = row['published_at'] if row['date_kind'] == 'publication' else row['event_date']
@@ -404,7 +412,7 @@ def ingest_x_post(url, *, data_dir, note='', horse='', event_date='', reviewed=F
     # Only oEmbed can vouch for the author. A pasted URL, RSS caption, editor's
     # note or quoted post must never activate another account's shorthand.
     same_author = not supplied_handle or supplied_handle.casefold() == author.casefold()
-    roster = {int(h['id']): h for h in horses}
+    roster = {int(h['id']): dict(h, riding_names=aliases.get(h['id'], ())) for h in horses}
     captions = {}
     leads = {}
     media_only = False
@@ -458,8 +466,8 @@ def ingest_x_post(url, *, data_dir, note='', horse='', event_date='', reviewed=F
             same_post = False
         if same_post:
             reasons.append('independent_source_required')
-    title = note or snippet(text)
-    if not title:
+    title = note
+    if not title and (reviewed or not snippet(text)):
         reasons.append('missing_summary')
     result = {'post_id': identifier, 'source_url': metadata['url'] if metadata else link,
               'matched_horse_ids': sorted(direct), 'related_horse_ids': sorted(family),
@@ -478,7 +486,14 @@ def ingest_x_post(url, *, data_dir, note='', horse='', event_date='', reviewed=F
         pending = read_json(pending_path, {'items': []})
         pending_id = f'x-{identifier}'
         previous = next((row for row in pending['items'] if row['id'] == pending_id), None)
-        existing = {hid for hid, pid in archived_statuses(read_json(data_dir / 'horse_news.json', {'events': []})['events'])
+        events = read_json(data_dir / 'horse_news.json', {'events': []})['events']
+        audit_path = data_dir.parent / DECISIONS
+        log = read_json(audit_path, {})
+        def save_log():
+            audit_path.parent.mkdir(parents=True, exist_ok=True)
+            save_json(audit_path, log)
+
+        existing = {hid for hid, pid in archived_statuses(events)
                     if pid == identifier}
         duplicate = (chosen is not None and chosen in existing) or (not hint and bool(direct) and direct <= existing)
         if not hint and not direct and not family and metadata and same_author and len(existing) == 1:
@@ -494,6 +509,26 @@ def ingest_x_post(url, *, data_dir, note='', horse='', event_date='', reviewed=F
                 save_json(pending_path, pending)
             refresh_pending_count(data_dir, pending['items'])
             return dict(result, status='ignored', changed=discard)
+        lead = dict(result, id=pending_id, source_excerpt=text, has_media=bool(PHOTO.search(text)))
+        decision = log.get(f'{pending_id}:{chosen}', {})
+        if not duplicate and decision.get('status') in ('rejected', 'auto_rejected'):
+            return dict(result, status=decision['status'], changed=False)
+        if chosen and not reasons and not duplicate:
+            validated = roster[chosen]
+            validate_brief(title, validated, catalogue=horses, personal=author.casefold() not in KNOWN_PUBLISHERS)
+            first = (previous or {}).get('ratings', {}).get(str(chosen)) or assess(lead, validated, events)
+            second = assess(lead, validated, events, checked=title, evidence=True)
+            if second['status'] == 'rejected':
+                record_decision(log, lead, chosen, first, second=second, url=lead['source_url'])
+                save_log()
+                if previous:
+                    remaining_row = score_post(previous, roster, events, log)
+                    pending['items'].remove(previous)
+                    if remaining_row:
+                        pending['items'].append(remaining_row)
+                    save_json(pending_path, pending)
+                    refresh_pending_count(data_dir, pending['items'])
+                return dict(result, status='rejected', changed=True, review_score=second['score'])
         if duplicate or (require_horse_match and existing and not direct and not hint):
             result.update(status='duplicate', horse_id=chosen)
         elif reasons:
@@ -512,6 +547,8 @@ def ingest_x_post(url, *, data_dir, note='', horse='', event_date='', reviewed=F
                 row['requested_kind'] = event_kind
             if metadata:
                 row['source_excerpt'] = snippet(metadata['text'])
+                row['has_media'] = lead['has_media']
+                row['source_digest'] = source_digest(text)
             if row.get('metadata_status') == 'oembed_verified':
                 row.pop('id_timestamp_jst', None)
             else:
@@ -520,6 +557,24 @@ def ingest_x_post(url, *, data_dir, note='', horse='', event_date='', reviewed=F
             row['last_attempt_status'] = result['metadata_status']
             row['origins'] = sorted(set((previous or {}).get('origins', [])) | {origin})
             row['reasons'] = list(dict.fromkeys(reasons))
+            # Rate the original body once. Preserve a concise excerpt and signed reasons only.
+            if metadata and same_author and (not reviewed or reasons == ['missing_summary']):
+                before = len(log)
+                scored = score_post(dict(row, source_excerpt=lead['source_excerpt']), roster, events, log)
+                if len(log) != before:
+                    save_log()
+                if not scored:
+                    if previous:
+                        pending['items'].remove(previous)
+                        save_json(pending_path, pending)
+                        refresh_pending_count(data_dir, pending['items'])
+                    return dict(result, status='auto_rejected', changed=len(log) != before or bool(previous))
+                row.update({k:scored[k] for k in ('ratings','status','score')})
+            elif not metadata or not same_author:
+                if row.get('metadata_status') != 'oembed_verified' or not same_author and metadata:
+                    row['status'] = 'awaiting_source'
+                    row.pop('ratings', None)
+                    row.pop('score', None)
             if row != previous:
                 pending['items'] = [i for i in pending['items'] if i['id'] != pending_id] + [row]
                 save_json(pending_path, pending)
@@ -551,7 +606,10 @@ def ingest_x_post(url, *, data_dir, note='', horse='', event_date='', reviewed=F
                 if not all(record['catalog_identity'].values()):
                     raise ValueError('Incomplete catalogue identity')
             _insert(data_dir, [record])
-            result.update(status='published', horse_id=chosen)
+            record_decision(log, lead, chosen, first, second=second, reason='verified_original',
+                            status='published', url=lead['source_url'])
+            save_log()
+            result.update(status='published', horse_id=chosen, review_score=second['score'])
         resolved = existing | ({chosen} if chosen else set())
         remaining = direct - resolved
         if previous:
@@ -563,6 +621,12 @@ def ingest_x_post(url, *, data_dir, note='', horse='', event_date='', reviewed=F
         if previous and (result['status'] == 'published' or covered):
             if remaining:
                 previous.update(unreviewed_horse_ids=sorted(remaining), reasons=['other_horses_require_review'])
+                rest = score_post(dict(previous, source_excerpt=lead['source_excerpt']), roster, events, log)
+                save_log()
+                if rest and 'ratings' in rest:
+                    previous.update({k:rest[k] for k in ('ratings', 'status', 'score')})
+                elif not rest:
+                    pending['items'].remove(previous)
             else:
                 pending['items'].remove(previous)
             save_json(pending_path, pending)

@@ -176,6 +176,72 @@ def sire_starters(page, year, meetings, horses, url, read_next=None):
     return found, False
 
 
+def weekend_starters(client, day, horses):
+    """Discover runners while JRA meeting PDFs lag. Never publish from a race card."""
+    url = f'https://www.jra.go.jp/keiba/calendar{day:%Y}/{day:%m}/{day:%m%d}.html'
+    source = dict(name='netkeiba race', date=day.isoformat(), url=url, documents=[])
+    program = read_source(source, client.get_bytes)
+    if program is None:
+        return [], source
+    text = unicodedata.normalize('NFKC', program.decode('utf-8'))
+    day_pattern = rf'{day.year}年0?{day.month}月0?{day.day}日'
+    if not re.search(day_pattern + r'[^<]*競馬番組', text):
+        raise ValueError('JRA race program date mismatch')
+    codes = {course: index for index, course in enumerate(JRA_COURSES.values(), 1)}
+    meetings = re.findall(r'<div class="main">(\d+)回(\S+?)第?(\d+)日</div>(.*?)(?=<div class="main">|$)', text, re.S)
+    if not meetings:
+        raise ValueError('JRA race program contains no meetings')
+    roster = {str(h['netkeiba_id']): h for h in horses if h.get('netkeiba_id')}
+    signals = []
+    for meet, course, number, body in meetings:
+        races = re.findall(r'<th scope="row" class="num">(\d+)<span>レース</span></th>(.*?)</tr>', body, re.S)
+        if course not in codes or not races or [int(n) for n, _ in races] != list(range(1, len(races)+1)):
+            raise ValueError('unexpected JRA program layout')
+        for n, description in races:
+            if re.search(r'<p class="race_class">2歳(?!以上)', description) and day.year > 2024:
+                continue  # Last Duramente crop was born in 2022.
+            race_id = f'{day.year}{codes[course]:02}{int(meet):02}{int(number):02}{int(n):02}'
+            card = dict(url=f'https://race.netkeiba.com/race/result.html?race_id={race_id}', name=source['name'])
+            source['documents'].append(card)
+            raw = read_source(card, client.get_bytes)
+            if raw is None:
+                continue
+            page = raw.decode('utf-8')
+            check_access_challenge(page)
+            if not re.search(day_pattern + rf'\s*{course}{int(n)}R', page):
+                raise ValueError('result date, course or race number mismatch')
+            parser = Tables()
+            parser.feed(page)
+            tables = [t['rows'] for t in parser.tables if t['attrs'].get('summary') == '全着順']
+            if len(tables) != 1 or len(tables[0]) < 2:
+                raise ValueError('result table missing')
+            header, *rows = tables[0]
+            if [clean(c['text']) for c in header[:5]] != ['着順', '枠', '馬番', '馬名', '性齢']:
+                raise ValueError('result columns changed')
+            for cells in rows:
+                if len(cells) != len(header):
+                    raise ValueError('result row length changed')
+                if clean(cells[0]['text']) in ('取消', '除外'):
+                    continue
+                link = next(iter(cells[3]['links']), '')
+                match = re.fullmatch(r'(?:https://db\.netkeiba\.com)?/horse/(\d{10})/?', link)
+                if not match:
+                    raise ValueError('missing runner identity')
+                horse = roster.get(match[1])
+                if not horse:
+                    continue
+                if (clean(cells[3]['text']) != horse['name'] or
+                        clean(cells[4]['text'])[1:] != str(day.year - horse['birth_year'])):
+                    raise ValueError('netkeiba race identity mismatch')
+                signals.append(dict(horse_id=horse['id'], date=day.isoformat(), course=course,
+                                    race_id=race_id, race_no=n, finish=clean(cells[0]['text']),
+                                    source=source['name'], url=card['url']))
+            card['status'] = 'ok'
+    source.update(matches=len(signals),
+                  status='ok' if all(c['status'] == 'ok' for c in source['documents']) else 'partial')
+    return signals, source
+
+
 def discovery_window(today, meta):
     # Thursday morning to Monday morning spans five Japanese racing dates.
     checkpoint = meta.get('last_complete_race_discovery')
@@ -258,4 +324,12 @@ def discover(client, horses, today, window=5):
             fallback.update(status='ok' if covered else 'partial', matches=len(found))
             if covered and all(d['status'] in ('ok', 'unreadable') for d in record['documents']):
                 record['status'] = 'fallback'
+    yesterday = today - timedelta(days=1)
+    if today.weekday() in (0, 6) and yesterday >= start and not any(
+        doc['date'] == yesterday.isoformat() for s in sources if s['name'] == 'JRA results'
+        for doc in s['documents']
+    ):
+        found, extra = weekend_starters(client, yesterday, horses)
+        signals.extend(found)
+        sources.append(extra)
     return signals, sources

@@ -61,6 +61,9 @@ async function check(name, run) {
     for(const query of ['タイトルホルダー','Titleholder','領銜','领衔']){
       await page.fill('#mobileSearch',query);await waitIds([String(horses.find(h=>h.name_en==='Titleholder').id)]);
     }
+    for(const [query, id] of [['ｱｲｺﾝｔ','8'], ['ﾃﾞｨｱｿﾆｯｸ','709'], ['コンセちゃん','675']]){
+      await page.fill('#mobileSearch',query);await waitIds([id]);
+    }
     await page.click('#clearSearch');await page.waitForFunction(()=>document.querySelectorAll('#horseRows [data-id]').length===50);
   });
   await check('rapid search creates one history entry and restores through Back/Forward',async()=>{

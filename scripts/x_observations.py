@@ -37,7 +37,7 @@ EQUINE = re.compile(
     r"(?:東京|中山|京都|阪神|中京|札幌|函館|福島|小倉|新潟|大井|船橋|川崎|浦和|水沢|盛岡|高知|金沢|佐賀|園田|姫路|笠松|名古屋|門別|帯広)\s*[0-9]{1,2}\s*R|"
     r"(?i:\b(?:racehorse|thoroughbred|jockey|stallion|broodmare|colt|filly|foal|stud farm|horse racing)\b)|[🐎🏇🐴]"
 )
-# Farm captions are publisher-local, never catalogue aliases. The same keys drive
+# Farm captions require account evidence even when searchable in the UI. The same keys drive
 # discovery, browser observations and the final check against the original author.
 FARM_CAPTIONS = {
     (8, "アイコンテーラー"): {"nxm7e": "アイコンT"},  # Hokkaido Racing Partners LLC
