@@ -8,9 +8,9 @@
       "cold_checked": "2026-12-06"
     },
     "302": {
-      "attempted": "2026-12-06",
-      "checked": "2026-12-06",
-      "result_date": "2026-12-04",
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2026-12-18",
       "observed": [
         {
           "horse_id": 302,
@@ -20,13 +20,22 @@
           "race_no": "9",
           "source": "NAR",
           "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
+        },
+        {
+          "horse_id": 302,
+          "date": "2026-12-18",
+          "course": "笠松",
+          "finish": "6",
+          "race_no": "2",
+          "source": "NAR",
+          "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
         }
       ]
     },
     "364": {
-      "attempted": "2026-12-06",
-      "checked": "2026-12-06",
-      "result_date": "2026-12-03",
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2026-12-17",
       "observed": [
         {
           "horse_id": 364,
@@ -34,6 +43,15 @@
           "course": "園田",
           "finish": "11",
           "race_no": "12",
+          "source": "NAR",
+          "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
+        },
+        {
+          "horse_id": 364,
+          "date": "2026-12-17",
+          "course": "園田",
+          "finish": "11",
+          "race_no": "6",
           "source": "NAR",
           "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
         }
@@ -72,9 +90,9 @@
       ]
     },
     "127": {
-      "attempted": "2026-12-06",
-      "checked": "2026-12-06",
-      "result_date": "2026-12-05",
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2026-12-19",
       "observed": [
         {
           "horse_id": 127,
@@ -84,13 +102,22 @@
           "race_no": "3",
           "source": "NAR",
           "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
+        },
+        {
+          "horse_id": 127,
+          "date": "2026-12-19",
+          "course": "高知",
+          "finish": "3",
+          "race_no": "7",
+          "source": "NAR",
+          "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
         }
       ]
     },
     "178": {
-      "attempted": "2026-12-06",
-      "checked": "2026-12-06",
-      "result_date": "2026-12-05",
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2026-12-19",
       "observed": [
         {
           "horse_id": 178,
@@ -98,6 +125,15 @@
           "course": "高知",
           "finish": "9",
           "race_no": "10",
+          "source": "NAR",
+          "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
+        },
+        {
+          "horse_id": 178,
+          "date": "2026-12-19",
+          "course": "高知",
+          "finish": "7",
+          "race_no": "5",
           "source": "NAR",
           "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
         }
@@ -1705,9 +1741,20 @@
       "result_date": "2023-12-26"
     },
     "208": {
-      "attempted": "2026-12-11",
-      "checked": "2026-12-11",
-      "result_date": "2026-12-02"
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2026-12-18",
+      "observed": [
+        {
+          "horse_id": 208,
+          "date": "2026-12-18",
+          "course": "園田",
+          "finish": "3",
+          "race_no": "10",
+          "source": "NAR",
+          "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
+        }
+      ]
     },
     "210": {
       "attempted": "2026-12-11",
@@ -2180,9 +2227,20 @@
       "result_date": "2026-08-24"
     },
     "334": {
-      "attempted": "2026-12-17",
-      "checked": "2026-12-17",
-      "result_date": "2026-11-11"
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2026-12-18",
+      "observed": [
+        {
+          "horse_id": 334,
+          "date": "2026-12-18",
+          "course": "川崎",
+          "finish": "10",
+          "race_no": "12",
+          "source": "NAR",
+          "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
+        }
+      ]
     },
     "336": {
       "attempted": "2026-12-17",
@@ -2258,6 +2316,216 @@
       "attempted": "2026-12-17",
       "checked": "2026-12-17",
       "result_date": "2023-07-13"
+    },
+    "384": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2024-06-21"
+    },
+    "386": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2026-05-20"
+    },
+    "387": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2025-06-22"
+    },
+    "390": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2023-12-10"
+    },
+    "383": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2026-05-07"
+    },
+    "395": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2026-11-24"
+    },
+    "396": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2024-04-20"
+    },
+    "398": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2026-11-22"
+    },
+    "399": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2026-11-12"
+    },
+    "401": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2023-07-25"
+    },
+    "404": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2020-10-11"
+    },
+    "407": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2022-01-26"
+    },
+    "409": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2022-08-29"
+    },
+    "410": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2022-07-22"
+    },
+    "411": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2022-09-04"
+    },
+    "412": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2024-09-23"
+    },
+    "413": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2023-10-05"
+    },
+    "414": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2023-08-06"
+    },
+    "420": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2025-09-20"
+    },
+    "422": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2021-08-18"
+    },
+    "423": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2025-04-19"
+    },
+    "424": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2023-10-15"
+    },
+    "426": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2022-02-19"
+    },
+    "427": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2022-03-13"
+    },
+    "428": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2022-11-20"
+    },
+    "429": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2023-08-07"
+    },
+    "433": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2022-12-22"
+    },
+    "357": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2022-11-09"
+    },
+    "359": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2026-05-31"
+    },
+    "363": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2023-12-27"
+    },
+    "365": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2024-08-31"
+    },
+    "366": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2023-11-03"
+    },
+    "367": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2023-01-27"
+    },
+    "369": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2021-07-13"
+    },
+    "372": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2022-07-10"
+    },
+    "374": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2024-07-31"
+    },
+    "375": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2025-07-10"
+    },
+    "376": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2025-12-22"
+    },
+    "377": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2024-02-12"
+    },
+    "378": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2026-11-21"
+    },
+    "380": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2025-09-13"
+    },
+    "382": {
+      "attempted": "2026-12-20",
+      "checked": "2026-12-20",
+      "result_date": "2024-07-25"
     }
   }
 }

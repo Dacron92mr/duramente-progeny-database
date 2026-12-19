@@ -125,7 +125,7 @@
     "graded_winners": 8,
     "stakes_winners": 9,
     "g1_winners": 5,
-    "total_earnings": 415146.1,
+    "total_earnings": 415174.0,
     "representatives": [
       {
         "name": "リバティアイランド",
@@ -169,9 +169,9 @@
     "graded_foal_rate": 0.0656,
     "graded_runner_rate": 0.0702,
     "g1_foal_rate": 0.041,
-    "avg_earnings_per_foal": 3402.8,
-    "avg_earnings_per_runner": 3641.6,
-    "median_earnings_per_runner": 643.3,
+    "avg_earnings_per_foal": 3403.1,
+    "avg_earnings_per_runner": 3641.9,
+    "median_earnings_per_runner": 645.2,
     "earnings_q25": 75.9,
     "earnings_q75": 3203.8,
     "max_earnings": 74444.0

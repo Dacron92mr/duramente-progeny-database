@@ -11,7 +11,7 @@
     "registered_foal_order_confirmed": 726,
     "biological_parity_rate": 1.0,
     "registered_foal_order_rate": 1.0,
-    "updated_at": "2026-12-17"
+    "updated_at": "2026-12-20"
   },
   "buckets": [
     {
@@ -81,7 +81,7 @@
       "graded_winners": 10,
       "stakes_winners": 12,
       "g1_winners": 4,
-      "total_earnings": 669418.8,
+      "total_earnings": 669422.7,
       "representatives": [
         {
           "name": "タイトルホルダー",
@@ -140,7 +140,7 @@
       "graded_winners": 7,
       "stakes_winners": 8,
       "g1_winners": 1,
-      "total_earnings": 443454.7,
+      "total_earnings": 443478.7,
       "representatives": [
         {
           "name": "マスカレードボール",
@@ -184,8 +184,8 @@
       "graded_foal_rate": 0.0311,
       "graded_runner_rate": 0.034,
       "g1_foal_rate": 0.0044,
-      "avg_earnings_per_foal": 1970.9,
-      "avg_earnings_per_runner": 2152.7,
+      "avg_earnings_per_foal": 1971.0,
+      "avg_earnings_per_runner": 2152.8,
       "median_earnings_per_runner": 464.9,
       "earnings_q25": 6.5,
       "earnings_q75": 1810.4,
@@ -1393,7 +1393,7 @@
       "graded_winners": 0,
       "winner_rate": 0.5714,
       "graded_rate": 0.0,
-      "total_earnings": 54591.5,
+      "total_earnings": 54615.5,
       "horses": [
         {
           "id": 38,
@@ -4019,7 +4019,7 @@
       "graded_winners": 4,
       "winner_rate": 0.6585,
       "graded_rate": 0.0488,
-      "total_earnings": 261601.2,
+      "total_earnings": 261605.1,
       "horses": [
         {
           "id": 1,
@@ -5993,7 +5993,7 @@
           "graded_winners": 0,
           "winner_rate": 0.5714,
           "graded_rate": 0.0,
-          "total_earnings": 54591.5,
+          "total_earnings": 54615.5,
           "horses": [
             {
               "id": 38,
@@ -8619,7 +8619,7 @@
           "graded_winners": 4,
           "winner_rate": 0.6585,
           "graded_rate": 0.0488,
-          "total_earnings": 261601.2,
+          "total_earnings": 261605.1,
           "horses": [
             {
               "id": 1,
@@ -10656,7 +10656,7 @@
           "graded_winners": 1,
           "winner_rate": 0.6667,
           "graded_rate": 0.0238,
-          "total_earnings": 135504.6,
+          "total_earnings": 135528.6,
           "horses": [
             {
               "id": 3,
@@ -13247,7 +13247,7 @@
           "graded_winners": 3,
           "winner_rate": 0.6222,
           "graded_rate": 0.0333,
-          "total_earnings": 156197.3,
+          "total_earnings": 156201.2,
           "horses": [
             {
               "id": 8,

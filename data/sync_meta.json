@@ -1,5 +1,5 @@
 {
-  "last_attempt_at": "2026-12-17T03:10:44.219578+00:00",
+  "last_attempt_at": "2026-12-19T21:29:28.938951+00:00",
   "run_url": "",
   "sources": [
     {
@@ -19,25 +19,20 @@
     },
     {
       "name": "JRA results",
-      "status": "fallback",
-      "detail": "3 份成绩表文字无法识别，已按 JRA 赛程匹配备用出赛名单。"
+      "status": "ok",
+      "detail": "官方成绩目录匹配 0 条出赛记录"
     },
     {
       "name": "NAR results",
       "status": "ok",
-      "detail": "官方成绩目录匹配 11 条出赛记录"
-    },
-    {
-      "name": "netkeiba sire",
-      "status": "ok",
-      "detail": "产驹出赛表匹配 1 条，逐马复核后才收录。"
+      "detail": "官方成绩目录匹配 7 条出赛记录"
     }
   ],
   "last_attempt_status": "success",
   "consecutive_blocked": 0,
-  "last_success_at": "2026-12-17T03:10:44.219578+00:00",
+  "last_success_at": "2026-12-19T21:29:28.938951+00:00",
   "checked_horses": 48,
-  "updated_horses": 3,
+  "updated_horses": 7,
   "last_success_url": "",
   "race_reviews": {
     "incremental": {
@@ -47,10 +42,10 @@
       "selected": 48,
       "deferred": 0,
       "unlinked": 1,
-      "at": "2026-12-17T03:10:44.219578+00:00",
+      "at": "2026-12-19T21:29:28.938951+00:00",
       "status": "success",
       "checked": 48,
-      "updated": 3
+      "updated": 7
     },
     "monthly": {
       "mode": "monthly",
@@ -78,7 +73,7 @@
     }
   },
   "race_scope": {
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-20",
     "hot": 474,
     "cold": 251,
     "unlinked": 1,
@@ -86,8 +81,7 @@
     "monthly_remaining": 178
   },
   "last_attempt_event": "local",
-  "last_complete_race_discovery": "2026-12-17",
-  "last_attempt_detail": "JRA 成绩表有乱码，本轮用 netkeiba 产驹出赛表补查中央赛。",
+  "last_complete_race_discovery": "2026-12-20",
   "race_review": {
     "mode": "incremental",
     "hot": 474,

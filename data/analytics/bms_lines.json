@@ -7,7 +7,7 @@
     "graded_winners": 7,
     "stakes_winners": 8,
     "g1_winners": 2,
-    "total_earnings": 246365.9,
+    "total_earnings": 246369.8,
     "representatives": [
       {
         "name": "マスカレードボール",
@@ -104,7 +104,7 @@
     "graded_winners": 10,
     "stakes_winners": 12,
     "g1_winners": 3,
-    "total_earnings": 615071.1,
+    "total_earnings": 615095.1,
     "representatives": [
       {
         "name": "タイトルホルダー",
@@ -148,8 +148,8 @@
     "graded_foal_rate": 0.0333,
     "graded_runner_rate": 0.0361,
     "g1_foal_rate": 0.01,
-    "avg_earnings_per_foal": 2050.2,
-    "avg_earnings_per_runner": 2220.5,
+    "avg_earnings_per_foal": 2050.3,
+    "avg_earnings_per_runner": 2220.6,
     "median_earnings_per_runner": 523.0,
     "earnings_q25": 50.0,
     "earnings_q75": 1783.9,
