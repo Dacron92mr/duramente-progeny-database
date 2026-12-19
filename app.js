@@ -27,7 +27,7 @@ import { createHorseDrawer } from "./src/horse-drawer.mjs";
 import { createDetailContent } from "./src/detail-content.mjs";
 import { readPreference, savePreference } from "./src/preferences.mjs";
 import { mountCrossExplorer } from "./src/cross-explorer.mjs";
-import { filterAndSortHorses, pedigreeCrosses, QUICK_FILTER_LABELS } from "./src/filtering.mjs";
+import { filterAndSortHorses, QUICK_FILTER_LABELS } from "./src/filtering.mjs";
 import { renderProgenyRows, renderHorseCards } from "./src/progeny-renderer.mjs";
 import { exportHorsesCsv } from "./src/csv.mjs";
 import { loadChartLibrary } from "./src/chart-loader.mjs?v=5.6.0-local";
@@ -104,12 +104,12 @@ const CROP_COLORS = window.DuramenteColors.crops;
 const { applyTheme, refreshChartTheme, applyChartTheme } = createThemeController({
   els, state, chartRegistry, chartThemeColors, renderRacecourseAnalysis, getDialogChart: () => chartDialogInstance,
 });
-const { horseDamCell, raceRows, studSection, detailSources } = createDetailContent({ finishBadge });
+const { horseDamCell, raceRows, studSection } = createDetailContent();
 
 const { openHorse, closeDrawer, openAdjacentHorse, updateHorseNavigation } = createHorseDrawer({
   state, els, writeUrlState, getHorseIds: () => currentHorseIds, ensureHorseSequence,
-  fetchStaticData, getStaticHorses, getJson, horseDamCell, raceRows, studSection, detailSources,
-  damAgeText, crossItems, ownerCell, navigateToProgeny,
+  fetchStaticData, getStaticHorses, getJson, horseDamCell, raceRows, studSection,
+  damAgeText, ownerCell, navigateToProgeny,
 });
 
 const RACECOURSE_COORDINATES = {
@@ -321,18 +321,18 @@ function activeFilterCount() {
 function renderActiveFilters() {
   const active = FILTER_KEYS.filter((key) => state[key]);
   const filterLabel = key => {
-    if (key === 'quick') return QUICK_FILTER_LABELS[state[key]];
-    if (key === 'sibling') return state.sibling === 'g1' ? 'G1' : '重赏';
-    return uiValue(state[key], key);
+    if (key === 'sibling') return document.querySelector('#filtersPanel [data-sibling][aria-pressed="true"]')?.textContent || FILTER_META.sibling.label;
+    const value = key === 'quick' ? QUICK_FILTER_LABELS[state[key]] : uiValue(state[key], key);
+    return `${FILTER_META[key].label}: ${value}`;
   };
   els.clearSearch.hidden = !state.q;
-  for (const button of document.querySelectorAll('[data-quick]')) button.setAttribute('aria-pressed', String(button.dataset.quick === state.quick && (Boolean(state.quick) || !state.sibling)));
+  for (const button of document.querySelectorAll('[data-quick]')) button.setAttribute('aria-pressed', String(button.dataset.quick === state.quick));
   for (const button of document.querySelectorAll('[data-sibling]')) button.setAttribute('aria-pressed', String(button.dataset.sibling === state.sibling));
   els.filterCountBadge.textContent = String(active.length);
   els.filterOpen?.classList.toggle("has-filters", active.length > 0);
   els.activeFilters.innerHTML = active.map((key) => `
     <button class="filter-chip" type="button" data-remove-filter="${key}" title="移除${escapeHtml(FILTER_META[key].label)}筛选">
-      ${escapeHtml(FILTER_META[key].label)}: ${escapeHtml(filterLabel(key))} ${icon('close')}
+      ${escapeHtml(filterLabel(key))} ${icon('close')}
     </button>
   `).join("") + (active.length ? `<button class="clear-filter-chips" type="button" data-clear-filters>清除全部</button>` : "");
 }
@@ -3151,16 +3151,6 @@ function lineageBadge(value) {
   return `<span class="lineage lineage-${key}"${window.DuramenteColors.bms[value] ? ` style="--lineage-color:${window.DuramenteColors.bms[value]}"` : ""}>${escapeHtml(value)}</span>`;
 }
 
-function crossItems(value) {
-  const text = String(value || "").trim();
-  if (!text) return "";
-  const items = pedigreeCrosses(text).map(({name, form}) =>
-    `<span class="cross-item">${escapeHtml(name)}: ${escapeHtml(form.replaceAll("×", "x"))}</span>`
-  );
-  if (!items.length) return escapeHtml(text);
-  return `<span class="cross-list">${items.join("")}</span>`;
-}
-
 function damAgeText(horse) {
   if (horse.dam_age_at_foaling === null || horse.dam_age_at_foaling === undefined) return "未知";
   return `${horse.dam_age_at_foaling}岁`;
@@ -3179,12 +3169,6 @@ function ownerCell(horse) {
       <span>${owner}</span>
     </div>
   `;
-}
-
-function finishBadge(finish) {
-  if (!finish) return "—";
-  const cls = finish === 1 ? "first" : finish === 2 ? "second" : finish === 3 ? "third" : "";
-  return `<span class="finish ${cls}">${escapeHtml(finish)}</span>`;
 }
 
 let currentHorseIds = [];

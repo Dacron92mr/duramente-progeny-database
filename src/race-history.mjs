@@ -1,7 +1,7 @@
 import { raceName, referenceLink } from './race-references.mjs';
 import { icon } from './icons.mjs';
 import { escapeHtml as h, money } from './format.mjs';
-import { raceLabel } from './racing-ui.mjs';
+import { finishBadge, raceLabel } from './racing-ui.mjs';
 
 const jra = /札幌|函館|福島|新潟|東京|中山|中京|京都|阪神|小倉/;
 const nar = /門別|帯広|盛岡|水沢|浦和|船橋|大井|川崎|金沢|笠松|名古屋|園田|姫路|高知|佐賀|荒尾|福山/;
@@ -67,7 +67,7 @@ function details(r, helpers) {
 
 function raceRow(r, position, helpers) {
   const distance = helpers.raceDistanceText(r.distance, r);
-  const finish = r.finish ? helpers.finishBadge(r.finish) : h(r.finish_note || '—');
+  const finish = r.finish ? finishBadge(r.finish) : h(r.finish_note || '—');
   const location = [venue(r), raceJurisdiction(r)].filter(Boolean).join(' · ');
   return `<tr data-race-row="${position}">
     <td class="race-day"><time>${h(r.race_date || '—')}</time></td>

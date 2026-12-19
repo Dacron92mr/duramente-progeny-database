@@ -1,4 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {renderMaternalPedigree,renderFemaleFamily} from '../src/horse-profile.mjs';
 import {createDetailContent} from '../src/detail-content.mjs';
 import {breedingOutcome,renderBreedingYears,historyNames,affiliationChanges,renderAffiliations,renderRegistration} from '../src/life-records.mjs';
 import {filterAndSortHorses} from '../src/filtering.mjs';
@@ -33,7 +34,7 @@ test('verified historical trainer and owner filters include a horse once',()=>{
 test('mixed race history stays chronological and classification is per race',()=>{
  const races=[{race_date:'2023/12/29',meeting:'大井',race_name:'東京大賞典',finish:3},{race_date:'2024/03/30',meeting:'メイダン',race_name:'Dubai',finish:5},{race_date:'2024/12/01',meeting:'4中京2',race_name:'Champions',finish:3,body_weight:'420(+2)',carried_weight:53}];
  assert.deepEqual(races.map(raceJurisdiction),['NAR','海外','JRA']);const before=JSON.stringify(races);
- const html=renderRaceHistory(races,{finishBadge:v=>String(v),raceDistanceText:()=>'',overseasPrize:()=>''});assert(html.indexOf('2024/12/01')<html.indexOf('2024/03/30'));assert.equal(JSON.stringify(races),before);assert.match(html,/负磅/);assert.match(html,/马体重/);assert.match(html,/class="race-open" aria-expanded="false"/);assert.equal((html.match(/<tr data-race-row=/g)||[]).length,3);
+ const html=renderRaceHistory(races,{raceDistanceText:()=>'',overseasPrize:()=>''});assert(html.indexOf('2024/12/01')<html.indexOf('2024/03/30'));assert.equal(JSON.stringify(races),before);assert.match(html,/负磅/);assert.match(html,/马体重/);assert.match(html,/class="race-open" aria-expanded="false"/);assert.equal((html.match(/<tr data-race-row=/g)||[]).length,3);
 });
 test('recent ten, full career and year/graded/win intersections use the same immutable records',()=>{
  const rows=JSON.parse(fs.readFileSync(new URL('../data/horses/1.json',import.meta.url))).races;
@@ -106,15 +107,27 @@ test('annual stallion records include breeding outcomes and racing progeny when 
  for(const [label,value] of [['出赛马',8],['胜马',3],['代表产驹','Example'],['无产驹等',1],['改配',0]])assert(card.includes('<dt>'+label+'</dt><dd>'+value+'</dd>'));
  assert.doesNotMatch(card,/其中纯血马|<table|<dd>—/);
 });
-test('profile citations deduplicate equivalent URLs while retaining distinct documents and the latest observed date',()=>{
- const render=createDetailContent({}).detailSources;
- const html=render([
-  {url:'http://www.jbis.jp/horse/1?b=2&a=1#title',source:'jbis',fetched_at:'2026-01-01'},
-  {url:'https://www.jbis.or.jp/horse/1/?a=1&b=2&utm_source=test',source:'jbis',fetched_at:'2026-05-01'},
-  {url:'https://db.netkeiba.com/horse/1/'},{url:'https://db.netkeiba.com/horse/2/'},{url:'javascript:void(0)'}
- ],[{studbook_url:'https://www.studbook.jp/users/horse?id=1'}]);
- assert.equal((html.match(/>JBIS /g)||[]).length,1);assert.equal((html.match(/>netkeiba /g)||[]).length,2);
- assert.match(html,/Japan Stud Book/);assert.match(html,/2026-05-01/);assert.doesNotMatch(html,/2026-01-01|javascript:/);
+test('the maternal line and crosses are directly readable without dosage data or a glossary',()=>{
+ const pedigree = {dam:{}, broodmareSire:{name:'Motivator',line:'Northern Dancer'}, crosses:'Mr. Prospector(USA) ：S4×M5 <b> ：M5xM5'};
+ const helpers = {damAgeText:()=>''};
+ const text = renderMaternalPedigree({pedigree},helpers);
+ assert.match(text,/母父.*Motivator.*母父系.*data-profile-filter="bms_line" data-value="Northern Dancer"/);
+ assert.match(text,/近交.*Mr\. Prospector.*S4×M5.*&lt;b&gt;.*M5×M5/);
+ assert.doesNotMatch(text,/<details|术语/);
+ assert.equal(renderMaternalPedigree({pedigree:{dam:{}}},helpers),'');
+ assert.equal(renderFemaleFamily(pedigree),'');
+ const metrics = renderFemaleFamily({dp:'3-2-1-0-0',di:0,cd:0,points:6},{dosage_source_url:'https://www.pedigreequery.com/a'});
+ assert.match(metrics,/共 6 点.*DP.*DI.*CD.*pedigreequery/);
+ assert.doesNotMatch(metrics,/<details|术语/);
+});
+
+test('breeding records retain direct book credits and omit the collection log',()=>{
+ const {studSection} = createDetailContent();
+ const profile = {source_name:'Japan Stud Book',studbook_url:'https://www.studbook.jp/users/horse?id=1'};
+ const text = studSection([profile]);
+ assert.match(text,/data-link-purpose="source" href="https:\/\/www\.studbook\.jp.*Japan Stud Book/);
+ assert.doesNotMatch(text,/source-section|采集时间/);
+ assert.doesNotMatch(studSection([{...profile,studbook_url:'javascript:void(0)'}]),/javascript:/);
 });
 
 test('affiliations and actual starts stay distinct, with no trips or exclusions treated as transfers', () => {

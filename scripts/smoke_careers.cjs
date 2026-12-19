@@ -7,12 +7,10 @@ assert(horseNineEvents.length > 0);
 for(const width of [390,430,768,1440])for(const theme of ['light','dark']){
  await page.setViewportSize({width,height:900});await page.goto(base);await chooseOption(page.locator('#themeMode'),theme);await page.goto(base+'?horse=2&profile=full');await page.locator('.breeding-years').waitFor();assert.equal(await page.locator('html').getAttribute('data-theme'),theme);await page.getByRole('link',{name:'繁殖生涯',exact:true}).click();const earlierSeason = page.locator('.breeding-year').filter({has:page.getByRole('heading',{name:'2025 配种年度'})});
  assert(await earlierSeason.isVisible());assert.match(await earlierSeason.innerText(),/エピファネイア/);assert.match(await page.locator('.breeding-years').innerText(),/2026 生产结果/);assert.match(await page.locator('.breeding-years').innerText(),/已确认生产/);assert.equal(await page.locator('.stud-section table, .breeding-original').count(),0);assert(await page.locator('#drawerPanel').evaluate(e=>e.scrollWidth<=e.clientWidth));await page.screenshot({path:`${out}/breeding-${width}-${theme}.png`});
- const source = page.locator('.source-section');await source.locator('summary').click();
- const sourceLinks=source.locator('a');
- const urls=await sourceLinks.evaluateAll(els=>els.map(a=>a.href));
- assert.equal(new Set(urls).size, urls.length);
- assert.equal(await source.getByRole('link',{name:/^JBIS/}).count(),1);
- assert(await source.getByRole('link',{name:/Japan Stud Book/}).isVisible());
+ assert.equal(await page.locator('.source-section').count(),0);
+ const source = page.locator('.stud-profile').getByRole('link',{name:/Japan Stud Book/});
+ assert(await source.isVisible());
+ assert.match(await source.getAttribute('href'),/^https:\/\/www\.studbook\.jp\//);
 
  await page.goto(base+'?horse=40&profile=full');await page.locator('.race-open').first().waitFor();
  await page.getByRole('link',{name:'竞赛生涯',exact:true}).click();

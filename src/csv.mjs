@@ -5,7 +5,7 @@ export const CSV_COLUMNS = [
   ['achievement_class','最高成就（原分类）'], ['dam','母马'], ['female_family','牝系'],
   ['broodmare_sire','母父'], ['bms_line','母父系'], ['owner','马主'], ['trainer','练马师'],
   ['breeder','生产牧场'], ['earnings_netkeiba','netkeiba 賞金（万円）'], ['earnings_jbis','JBIS 賞金（万円）'],
-  ['sibling_g1','同母 G1 冠军'], ['sibling_graded','同母重赏冠军（含 G1、Jpn）'],
+  ['sibling_g1','同母马（G1 胜马）'], ['sibling_graded','同母马（重赏胜马，含 G1、Jpn）'],
   ['major_win','主要胜鞍'], ['career_summary','生涯战绩'], ['breeding_role','繁殖记录类型'],
 ];
 export function csvCell(value) {

@@ -133,6 +133,40 @@ async function check(name, run) {
     await page.evaluate(()=>localStorage.removeItem('duramente-list-layout'));
     await list();
   });
+  await check('same-dam choices stay in the pedigree panel and leave the toolbar intact',async()=>{
+    assert.deepEqual(await page.locator('.primary-shortcuts button').allTextContents(),['全部','现役','G1 冠军','重赏冠军']);
+    const panel = page.locator('#filtersPanel');
+    const pedigree = panel.locator('details.filter-group').filter({hasText:'血统与其他条件'});
+    assert.equal(await page.locator('[data-sibling]').count(),2);
+    assert.equal(await pedigree.locator('[data-sibling]').count(),2);
+    await page.click('#filterOpen');
+    const basic = panel.locator(':scope > .filter-row');
+    const sex = await basic.locator('label:has(#sex)').boundingBox();
+    const color = await basic.locator('label:has(#color)').boundingBox();
+    assert.equal(sex.y,color.y); assert(color.x > sex.x);
+    await pedigree.locator(':scope > summary').click();
+    const {withChampions} = await import('../src/sibling-champions.mjs');
+    const catalog = JSON.parse(fs.readFileSync(path.join(root,'data/black_type_siblings.json')));
+    const all = withChampions(horses,catalog);
+    for(const [key,label] of [['g1','有 G1 同母马'],['graded','有重赏同母马']]) {
+      const button = pedigree.getByRole('button',{name:label,exact:true});
+      await button.click();
+      await page.waitForFunction(k=>new URL(location.href).searchParams.get('sibling')===k,key);
+      assert.equal(await button.getAttribute('aria-pressed'),'true');
+      assert.equal(await pedigree.locator('[data-sibling][aria-pressed="true"]').count(),1);
+      const n = all.filter(h=>h['sibling_'+key]).length;
+      assert(n > 0 && n < horses.length);
+      await page.waitForFunction(n=>document.querySelector('#filterMatchCount').textContent === n+' 匹', n);
+      assert.equal((await page.locator('[data-remove-filter="sibling"]').textContent()).trim(),label);
+    }
+    await page.keyboard.press('Escape');
+    await page.reload();
+    const chip=page.locator('[data-remove-filter="sibling"]');
+    assert.equal((await chip.innerText()).trim(),'有重赏同母马');
+    await chip.click();
+    await page.waitForFunction(()=>!new URL(location.href).searchParams.has('sibling'));
+    await page.waitForFunction(()=>document.querySelectorAll('#horseRows [data-id]').length===50);
+  });
   await check('combined filters, chips and quick filters',async()=>{
     await page.click('[data-quick="graded"]');await page.click('#filterOpen');await chooseOption(page.locator('#sex'),'牝');await chooseOption(page.locator('#year'),'2019');await page.keyboard.press('Escape');
     const expected=horses.filter(h=>['G1','G2','G3'].includes(h.achievement_class)&&h.sex==='牝'&&h.birth_year===2019).sort((a,b)=>b.earnings_netkeiba-a.earnings_netkeiba).map(h=>String(h.id));await waitIds(expected);
@@ -152,7 +186,8 @@ async function check(name, run) {
     await page.click('#nextHorse');await page.waitForFunction(()=>document.querySelector('#drawerTitle')?.textContent==='スターズオンアース');
     await page.click('#previousHorse');await page.waitForFunction(()=>document.querySelector('#drawerTitle')?.textContent==='タイトルホルダー');
     assert.equal(await page.locator('button[data-profile]').count(),0);
-    assert(await page.locator('.race-table').isVisible());assert(await page.locator('.stud-section').count());assert(await page.locator('.source-section a').count());
+    assert(await page.locator('.race-table').isVisible());assert(await page.locator('.stud-section').count());assert.equal(await page.locator('.source-section').count(),0);
+    assert(await page.locator('.dosage-summary a[data-link-purpose="source"]').isVisible());
     await page.keyboard.press('Escape');assert.equal(await page.locator('#drawer').getAttribute('aria-hidden'),'true');assert.equal(await opener.evaluate(el=>el===document.activeElement),true);
     await page.goBack();await page.waitForFunction(()=>document.querySelector('#drawer').classList.contains('open'));await page.goForward();await page.waitForFunction(()=>!document.querySelector('#drawer').classList.contains('open'));
   });

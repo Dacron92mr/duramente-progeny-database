@@ -17,6 +17,20 @@
 .region.miho { background: var(--affiliation-miho-bg); color: var(--affiliation-miho-ink); }
 .region.ritto { background: var(--affiliation-ritto-bg); color: var(--affiliation-ritto-ink); }
 .region.overseas { border: 1px dashed var(--muted); }
+.finish {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 26px; padding: 0 6px; border-radius: 7px; white-space: nowrap;
+  font-size: 12px; line-height: 1.8; font-weight: 650; font-variant-numeric: tabular-nums;
+  color: var(--muted); background: var(--neutral-chip);
+}
+.finish.first { color: var(--panel); background: var(--accent); }
+.finish.second { color: color-mix(in srgb, #3B74B8 58%, var(--ink)); }
+.finish.third { color: color-mix(in srgb, var(--gold) 86%, var(--ink)); }
+.finish:is(.second, .third) {
+  background: color-mix(in srgb, currentColor 7%, var(--panel));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 23%, transparent);
+}
+
 .grade-pill {
   display: inline-flex; flex: none; align-items: center; justify-content: center;
   vertical-align: middle; white-space: nowrap; min-width: 28px;

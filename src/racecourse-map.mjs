@@ -36,7 +36,7 @@ const regions = {
   korea: {label:'韩国',bounds:[126.35,37.16,127.35,37.80]},
 };
 const japanBounds = {all:regions.japan.bounds,north:[138.3,37.3,145.5,44.5],east:[139,35.3,140.4,36.07],central:[134.28,34.40,137.85,37.0],west:[129.5,32.7,134.2,34.35]};
-const regionKeys=['world','japan','australia','middle-east','hong-kong','europe','pacific'];
+const regionKeys=Object.keys(regions);
 const num = n => Number(n).toLocaleString('zh-CN');
 const skeleton='<div class="atlas-loading" role="status">正在展开地图…</div>';
 export const atlasLoading = '<div class="atlas-placeholder">'+skeleton+'</div>';
@@ -49,7 +49,7 @@ export function mountRacecourseMap(root,{data,coordinates,canonicalName,load,ope
   const maxWins=Math.max(1,...domestic.map(p=>p.row.wins_starts));
   const ratio=(a,n)=>n?(100*a/n).toFixed(1)+'%':'—';
   const query=s=>root.querySelector(s);
-  root.innerHTML=`<div class="atlas-heading"><h2>赛场足迹</h2><library-segments class="atlas-regions" aria-label="地图区域" role="group">${regionKeys.map(key=>`<button type="button" data-atlas-region="${key}" aria-pressed="${key==='world'}">${regions[key]?.label||'美国 / 韩国'}</button>`).join('')}</library-segments></div>
+  root.innerHTML=`<div class="atlas-heading"><h2>赛场足迹</h2><library-segments class="atlas-regions" aria-label="地图区域" role="group">${regionKeys.map(key=>`<button type="button" data-atlas-region="${key}" aria-pressed="${key==='world'}">${regions[key].label}</button>`).join('')}</library-segments></div>
     <div class="atlas-filter" hidden></div>
     <div class="map-stage atlas-stage"><article class="atlas-paper map-canvas-card">
       <svg class="atlas-svg" tabindex="0" role="group" aria-keyshortcuts="ArrowUp ArrowDown ArrowRight ArrowLeft + -" aria-label="赛场地理分布图"><g class="atlas-land"></g><g class="atlas-local"></g><g class="atlas-routes"></g><g class="atlas-towns"></g><g class="atlas-pins"></g></svg>
@@ -129,13 +129,11 @@ export function mountRacecourseMap(root,{data,coordinates,canonicalName,load,ope
     };
   }
   function controls(){
-    const group=['usa','korea'].includes(region)?'pacific':region;
-    for(const b of root.querySelectorAll('[data-atlas-region]'))b.setAttribute('aria-pressed',String(b.dataset.atlasRegion===group));
-    const tools=query('.atlas-filter');tools.hidden=region!=='japan'&&group!=='pacific';
+    for(const b of root.querySelectorAll('[data-atlas-region]'))b.setAttribute('aria-pressed',String(b.dataset.atlasRegion===region));
+    const tools=query('.atlas-filter');tools.hidden=region!=='japan';
     if(region==='japan'){
       tools.innerHTML=`<library-segments role="group" aria-label="日本赛事体系">${['All','JRA','NAR'].map(s=>`<button type="button" data-map-scope="${s}" aria-pressed="${s===system}">${s==='All'?'全部':s}</button>`).join('')}</library-segments><label>区域 <select id="mapRegion">${Object.entries(MAP_REGIONS).map(([k,r])=>`<option value="${k}" ${k===area?'selected':''}>${r.label}</option>`).join('')}</select></label><library-segments role="group" aria-label="浏览方式">${['map','list'].map(m=>`<button type="button" data-map-mode="${m}" aria-pressed="${m===mode}">${m==='map'?'地图':'列表'}</button>`).join('')}</library-segments>`;
-    }else if(group==='pacific')tools.innerHTML=`<library-segments role="group" aria-label="美国或韩国">${['usa','korea'].map(k=>`<button type="button" data-atlas-location="${k}" aria-pressed="${k===region}">${k==='usa'?'美国 · Keeneland':'韩国 · Seoul'}</button>`).join('')}</library-segments>`;
-    else tools.replaceChildren();
+    } else tools.replaceChildren();
     query('.atlas-paper').classList.toggle('is-global',region==='world');
     query('.atlas-west').hidden=region!=='world';
     query('.atlas-paper').hidden=region==='japan'&&mode==='list';
@@ -146,7 +144,6 @@ export function mountRacecourseMap(root,{data,coordinates,canonicalName,load,ope
     selected=null;canvas.select('');controls();canvas.setBounds(japanBounds[area]);showDetail();renderList();
   }
   function choose(key,fromScope=false){
-    if(key==='pacific')key=['usa','korea'].includes(region)?region:'usa';
     if(!fromScope&&key==='japan'&&outer==='Overseas')onJapan();
     if(!fromScope&&key!=='japan'&&['JRA','NAR'].includes(outer))onWorld();
     region=key;const nonce=++pending;
@@ -169,7 +166,6 @@ export function mountRacecourseMap(root,{data,coordinates,canonicalName,load,ope
   root.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
     if(b.dataset.atlasRegion)choose(b.dataset.atlasRegion);
-    else if(b.dataset.atlasLocation)choose(b.dataset.atlasLocation);
     else if(b.matches('[data-focus-usa]'))choose('usa');
     else if(b.dataset.mapZoom)canvas.zoom(Number(b.dataset.mapZoom));
     else if(b.id==='mapReset'){if(region==='japan')area=innerWidth<=600?'east':'all';choose(region);}

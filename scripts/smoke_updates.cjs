@@ -121,6 +121,23 @@ fs.mkdirSync(out, {recursive:true});
         await page.locator('.update-row').first().waitFor();
         assert.equal(await page.locator('[data-stream][aria-pressed=true]').getAttribute('data-stream'),active);
       }
+      const podium = async selector => {
+        const result = [];
+        for (const rank of ['first','second','third']) {
+          const badge = page.locator(`${selector}.finish.${rank}`).first();
+          await badge.waitFor();
+          result.push(await badge.evaluate(el => {
+            const {color, backgroundColor, boxShadow} = getComputedStyle(el);
+            return [color, backgroundColor, boxShadow];
+          }));
+        }
+        assert.equal(new Set(result.map(row=>row.join('|'))).size,3);
+        return result;
+      };
+      await page.goto(new URL('updates.html?stream=races&horse=1',base).href);
+      const colors = await podium('.result-place');
+      await page.goto(new URL('./?horse=1',base).href);
+      assert.deepEqual(await podium('.race-table '),colors);
       await page.goto(new URL('./?horse=2371&profile=full',base).href);
       const submit=page.locator('.profile-lead [data-submit-news]');
       const horse=await submit.getAttribute('data-submit-news');

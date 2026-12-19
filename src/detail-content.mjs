@@ -2,10 +2,9 @@ import {icon} from './icons.mjs';
 import { renderBreedingYears } from './life-records.mjs';
 import { renderRaceHistory } from './race-history.mjs';
 import {effectiveSurface} from './race-surfaces.mjs';
-import { raceLabel } from './racing-ui.mjs';
 import { escapeHtml, formatNumber, money } from "./format.mjs";
 
-export function createDetailContent({ finishBadge }) {
+export function createDetailContent() {
   function horseDamCell(horse, linkClass = 'horse-link') {
     const dam = escapeHtml(horse.dam);
     if (horse.dam_jbis_id) {
@@ -32,60 +31,12 @@ export function createDetailContent({ finishBadge }) {
   }
 
   function raceRows(races, horse, options) {
-    return renderRaceHistory(races, {finishBadge, raceDistanceText, overseasPrize}, options);
-  }
-
-  function detailSources(sources = [], profiles = []) {
-    const entries = new Map();
-    for (const source of [...sources, ...studSources(profiles)]) {
-      let url;
-      try { url = new URL(source.url); } catch { continue; }
-      if (!['https:', 'http:'].includes(url.protocol)) continue;
-      const href = url.href;
-      const host = url.hostname.toLowerCase().replace(/^www\./, '');
-      const labels = {
-        'jbis.or.jp': 'JBIS', 'jbis.jp': 'JBIS', 'db.netkeiba.com': 'netkeiba',
-        'db.sp.netkeiba.com': 'netkeiba · 马名由来',
-        'own.netkeiba.com': 'netkeiba · 配种履历', 'studbook.jp': 'Japan Stud Book',
-        'studbook.org.au': 'Australian Stud Book', 'breednet.com.au': 'Breednet',
-      };
-      const name = source.field === 'name_origin_ja' && source.source === 'JRA'
-        ? 'JRA · 马名由来' : labels[host] || source.source || host;
-      // JBIS publishes matching /horse/ paths on both its Japanese and English sites.
-      const canonicalHost = host === 'jbis.jp' && url.pathname.startsWith('/horse/') ? 'jbis.or.jp' : host;
-      for (const parameter of [...url.searchParams.keys()]) {
-        if (/^utm_|^(fbclid|gclid)$/i.test(parameter)) url.searchParams.delete(parameter);
-      }
-      url.searchParams.sort();
-      // PDF page anchors identify a specific catalogue entry.
-      const anchor = /\.pdf$/i.test(url.pathname) ? url.hash : '';
-      const key = canonicalHost + (url.port ? ':' + url.port : '') + url.pathname.replace(/\/+$/, '') + url.search + anchor;
-      const entry = entries.get(key) || { name, href, date: '' };
-      const date = String(source.fetched_at || '').slice(0, 10);
-      if (date > entry.date) entry.date = date;
-      entries.set(key, entry);
-    }
-    if (!entries.size) return '';
-    return `<details class="source-section"><summary>资料来源与采集时间</summary><ul>${[...entries.values()].map(({name,href,date}) =>
-      `<li><a data-link-purpose="source" href="${escapeHtml(href)}" target="_blank" rel="noreferrer">${escapeHtml(name)} ${icon('external')}</a>${date ? ` <time datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>` : ''}</li>`
-    ).join('')}</ul></details>`;
+    return renderRaceHistory(races, {raceDistanceText, overseasPrize}, options);
   }
 
   function studTitle(studProfiles) {
     if (studProfiles.some((profile) => profile.role === "stallion")) return "种牡马记录";
     return "繁殖记录";
-  }
-
-  function profileExternalLinks(profile) {
-    const raw = profile?.external_links_json;
-    if (!raw) return [];
-    if (Array.isArray(raw)) return raw;
-    try {
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
   }
 
   function localizedRecordText(value) {
@@ -121,6 +72,7 @@ export function createDetailContent({ finishBadge }) {
         ${studProfiles.map((profile) => `
           <div class="stud-profile">
             ${renderBreedingYears(profile)}
+            ${/^https:\/\//.test(profile.studbook_url || '') && profile.source_name ? `<a class="season-source" data-link-purpose="source" href="${escapeHtml(profile.studbook_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(profile.source_name)} ${icon('external')}</a>` : ''}
             ${profile.note && (!['供用種雄馬。','父ドゥラメンテの繁殖登録馬。','繁殖牝馬。2025年にエピファネイアを種付、2026年に牡馬を出産。'].includes(profile.note) || !(profile.coverings?.length || profile.fees?.length || profile.foals?.length || profile.stallion_stats?.length)) ? `<p class="muted stud-note">${escapeHtml(localizedRecordText(profile.note))}</p>` : ""}
           </div>
         `).join("")}
@@ -128,13 +80,5 @@ export function createDetailContent({ finishBadge }) {
     `;
   }
 
-  function studSources(profiles) {
-    return profiles.flatMap(profile => [
-      {url:profile.studbook_url, source:profile.source_name},
-      {url:profile.own_netkeiba_url, source:'netkeiba'},
-      ...profileExternalLinks(profile).map(link => ({url:link.url, source:link.label})),
-    ]);
-  }
-
-  return { horseDamCell, raceRows, studSection, detailSources };
+  return { horseDamCell, raceRows, studSection };
 }

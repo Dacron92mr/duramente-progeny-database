@@ -143,7 +143,9 @@ const path = require('node:path');
   await profileDrill.waitFor();
   assert.equal(await profileDrill.getAttribute('data-link-purpose'), 'drill');
   assert.equal(await profileDrill.locator('use[href$="#arrow-right"]').count(),1);
-  const profileSources = page.locator('.source-section a:visible');
+  assert.equal(await page.locator('.source-section').count(),0);
+  const profileSources = page.locator('#profile-identity .dosage-summary a:visible');
+  assert.equal(await profileSources.count(),1);
   for (const link of await profileSources.all()) {
     assert.equal(await link.getAttribute('data-link-purpose'), 'source');
     assert.match(await link.getAttribute('rel'), /noopener/);

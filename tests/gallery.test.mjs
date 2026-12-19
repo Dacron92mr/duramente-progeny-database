@@ -36,6 +36,7 @@ test('same-dam selection round-trips with other filters and exports winner names
   const params = new URL(router.urlForState(),'https://example.org').searchParams;
   const subset = filterAndSortHorses(rows, params);
   assert(subset.length && subset.every(r=>r.sibling_g1 && Number(r.birth_year)===2021));
+  assert.match(horsesCsv(subset),/同母马（G1 胜马）/);
   assert.match(horsesCsv(subset),/キタサンブラック/);
   params.set('sibling','graded');
   assert(filterAndSortHorses(rows,params).length > subset.length);
@@ -63,8 +64,11 @@ test('complete results reproduce the profiles, including non-finish codes and ov
   assert.equal(match.length,1);
   assert.match(updateRows(match),/川崎 · 泥 1600m · 48thホワイトクリスマス賞（C1C2）/);
   const deauville = events.find(e=>e.race_id==='2025C4a00605');
-  assert.match(updateRows([deauville]),/result-place win">1着/);
-  assert.match(updateRows([{...deauville,placing:3}]),/result-place place">3着/);
+  for (const [index,rank] of ['first','second','third'].entries()) {
+    const placing = index + 1;
+    assert(updateRows([{...deauville,placing}]).includes(`class="finish ${rank} result-place">${placing}着</span>`));
+  }
+  assert.doesNotMatch(updateRows([{...deauville,placing:'除'}]),/finish (first|second|third)/);
   assert.match(updateRows([{...deauville,placing:'除'}]),/竞走除外/);
   assert.match(updateRows([deauville]),/Racing Post/);
   assert(events.some(e=>e.source_url?.includes('breednet.com.au')));

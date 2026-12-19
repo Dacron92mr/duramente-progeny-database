@@ -47,7 +47,10 @@ main.view { margin-left: var(--sidebar-width); min-width: 0; }
   top: var(--filter-top); left: var(--filter-left); width: min(410px, calc(100vw - 24px));
   max-height: var(--filter-space, 70dvh); padding: 16px 18px 12px;
   overflow: auto; overscroll-behavior: contain; border: 1px solid var(--card-border);
-  border-radius: var(--radius-panel); background: var(--glass); color: var(--ink);
+  border-radius: var(--radius-panel); color: var(--ink);
+  /* Keep labels legible when the popover's backdrop blur is unavailable. */
+  background: var(--panel);
+  background: color-mix(in srgb, var(--panel) 72%, var(--glass));
   -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--shadow);
 }
 .filters[data-above] { transform: translateY(-100%); }
@@ -62,6 +65,7 @@ main.view { margin-left: var(--sidebar-width); min-width: 0; }
 .filters label > span { display: block; margin-bottom: 4px; font-size: 12px; color: var(--muted); }
 .reset-filters { padding: 0 8px; color: var(--accent); font-size: 12px; }
 .filter-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px 12px; margin-bottom: 12px; }
+.filter-row > label:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .filter-row .choice-control { width: 100%; }
 .filter-group { border-top: 1px solid var(--line); }
 .filter-group > summary { cursor: pointer; font-size: 13px; font-weight: 550; padding: 9px 0; }

@@ -32,7 +32,7 @@ export const state = {
 };
 
 export const FILTER_META = {
-  sibling: { label: "同母冠军", element: null },
+  sibling: { label: "同母马", element: null },
   quick: { label: "快捷筛选", element: null },
   course: { label: "赛马场", element: null },
   q: { label: "搜索", element: "search" },

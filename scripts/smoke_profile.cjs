@@ -28,6 +28,14 @@ const path = require('node:path');
     assert.equal(await page.locator('.dosage-summary dt').allTextContents().then(labels=>labels.join('/')), 'DP/DI/CD');
     assert(await page.locator('#drawerPanel').evaluate(el=>el.scrollWidth<=el.clientWidth));
     assert.equal(await page.locator('button[data-profile],.profile-quick').count(),0);
+    const pedigree = page.locator('#profile-identity .mini-pedigree');
+    assert(await pedigree.locator('.pedigree-grandsire [data-profile-filter="broodmare_sire"]').isVisible());
+    assert(await pedigree.locator('.pedigree-grandsire [data-profile-filter="bms_line"]').isVisible());
+    assert(await pedigree.locator('.pedigree-cross .cross-item').first().isVisible());
+    assert.equal(await pedigree.locator('details').count(),0);
+    assert.equal(await page.locator('.source-section').count(),0);
+    assert.doesNotMatch(await page.locator('.profile-columns').textContent(),/血统细目与术语|资料来源与采集时间/);
+    assert(await pedigree.evaluate(el=>el.scrollWidth<=el.clientWidth));
     assert.match(await page.locator('#profile-identity > .profile-group').first().innerText(),/马主/);
     if (id === 1) {
       await page.locator('#horsePhoto img').evaluate(image => image.decode());
@@ -107,7 +115,6 @@ const path = require('node:path');
       assert.match(await origin.locator('[lang="ja"]').innerText(), /自由の女神像/);
       assert.match(await origin.locator('[lang="zh-Hans"]').innerText(), /自由女神像/);
       assert.equal(await origin.locator('a').getAttribute('href'), 'https://db.sp.netkeiba.com/horse/2020103656/');
-      assert.equal(await page.locator('.source-section a[href="https://db.sp.netkeiba.com/horse/2020103656/"]').count(), 1);
     }
   }
   await page.goto(`${process.env.TEST_BASE_URL || 'http://127.0.0.1:8765/'}?horse=2371&profile=full`);

@@ -1,3 +1,4 @@
+import { finishBadge } from './racing-ui.mjs';
 import { icon } from './icons.mjs';
 import {escapeHtml as h, uiValue} from './format.mjs';
 const norm=s=>String(s||'').replace(/[\s　]/g,'').replaceAll('（','(').replaceAll('）',')');
@@ -175,5 +176,5 @@ export function renderAffiliations(events=[],records=[],races=[],current='') {
 export function renderRegistration(vm) {
  const events=(vm.registration||[]).filter(e=>!((e.status==='confirmed' && /退役/.test(e.title) && !/注销|抹消|转籍/.test(e.title)) && (vm.postRacing||[]).some(c=>c.source_url && c.source_url===e.source_url && c.date===e.date && /已退役|确认退役|公布退役/.test(c.summary)))).sort((a,b)=>b.date.localeCompare(a.date)),last=[...vm.racing.records].sort((a,b)=>String(b.race_date).localeCompare(String(a.race_date)))[0];
  if(!events.length)return '';
- return `<section class="profile-group registration-history"><h4>竞赛与登记履历</h4>${last?`<p>最近出赛：${h(last.race_date)} · ${h(last.race_name)} · ${h(last.finish?`${last.finish}着`:last.finish_note||'名次未详')}</p>`:''}${events.length?`<ol class="life-timeline">${events.map(e=>`<li><time>${h(e.date)}</time><strong>${h(e.title)}</strong><details class="profile-method"><summary>查看记录与来源</summary><p>${h(e.summary)}</p><a data-link-purpose="source" href="${h(e.source_url)}" target="_blank" rel="noreferrer">${h(e.source_name)} ${icon('external')}</a></details></li>`).join('')}</ol>`:'<p class="muted">暂无单独核实的登记变更记录。</p>'}</section>`;
+ return `<section class="profile-group registration-history"><h4>竞赛与登记履历</h4>${last?`<p>最近出赛：${h(last.race_date)} · ${h(last.race_name)} · ${last.finish ? finishBadge(last.finish, `${last.finish}着`) : h(last.finish_note || '名次未详')}</p>`:''}${events.length?`<ol class="life-timeline">${events.map(e=>`<li><time>${h(e.date)}</time><strong>${h(e.title)}</strong><details class="profile-method"><summary>查看记录与来源</summary><p>${h(e.summary)}</p><a data-link-purpose="source" href="${h(e.source_url)}" target="_blank" rel="noreferrer">${h(e.source_name)} ${icon('external')}</a></details></li>`).join('')}</ol>`:'<p class="muted">暂无单独核实的登记变更记录。</p>'}</section>`;
 }

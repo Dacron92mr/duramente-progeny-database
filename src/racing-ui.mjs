@@ -1,5 +1,12 @@
 import { escapeHtml as html } from './format.mjs';
 
+// Keep the result text local to each view. Only an actual placing gets a podium colour.
+export function finishBadge(place, label = place, context = '') {
+  const rank = [null, 'first', 'second', 'third'][Number(place)];
+  const classes = ['finish', rank, context].filter(Boolean).join(' ');
+  return `<span class="${html(classes)}">${html(label)}</span>`;
+}
+
 // Only explicit grade codes qualify; Jpn and jumping codes keep their own identity.
 export function gradeClass(value) {
   const normalized = String(value || '').normalize('NFKC').toUpperCase();

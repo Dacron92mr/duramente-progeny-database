@@ -3,7 +3,7 @@ import { submissionButton } from './news-submission.mjs';
 import { icon } from './icons.mjs';
 import { escapeHtml as h } from './format.mjs';
 import { raceReference, referenceLink } from './race-references.mjs';
-import { raceLabel } from './racing-ui.mjs';
+import { finishBadge, raceLabel } from './racing-ui.mjs';
 
 export { syncTime } from './news-source.mjs';
 
@@ -68,12 +68,11 @@ export function filterUpdates(events, { date = '', horse = '', category = '', ty
   });
 }
 
-function raceSummary(event) {
+function raceSummary(event, compact = false) {
   if (!event.race_name) return raceLabel(event.title);
   const [course, track, name, placing] = raceText(event);
-  const badge = event.placing === 1 ? 'win' : [2, 3].includes(event.placing) ? 'place' : '';
-  return [course && h(course), track && h(track), raceLabel(name),
-    placing && `<span class="result-place ${badge}">${h(placing)}</span>`].filter(Boolean).join(' · ');
+  const location = compact ? [] : [course && h(course), track && h(track)];
+  return [...location, raceLabel(name), placing && finishBadge(event.placing, placing, 'result-place')].filter(Boolean).join(' · ');
 }
 
 // Keep ordinary dates intact and bound the DOM even on a day with thousands of backfills.
@@ -148,7 +147,7 @@ function sidebarItem(e) {
   const shortCredit = social ? credit.match(/@[\w]+/)?.[0] || credit : credit;
   const reference = showCredit && source ? `<a class="sidebar-source" href="${h(source.href)}" title="${h(credit)}" aria-label="${h(credit)} · ${social ? '查看原帖' : '查看报道'}" target="_blank" rel="noopener noreferrer">${h(shortCredit)} ${icon('external')}</a>` : h(categories[category] || '现况');
   return `<li>
-    <a class="sidebar-story" data-link-purpose="drill" href="./?horse=${encodeURIComponent(e.horse_id)}&amp;profile=full"><span class="horse-link">${h(e.horse_name)} ${icon('arrow-right')}</span><small>${h(e.title)}</small></a>
+    <a class="sidebar-story" data-link-purpose="drill" href="./?horse=${encodeURIComponent(e.horse_id)}&amp;profile=full"><span class="horse-link">${h(e.horse_name)} ${icon('arrow-right')}</span><small>${category === 'race' ? raceSummary(e, true) : h(e.title)}</small></a>
     <div class="sidebar-credit"><time datetime="${h(day)}">${publicationOnly(e) ? '发布 · ' : ''}${h(day.slice(5))}</time>${reference}</div>
   </li>`;
 }

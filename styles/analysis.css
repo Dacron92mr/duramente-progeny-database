@@ -191,31 +191,6 @@
   text-decoration: none;
 }
 
-.finish {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 28px;
-  height: 26px;
-  border-radius: 999px;
-  font-weight: 650;
-}
-
-.finish.first {
-  background: var(--selection);
-  color: var(--accent);
-}
-
-.finish.second {
-  background: color-mix(in srgb,#3b74b8 12%,var(--panel));
-  color: color-mix(in srgb,#3b74b8 68%,var(--ink));
-}
-
-.finish.third {
-  background: color-mix(in srgb,var(--gold) 12%,var(--panel));
-  color: var(--gold);
-}
-
 .analysis-shell {
   padding: 28px;
 }

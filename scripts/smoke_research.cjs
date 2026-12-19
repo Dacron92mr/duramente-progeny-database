@@ -7,12 +7,21 @@ await page.route('**/vendor/echarts-5.6.0/echarts.min.js',route=>route.abort());
 await page.goto(base+'?view=racecourse');
 await page.locator('#racecourseExplorer[data-ready]').waitFor();
 const atlas=page.locator('#racecourseExplorer');
+assert.deepEqual(await atlas.locator('[data-atlas-region]').evaluateAll(ns=>ns.map(b=>b.dataset.atlasRegion)),
+  ['world','japan','australia','middle-east','hong-kong','europe','usa','korea']);
 const regionRaces=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/analytics/racecourses.json'))).overseas_history;
 for(const [region,countries,count] of [['europe',['UK','France'],4],['australia',['Australia'],8],['middle-east',['UAE','Saudi Arabia'],2],['hong-kong',['Hong Kong'],1],['usa',['USA'],1],['korea',['South Korea'],1]]){
-  const selector=region==='korea'?'[data-atlas-location="korea"]':`[data-atlas-region="${region==='usa'?'pacific':region}"]`;
-  await atlas.locator(selector).click();
+  await atlas.locator(`[data-atlas-region="${region}"]`).click();
+  assert.equal(await atlas.getAttribute('data-region'), region);
+  assert.equal(await atlas.locator('[data-atlas-region][aria-pressed="true"]').getAttribute('data-atlas-region'), region);
+  assert.equal(await atlas.locator('[data-atlas-location]').count(),0);
   await atlas.locator('.atlas-status').waitFor({state:'hidden'});
   await page.waitForFunction(n=>document.querySelectorAll('.atlas-pins [data-atlas-pin]').length===n,count);
+  if (region === 'usa' || region === 'korea') {
+    assert.equal(await atlas.locator('.atlas-detail h3').innerText(), region === 'usa' ? '美国' : '韩国');
+    assert.equal(await atlas.locator('.atlas-pins [data-atlas-pin]').getAttribute('data-atlas-pin'), region === 'usa' ? 'Keeneland' : 'Seoul');
+    assert(!await atlas.locator('.atlas-filter').isVisible());
+  }
   const races=regionRaces.filter(r=>countries.includes(r.country));
   assert.equal(await atlas.locator('.atlas-detail [data-map-horse]').count(),new Set(races.map(r=>r.horse_id)).size);
   assert.deepEqual(await atlas.locator('.atlas-detail dd').allTextContents(),[String(races.filter(r=>Number.isInteger(r.finish)&&r.finish>0).length),String(races.filter(r=>r.finish===1).length)]);

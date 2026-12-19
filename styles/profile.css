@@ -82,7 +82,7 @@
 .profile-lead > .news-submit { justify-self: start; }
 .profile-latest .news-submit { margin-left: auto; min-height: 26px; padding: 2px 4px; border: 0; color: var(--muted); background: transparent; }
 .profile-latest .news-submit:hover { color: var(--accent); }
-.profile-lead .ui-icon, .profile-group a .ui-icon, .profile-explore .ui-icon, .source-section .ui-icon { width: 14px; height: 14px; vertical-align: -.12em; }
+.profile-lead .ui-icon, .profile-group a .ui-icon, .profile-explore .ui-icon { width: 14px; height: 14px; vertical-align: -.12em; }
 
 .horse-photo { min-width: 0; margin: 0; }
 .horse-photo-link { display: block; overflow: hidden; border-radius: 10px; background: var(--panel-soft); }
@@ -108,11 +108,21 @@
 .mini-pedigree .pedigree-link { display: inline-block; max-width: 100%; min-height: 24px; padding: 3px 5px; border: 0; border-radius: 5px; background: transparent; color: var(--ink); text-align: left; text-decoration: none; font: 550 13px/1.45 var(--font-sans,system-ui); }
 .mini-pedigree .pedigree-link:is(:hover,:focus-visible) { color: var(--accent); background: var(--selection); text-decoration: none; }
 .mini-pedigree .pedigree-link .ui-icon { width: 12px; height: 12px; color: var(--muted); }
+.pedigree-grandsire dd, .pedigree-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px 4px; }
+.pedigree-line { color: var(--muted); font-size: 11px; padding-inline-start: 5px; }
+.pedigree-line .pedigree-link { font-size: 12px; font-weight: 500; color: inherit; padding-inline: 0 3px; }
+.pedigree-cross dd { padding: 3px 5px; font-size: 12px; line-height: 1.5; }
+.cross-list { display: grid; gap: 5px; }
+.cross-item { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 6px; }
+.cross-item b { font-size: 11px; font-weight: 550; letter-spacing: .02em; color: var(--muted); }
+.dosage-summary h4 small { margin-inline-start: 8px; font-size: 11px; font-weight: 450; color: var(--muted); }
+.dosage-summary p { margin: 6px 0 0; font-size: 11px; }
+.dosage-summary a { color: var(--muted); text-decoration: none; }
+.dosage-summary a:hover { color: var(--accent); }
 .dosage-summary dl { display: grid; grid-template-columns: minmax(max-content,1fr) repeat(2,minmax(0,1fr)); gap: 5px; }
 .dosage-summary dl > div { min-width: 0; background: var(--panel-soft); padding: 8px 6px; border-radius: 8px; }
 .dosage-summary dd { margin-top: 3px; font-size: 14px; font-weight: 600; line-height: 1.4; }
 .dosage-summary dl > div:first-child dd { font-size: 12px; font-weight: 550; }
-.profile-columns > .source-section { grid-column: 1 / -1; margin-top: 0; min-width: 0; }
 .profile-section, .race-section { scroll-margin-top: var(--profile-header-height, 150px); }
 .profile-section > h3 { font-size: 19px; letter-spacing: -.025em; margin: 0 0 16px; }
 .profile-group { padding: 13px 0 10px; }

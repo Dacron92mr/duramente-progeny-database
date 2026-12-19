@@ -13,7 +13,7 @@ test('four synthetic starts and one win are corrected without changing source re
  assert.equal(rows.length,4);assert.equal(rows.filter(r=>r.finish===1).length,1);
  assert(rows.every(r=>r.source_surface==='芝'));
  assert.equal(JSON.stringify(detail),before);
- const display=createDetailContent({finishBadge:()=>''}).raceRows(rows,detail.horse);assert.match(display,/合成跑道 1600m/);assert.doesNotMatch(display,/芝地/);
+ const display=createDetailContent().raceRows(rows,detail.horse);assert.match(display,/合成跑道 1600m/);assert.doesNotMatch(display,/芝地/);
  const awd=read('analytics/awd.json').summary;assert.equal(awd.overall_wins,awd.turf_wins+awd.dirt_wins+awd.synthetic_wins);const wins=read('horses.json').flatMap(h=>read(`horses/${h.id}.json`).races||[]).filter(r=>r.finish===1&&['芝','ダ','合成'].includes(classifiedRace(r).surface)&&Number(r.distance_m)>0);assert.equal(awd.overall_wins,wins.length);
  for(const [meeting,surface] of Object.entries(read('surface_classifications.json').courses))assert.equal(classifiedRace({meeting,surface:'芝'}).surface,surface);
  const turf={meeting:'東京',surface:'芝'};assert.equal(classifiedRace(turf),turf);
@@ -84,7 +84,7 @@ test('sibling cards rank wins before placings, preserve source links and hide in
  const orderedRaces=['有馬記念', '宝塚記念', 'エリザベス女王杯', '東京新聞杯', 'ヴィクトリアマイル', '金鯱賞'];
  const positions=orderedRaces.map(race=>html.indexOf(race));
  assert(positions.every((index,i)=>index>=0 && (!i || index>positions[i-1])));
- assert.equal(html.match(/class="sibling-place is-win"/g).length,5);
+ assert.equal(html.match(/class="finish first sibling-place"/g).length,5);
  assert(html.includes(catalog.definition_source));
  assert.doesNotMatch(html,/内部备注|同母名单|已核对赛绩|收录说明与来源/);
  assert.equal(renderBlackType([],{siblings_listed:3}),'');

@@ -57,7 +57,9 @@
 @media(max-width:700px){
  .atlas-stage{display:flex;gap:9px;}
  .atlas-svg{height:clamp(250px,65vw,345px);}
- .atlas-regions button,.atlas-filter button{font-size:12px;min-height:36px;padding:6px 9px;}
+ .atlas-regions{display:grid;grid-template-columns:1fr 1.35fr 1fr .75fr;}
+ .atlas-regions button,.atlas-filter button{font-size:12px;min-height:36px;padding:6px 3px;}
+ .atlas-filter button{padding-inline:9px;}
  .atlas-detail dl{grid-template-columns:repeat(2,minmax(0,1fr));}
  .atlas-detail dd{font-size:20px;}
  .atlas-detail h4{margin:8px 0 4px;}
