@@ -104,7 +104,7 @@ export function renderHorseIdentity(vm, recent = latestProfileEvent(vm)) {
     <div class="profile-title">
       <h2 id="drawerTitle" lang="ja">${plain(i.name)}</h2>
       <div class="profile-aliases">${i.english ? `<span lang="en" class="english-name">${html(i.english)}</span>` : ''}${i.chinese ? `<span lang="zh-HK" class="hk-name detail-hk">${html(i.chinese)}</span>` : ''}</div>
-      ${status || i.region ? `<div class="profile-bio">${status ? `<span class="profile-status">${html(status)}</span>` : ''}${i.region ? affiliationBadge(i.region) : ''}</div>` : ''}
+      ${status || i.region || i.affiliation ? `<div class="profile-bio">${status ? `<span class="profile-status">${html(status)}</span>` : ''}${i.region ? affiliationBadge(i.region) : ''}${i.affiliation && i.affiliation !== i.region ? `<span>${html(i.affiliation)}</span>` : ''}</div>` : ''}
       ${basics.length ? `<p class="profile-basics">${basics.map(plain).join(' · ')}</p>` : ''}
     </div>
     ${i.netkeibaId ? '<figure class="horse-photo" id="horsePhoto" hidden aria-label="产驹照片"></figure>' : ''}
@@ -270,12 +270,6 @@ export function renderFemaleFamily(p,helpers,horse={}) {
   const data = values.length ? `<section class="profile-group dosage-summary"><h4>血统剂量</h4><dl>${values.map(([label,value]) => `<div><dt>${label}</dt><dd>${html(value)}</dd></div>`).join('')}</dl></section>` : '';
   return data + (data || terms || reference ? `<details class="profile-method"><summary>血统细目与术语</summary>${terms ? `<dl>${terms}</dl>` : ''}${reference}${conceptIntro('family')}${conceptIntro('cross')}${conceptIntro('dosage')}</details>` : '');
 }
-export function renderRacingSummary(vm) {
-  const summary = vm.racing.summary;
-  const earnings = prize(vm.sourceHorse);
-  const lines = (summary ? fact(labels.career,plain(careerSummaryText(summary))) : '') + (earnings !== '—' ? fact('累计奖金',plain(earnings)) : '');
-  return lines ? group('生涯概览',lines) : '';
-}
 export function renderRacingHistory() {
   return `<section class="race-section"><h4>${labels.history}</h4><div data-race-records></div></section>`;
 }
@@ -321,26 +315,25 @@ export function renderProfile(vm,helpers) {
   for (const [name,url] of links) {
     archive.push({source:name,url});
   }
-  const related = [
-    ['母父','broodmare_sire',p.broodmareSire.name],
-    ['牝系','female_family',p.family],
-    ['生产牧场','breeder',i.breeder],
-  ].filter(([, ,value]) => value);
   const navigation = `<div class="profile-controls">
-    <library-segments class="profile-modes" data-segmented role="group" aria-label="资料显示方式"><button type="button" data-profile="quick">快速查看</button><button type="button" data-profile="full">完整资料</button></library-segments>
     <nav class="profile-sections" aria-label="资料分段">
+      <a href="#profile-identity">身份与血统</a>
       ${racing ? '<a href="#profile-racing">竞赛生涯</a>' : ''}
       ${breeding ? '<a href="#profile-breeding">繁殖生涯</a>' : ''}
       ${news ? '<a href="#profile-news">相关新闻</a>' : ''}
-      <a href="#profile-identity">身份与血统</a>
     </nav>
   </div>`;
   return {hasBreeding:Boolean(breeding),html:`${navigation}${renderHorseIdentity(vm, recent)}
-    <div class="profile-quick">
-      ${renderRacingSummary(vm)}${career}
-      ${related.length ? group('相关产驹',related.map(([name,key,value]) => fact(name,explore(key,value))).join('')) : ''}
-    </div>
     <div class="profile-columns">
+      <section class="profile-section profile-sidebar" id="profile-identity" data-section="identity">
+        <h3>身份与血统</h3>
+        ${group('马主、练马师与牧场',fact('马主',owner)+fact('练马师',i.trainer ? `${i.region ? affiliationBadge(i.region) : ''} ${explore('trainer',i.trainer)}` : '')+fact('生产牧场',explore('breeder',i.breeder))+fact('产地',plain(i.birthplace)))}
+        ${renderNameOrigin(i, vm.sources || [])}
+        ${renderAffiliations(vm.affiliations, vm.raceAttributions, vm.racing.records, i.affiliation || i.region)}
+        ${renderMaternalPedigree(vm,helpers)}${renderFemaleFamily(p,helpers,vm.sourceHorse)}
+        ${renderBlackType(vm.blackType)}${renderNotableSiblings(vm.notableSiblings)}
+      </section>
+      ${racing || breeding || news ? `<div class="profile-main">
       ${racing || breeding ? `<div class="profile-reading-column">
         ${racing ? `<section class="profile-section" id="profile-racing" data-section="racing"><h3>竞赛生涯</h3>
           ${records ? `<div data-performance>${renderPerformance(vm)}</div>${renderRacingHistory()}` : ''}
@@ -348,18 +341,12 @@ export function renderProfile(vm,helpers) {
         </section>` : ''}
         ${breeding ? `<section class="profile-section" id="profile-breeding" data-section="breeding"><h3>繁殖生涯</h3>${breeding}</section>` : ''}
       </div>` : ''}
-      <div class="profile-sidebar">
-        ${news}
-        <section class="profile-section" id="profile-identity" data-section="identity"><h3>身份与血统</h3>
-          ${renderNameOrigin(i, vm.sources || [])}${renderMaternalPedigree(vm,helpers)}${renderFemaleFamily(p,helpers,vm.sourceHorse)}
-          ${group('马主、练马师与牧场',fact('马主',owner)+fact('练马师',i.trainer ? `${i.region ? affiliationBadge(i.region) : ''} ${explore('trainer',i.trainer)}` : '')+fact('生产牧场',explore('breeder',i.breeder))+fact('产地',plain(i.birthplace)))}
-          ${renderAffiliations(vm.affiliations,vm.raceAttributions)}${renderBlackType(vm.blackType)}${renderNotableSiblings(vm.notableSiblings)}
-        </section>
-      </div>
+      ${news}
+      </div>` : ''}
       ${helpers.detailSources(archive, vm.breeding.records)}
     </div>`};
 }
-export function bindProfile(root,panel,state,writeUrlState,vm,helpers,actions) {
+export function bindProfile(root,panel,vm,helpers,actions) {
   const silkImage = root.querySelector('.owner-silk-color img');
   if (silkImage) {
     const badge = silkImage.parentElement;
@@ -376,19 +363,11 @@ export function bindProfile(root,panel,state,writeUrlState,vm,helpers,actions) {
   }
   const raceHost = root.querySelector('[data-race-records]');
   let races;
-  function setMode(mode) {
-    state.profile = mode;
-    panel.dataset.profile = mode;
-    panel.querySelectorAll('button[data-profile]').forEach(button =>
-      button.setAttribute('aria-pressed',String(button.dataset.profile === mode)));
-    if (mode === 'full' && raceHost && !races) {
-      const render = options => helpers.raceRows(vm.racing.records,vm.sourceHorse,options);
-      raceHost.innerHTML = render();
-      races = bindRaceHistory(raceHost,vm.racing.records,render);
-    }
+  if (raceHost) {
+    const render = options => helpers.raceRows(vm.racing.records,vm.sourceHorse,options);
+    raceHost.innerHTML = render();
+    races = bindRaceHistory(raceHost,vm.racing.records,render);
   }
-  setMode(state.profile || 'quick');
-  panel.querySelectorAll('[data-profile]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.profile);writeUrlState('replace');}));
   panel.querySelectorAll('.profile-sections a').forEach(a=>a.addEventListener('click',event=>{event.preventDefault();const section=root.querySelector(a.getAttribute('href'));section.scrollIntoView({block:'start'});section.tabIndex=-1;section.focus({preventScroll:true});}));
   root.querySelectorAll('[data-profile-filter]').forEach(b=>b.addEventListener('click',()=>actions.explore({[b.dataset.profileFilter]:b.dataset.value})));
   root.querySelectorAll('[data-related-horse]').forEach(b=>b.addEventListener('click',()=>actions.openHorse(b.dataset.relatedHorse)));

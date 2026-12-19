@@ -1,5 +1,6 @@
 """The public list contains browsing, search, export and analysis fields only."""
 import json
+from pathlib import Path
 
 # These fields live in the individual dossiers. Keep the IDs and statistics
 # used by the list, the CSV exporter and the analytics refresh.
@@ -12,6 +13,9 @@ DETAIL_FIELDS = frozenset({
     'major_win_evidence',
 })
 
+
+# Maintainer-supplied search words only, keyed by the registered Japanese name.
+SEARCH_ALIASES = json.loads(Path(__file__).with_name('search_aliases.json').read_text(encoding='utf-8'))
 
 # Search-only keys. Some foal names lead to a dam's archive. They are never
 # identity evidence for an import. Keys refer to verified originals, not feeds.
@@ -41,6 +45,9 @@ def catalogue_aliases(data, horses):
     roster = {h['id']: h for h in horses}
     terms = {hid: [h.get('name_en'), h.get('hkjc_name_zh'), brief_name(h) if h.get('hkjc_name_zh') else None]
              for hid, h in roster.items()}
+
+    for hid, h in roster.items():
+        terms[hid].extend(SEARCH_ALIASES.get(h.get('name'), ()))
 
     def add(hid, row, value):
         horse = roster.get(hid)

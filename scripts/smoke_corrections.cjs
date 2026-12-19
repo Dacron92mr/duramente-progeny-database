@@ -51,9 +51,8 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
     const badge=page.locator(`#horseRows tr[data-horse-row="${id}"] .record-cell .grade-pill`);
     assert.equal(await badge.count(),expected?1:0);if(expected)assert.equal(await badge.innerText(),expected);
   }
-  await page.goto(base+`?horse=${id}`);await page.locator('#drawer.open').waitFor();
   for(const mode of ['quick','full']){
-   await page.locator(`button[data-profile="${mode}"]`).click();assert.equal(await page.locator('#drawerPanel dt').filter({hasText:'最高成就'}).count(),0);
+   await page.goto(base+`?horse=${id}&profile=${mode}`);await page.locator('.profile-columns').waitFor();assert.equal(await page.locator('#drawerPanel dt').filter({hasText:'最高成就'}).count(),0);
    await badges('#drawerPanel .profile-group .grade-pill');
    if(id===1&&((width===390&&mode==='quick')||(width===1440&&mode==='full'))){await page.waitForFunction(()=>document.querySelector('#horsePhoto img')?.naturalWidth>0);await page.screenshot({path:`${out}/profile-${mode}.png`});}
   }

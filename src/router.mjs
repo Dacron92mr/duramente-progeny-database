@@ -43,7 +43,7 @@ export function createRouter(state, location = window.location, history = window
     state.offset = Number.isSafeInteger(offset) ? Math.max(0, Math.floor(offset / state.limit) * state.limit) : 0;
     if (!['active', 'g1', 'graded', 'hkjc', 'breeding'].includes(state.quick)) state.quick = '';
     state.horse = params.get("horse") || "";
-    state.profile = state.horse && params.get("profile") === "full" ? "full" : "quick";
+    state.profile = "full";
   }
 
   return { urlForState, writeUrlState, readUrlState };

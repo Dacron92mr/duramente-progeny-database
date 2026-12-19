@@ -20,3 +20,21 @@ test('Both catalogue searches normalize width, Japanese kana and case', () => {
     assert.equal(result?.label, horses.find(h => h.id === id).name, term);
   }
 });
+
+test('all curated nicknames find the registered horse, including substrings and short exact matches', () => {
+  const names=JSON.parse(readFileSync(new URL('../scripts/search_aliases.json',import.meta.url)));
+  assert.equal(Object.keys(names).length,64);
+  assert.equal(Object.values(names).flat().length,112);
+  const top=term=>[
+    filterAndSortHorses(horses,new URLSearchParams({q:term}))[0]?.name,
+    commandResults(term,index)[0]?.label,
+  ];
+  for(const [name,words] of Object.entries(names)) for(const word of words) {
+    assert.deepEqual(top(word),[name,name],word);
+  }
+  for(const [term,name] of [['放马','サウンドビバーチェ'],['金闪','アロヒアリイ'],['螃','エネルジコ'],
+     ['ＩＫｕＮ','アイコンテーラー'],['问１０','アスクシュタイン'],['ﾄﾙﾎﾙﾀﾞ','タイトルホルダー'],
+     ['ｔｌｅｈｏｌ','タイトルホルダー'],['冠军战','マリアイリダータ']]) {
+    assert.deepEqual(top(term),[name,name],term);
+  }
+});

@@ -60,7 +60,7 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   const positions=await page.evaluate(()=>({header:document.querySelector('#drawerHeader').getBoundingClientRect().bottom,section:document.querySelector('#profile-racing').getBoundingClientRect().top}));
   assert(positions.section>=positions.header-2,JSON.stringify(positions));assert(await page.locator('#drawerCompactName').isVisible());
   if(id===689)await snap('career-'+width);
-  await page.locator('[data-profile="quick"]').click();assert(await page.locator('.profile-quick .post-racing').isVisible());
+  assert.equal(await page.locator('#detail .post-racing').count(),1);
  }
  await page.goto(base+'?horse=689&profile=full');await page.locator('.profile-columns').waitFor();assert.match(await page.locator('#profile-identity').innerText(),/ルージュスティリア/);
  await page.goto(base+'?horse=2371&profile=full');await page.locator('.profile-columns').waitFor();await page.locator('[data-racing-dimension="surface"]').click();await page.getByRole('button',{name:'查看合成跑道的4场比赛'}).click();assert.equal(await page.locator('[data-race-row]').count(),4);assert.match(await page.locator('[data-race-records]').innerText(),/合成跑道/);

@@ -8,7 +8,7 @@
 
 ## 查找马匹与旧闻
 
-在产驹列表中输入日文名、英文名、已收录的香港赛马会译名或别名，也可以按 `⌘K` 或 `Ctrl+K` 搜索。点击马名可快速查看战绩和主要胜鞍，打开「完整资料」可查阅同母兄弟姐妹、逐场赛果、历年消息及繁殖记录。
+在产驹列表中输入日文名、英文名、已收录的香港赛马会译名或别名，也可以按 `⌘K` 或 `Ctrl+K` 搜索。点击马名直接查看完整档案，查阅所属与转厩履历、同母兄弟姐妹、逐场赛果、历年消息及繁殖记录。
 
 - [历史新闻](https://dacron92mr.github.io/duramente-progeny-database/updates.html?stream=archive) 可按年份、马匹和关键词查找报道和 X 原帖，最早可追溯至 2020 年。
 - [退役与繁殖](https://dacron92mr.github.io/duramente-progeny-database/updates.html?category=career&history=1) 包括转作乘用马、参加马术比赛、入种和生产等记录。从「全部」进入时，勾选「显示历史补录」即可查到早年的记录。

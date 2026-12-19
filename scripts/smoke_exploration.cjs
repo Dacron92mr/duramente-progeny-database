@@ -12,10 +12,11 @@ const { chromium } = require('playwright');
     await page.locator('#horseRows [data-id]').first().waitFor();
     const input = page.getByRole('combobox', { name: '搜索马名、页面或筛选' });
     for (const [term, expected] of [['Titleholder', 'タイトルホルダー'], ['アイコンＴ', 'アイコンテーラー'],
-                                    ['ﾎﾟｹｯﾄﾛｹｯﾄ', 'ケルボヌール'], ['ソクちゃま', 'ソクラテス'], ['更新履历', '更新履历']]) {
+                                    ['ﾎﾟｹｯﾄﾛｹｯﾄ', 'ケルボヌール'], ['ソクちゃま', 'ソクラテス'], ['米','ミアネーロ'],['球','マスカレードボール'],['金闪','アロヒアリイ'],['螃','エネルジコ'],['更新履历', '更新履历']]) {
       await page.keyboard.press('Control+k');
       await input.fill(term);
       await page.getByRole('option').filter({ hasText: expected }).first().waitFor();
+      if (['米','球','金闪','螃'].includes(term)) assert((await page.locator('#commandResults [role=option]').first().innerText()).includes(expected));
       if (term === 'Titleholder') {
         const match = page.locator('#commandResults [role=option]').filter({hasText:expected}).first();
         assert.match(await match.innerText(),/2018/);

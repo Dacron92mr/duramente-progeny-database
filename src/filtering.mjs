@@ -3,6 +3,15 @@ import { horseDamAgeBucket } from "./format.mjs";
 
 export const normalizeSearch = value => String(value ?? '').normalize('NFKC').toLowerCase().trim();
 
+// Rank matches on the horse itself before hits in a dam, trainer or other metadata.
+export function horseSearchRank(horse, query) {
+  const names = [horse.name, horse.name_en, horse.hkjc_name_zh].filter(Boolean).map(normalizeSearch);
+  const aliases = normalizeSearch(horse.search_aliases).split(/\s+/).filter(Boolean);
+  if (names.includes(query) || aliases.includes(query)) return 0;
+  if ([...names, ...aliases].some(value => value.startsWith(query))) return 1;
+  return [...names, ...aliases].some(value => value.includes(query)) ? 2 : 3;
+}
+
 export function searchText(horse) {
   return normalizeSearch([
     horse.name,
@@ -99,7 +108,9 @@ export function filterAndSortHorses(horses, params) {
     });
   });
 
+  const ranks = search && new Map(filtered.map(horse => [horse, horseSearchRank(horse, search)]));
   filtered.sort((left, right) => {
+    if (ranks && ranks.get(left) !== ranks.get(right)) return ranks.get(left) - ranks.get(right);
     const a = staticSortValue(left, sort);
     const b = staticSortValue(right, sort);
     let result = 0;

@@ -64,6 +64,10 @@ async function check(name, run) {
     for(const [query, id] of [['ｱｲｺﾝｔ','8'], ['ﾃﾞｨｱｿﾆｯｸ','709'], ['コンセちゃん','675']]){
       await page.fill('#mobileSearch',query);await waitIds([id]);
     }
+    for(const [query,id] of [['米',34],['球',3],['闪',162],['问１０',51],['牛柳',223],['放马',26],['ＩＫＵＮ',8]]) {
+      await page.fill('#mobileSearch',query);
+      await page.waitForFunction(id=>document.querySelector('#horseRows [data-id]')?.dataset.id===String(id),id);
+    }
     await page.click('#clearSearch');await page.waitForFunction(()=>document.querySelectorAll('#horseRows [data-id]').length===50);
   });
   await check('rapid search creates one history entry and restores through Back/Forward',async()=>{
@@ -147,8 +151,7 @@ async function check(name, run) {
     await page.keyboard.press('Shift+Tab');assert(await page.evaluate(()=>document.querySelector('#drawerPanel').contains(document.activeElement)));
     await page.click('#nextHorse');await page.waitForFunction(()=>document.querySelector('#drawerTitle')?.textContent==='スターズオンアース');
     await page.click('#previousHorse');await page.waitForFunction(()=>document.querySelector('#drawerTitle')?.textContent==='タイトルホルダー');
-    assert.equal(await page.locator('.race-table').count(),0);
-    await page.getByRole('button',{name:'完整资料',exact:true}).click();
+    assert.equal(await page.locator('button[data-profile]').count(),0);
     assert(await page.locator('.race-table').isVisible());assert(await page.locator('.stud-section').count());assert(await page.locator('.source-section a').count());
     await page.keyboard.press('Escape');assert.equal(await page.locator('#drawer').getAttribute('aria-hidden'),'true');assert.equal(await opener.evaluate(el=>el===document.activeElement),true);
     await page.goBack();await page.waitForFunction(()=>document.querySelector('#drawer').classList.contains('open'));await page.goForward();await page.waitForFunction(()=>!document.querySelector('#drawer').classList.contains('open'));

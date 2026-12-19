@@ -101,7 +101,7 @@ const{chromium,webkit}=require('playwright'),assert=require('node:assert/strict'
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.goto(base+'?horse=8&profile=full');await page.locator('.profile-columns').waitFor();assert.match(await page.locator('.profile-highlight .grade-pill').innerText(),/Jpn1/);await page.locator('[data-race-records] .race-open').first().waitFor();assert.match(await page.locator('#profile-racing .race-table').textContent(),/Jpn1/);
   await page.goto(base+'?horse=1&profile=full');await page.locator('.notable-siblings').waitFor();assert.match(await page.locator('.notable-siblings').innerText(),/Melody Lane/);
-  await page.goto(base+'?horse=40');await page.locator('.profile-quick').waitFor();assert.match(await page.locator('#detail').innerText(),/富士/);
+  await page.goto(base+'?horse=40');await page.locator('.profile-columns').waitFor();assert.match(await page.locator('#detail').innerText(),/富士/);
   assert(await page.locator('#drawerPanel').evaluate(e=>e.scrollWidth<=e.clientWidth));
   console.log('PASS PR3',width,theme);
  }

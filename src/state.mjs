@@ -4,7 +4,7 @@ export const state = {
   sire: "annual",
   production: "farm",
   horse: "",
-  profile: "quick",
+  profile: "full",
   q: "",
   sex: "",
   year: "",

@@ -34652,6 +34652,29 @@
       "date_kind": "event",
       "date_basis": "按来源披露的实际发生日期。",
       "event_date": "2026-12-19"
+    },
+    {
+      "horse_id": 354,
+      "netkeiba_id": "2022105319",
+      "source_url": "https://news.netkeiba.com/?no=277356&pid=news_view",
+      "source_name": "netkeiba",
+      "title": "シストロン原定在京都第 5 场两岁新马赛（草地 1800 米）出道。赛前热身时放马，因体力消耗过大，赛会将它列为竞赛除外。",
+      "event_kind": "reported_update",
+      "identity_evidence": "中竹和也马房，父ドゥラメンテ，2022 年生雌马。赛会记录为京都第 4 次会议第 8 日第 5 场 4 号，与档案内除外记录相符。",
+      "date_evidence": "JRA 当日赛果记载入场后放马、疲劳明显而除外。10 月 10 日刊发的报道回顾了 6 月 23 日赛前热身时的经过。",
+      "event_date": "2024-06-23",
+      "published_at": "2024-10-10",
+      "supporting_sources": [
+        "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde1008202404080520240623%2F25",
+        "https://jra.jp/datafile/seiseki/report/2024/2024-4kyoto8.pdf#page=3"
+      ],
+      "id": "history-98ab66bee8e0d50ffab3",
+      "date": "2024-06-23",
+      "date_kind": "event",
+      "category": "news",
+      "date_basis": "按来源记载的事件日期。",
+      "verified_at": "2026-12-20",
+      "historical": true
     }
   ]
 }

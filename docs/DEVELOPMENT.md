@@ -97,7 +97,7 @@ JBIS 指数只在维护者要求时人工核对。保存当次官方中央平地
 
 **本机发布**在干净、已与远端对齐的 main 上运行。先用 `bash scripts/auto_publish_news.sh > /tmp/duramente-ready.json` 导出高分候选模板。编辑在仓库外只保留核准条目，填写 `summary`、媒体原文的 `source_url` 和 `source_name`、已证实的 `event_date`（仅知刊发日就留空），逐条将 `approved` 改为 `true`。运行 `bash scripts/auto_publish_news.sh --approved /tmp/duramente-ready.json`。脚本在独立副本核对候选、正文指纹和日期，复查 X 原文，重建履历并运行 Python 与 Node 测试。任一条失败即停止整批，保留工作目录。通过后快进推送，远端已经前移时停止。
 
-**检索别名**由 `scripts/catalogue.py` 根据英文名、繁简港译、带身份核对的乘用记录及指定原帖重建。部分幼驹爱称仅用于找到母马资料，不改变母马姓名。搜索入口采用 NFKC 和大小写归一化。搜索词不参与新闻身份判定，未提供出处的外号不加入。
+**检索别名**由 `scripts/catalogue.py` 根据英文名、繁简港译、带身份核对的乘用记录、指定原帖以及维护者提供的 [花名清单](../scripts/search_aliases.json) 重建。部分幼驹爱称仅用于找到母马资料，不改变母马姓名。搜索入口采用 NFKC 和大小写归一化。搜索词不参与新闻身份判定，未提供出处的外号不加入。
 
 ## 故障排查
 

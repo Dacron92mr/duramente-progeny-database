@@ -42,7 +42,7 @@ export function createProfileModel(data, siblings = [], horses = []) {
   const local = new Map(horses.filter(h=>h.netkeiba_id).map(h=>[String(h.netkeiba_id),h.id]));
   return {
     id: String(h.id),
-    identity: { name:h.name, english:h.name_en, chinese:h.hkjc_name_zh, sex:h.sex, color:h.color, born:h.birth_date || h.birth_year, region:h.trainer_region, trainer:h.trainer, breeder:h.breeder, owner:h.owner, birthplace:h.birthplace, netkeibaId:h.netkeiba_id, jbisId:h.jbis_id,
+    identity: { name:h.name, english:h.name_en, chinese:h.hkjc_name_zh, sex:h.sex, color:h.color, born:h.birth_date || h.birth_year, region:h.trainer_region, affiliation:h.affiliation, trainer:h.trainer, breeder:h.breeder, owner:h.owner, birthplace:h.birthplace, netkeibaId:h.netkeiba_id, jbisId:h.jbis_id,
       ownerSilk: ownerSilk(h, catalogue, horses),
       nameOriginJa: h.name_origin_ja || catalogue?.name_origin_ja,
       nameOriginZh: h.name_origin_zh || catalogue?.name_origin_zh,

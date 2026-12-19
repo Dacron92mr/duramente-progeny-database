@@ -14,8 +14,8 @@ const fs=require('node:fs');
  const realLoaded=await page.locator('#horsePhoto img').evaluateAll(imgs=>imgs.some(i=>i.naturalWidth>0));
  for(const width of [1440,390])for(const theme of ['light','dark'])for(const mode of ['quick','full']){
   await page.setViewportSize({width,height:width===390?844:1000});
+  await page.goto(base+'?horse=1&profile='+mode);await page.locator('.profile-columns').waitFor();
   await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
-  await page.locator(`button[data-profile="${mode}"]`).click();
   await page.locator('#drawerPanel').evaluate(el=>el.scrollTop=0);
   assert(await page.locator('#horsePhoto').isVisible());
   const box=await page.locator('#horsePhoto').boundingBox();assert(box.y<500,`photo too low: ${box.y}`);
@@ -30,7 +30,7 @@ const fs=require('node:fs');
  const urls=[];for(let i=0;i<4;i++){urls.push(await page.locator('#horsePhoto img').getAttribute('src'));await page.getByRole('button',{name:'换一张'}).click();await page.waitForFunction(()=>document.querySelector('#horsePhoto img')?.complete);}
  assert(urls.every((v,i)=>i===0||v!==urls[i-1]));
  const before=await page.locator('#horsePhoto img').getAttribute('src'),count=requests;
- await page.locator('button[data-profile="full"]').click();await page.locator('button[data-profile="quick"]').click();
+ await page.locator('.profile-sections a').first().click();
  assert.equal(await page.locator('#horsePhoto img').getAttribute('src'),before);assert.equal(requests,count);
  const link=page.getByRole('link',{name:'在 netkeiba 查看全部照片'});assert.equal(await link.getAttribute('href'),'https://db.netkeiba.com/photo/list.html?id=2018103559');
  // Follow the actual link in a new tab; tolerate provider restrictions but record status.

@@ -1,4 +1,4 @@
-import { normalizeSearch as normalize } from './filtering.mjs';
+import { normalizeSearch as normalize, horseSearchRank } from './filtering.mjs';
 import { escapeHtml } from './format.mjs';
 import { historyNames } from './life-records.mjs';
 import { achievementBadge } from './racing-ui.mjs';
@@ -40,7 +40,7 @@ export function commandIndex(horses, courses = []) {
   ];
   const entries = horses.map(h => ({
     label:h.name, detail:[h.hkjc_name_zh,h.name_en].filter(Boolean).join(' · '),
-    aliases:h.search_aliases, kind:'产驹', horse:h.id, year:h.birth_year, status:catalogueStatus(h),
+    aliases:h.search_aliases, names:{name:h.name, name_en:h.name_en, hkjc_name_zh:h.hkjc_name_zh, search_aliases:h.search_aliases}, kind:'产驹', horse:h.id, year:h.birth_year, status:catalogueStatus(h),
     grade:['G1','G2','G3'].includes(h.achievement_class) ? h.achievement_class : '',
   }));
   for (const [key,kind] of [['broodmare_sire','母父'],['trainer','练马师'],['breeder','生产牧场']]) {
@@ -58,9 +58,10 @@ export function commandResults(query, index) {
   if (!term) return index.filter(item=>item.view || item.url || item.kind==='筛选');
   const words = term.split(/[\s:：]+/).filter(Boolean);
   const matches = index.filter(item => words.every(word => item.search.includes(word)));
-  // Exact names precede loose matches, with the usual navigation shortcuts first on ties.
-  const score = item => normalize(item.label) === term ? 0 : normalize(item.label).startsWith(term) ? 1 : 2;
-  return matches.sort((a,b) => score(a)-score(b)).slice(0,24);
+  const score = item => item.names ? horseSearchRank(item.names, term)
+    : normalize(item.label) === term ? 0 : normalize(item.label).startsWith(term) ? 2 : 3;
+  return matches.map(item => ({item, rank:score(item)})).sort((a,b) => a.rank - b.rank)
+    .slice(0,24).map(({item}) => item);
 }
 
 function resultMarkup(item,index) {

@@ -8,7 +8,7 @@ from unittest.mock import patch
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent))
-from catalogue import catalogue_aliases, SOURCE_TERMS
+from catalogue import catalogue_aliases, SOURCE_TERMS, SEARCH_ALIASES
 from ingest_x_news import ingest_x_post, upsert_news
 from news_names import validate_brief, brief_name
 from news_rating import assess, score, REVIEW_MIN, READY_MIN, DECISIONS
@@ -83,9 +83,18 @@ class CalibratedScoring(unittest.TestCase):
             extra = set(aliases[hid].split()) - set(' '.join(filter(None, base)).split())
             valid = {alias for (id_, _), alias in SOURCE_TERMS.items() if id_ == hid}
             valid.update({591: {'ポケットロケット'}, 677: {'ソルテ','ドゥラメンタ'}, 709: {'ディアソニック'}}.get(hid, set()))
+            valid.update(SEARCH_ALIASES.get(h['name'], ()))
             self.assertEqual(extra, valid)
+        self.assertEqual(len(SEARCH_ALIASES), 64)
+        self.assertEqual(sum(map(len, SEARCH_ALIASES.values())), 112)
+        for name, words in SEARCH_ALIASES.items():
+            horse, = [h for h in HORSES.values() if h['name'] == name]
+            for word in words:
+                self.assertEqual(aliases[horse['id']].split().count(word), 1)
+
         impostor = dict(HORSES[8], netkeiba_id='different')
-        self.assertNotIn('アイコンT', catalogue_aliases(ROOT / 'data', [impostor])[8])
+        with patch.dict(SEARCH_ALIASES, clear=True):
+            self.assertNotIn('アイコンT', catalogue_aliases(ROOT / 'data', [impostor])[8])
 
 
 class ReviewFlow(unittest.TestCase):

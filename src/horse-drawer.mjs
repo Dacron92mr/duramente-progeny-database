@@ -64,9 +64,9 @@ export function createHorseDrawer({ state, els, writeUrlState, getHorseIds, ensu
     const vm = createProfileModel(data, siblings, allHorses);
     const career=careers.horses[String(id)];
     const history=histories.horses[String(id)];
-    vm.affiliations=history?.netkeiba_id===horse.netkeiba_id?history.affiliations:[];
-    vm.raceAttributions=history?.netkeiba_id===horse.netkeiba_id?history.race_attributions:[];
-    vm.registration=history?.netkeiba_id===horse.netkeiba_id?history.registration:[];
+    vm.affiliations=horse.netkeiba_id && history?.netkeiba_id===horse.netkeiba_id?history.affiliations:[];
+    vm.raceAttributions=horse.netkeiba_id && history?.netkeiba_id===horse.netkeiba_id?history.race_attributions:[];
+    vm.registration=horse.netkeiba_id && history?.netkeiba_id===horse.netkeiba_id?history.registration:[];
     vm.news = (news[requestedId] || []).filter(event => {
       if (horse.netkeiba_id) return String(event.netkeiba_id) === String(horse.netkeiba_id);
       return !event.netkeiba_id && ['name', 'dam', 'foal_birth_date'].every(key =>
@@ -86,7 +86,7 @@ export function createHorseDrawer({ state, els, writeUrlState, getHorseIds, ensu
     header.classList.remove('is-scrolled');
     if(!header._resize){header._resize=new ResizeObserver(()=>els.drawerPanel.style.setProperty('--profile-header-height',`${header.offsetHeight+24}px`));header._resize.observe(header);}
     els.drawerPanel.classList.toggle('has-breeding', profile.hasBreeding);
-    bindProfile(els.detail, els.drawerPanel, state, writeUrlState, vm, helpers, {
+    bindProfile(els.detail, els.drawerPanel, vm, helpers, {
       openHorse,
       explore: navigateToProgeny,
     });
@@ -101,7 +101,6 @@ export function createHorseDrawer({ state, els, writeUrlState, getHorseIds, ensu
     document.body.classList.remove("drawer-open");
     setBackgroundInert(els.drawer, false);
     state.horse = "";
-    state.profile = "quick";
     if (updateHistory) writeUrlState("push");
     if (restoreFocus && lastFocusedElement?.isConnected) lastFocusedElement.focus();
   }

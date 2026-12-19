@@ -80,31 +80,97 @@ export function attributionCounts(records=[]) {
  const groups=new Map();for(const r of records){if(!r.trainer||!r.source_url)continue;const g=groups.get(r.trainer)||new Map();g.set(r.race_id||r.date,r);groups.set(r.trainer,g);}
  return [...groups].map(([trainer,rows])=>({trainer,races:rows.size,wins:[...rows.values()].filter(r=>r.finish===1).length}));
 }
-const affiliationName=value=>{
- const name=norm(value).replace(/[()]/g,'');
- return ({'西':'栗東','東':'美浦','地':'地方'})[name]||name;
+const affiliationName = value => {
+ const name = norm(value).replace(/[()]/g,'').replace(/^(JRA|NAR)/,'');
+ return ({西:'栗東',東:'美浦',地:'地方'})[name] || name;
 };
-const localRegions=new Set(['地方','西脇','園田','岩手','北海道','門別','浦和','船橋','大井','川崎','金沢','笠松','愛知','名古屋','兵庫','高知','佐賀']);
-const sameRegion=(a,b)=>!a||!b||a===b||(a==='地方'&&localRegions.has(b))||(b==='地方'&&localRegions.has(a));
-// Collapse compatible observations, never a confirmed change or a different owner.
+const districts = {
+ 門別:'北海道', 盛岡:'岩手', 水沢:'岩手', 浦和:'南关东', 船橋:'南关东', 大井:'南关东', 川崎:'南关东',
+ 金沢:'金沢', 笠松:'笠松', 名古屋:'愛知', 園田:'兵庫', 姫路:'兵庫', 高知:'高知', 佐賀:'佐賀',
+};
+const localRegions = new Set(['地方','西脇','小林',...Object.keys(districts),...Object.values(districts)]);
+const sameRegion = (a,b) => !a || !b || a===b || (a==='地方'&&localRegions.has(b)) || (b==='地方'&&localRegions.has(a));
+const observed = e => e.date || e.observed_at || '';
+// The two catalogues can abbreviate the same name on the same day.
+const compatibleTrainer = (a,b) => !a || !b || a===b ||
+ (Math.min(a.length,b.length)>=4 && Math.abs(a.length-b.length)===1 && (a.startsWith(b)||b.startsWith(a)));
+
 export function affiliationChanges(events=[]) {
  const groups=[];
- for(const original of [...events].sort((a,b)=>(a.date||a.observed_at||'').localeCompare(b.date||b.observed_at||''))) {
+ for (const original of [...events].sort((a,b)=>observed(a).localeCompare(observed(b)))) {
   const e={...original,trainer:norm(original.trainer),owner:norm(original.owner),affiliation:affiliationName(original.affiliation)};
-  const previous=groups.at(-1);
-  const compatible=previous && ['trainer','owner'].every(k=>!previous[k]||!e[k]||previous[k]===e[k]) && sameRegion(previous.affiliation,e.affiliation);
-  if(compatible && !(e.kind==='transfer'||e.kind==='ownership_change')) {
-   for(const k of ['trainer','owner','affiliation'])if(e[k]&&!(k==='affiliation'&&e[k]==='地方'&&previous[k]))previous[k]=e[k];
-   previous.sources.push(original);
+  const prev=groups.at(-1);
+  const compatible=prev && compatibleTrainer(prev.trainer,e.trainer) && sameRegion(prev.affiliation,e.affiliation)
+    && (!prev.owner || !e.owner || prev.owner===e.owner);
+  if (compatible && !['transfer','ownership_change'].includes(e.kind)) {
+   if(e.trainer.length>prev.trainer.length) prev.trainer=e.trainer;
+   if(e.owner) prev.owner=e.owner;
+   if(e.affiliation && !(e.affiliation==='地方' && prev.affiliation)) prev.affiliation=e.affiliation;
+   prev.sources.push(original);
   } else groups.push({...e,sources:[original]});
  }
  return groups.reverse();
 }
-export function renderAffiliations(events=[],records=[]) {
- const changes=affiliationChanges(events);
- // A single unchanged affiliation already appears under People and Breeder.
- if(changes.length<2)return '';
- return `<section class="profile-group affiliation-history"><h4>练马师与马主变更</h4><ul class="affiliation-changes">${changes.map(e=>`<li><strong>${h([e.trainer,e.affiliation].filter(Boolean).join(' · '))}</strong>${e.owner&&(changes.some(c=>c.owner&&c.owner!==e.owner))?`<span>马主：${h(e.owner)}</span>`:''}</li>`).join('')}</ul><details class="profile-method"><summary>查看资料来源</summary>${records.length?`<p>已核实的任职赛果（部分记录）：${attributionCounts(records).map(r=>`${h(r.trainer)} ${r.wins}胜 / ${r.races}场`).join('；')}。</p>`:''}<p>可按历任练马师与马主筛选。这里按资料核对日期排列，只汇总已确认任职期间的赛果。</p>${changes.map(e=>`<p>${h(e.trainer||e.owner)}：${[...new Map(e.sources.filter(s=>s.source_url).map(s=>[s.source_url,s])).values()].map(s=>`<a data-link-purpose="source" href="${h(s.source_url)}" target="_blank" rel="noreferrer">${h(s.source_name||'来源')} ${icon('external')}</a>`).join(' · ')}</p>`).join('')}</details></section>`;
+
+// Runs at another track (in particular, JRA entries in NAR stakes) do not prove a stable change.
+export function circuitSpans(races=[]) {
+ const spans=[];
+ const starts=races.filter(r=>r.race_url && /^\d{4}[-/]\d{2}[-/]\d{2}$/.test(r.race_date)
+  && (Number(r.finish)>0 || /^(中|中止|失|失格|競走中止)$/.test(r.finish_note)))
+  .map(r=>({...r,date:r.race_date.replaceAll('/','-')})).sort((a,b)=>a.date.localeCompare(b.date));
+ for(const r of starts) {
+  const track=norm(r.meeting).replace(/[\d回日]/g,'');
+  const region=/^(札幌|函館|福島|新潟|東京|中山|中京|京都|阪神|小倉)$/.test(track) ? 'JRA' : districts[track];
+  if(!region) continue;
+  if(spans.at(-1)?.region!==region) spans.push({region,first:r.date,tracks:new Set(),races:[]});
+  const span=spans.at(-1);
+  span.last=r.date;
+  span.tracks.add(track);
+  span.races.push(r);
+ }
+ return spans;
+}
+
+function months(start,end) {
+ const month=s=>s.slice(0,7).replace('-','.');
+ return month(start)===month(end) ? month(start) : `${month(start)} – ${month(end)}`;
+}
+function timeline(heading,items) {
+ return `<h5>${heading}</h5><ol class="affiliation-track">${items.map(({start,end,label,info})=>
+  `<li><span>${h(months(start,end))}</span><strong>${h(label)}</strong>${info ? `<small>${h(info)}</small>` : ''}</li>`).join('')}</ol>`;
+}
+
+export function renderAffiliations(events=[],records=[],races=[],current='') {
+ const groups=affiliationChanges(events.filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(observed(e)) && (e.trainer || e.affiliation || e.owner))).reverse();
+ const spans=circuitSpans(races);
+ const changes=groups.some(g=>observed(g.sources[0])!==observed(groups[0].sources[0]));
+ const local=localRegions.has(affiliationName(current)) || groups.some(g=>localRegions.has(g.affiliation));
+ const substantial=spans.filter(s=>s.region==='JRA' || s.races.length>=2 || s.tracks.has(affiliationName(current)));
+ const regional=local && new Set(substantial.map(s=>s.region)).size>1;
+ if(!changes && !regional) return '';
+ const ownerChanges=new Set(groups.map(g=>g.owner).filter(Boolean)).size>1;
+ const observations=[];
+ for(const g of groups) {
+  const start=observed(g.sources[0]), end=observed(g.sources.at(-1));
+  const label=[g.trainer,g.affiliation].filter(Boolean).join(' · ') || g.owner;
+  const info=ownerChanges && g.owner && label!==g.owner ? `马主 ${g.owner}` : '';
+  const previous=observations.at(-1);
+  if(previous && start===previous.start) {
+   previous.label=[...new Set([previous.label,label])].join(' / ');
+   previous.info='同日资料并列';
+   previous.end=end;
+  } else observations.push({start,end,label,info});
+ }
+ const circuits=spans.map(s=>({start:s.first,end:s.last,label:s.region==='JRA' ? 'JRA · 中央' : `地方 · ${[...s.tracks].join('、')}`,info:`${s.races.length} 场`}));
+ const links=[...new Map(events.filter(e=>/^https?:\/\//.test(e.source_url)).map(e=>[e.source_url,e])).values()]
+   .map(e=>`<a data-link-purpose="source" href="${h(e.source_url)}" target="_blank" rel="noreferrer">${h(e.source_name||'所属记录')} ${icon('external')}</a>`);
+ const counts=attributionCounts(records);
+ return `<section class="profile-group affiliation-history"><h4>所属与转厩履历</h4>
+  ${observations.length ? timeline('所属记录 · 首末观察月',observations) : ''}
+  ${circuits.length>1 ? timeline('出赛足迹 · 首末出赛月',circuits) : ''}
+  <details class="profile-method"><summary>时间与来源</summary><p>月份取自所属资料和逐场赛果。跨区参赛也会留下赛场记录，转厩日期以登记为准。</p>
+  ${counts.length ? `<p>有练马师署名的赛果 · ${counts.map(r=>`${h(r.trainer)} ${r.wins}胜 / ${r.races}场`).join('，')}</p>` : ''}
+  ${links.join(' · ')}</details></section>`;
 }
 export function renderRegistration(vm) {
  const events=(vm.registration||[]).filter(e=>!((e.status==='confirmed' && /退役/.test(e.title) && !/注销|抹消|转籍/.test(e.title)) && (vm.postRacing||[]).some(c=>c.source_url && c.source_url===e.source_url && c.date===e.date && /已退役|确认退役|公布退役/.test(c.summary)))).sort((a,b)=>b.date.localeCompare(a.date)),last=[...vm.racing.records].sort((a,b)=>String(b.race_date).localeCompare(String(a.race_date)))[0];

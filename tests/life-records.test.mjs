@@ -72,7 +72,7 @@ test('unchanged affiliation observations collapse without dates or duplicated hi
 test('genuine owner changes and returns to an earlier trainer remain distinct',()=>{
  const events=[{trainer:'A',owner:'X',observed_at:'2024-01-01'},{trainer:'A',owner:'Y',observed_at:'2025-01-01'},{trainer:'B',owner:'Y',date:'2025-06-01'},{trainer:'A',owner:'Y',date:'2026-01-01'}];
  assert.equal(affiliationChanges(events).length,4);
- const html=renderAffiliations(events);assert.match(html,/练马师与马主变更/);assert.doesNotMatch(html,/<time>|life-timeline|2024-01-01/);
+ const html=renderAffiliations(events);assert.match(html,/所属与转厩履历/);assert.match(html,/2024\.01/);assert.doesNotMatch(html,/2024-01-01/);
 });
 test('internal horse links and external evidence use different arrows',()=>{
  const rows=updateRows([{horse_id:45,horse_name:'星象古盤',title:'资料补充',recorded_at:'2026-10-26',source_url:'https://www.hkjc.com/'}]);
@@ -115,4 +115,20 @@ test('profile citations deduplicate equivalent URLs while retaining distinct doc
  ],[{studbook_url:'https://www.studbook.jp/users/horse?id=1'}]);
  assert.equal((html.match(/>JBIS /g)||[]).length,1);assert.equal((html.match(/>netkeiba /g)||[]).length,2);
  assert.match(html,/Japan Stud Book/);assert.match(html,/2026-05-01/);assert.doesNotMatch(html,/2026-01-01|javascript:/);
+});
+
+test('affiliations and actual starts stay distinct, with no trips or exclusions treated as transfers', () => {
+ const data=path=>JSON.parse(fs.readFileSync(new URL('../data/'+path+'.json',import.meta.url)));
+ const career=data('career_history').horses;
+ function html(id) {
+  const {affiliations,race_attributions}=career[id];
+  const {horse,races}=data('horses/'+id);
+  return renderAffiliations(affiliations,race_attributions,races,horse.affiliation);
+ }
+ for (const id of [1,8,145]) assert.equal(html(id),'',String(id));
+ assert.match(html(354),/2024\.10[\s\S]*JRA[\s\S]*地方 · 大井/);
+ assert.doesNotMatch(html(354),/2024\.06/);
+ assert.match(html(379),/大塚信次 · 西脇[\s\S]*菅原勲[\s\S]*及川良春/);
+ assert.match(html(9),/2025\.12[\s\S]*池添学[\s\S]*2026\.04[\s\S]*藤田輝信/);
+ assert.match(html(86),/同日资料并列/);
 });

@@ -21,17 +21,20 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#F5F5F7">
   <script src="./src/initial-theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=20261216-names">
+  <link rel="stylesheet" href="style.css?v=20261220-archive">
   <link rel="stylesheet" href="styles/research-references.css?v=20261207-collection">
   <script type="importmap">
 {
   "imports": {
     "./src/pedigree-pairings.mjs": "./src/pedigree-pairings.mjs?v=20261216-grades",
-    "./src/command-palette.mjs": "./src/command-palette.mjs?v=20261220-search",
+    "./src/command-palette.mjs": "./src/command-palette.mjs?v=20261220-archive",
     "./src/chart-materials.mjs": "./src/chart-materials.mjs?v=20261216-grades",
     "./src/cross-explorer.mjs": "./src/cross-explorer.mjs?v=20261216-profile",
-    "./src/filtering.mjs": "./src/filtering.mjs?v=20261220-search",
-    "./src/horse-drawer.mjs": "./src/horse-drawer.mjs?v=20261216-profile",
+    "./src/filtering.mjs": "./src/filtering.mjs?v=20261220-archive",
+    "./src/life-records.mjs": "./src/life-records.mjs?v=20261220-archive",
+    "./src/state.mjs": "./src/state.mjs?v=20261220-archive",
+    "./src/router.mjs": "./src/router.mjs?v=20261220-archive",
+    "./src/horse-drawer.mjs": "./src/horse-drawer.mjs?v=20261220-archive",
     "./src/progeny-renderer.mjs": "./src/progeny-renderer.mjs?v=20261216-profile",
     "./src/sire-market.mjs": "./src/sire-market.mjs?v=20261216-profile",
     "./src/sire-rankings.mjs": "./src/sire-rankings.mjs?v=20261216-grades",
@@ -39,9 +42,9 @@
     "./src/choice-controls.mjs": "./src/choice-controls.mjs?v=20261207-studbook-b",
     "./src/cohort-bento.mjs": "./src/cohort-bento.mjs?v=20261207-studbook-b",
     "./src/detail-content.mjs": "./src/detail-content.mjs?v=20261216-names",
-    "./src/horse-profile.mjs": "./src/horse-profile.mjs?v=20261216-names",
+    "./src/horse-profile.mjs": "./src/horse-profile.mjs?v=20261220-archive",
     "./src/library-shell.mjs": "./src/library-shell.mjs?v=20261207-studbook-b",
-    "./src/profile-model.mjs": "./src/profile-model.mjs?v=20261216-profile",
+    "./src/profile-model.mjs": "./src/profile-model.mjs?v=20261220-archive",
     "./src/racecourse-analysis.mjs": "./src/racecourse-analysis.mjs?v=20261207-studbook-b",
     "./src/racing-ui.mjs": "./src/racing-ui.mjs?v=20261216-grades",
     "./src/research-references.mjs": "./src/research-references.mjs?v=20261207-studbook-b",
@@ -183,7 +186,7 @@
 
   <div class="drawer" id="drawer" aria-hidden="true">
     <button class="drawer-backdrop" id="closeBackdrop" type="button" aria-label="关闭详情"></button>
-    <aside class="drawer-panel" id="drawerPanel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
+    <aside class="drawer-panel" id="drawerPanel" data-profile="full" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
       <header id="drawerHeader" class="drawer-header"><div class="drawer-toolbar">
       <button class="icon-button close" id="closeDrawer" type="button" aria-label="关闭详情"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#close"></use></svg></button>
       <div class="drawer-nav" aria-label="产驹连续浏览">
@@ -200,7 +203,7 @@
   <script src="chart-analysis.js?v=20261207-studbook-b"></script>
   <script src="chart-design.js?v=20261216-profile"></script>
   <script src="horse-relatives.js?v=20261007-semantic"></script>
-  <script type="module" src="app.js?v=20261216-grades"></script>
+  <script type="module" src="app.js?v=20261220-archive"></script>
   <div id="actionStatus" class="sr-only" role="status" aria-live="polite"></div>
 </body>
 </html>
