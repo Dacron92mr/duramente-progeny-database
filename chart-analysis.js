@@ -108,13 +108,12 @@
   function efficiency(rows, baseline) {
     card('bmsSireEfficiencyChart',Math.max(380,rows.length*35+95));
     const data=rows.map(r=>({value:r.winner_foal_rate*100,raw:r,name:r.label}));
-    const intervals=rows.map((r,i)=>[...wilson(r.winners,r.foals),i]);
     const theme=chartThemeColors();
     renderChart('bmsSireEfficiencyChart',{research:true,
       grid:{left:12,right:94,top:30,bottom:42,containLabel:true},
       xAxis:{type:'value',min:0,max:100,name:'胜马率',axisLabel:{formatter:'{value}%'}},yAxis:categories(rows.map(r=>r.label)),
-      tooltip:{trigger:'item',formatter:p=>{const r=p.data.raw;if(!r)return '';const ci=wilson(r.winners,r.foals);return `${escapeHtml(r.label)}<br>${formatRate(r.winner_foal_rate)}（${r.winners}/${r.foals}）<br>95% Wilson区间 ${ci[0].toFixed(1)}–${ci[1].toFixed(1)}%`;}},
-      series:[{type:'bar',barMaxWidth:16,itemStyle:{color:COLORS.duramente},data,
+      tooltip:{trigger:'item',formatter:p=>{const r=p.data.raw;if(!r)return '';return `${escapeHtml(r.label)}<br>${formatRate(r.winner_foal_rate)}（${r.winners}/${r.foals}）<br>重赏马 ${r.graded_winners} 匹`;}},
+      series:[{type:'bar',barMaxWidth:16,itemStyle:{color:COLORS.teal},data,
           label:{show:true,position:'right',distance:10,color:theme.text,backgroundColor:theme.surface,padding:[2,3],formatter:p=>`${p.data.raw.winners}/${p.data.raw.foals}`},
           markLine:safeAverageMarkLine(baseline*100,'全库均值')}]
     })?.on('click',p=>{if(p.data?.raw)applyBroodmareSireFilter(p.data.raw.label);});

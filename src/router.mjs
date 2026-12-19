@@ -41,6 +41,8 @@ export function createRouter(state, location = window.location, history = window
     state.limit = [20, 50, 100].includes(Number(params.get('limit'))) ? Number(params.get('limit')) : 50;
     const offset = Number(params.get('offset') || 0);
     state.offset = Number.isSafeInteger(offset) ? Math.max(0, Math.floor(offset / state.limit) * state.limit) : 0;
+    if (['sibling-g1','sibling-graded'].includes(state.quick)) state.sibling = state.quick.slice(8);
+    if (!['g1','graded'].includes(state.sibling)) state.sibling = '';
     if (!['active', 'g1', 'graded', 'hkjc', 'breeding'].includes(state.quick)) state.quick = '';
     state.horse = params.get("horse") || "";
     state.profile = "full";

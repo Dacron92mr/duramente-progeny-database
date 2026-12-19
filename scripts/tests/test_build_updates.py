@@ -137,6 +137,24 @@ class EditorialUpdatesTests(unittest.TestCase):
     def write_races(self, *rows):
         self.write('horses/1.json', {'races': rows})
 
+    def test_race_index_includes_old_rows_without_publishing_them_as_new_updates(self):
+        old = dict(self.race, meeting='4京都8', surface='芝', distance_m=1800,
+                   race_url='https://db.netkeiba.com/race/r1/')
+        other = dict(self.race, race_id='r2', meeting='Ballarat Synthetic',
+                     finish=None, finish_note='除', race_url='https://example.org/results')
+        self.write_races(old, other)
+        feed = build(self.root, '2026-12-06')
+        self.assertEqual(feed['events'], [])
+        path = self.data / 'race_results.json'
+        first = path.read_bytes()
+        name, rows = json.loads(first)['1']
+        self.assertEqual(name, 'テスト')
+        self.assertEqual(rows[0], ['2026-11-29','r1','京都','芝',1800,'京都賞(GII)',3])
+        self.assertEqual(rows[1][3], '合成')
+        self.assertEqual(rows[1][-2:], ['除', other['race_url']])
+        build(self.root, '2026-12-07')
+        self.assertEqual(first, path.read_bytes())
+
     def test_legacy_baseline_corrected_in_place_and_inert_field_change_never_emits(self):
         old = dict(id='1:race:r1:deadbeef', horse_id=1, horse_name='テスト', type='race',
                    event_date='2026-11-29', recorded_at='2026-11-30', title='京都賞(GII) · 3着',

@@ -68,6 +68,9 @@
     option.animationDuration=220;
     option.textStyle={fontFamily:'-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',fontSize:12,color:theme.text};
     option.legend=input.legend?{...input.legend,top:0,left:0,right:0,type:'scroll',itemWidth:12,itemHeight:8,itemGap:16,textStyle:{color:theme.text,fontSize:11}}:undefined;
+    if(id==='dosageScatterChart' && option.legend) {
+      Object.assign(option.legend,{type:'plain',itemWidth:8,itemGap:small?8:14});
+    }
     option.tooltip={confine:true,...input.tooltip};
     const axes=v=>list(v).map(a=>({...a,...(a.type==='value'&&/匹|次数|胜场|产驹数|母马数|排名/.test(a.name||'')?{minInterval:1}:{}),axisLine:{show:false},axisTick:{show:false},splitLine:{show:a.type==='value',lineStyle:{color:theme.line,type:'dashed',opacity:.55}},axisLabel:{...a.axisLabel,color:theme.muted,fontSize:11,hideOverlap:true},nameTextStyle:{...a.nameTextStyle,color:theme.muted,fontSize:11,fontWeight:400},nameGap:a.nameLocation==='middle'?(a.nameGap||40):(a.type==='category'?32:18),...(a.type==='category'?{nameLocation:'middle'}:{})}));
     option.xAxis=axes(input.xAxis);option.yAxis=axes(input.yAxis);
@@ -93,6 +96,15 @@
       option.yAxis=[{type:'category',data:categories,inverse:true,axisLine:{show:false},axisTick:{show:false},axisLabel:{color:theme.muted,fontSize:11,interval:0,width:small?94:Math.min(175,ctx.width*.29),overflow:'truncate',margin:12}}];
       option.grid={left:8,right:small?48:64,top:56,bottom:48,containLabel:true};
       height=Math.max(210,categories.length*Math.max(30,series.length*12+10)+86);
+      if (id === 'bmsSireContributionChart') {
+        Object.assign(option.yAxis[0].axisLabel, {width: small ? 113 : 158, overflow: 'break', lineHeight: 13});
+        option.grid.right = 63;
+      }
+      if (id === 'dosageProfileChart') {
+        height = small ? 332 : 410;
+        option.grid = {left: 0, right: 42, top: 18, bottom: 46, containLabel: true};
+        option.yAxis[0].axisLabel.width = 50;
+      }
       option.series=series.map((s,j)=>{
         const color=s.itemStyle?.color && typeof s.itemStyle.color==='string'?s.itemStyle.color:colors[j%colors.length];
         const data=(s.data||[]).map((datum,i)=>{
@@ -103,15 +115,15 @@
           return {...d,name:String(categories[i]),category:categories[i],originalValue:valid?value:null,counts,value:[valid?value:null,i],itemStyle:style};
         });
 
-        return {...s,type:'bar',barMaxWidth:series.length===1?24:14,barGap:'28%',itemStyle:{...s.itemStyle,color:typeof s.itemStyle?.color==='object'?color:s.itemStyle?.color||color,opacity:.95},encode:{x:0,y:1},data,
-          markPoint:undefined,label:{show:series.length===1,position:'right',distance:8,color:theme.text,fontSize:11,formatter:p=>p.data.originalValue==null?'':number(p.data.originalValue)+(rate?'%':'')},markLine:s.markLine?{...s.markLine,data:s.markLine.data?.map(m=>!horizontal&&m.yAxis!=null?{...m,xAxis:m.yAxis,yAxis:undefined}:m)}:undefined};
+        return {...s,type:'bar',barMaxWidth:id==='dosageProfileChart'?34:series.length===1?24:14,barGap:'28%',itemStyle:{...s.itemStyle,color:typeof s.itemStyle?.color==='object'?color:s.itemStyle?.color||color,opacity:.95},encode:{x:0,y:1},data,
+          markPoint:undefined,label:{show:series.length===1,position:'right',distance:8,color:theme.text,fontSize:11,formatter:p=>p.data.originalValue==null?'':(id==='dosageProfileChart'?p.data.originalValue.toFixed(2):number(p.data.originalValue))+(rate?'%':'')},markLine:s.markLine?{...s.markLine,data:s.markLine.data?.map(m=>!horizontal&&m.yAxis!=null?{...m,xAxis:m.yAxis,yAxis:undefined}:m)}:undefined};
       });
       option.tooltip={trigger:'item',confine:true,formatter:p=>{
         if(!p.data||p.seriesType==='custom')return '';
         const d=p.data,pp=original(p);
         let text=input.tooltip?.formatter?input.tooltip.formatter(input.tooltip.trigger==='axis'?[pp]:pp):`${esc(d.category)}<br>${esc(p.seriesName)}：${number(d.originalValue)}${rate?'%':''}`;
         if(d.originalValue==null)return `${esc(d.category)} · ${esc(p.seriesName)}<br>无有效样本`;
-        if(d.counts){const ci=ctx.wilson(...d.counts);text+=`<br>样本 ${d.counts[0]}/${d.counts[1]}${ci?` · 95% Wilson区间 ${ci.map(number).join('–')}%`:''}`;}
+        if(d.counts && !id.startsWith('femaleFamily')) text+=`<br>样本 ${d.counts[0]} / ${d.counts[1]}`;
         return text;
       }};
       note=rate?'横条表示比例；点选查看实际匹数与样本量。':type==='comparison'?'同一行比较同一对象，各组使用相同标尺。':'条长表示数值；点选查看更多。';

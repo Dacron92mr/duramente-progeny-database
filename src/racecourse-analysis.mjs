@@ -1,3 +1,4 @@
+import { raceName, referenceLink } from './race-references.mjs';
 import { choiceField } from './segmented-control.mjs';
 import { mountChartSources } from './chart-context.mjs';
 import { icon } from './icons.mjs';
@@ -38,9 +39,9 @@ function overseasHistory(records) {
     const horse = races[0];
     const items = races.map(race => `<li>
       <time>${html(race.race_date || '日期未详')}</time>
-      <div><strong>${raceLabel(race.race_name)}</strong><small>${html(countryNames[race.country] || race.country || '地区未详')} · ${html(race.course)} · ${html(surfaceNames[race.surface] || '场地未详')}${race.distance_m ? ` ${race.distance_m}m` : ''}</small></div>
+      <div><strong>${raceLabel(raceName(race))}</strong><small>${html(countryNames[race.country] || race.country || '地区未详')} · ${html(race.course)} · ${html(surfaceNames[race.surface] || '场地未详')}${race.distance_m ? ` ${race.distance_m}m` : ''}</small></div>
       <span class="race-result">${Number.isInteger(race.finish) && race.finish > 0 ? `第 ${race.finish} 名` : '无正式名次'}</span>
-      ${race.race_url ? `<a data-link-purpose="source" href="${html(race.race_url)}" target="_blank" rel="noopener noreferrer">赛果 ${icon('external')}</a>` : ''}
+      <span class="race-refs">${race.race_url ? `<a data-link-purpose="source" href="${html(race.race_url)}" target="_blank" rel="noopener noreferrer">赛果 ${icon('external')}</a>` : ''}${referenceLink(race)}</span>
     </li>`);
     return `<article class="overseas-horse"><h3><button type="button" class="profile-explore horse-link" data-link-purpose="drill" data-overseas-horse="${html(id)}">${html(horse.name)}${horse.hkjc_name_zh ? ` · ${html(horse.hkjc_name_zh)}` : ''} ${icon('arrow-right')}</button></h3><ol>${items.join('')}</ol></article>`;
   });

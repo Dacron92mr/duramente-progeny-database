@@ -163,23 +163,35 @@
   background: var(--selection); color: var(--accent); border-radius: 12px;
   padding: 2px 8px; font-size: 12px; font-weight: 600; font-style: normal;
 }
-.graded-events { display: grid; gap: 6px; padding-bottom: 14px; }
+.graded-events {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 225px), 1fr));
+  gap: 10px; padding-bottom: 16px;
+}
 .graded-event {
-  display: grid; align-items: center; gap: 14px;
-  grid-template-columns: 45px 90px minmax(0,1.5fr) minmax(0,1fr) auto;
-  background: var(--panel); padding: 11px 14px; border-radius: 10px;
+  min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto; gap: 9px 10px; align-items: center;
+  background: var(--panel); padding: 14px; border-radius: 13px;
   box-shadow: 0 1px 3px var(--hairline); font-size: 14px; overflow-wrap: anywhere;
 }
+@supports (grid-template-rows: subgrid) {
+  .graded-event { grid-row: span 4; grid-template-rows: subgrid; }
+}
+.graded-event footer { min-height: 22px; align-items: center; }
 .graded-event .grade-pill, .graded-event .event-horse { justify-self: start; }
+.event-date { justify-self: end; }
 .event-date, .event-meeting { color: var(--muted); font-size: 12px; }
-.event-race a { color: var(--ink); text-decoration: none; font-weight: 550; }
+.event-race, .graded-event .event-horse, .graded-event footer { grid-column: 1 / -1; min-width: 0; }
+.event-race { align-self: start; }
+.event-race a, .graded-event footer { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+.event-race a { color: var(--ink); text-decoration: none; font-weight: 600; }
 .event-race a:hover { color: var(--accent); }
-.event-race .ui-icon { width: 13px; height: 13px; color: var(--muted); vertical-align: middle; }
-.graded-event .event-horse { min-width: 0; white-space: normal; text-align: left; }
-@container milestones (max-width: 710px) {
+.event-race .ui-icon { flex: none; width: 13px; height: 13px; color: var(--muted); }
+.graded-event .event-horse { white-space: normal; text-align: left; max-width: 100%; }
+.race-reference[data-link-purpose] { display: inline-flex; align-items: center; gap: 3px; color: var(--accent); font-size: 12px; text-decoration: none; white-space: nowrap; }
+.race-reference .ui-icon { width: 12px; height: 12px; }
+.race-reference:hover { text-decoration: underline; }
+@container milestones (max-width: 540px) {
   .graded-timeline-group { padding-inline: 9px; }
   .graded-timeline-group > summary { padding: 12px 4px; }
-  .graded-event { grid-template-columns: auto 1fr auto; gap: 7px; padding: 12px; }
-  .event-meeting { grid-row: 1; grid-column: 3; text-align: right; }
-  .event-race, .graded-event .event-horse { grid-column: 1 / -1; }
+  .graded-event { gap: 7px; padding: 12px; }
 }

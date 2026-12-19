@@ -1,3 +1,4 @@
+import { withChampions } from './sibling-champions.mjs';
 import { staticHorseList } from "./filtering.mjs";
 
 export function createDataClient() {
@@ -69,9 +70,12 @@ export function createDataClient() {
     return historicalHorses;
   }
 
-  async function listPopulation(params) {
+  async function listPopulation(params, { includeChampions = false } = {}) {
     const needsHistory = ['trainer','owner','q'].some(key => params.get(key));
-    const horses = await (needsHistory ? getHorsesWithHistory() : getStaticHorses());
+    let horses = await (needsHistory ? getHorsesWithHistory() : getStaticHorses());
+    if (includeChampions || params.get('sibling')) {
+      horses = withChampions(horses, await fetchStaticData('black_type_siblings.json'));
+    }
     const course = params.get('course');
     if (!course) return horses;
     const index = await getAnalytics('racecourse_population');
@@ -97,7 +101,11 @@ export function createDataClient() {
   }
 
   async function getJson(url) {
-    if (isStaticMode() || (url.startsWith('/api/horses?') && new URL(url, location.href).searchParams.has('course'))) return getStaticJson(url);
+    if (isStaticMode()) return getStaticJson(url);
+    if (url.startsWith('/api/horses?')) {
+      const params = new URL(url, location.href).searchParams;
+      if (params.get('course') || params.get('sibling')) return getStaticJson(url);
+    }
     const response = await fetch(url);
     if (!response.ok) throw new Error(`Request failed: ${response.status}`);
     return response.json();

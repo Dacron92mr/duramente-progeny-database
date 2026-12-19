@@ -23,13 +23,13 @@ test('pages keep complete days together and cap even a single day of backfills',
   assert.equal(datePages(dates.map(event_date=>({event_date})),30,2).length,2);
 });
 
-test('featured, ordinary race results and X posts use distinct selectors and credit', () => {
+test('legacy streams map to the complete results and recent feed, retaining X credit', () => {
   const race = { id:'a', horse_id:1, event_date:'2026-11-29', category:'race' };
   const post = { id:'b', horse_id:2, horse_name:'ルガル', event_date:'2026-12-04', category:'x', featured:true, source_name:'牧場', source_url:'https://x.com/farm_jp/status/123', title:'放牧中' };
   const historical = {...race,id:'c',horse_id:3,historical:true,featured:true};
   const all = [post,race,historical];
-  assert.deepEqual(filterUpdates(all,{ stream:'regular' }),[race]);
-  assert.deepEqual(filterUpdates(all,{ stream:'featured' }),[post]);
+  assert.deepEqual(filterUpdates(all,{ stream:'regular' }),[race,historical]);
+  assert.deepEqual(filterUpdates(all,{ stream:'featured' }),[post,race]);
   assert.deepEqual(filterUpdates(all,{ category:'x', date:'2026-12-04', horse:'2' }),[post]);
   assert.deepEqual(recentEvents(all),[post]);
   assert.match(updateRows([post]), /牧場 · @farm_jp/);
@@ -116,7 +116,7 @@ test('latest published dates separate race days and news, ignoring backfill and 
   assert.match(raceSyncSummary({last_attempt_status:'failed',last_attempt_detail:'<错误>'}), /&lt;错误&gt;/);
 });
 
-test('news archive searches by event year or publication year without leaking registrations or race rows', () => {
+test('news merges old and new reporting, including career changes, by event or publication year', () => {
   const interview = {type:'news', category:'news', horse_id:1, horse_name:'ドゥレッツァ',
     date_kind:'publication', published_at:'2024-03-06', recorded_at:'2026-12-15',
     historical:true, title:'赢下菊花赏后休整', source_name:'ラジオNIKKEI'};
@@ -124,13 +124,15 @@ test('news archive searches by event year or publication year without leaking re
   const rows = [interview, oldPost, {...interview, historical:false}, {...interview, category:'career'},
     {...interview, type:'race', category:'race'}];
   const stream = 'archive';
-  assert.deepEqual(filterUpdates(rows,{stream}), [interview, oldPost]);
+  const byHorse = [interview, rows[2], rows[3]];
+  assert.deepEqual(filterUpdates(rows,{stream}), rows.slice(0,-1));
+  assert.deepEqual(filterUpdates(rows,{stream:'news'}), rows.slice(0,-1));
   assert.deepEqual(filterUpdates(rows,{stream,year:'2023'}), [oldPost]);
-  assert.deepEqual(filterUpdates(rows,{stream,year:'2024',q:'菊花赏'}), [interview]);
-  assert.deepEqual(filterUpdates(rows,{stream,horse:'1',q:' ｎｉｋｋｅｉ '}), [interview]);
-  assert.deepEqual(filterUpdates(rows,{stream,horse:'1',q:'ドゥレッツァ'}), [interview]);
+  assert.deepEqual(filterUpdates(rows,{stream,year:'2024',q:'菊花赏'}), byHorse);
+  assert.deepEqual(filterUpdates(rows,{stream,horse:'1',q:' ｎｉｋｋｅｉ '}), byHorse);
+  assert.deepEqual(filterUpdates(rows,{stream,horse:'1',q:'ドゥレッツァ'}), byHorse);
   assert.deepEqual(filterUpdates(rows,{stream,year:'2026'}), []);
-  assert.deepEqual(filterUpdates(rows,{q:'abc',year:'2020'}), [rows[2]]);
+  assert.deepEqual(filterUpdates(rows,{q:'abc',year:'2020'}), []);
 });
 
 test('archived stories keep primary and secondary references with no duplicates or unsafe links', () => {

@@ -11,7 +11,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from analytics_core import canonical_racecourse
+from analytics_core import canonical_racecourse, effective_surface
 
 SCHEMA = 2
 RECENT_LIMIT = 3
@@ -77,13 +77,34 @@ def event(horse, kind, key, occurred, title, url, *, featured=False, category=No
                 source_url=url, source_name=source or urlsplit(url).hostname, status=status, featured=bool(featured))
 
 
+def race_fields(race):
+    course, jurisdiction, _ = canonical_racecourse(race.get('meeting'))
+    return dict(course=course if jurisdiction != 'Unknown' else '', surface=effective_surface(race),
+                distance_m=race.get('distance_m'), race_name=race.get('race_name'),
+                placing=race.get('finish') or race.get('finish_note'))
+
+
+def race_index_row(race):
+    # Only abbreviate a URL when we can recreate the exact original on the client.
+    fields = race_fields(race)
+    key, url = race.get('race_id'), race.get('race_url')
+    row = [day(race.get('race_date')), key, fields['course'], fields['surface'],
+           fields['distance_m'], fields['race_name'], fields['placing']]
+    if not key or url != f'https://db.netkeiba.com/race/{key}/':
+        row.append(url)
+    return row
+
+
 def race_event(horse, race):
     url = race.get('race_url')
     key = race.get('race_id') or digest(url or [race.get('race_date'), race.get('meeting'), race.get('race_no')])
     placing = f"{race['finish']}着" if race.get('finish') else race.get('finish_note') or '赛果补充'
     source = {'netkeiba': 'netkeiba', 'breednet': 'Breednet'}.get(race.get('source'))
-    return event(horse, 'race', key, race.get('race_date'), f"{race.get('race_name') or '赛果'} · {placing}", url,
+    item = event(horse, 'race', key, race.get('race_date'), f"{race.get('race_name') or '赛果'} · {placing}", url,
                  featured=editorial_race(race), source=source)
+    if item:
+        item.update(race_fields(race))
+    return item
 
 
 def dated_key(url, occurred):
@@ -357,6 +378,8 @@ def build(root, today=None, *, data_dir=None):
     registrations = read(data / 'career_history_verified.json', {'horses': {}})['horses']
     affiliations = read(data / 'career_history.json', {'horses': {}})['horses']
 
+    results = {}
+
     def publish(item, historical=False):
         if not item:
             return
@@ -414,6 +437,8 @@ def build(root, today=None, *, data_dir=None):
                     explicit_backfills.add(item['id'])
 
         detail = read(data / 'horses' / f'{hid}.json', {})
+        if detail.get('races'):
+            results[hid] = [horse['name'], [race_index_row(r) for r in detail['races']]]
         breedings = list(breeding_events(horse, detail.get('stud', [])))
         aliases = breeding_aliases(reports, breedings)
         groups = (
@@ -458,8 +483,10 @@ def build(root, today=None, *, data_dir=None):
     # One event per line keeps a reviewable version history without shipping pretty-print overhead.
     entries = ',\n'.join('    ' + compact(row).rstrip('\n') for row in events)
     archive_text = '{\n  "events": [\n' + entries + '\n  ],\n  "date_note": ' + compact(feed['date_note']).rstrip('\n') + '\n}\n'
+    results_text = compact(results)
+    save(data / 'race_results.json', results_text)
     save(data / 'updates.json', archive_text)
-    save(data / 'updates_recent.json', compact(recent_edition(events, today, hashlib.sha256(archive_text.encode()).hexdigest()[:16])))
+    save(data / 'updates_recent.json', compact(recent_edition(events, today, hashlib.sha256((archive_text + results_text).encode()).hexdigest()[:16])))
     save_profile_news(data, news)
     state_text = ',\n'.join('  ' + json.dumps(key) + ': ' + compact(value).rstrip('\n') for key,value in state.items())
     save(state_path, '{\n' + state_text + '\n}\n')

@@ -98,6 +98,8 @@ export function filterAndSortHorses(horses, params) {
   ];
 
   const filtered = horses.filter((horse) => {
+    if (params.get('sibling') === 'g1' && !horse.sibling_g1) return false;
+    if (params.get('sibling') === 'graded' && !horse.sibling_graded) return false;
     if (!matchesQuickFilter(horse, params.get("quick"))) return false;
     if (matchesSearch && !matchesSearch(horse)) return false;
     const damAgeBucket = params.get("dam_age_bucket");

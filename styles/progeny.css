@@ -28,6 +28,12 @@
 .export-button { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; border-radius: 8px; font-size: 12px; }
 .classification-note { margin: 0 0 10px; }
 .classification-note summary { cursor: pointer; }
+.sibling-filters { margin: 10px 0; }
+.sibling-filters button, .sibling-shortcuts button { background: var(--panel-soft); }
+.sibling-shortcuts { display: none; }
+@media (min-width: 1200px) {
+  .sibling-shortcuts { display: flex; border-inline-start: 1px solid var(--hairline); padding-left: 6px; }
+}
 #filterShortcuts .quick-filters, .additional-shortcuts { flex-wrap: wrap; margin-bottom: 12px; }
 @media(min-width: 641px) and (min-height: 550px) {
   #progenyView[data-layout="list"]:not([hidden]) { display: flex; height: calc(100dvh - var(--header-height)); min-height: 0; }

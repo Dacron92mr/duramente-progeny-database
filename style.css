@@ -1883,7 +1883,7 @@ details.analysis-block summary {
 }
 
 .dosage-chart-layout {
-  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.65fr);
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
 }
 
 #dosageScatterChart {
@@ -2195,9 +2195,47 @@ a.representative-horse-item:hover .representative-horse-name {
   color: var(--muted);
 }
 
-.family-color-key {
-  gap: 7px 12px;
-  margin: 10px 0 0;
+/* Compact reading guides and linked pedigrees. */
+#dosage-charts .chart-card-head.with-controls { align-items: flex-start; }
+#dosage-charts .inline-controls { justify-content: flex-start; margin-inline: 0; }
+#dosage-charts #dosageScatterGroup { margin-inline: 0; }
+.sibling-gallery { margin: 22px 0 28px; }
+.sibling-gallery header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.sibling-gallery h3 { margin: 0; font: 600 21px/1.4 var(--font-display); }
+.sibling-lineup, .damsire-leaders, .dosage-guide {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+.dosage-guide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 142px), 1fr)); margin-block: 16px; }
+.damsire-leaders { margin-bottom: 16px; }
+.sibling-lineup article, .dosage-guide button, .damsire-leaders button {
+  display: grid; align-content: start; justify-items: start; gap: 7px;
+  padding: 15px 16px; min-width: 0; background: var(--panel); border: 1px solid var(--hairline);
+  border-radius: 14px; box-shadow: 0 3px 10px var(--hairline); color: var(--ink); text-align: left;
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.sibling-lineup small, .dosage-guide small, .damsire-leaders small { color: var(--muted); font-size: 12px; }
+.sibling-lineup .horse-link { max-width: 100%; text-align: left; white-space: normal; }
+.sibling-lineup a { display: flex; align-items: center; gap: 6px; max-width: 100%; color: var(--ink); text-decoration: none; font-size: 13px; }
+.sibling-all { display: flex; align-items: center; gap: 3px; margin: 10px 0 0 auto; font-size: 13px; color: var(--accent); background: transparent; border: none; }
+.damsire-leaders strong { font-size: 17px; }
+.damsire-leaders button { border-top: 3px solid color-mix(in srgb,var(--accent) 55%,var(--panel)); }
+.damsire-leaders button:nth-child(2) { border-top-color: #6d5bd0aa; }
+.damsire-leaders button:nth-child(3) { border-top-color: #2e9e7aaa; }
+.damsire-leaders span, .dosage-guide span { color: var(--muted); font-size: 12px; }
+.dosage-guide button { padding: 12px; gap: 4px; }
+.dosage-guide strong, .damsire-leaders small { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.sibling-gallery .ui-icon, .damsire-leaders .ui-icon, .dosage-guide .ui-icon { flex: none; width: 14px; height: 14px; }
+.dosage-guide button:hover, .damsire-leaders button:hover, .sibling-lineup a:hover { color: var(--accent); background: var(--selection); }
+@media (max-width: 890px) {
+  .sibling-lineup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .sibling-lineup, .damsire-leaders { grid-template-columns: 1fr; gap: 8px; }
+  .sibling-lineup article { grid-template-columns: 1fr; gap: 6px; padding: 12px 14px; }
+  .damsire-leaders button { grid-template-columns: minmax(0,1fr) auto; align-items: center; }
+  .damsire-leaders span { grid-column: 1 / -1; }
+  .damsire-leaders strong { font-size: 15px; }
+  .dosage-guide { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
 }
 
 .chart-dialog-scroll {
@@ -2852,6 +2890,12 @@ body.drawer-open {
 .export-button { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; border-radius: 8px; font-size: 12px; }
 .classification-note { margin: 0 0 10px; }
 .classification-note summary { cursor: pointer; }
+.sibling-filters { margin: 10px 0; }
+.sibling-filters button, .sibling-shortcuts button { background: var(--panel-soft); }
+.sibling-shortcuts { display: none; }
+@media (min-width: 1200px) {
+  .sibling-shortcuts { display: flex; border-inline-start: 1px solid var(--hairline); padding-left: 6px; }
+}
 #filterShortcuts .quick-filters, .additional-shortcuts { flex-wrap: wrap; margin-bottom: 12px; }
 @media(min-width: 641px) and (min-height: 550px) {
   #progenyView[data-layout="list"]:not([hidden]) { display: flex; height: calc(100dvh - var(--header-height)); min-height: 0; }
@@ -3317,7 +3361,8 @@ body.drawer-open {
 .overseas-horse { margin: 14px 0; }
 .overseas-horse h3 { margin: 0 0 8px; }
 .overseas-horse ol { list-style: none; margin: 0; padding: 0; }
-.overseas-horse li { display: grid; grid-template-columns: 95px minmax(0,1fr) 72px 55px; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.overseas-horse li { display: grid; grid-template-columns: 95px minmax(0,1fr) 72px 100px; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.race-refs { display: flex; flex-wrap: wrap; justify-content: end; align-items: center; gap: 5px 9px; }
 .overseas-horse small { display: block; color: var(--muted); margin-top: 4px; }
 .overseas-horse time, .race-result { font-variant-numeric: tabular-nums; }
 .course-analysis-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 22px 0 12px; }
@@ -3503,25 +3548,37 @@ body.drawer-open {
   background: var(--selection); color: var(--accent); border-radius: 12px;
   padding: 2px 8px; font-size: 12px; font-weight: 600; font-style: normal;
 }
-.graded-events { display: grid; gap: 6px; padding-bottom: 14px; }
+.graded-events {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 225px), 1fr));
+  gap: 10px; padding-bottom: 16px;
+}
 .graded-event {
-  display: grid; align-items: center; gap: 14px;
-  grid-template-columns: 45px 90px minmax(0,1.5fr) minmax(0,1fr) auto;
-  background: var(--panel); padding: 11px 14px; border-radius: 10px;
+  min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto; gap: 9px 10px; align-items: center;
+  background: var(--panel); padding: 14px; border-radius: 13px;
   box-shadow: 0 1px 3px var(--hairline); font-size: 14px; overflow-wrap: anywhere;
 }
+@supports (grid-template-rows: subgrid) {
+  .graded-event { grid-row: span 4; grid-template-rows: subgrid; }
+}
+.graded-event footer { min-height: 22px; align-items: center; }
 .graded-event .grade-pill, .graded-event .event-horse { justify-self: start; }
+.event-date { justify-self: end; }
 .event-date, .event-meeting { color: var(--muted); font-size: 12px; }
-.event-race a { color: var(--ink); text-decoration: none; font-weight: 550; }
+.event-race, .graded-event .event-horse, .graded-event footer { grid-column: 1 / -1; min-width: 0; }
+.event-race { align-self: start; }
+.event-race a, .graded-event footer { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+.event-race a { color: var(--ink); text-decoration: none; font-weight: 600; }
 .event-race a:hover { color: var(--accent); }
-.event-race .ui-icon { width: 13px; height: 13px; color: var(--muted); vertical-align: middle; }
-.graded-event .event-horse { min-width: 0; white-space: normal; text-align: left; }
-@container milestones (max-width: 710px) {
+.event-race .ui-icon { flex: none; width: 13px; height: 13px; color: var(--muted); }
+.graded-event .event-horse { white-space: normal; text-align: left; max-width: 100%; }
+.race-reference[data-link-purpose] { display: inline-flex; align-items: center; gap: 3px; color: var(--accent); font-size: 12px; text-decoration: none; white-space: nowrap; }
+.race-reference .ui-icon { width: 12px; height: 12px; }
+.race-reference:hover { text-decoration: underline; }
+@container milestones (max-width: 540px) {
   .graded-timeline-group { padding-inline: 9px; }
   .graded-timeline-group > summary { padding: 12px 4px; }
-  .graded-event { grid-template-columns: auto 1fr auto; gap: 7px; padding: 12px; }
-  .event-meeting { grid-row: 1; grid-column: 3; text-align: right; }
-  .event-race, .graded-event .event-horse { grid-column: 1 / -1; }
+  .graded-event { gap: 7px; padding: 12px; }
 }
 
 /* styles/chart-materials.css */
@@ -3822,6 +3879,7 @@ body.drawer-open {
 .race-facts dt { color: var(--muted); font-size: 10px; }
 .race-facts dd { color: var(--ink); font-size: 12px; margin: 1px 0 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .race-evidence { display: inline-flex; align-items: center; gap: 3px; margin-top: 12px; color: var(--accent); text-decoration: none; font-size: 12px; }
+.race-evidence + .race-evidence { margin-left: 14px; }
 .race-evidence:hover { text-decoration: underline; }
 .race-show-all { min-height: 34px; display: block; margin: 4px auto 0; }
 .race-empty { color: var(--muted); padding: 14px 0; margin: 0; border-top: 1px solid var(--line); }
@@ -3960,7 +4018,7 @@ a.horse-link:hover .representative-horse-name {text-decoration: none;}
 .updates-filters { margin-block: 14px 0; display: grid; grid-template-columns: minmax(120px, 1fr) minmax(140px, 1.4fr) minmax(120px, 1fr) auto; align-items: end; gap: 12px; }
 .updates-filters label { display: grid; gap: 5px; min-width: 0; color: var(--muted); font-size: 12px; }
 .updates-filters input, .updates-filters select { min-width: 0; min-height: 36px; }
-.archive-filters { grid-template-columns: minmax(110px, .7fr) minmax(155px, 1fr) minmax(160px, 1.4fr); }
+.archive-filters { grid-template-columns: minmax(93px,.6fr) minmax(138px,.85fr) minmax(120px,1fr) minmax(140px,1.2fr); }
 .archive-filters input[type="search"] { appearance: none; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; font: inherit; font-size: 14px; }
 .updates-filters .show-history { display: flex; align-items: center; gap: 6px; min-height: 36px; }
 .show-history input { height: 15px; min-height: 15px; width: 15px; accent-color: var(--accent); }
@@ -3974,7 +4032,9 @@ a.horse-link:hover .representative-horse-name {text-decoration: none;}
 .update-type { font-size: 11px; color: var(--muted); }
 .update-row p { margin: 5px 0; font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
 .update-row footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-size: 12px; color: var(--muted); }
-.update-row[data-category="x"] p { border-left: 2px solid var(--accent); padding-left: 10px; margin-block: 8px; }
+.result-place { display: inline-flex; align-items: center; justify-content: center; padding: 0 7px; border-radius: 7px; font: 600 12px/1.75 var(--font-body, system-ui); font-variant-numeric: tabular-nums; color: var(--muted); background: var(--neutral-chip); white-space: nowrap; }
+.result-place.win { background: var(--accent); color: var(--panel); }
+.result-place.place { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--muted) 43%, transparent); }
 .update-provenance { min-width: 0; overflow-wrap: anywhere; }
 .source-mark { vertical-align: -.2em; margin-inline-end: 5px; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--neutral-chip); color: var(--ink); align-self: center; }
 .source-mark .ui-icon { width: 12px; height: 12px; }
@@ -4013,7 +4073,6 @@ a.horse-link:hover .representative-horse-name {text-decoration: none;}
   .news-submit-dialog input:not([type="hidden"]), .news-submit-dialog textarea { font-size: 16px; }
   .updates-filters { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .update-filter-button, .stream-switch button, .update-pages button { min-height: 40px; }
-  .archive-filters label:has(input[type="search"]) { grid-column: 1 / -1; }
   .archive-filters input[type="search"] { font-size: 16px; }
   .stream-switch button { padding-inline: clamp(6px, 2vw, 12px); }
   .update-row { padding-block: 13px; }

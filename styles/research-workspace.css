@@ -34,7 +34,8 @@
 .overseas-horse { margin: 14px 0; }
 .overseas-horse h3 { margin: 0 0 8px; }
 .overseas-horse ol { list-style: none; margin: 0; padding: 0; }
-.overseas-horse li { display: grid; grid-template-columns: 95px minmax(0,1fr) 72px 55px; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.overseas-horse li { display: grid; grid-template-columns: 95px minmax(0,1fr) 72px 100px; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.race-refs { display: flex; flex-wrap: wrap; justify-content: end; align-items: center; gap: 5px 9px; }
 .overseas-horse small { display: block; color: var(--muted); margin-top: 4px; }
 .overseas-horse time, .race-result { font-variant-numeric: tabular-nums; }
 .course-analysis-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 22px 0 12px; }

@@ -43,7 +43,7 @@ async function load() {
   try {
     const edition = await fetchData('updates_recent.json').catch(() => ({}));
     const revision = [window.STATIC_DATA_VERSION, edition.archive_version].filter(Boolean).join('.');
-    mountUpdateHistory(host, await fetchData('updates.json', revision));
+    mountUpdateHistory(host, await fetchData('updates.json', revision), () => fetchData('race_results.json', revision));
   }
   catch {
     host.innerHTML = '<p role="alert">暂时无法读取动态。<button type="button">重试</button></p>';

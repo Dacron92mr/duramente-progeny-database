@@ -48,7 +48,7 @@ const{chromium,webkit}=require('playwright'),assert=require('node:assert/strict'
   }
   await page.locator('#sireMilestoneScope button[value="all"]').click();
   await page.locator('.milestone-step').first().click();
-  assert.match(await page.locator('.milestone-race').innerText(), /新潟 · 7R/);
+  assert.match(await page.locator('.milestone-race').innerText(), /新潟 3回3日 · 7R/);
   assert.match(await page.locator('.milestone-source').getAttribute('href'), /^https:\/\/db\.netkeiba\.com\/race\//);
   await page.locator('.milestone-winner').click();
   await page.locator('#drawerPanel[data-profile="full"]').waitFor();

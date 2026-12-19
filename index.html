@@ -21,34 +21,40 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#F5F5F7">
   <script src="./src/initial-theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=20261220-archive">
+  <link rel="stylesheet" href="style.css?v=20261220-gallery">
   <link rel="stylesheet" href="styles/research-references.css?v=20261207-collection">
   <script type="importmap">
 {
   "imports": {
     "./src/pedigree-pairings.mjs": "./src/pedigree-pairings.mjs?v=20261216-grades",
     "./src/command-palette.mjs": "./src/command-palette.mjs?v=20261220-archive",
-    "./src/chart-materials.mjs": "./src/chart-materials.mjs?v=20261216-grades",
+    "./src/chart-materials.mjs": "./src/chart-materials.mjs?v=20261220-gallery",
     "./src/cross-explorer.mjs": "./src/cross-explorer.mjs?v=20261216-profile",
-    "./src/filtering.mjs": "./src/filtering.mjs?v=20261220-archive",
+    "./src/filtering.mjs": "./src/filtering.mjs?v=20261220-gallery",
     "./src/life-records.mjs": "./src/life-records.mjs?v=20261220-archive",
-    "./src/state.mjs": "./src/state.mjs?v=20261220-archive",
-    "./src/router.mjs": "./src/router.mjs?v=20261220-archive",
+    "./src/state.mjs": "./src/state.mjs?v=20261220-gallery",
+    "./src/router.mjs": "./src/router.mjs?v=20261220-gallery",
     "./src/horse-drawer.mjs": "./src/horse-drawer.mjs?v=20261220-archive",
     "./src/progeny-renderer.mjs": "./src/progeny-renderer.mjs?v=20261216-profile",
     "./src/sire-market.mjs": "./src/sire-market.mjs?v=20261216-profile",
     "./src/sire-rankings.mjs": "./src/sire-rankings.mjs?v=20261216-grades",
-    "./src/updates.mjs": "./src/updates.mjs?v=20261215-archive",
+    "./src/updates.mjs": "./src/updates.mjs?v=20261220-gallery",
     "./src/choice-controls.mjs": "./src/choice-controls.mjs?v=20261207-studbook-b",
     "./src/cohort-bento.mjs": "./src/cohort-bento.mjs?v=20261207-studbook-b",
     "./src/detail-content.mjs": "./src/detail-content.mjs?v=20261216-names",
     "./src/horse-profile.mjs": "./src/horse-profile.mjs?v=20261220-archive",
     "./src/library-shell.mjs": "./src/library-shell.mjs?v=20261207-studbook-b",
     "./src/profile-model.mjs": "./src/profile-model.mjs?v=20261220-archive",
-    "./src/racecourse-analysis.mjs": "./src/racecourse-analysis.mjs?v=20261207-studbook-b",
+    "./src/racecourse-analysis.mjs": "./src/racecourse-analysis.mjs?v=20261220-gallery",
     "./src/racing-ui.mjs": "./src/racing-ui.mjs?v=20261216-grades",
     "./src/research-references.mjs": "./src/research-references.mjs?v=20261207-studbook-b",
-    "./src/segmented-control.mjs": "./src/segmented-control.mjs?v=20261207-studbook-b"
+    "./src/segmented-control.mjs": "./src/segmented-control.mjs?v=20261207-studbook-b",
+    "./src/data.mjs": "./src/data.mjs?v=20261220-gallery",
+    "./src/race-references.mjs": "./src/race-references.mjs?v=20261220-gallery",
+    "./src/sibling-champions.mjs": "./src/sibling-champions.mjs?v=20261220-gallery",
+    "./src/csv.mjs": "./src/csv.mjs?v=20261220-gallery",
+    "./src/race-history.mjs": "./src/race-history.mjs?v=20261220-gallery",
+    "./src/pedigree-exhibits.mjs": "./src/pedigree-exhibits.mjs?v=20261220-gallery"
   }
 }
   </script>
@@ -73,6 +79,10 @@
           <label><span>母父系</span><select id="bmsLine"><option value="">全部</option></select></label>
           <label><span>繁殖状态</span><select id="breeding"><option value="">全部</option></select></label>
       </div>
+      <div class="quick-filters sibling-filters" role="group" aria-label="同母冠军">
+          <button type="button" data-sibling="g1" aria-pressed="false">同母 G1 冠军</button>
+          <button type="button" data-sibling="graded" aria-pressed="false">同母重赏冠军</button>
+      </div>
       <details class="filter-group">
         <summary>相关人员与牧场</summary>
         <p class="muted" data-history-loading role="status" hidden></p>
@@ -96,7 +106,7 @@
           <button type="button" data-quick="hkjc" aria-pressed="false">香港译名</button>
           <button type="button" data-quick="breeding" aria-pressed="false">繁殖记录</button>
         </div>
-        <details class="classification-note"><summary>关于快捷筛选</summary><p>「现役」收录标为「現役」的马匹。「重赏冠军」包括 G1、G2 和 G3 冠军。</p></details>
+        <details class="classification-note"><summary>关于快捷筛选</summary><p>「现役」收录标为「現役」的马匹。「重赏冠军」包括 G1、G2 和 G3 冠军。「同母重赏冠军」收录同母兄弟姐妹赢过 G1 至 G3 或 Jpn1 至 Jpn3 的产驹。</p></details>
       </details>
     </aside>
 
@@ -117,6 +127,10 @@
         <button type="button" data-quick="graded" aria-pressed="false"><span>重赏冠军</span></button>
       </library-segments>
         <div class="mobile-shortcut quick-filters"></div>
+        <div class="quick-filters sibling-shortcuts" role="group" aria-label="同母冠军快捷筛选">
+          <button type="button" data-sibling="g1" aria-pressed="false">同母 G1 冠军</button>
+          <button type="button" data-sibling="graded" aria-pressed="false">同母重赏冠军</button>
+        </div>
         <library-segments class="display-modes" role="group" aria-label="浏览方式">
           <button type="button" data-list-layout="list" aria-label="列表" title="列表" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#compact"></use></svg></button>
           <button type="button" data-list-layout="cards" aria-label="卡片" title="卡片" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#cards"></use></svg></button>
@@ -200,10 +214,10 @@
 
   <script src="chart-animation.js?v=20261207-collection"></script>
   <script src="chart-colors.js?v=20261207-collection"></script>
-  <script src="chart-analysis.js?v=20261207-studbook-b"></script>
-  <script src="chart-design.js?v=20261216-profile"></script>
+  <script src="chart-analysis.js?v=20261220-gallery"></script>
+  <script src="chart-design.js?v=20261220-gallery"></script>
   <script src="horse-relatives.js?v=20261007-semantic"></script>
-  <script type="module" src="app.js?v=20261220-archive"></script>
+  <script type="module" src="app.js?v=20261220-gallery"></script>
   <div id="actionStatus" class="sr-only" role="status" aria-live="polite"></div>
 </body>
 </html>

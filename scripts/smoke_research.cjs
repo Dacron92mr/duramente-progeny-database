@@ -53,6 +53,32 @@ for(const kind of ['sire','pedigree','production','racecourse'])for(const width 
 const crosses = require('../data/analytics/pedigree.json').charts.ancestor_form_comparison;
 for (const width of [1440, 390]) {
   await page.setViewportSize({width, height:900});
+  await page.goto(base+'?view=sire');
+  await page.locator('#sireMilestoneScope [value="JRA"]').click();
+  await page.locator('.milestone-step').first().click();
+  assert.match(await page.locator('.milestone-race').innerText(), /\d+回\d+日/);
+  await page.goto(base+'?view=sire&sire=graded');
+  const deauville = page.locator('#gradedWinsEventListYear .graded-event:has([data-horse-name="アロヒアリイ"])').first();
+  await deauville.waitFor();
+  assert.match(await deauville.locator('.race-reference').getAttribute('href'), /deauville\/2025-08-16\/901851/);
+  const offsets = await deauville.evaluate(el => [...el.parentNode.children].map(card =>
+    card.querySelector('.event-horse').getBoundingClientRect().top-card.getBoundingClientRect().top));
+  assert(Math.max(...offsets) - Math.min(...offsets) <= 1, JSON.stringify(offsets));
+  await page.goto(base+'?view=pedigree&pedigree=dosage');
+  await page.locator('#dosageScatterChart canvas').waitFor();
+  for (const mode of ['overall','crop','sex']) {
+    await page.locator('#dosageScatterGroup button[value="'+mode+'"]').click();
+    const points = await page.locator('#dosageScatterChart').evaluate(el =>
+      window.echarts.getInstanceByDom(el).getOption().series.flatMap(s=>s.markPoint?.data || []).length);
+    assert.equal(points,6);
+  }
+  await page.locator('[data-pedigree-section="family"]').click();
+  const gallery = page.locator('#siblingGallery');
+  await gallery.locator('#siblingScope [value="graded"]').click();
+  const expected = parseInt((await gallery.locator('.sibling-all').innerText()).match(/\d+/)[0],10);
+  await gallery.locator('.sibling-all').click();
+  await page.waitForURL(/sibling=graded/);
+  await page.waitForFunction(n=>document.querySelector('#resultCount').textContent.includes(String(n)),expected);
   await page.goto(base+'?view=pedigree&pedigree=inbreeding');
   const explorer = page.locator('.pedigree-explorer');
   await explorer.locator('summary').click();

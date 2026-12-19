@@ -1,3 +1,4 @@
+import { raceName, referenceLink } from './race-references.mjs';
 import { icon } from './icons.mjs';
 import { escapeHtml as h, money } from './format.mjs';
 import { raceLabel } from './racing-ui.mjs';
@@ -61,7 +62,7 @@ function details(r, helpers) {
       `<div><dt>${h(label)}</dt><dd>${h(value)}</dd></div>`).join('')}</dl></div>` : '';
   });
   const source = /^https?:\/\//i.test(r.race_url || '') ? `<a class="race-evidence" data-link-purpose="source" href="${h(r.race_url)}" target="_blank" rel="noopener noreferrer">原始赛果${r.source ? ' · ' + h(r.source === 'breednet' ? 'Breednet' : r.source) : ''} ${icon('external')}</a>` : '';
-  return `<div class="race-reveal"><div class="race-clip"><div class="race-detail-inner">${lines.join('')}${source}</div></div></div>`;
+  return `<div class="race-reveal"><div class="race-clip"><div class="race-detail-inner">${lines.join('')}${source}${referenceLink(r,'race-evidence')}</div></div></div>`;
 }
 
 function raceRow(r, position, helpers) {
@@ -70,7 +71,7 @@ function raceRow(r, position, helpers) {
   const location = [venue(r), raceJurisdiction(r)].filter(Boolean).join(' · ');
   return `<tr data-race-row="${position}">
     <td class="race-day"><time>${h(r.race_date || '—')}</time></td>
-    <td class="race-title-cell"><button type="button" class="race-open" aria-expanded="false" aria-label="${h([r.race_date,r.race_name,'赛果详情'].filter(Boolean).join(' '))}">${raceLabel(r.race_name)}</button>
+    <td class="race-title-cell"><button type="button" class="race-open" aria-expanded="false" aria-label="${h([r.race_date,raceName(r),'赛果详情'].filter(Boolean).join(' '))}">${raceLabel(raceName(r))}</button>
       <small class="race-location"><span class="race-narrow-date">${h(r.race_date || '—')} · </span>${h(location)}</small></td>
     <td class="race-place">${finish}</td><td class="race-distance">${h(distance || '—')}</td>
     <td class="race-rider">${h(r.jockey || '—')}</td><td class="race-action">${icon('chevron-down')}<template>${details(r,helpers)}</template></td>

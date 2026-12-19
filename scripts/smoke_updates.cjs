@@ -67,13 +67,18 @@ fs.mkdirSync(out, {recursive:true});
       await page.screenshot({path:path.join(out,`feed-${width}-${theme}.png`)});
       const count = async () => Number((await page.locator('[data-update-count]').innerText()).replace(/[^\d]/g,''));
       assert.equal(await count(),archive.filter(e=>!e.historical).length);
-      await page.locator('[data-stream="regular"]').click();
-      assert.equal(await count(),archive.filter(e=>!e.historical&&!e.featured&&e.category==='race').length);
-      await page.locator('[data-stream="featured"]').click();
-      assert.equal(await count(),archive.filter(e=>!e.historical&&e.featured).length);
+      assert.equal(await page.locator('[data-stream]').count(),3);
+      assert(!requests.some(p=>p.endsWith('/race_results.json')));
+      await page.locator('[data-stream="races"]').click();
+      await page.locator('.result-place').first().waitFor();
+      assert.equal(await count(), Object.values(data('race_results.json')).reduce((sum,[,races])=>sum+races.length,0));
+      assert.equal(await page.locator('.update-row:not([data-category="race"])').count(),0);
+      await page.locator('[name="q"]').fill('ホワイトクリスマス');
+      assert.match(await page.locator('[data-update-list]').innerText(),/川崎 · 泥 1600m · 48thホワイトクリスマス賞（C1C2） · 10着/);
+      await page.locator('[data-stream="all"]').click();
       await page.locator('.update-filter-button').click();
       await chooseOption(page.locator('[name="category"]'),'x');
-      assert.equal(await count(),archive.filter(e=>!e.historical&&e.featured&&e.category==='x').length);
+      assert.equal(await count(),archive.filter(e=>!e.historical&&e.category==='x').length);
       if (await count()) {
         assert.match(await page.locator('.update-row').first().innerText(),/@[\w]+/);
         assert.match(await page.locator('.update-row .update-source').first().getAttribute('href'),/^https:\/\/(?:x|twitter)\.com\//);
@@ -91,8 +96,8 @@ fs.mkdirSync(out, {recursive:true});
         assert(await page.locator('.update-row').count()<=30);
         await page.locator('[data-previous]').click();assert.equal(await page.locator('.update-row').first().innerText(),first);
       }
-      await page.locator('[data-stream="archive"]').click();
-      const stories=archive.filter(e=>e.historical && e.type==='news' && ['news','x'].includes(e.category));
+      await page.locator('[data-stream="news"]').click();
+      const stories=archive.filter(e=>e.category!=='race');
       assert.equal(await count(),stories.length);
       assert(!await page.locator('[name="history"]').isVisible());
       await chooseOption(page.locator('[name="year"]'),'2023');
@@ -111,6 +116,11 @@ fs.mkdirSync(out, {recursive:true});
       await page.locator('[data-stream="all"]').click();
       assert.equal(new URL(page.url()).searchParams.has('year'),false);
       assert.equal(new URL(page.url()).searchParams.has('q'),false);
+      for (const [legacy, active] of [['archive','news'], ['featured','all'], ['regular','races']]) {
+        await page.goto(new URL('updates.html?stream='+legacy,base).href);
+        await page.locator('.update-row').first().waitFor();
+        assert.equal(await page.locator('[data-stream][aria-pressed=true]').getAttribute('data-stream'),active);
+      }
       await page.goto(new URL('./?horse=2371&profile=full',base).href);
       const submit=page.locator('.profile-lead [data-submit-news]');
       const horse=await submit.getAttribute('data-submit-news');
@@ -202,6 +212,6 @@ fs.mkdirSync(out, {recursive:true});
       assert.equal((await state.evaluate(color)) === (await race.locator('p').first().evaluate(color)), blocked);
       await statusPage.close();
     }
-    console.log('PASS sidebar payloads, sync status, themes, date pages, historical and featured filters, X credits, lazy news status and X submission');
+    console.log('PASS sidebar payloads, sync status, themes, date pages, news, race filters and old links, X credits, lazy news status and X submission');
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1});

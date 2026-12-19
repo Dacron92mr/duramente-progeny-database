@@ -38,6 +38,12 @@ export function chartMaterials(input, theme, reduce) {
       blur:{...item.blur, itemStyle:{opacity:.3,...item.blur?.itemStyle},lineStyle:{opacity:.3,...item.blur?.lineStyle},
         areaStyle:{...item.blur?.areaStyle,opacity:.3},label:{...item.blur?.label,opacity:.3}},
     };
+    if (item.markPoint) {
+      next.markPoint = { ...item.markPoint,
+        itemStyle: { color: theme.text, borderColor: theme.pointBorder, borderWidth: 2, ...item.markPoint.itemStyle },
+        label: { color: theme.text, backgroundColor: theme.surface, ...item.markPoint.label },
+      };
+    }
     if (item.markLine) {
       const mark = item.markLine;
       const vertical = mark.data?.some(point => point.xAxis != null);
