@@ -1,5 +1,5 @@
 {
-  "last_attempt_at": "2026-12-19T00:24:23.244136+09:00",
+  "last_attempt_at": "2026-12-19T10:43:35.321410+09:00",
   "last_attempt_status": "partial",
   "last_success_at": "2026-12-17T11:51:58.580870+09:00",
   "sources": [
@@ -10,17 +10,17 @@
       "detail": "4/4 个检索窗口返回 · 0 次匹配。JRA、ラジオNIKKEI、ジェイエス・アロースタッド、関西大学スポーツ振興グループ",
       "attempts": 4,
       "ok": 4,
-      "entries": 131,
+      "entries": 133,
       "matched": 0
     },
     {
       "key": "keywords",
       "name": "Google News JP",
-      "status": "ok",
-      "detail": "91/91 个检索窗口返回 · 30 次匹配",
+      "status": "partial",
+      "detail": "90/91 个检索窗口返回 · 30 次匹配 · 未返回原因 HTTP 429",
       "attempts": 91,
-      "ok": 91,
-      "entries": 232,
+      "ok": 90,
+      "entries": 248,
       "matched": 30
     },
     {
@@ -36,15 +36,15 @@
     {
       "key": "x_watch",
       "name": "X 关注账号",
-      "status": "failed",
-      "detail": "@nxm7e、@fujisawa_eg、@ous_vet_horse、@lqgvlzbdbmgysco、@blooming_hc · 0/5 个公开索引返回 · 0 条待比对链接",
+      "status": "ok",
+      "detail": "@nxm7e、@fujisawa_eg、@ous_vet_horse、@lqgvlzbdbmgysco、@blooming_hc · 5/5 个公开索引返回 · 26 条待比对链接 · 2 条待查原文",
       "attempts": 5,
-      "ok": 0,
-      "entries": 0,
-      "matched": 0
+      "ok": 5,
+      "entries": 96,
+      "matched": 26
     }
   ],
   "scanned_horses": 726,
-  "keyword_horses": 726,
-  "pending_count": 76
+  "keyword_horses": 718,
+  "pending_count": 80
 }
