@@ -1,5 +1,101 @@
 {
-  "items": [],
+  "items": [
+    {
+      "id": "media-9cd6f6f57eb1be3b7f5beb05",
+      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE50WGlwaTJXemdXR2J4SjBlMko3b091bGFkbkpDMl9QSjd2aGlTMlkwZk9saHlwYmdtaEh4Q0ROTkxBeExTY1plS1cxZ01IU0xRMlBWYk9RaVNfYVY1a3J6bWhsNjNpRmk0UmVCcW43Z2TSAXZBVV95cUxOalR0QUxGOHBUak9YT2ZvbGRKbzJYQUJtZVdXbXNWbXB2MXQzR05mUXVDV3ctME54b3QxSFRxZG9xT2ItT2R6VGhTZFpOcWZIbGhRMVVXcjBFbEdpcEdWc2xWMFl6WmczWEdiSTR4aUptY25DSmRn?oc=5",
+      "title": "【尾頭橋Sレース後コメント】ミスタージーティー富田暁騎手ら | 競馬ニュース - netkeiba - netkeiba",
+      "source_name": "netkeiba",
+      "published_at": "2026-12-19",
+      "horse_ids": [
+        58
+      ],
+      "topics": [
+        "post_race"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 92,
+      "ratings": {
+        "58": {
+          "identity": 50,
+          "objectivity": 42,
+          "score": 92,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
+      "id": "media-3401cbf31cb3c80a3c08dafd",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39334.html",
+      "title": "【ターコイズＳ】（中山）別格の強さを見せたジョイフルニュースが他馬を寄せ付けず圧勝で重賞初制覇",
+      "source_name": "ラジオNIKKEI",
+      "published_at": "2026-12-19",
+      "horse_ids": [
+        34
+      ],
+      "topics": [
+        "post_race"
+      ],
+      "discovered_via": "media",
+      "status": "needs_review",
+      "score": 81,
+      "ratings": {
+        "34": {
+          "identity": 39,
+          "objectivity": 42,
+          "score": 81,
+          "identity_rules": {
+            "body_match": 23,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23
+          },
+          "status": "needs_review"
+        }
+      }
+    },
+    {
+      "id": "media-a72239af400c69ccca4a6eb1",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39335.html",
+      "title": "【尾頭橋Ｓ】（中京）最後の直線で内から突き抜けたミスタージーティーが初ダート戦で勝利",
+      "source_name": "ラジオNIKKEI",
+      "published_at": "2026-12-19",
+      "horse_ids": [
+        58
+      ],
+      "topics": [
+        "post_race"
+      ],
+      "discovered_via": "media",
+      "status": "needs_review",
+      "score": 69,
+      "ratings": {
+        "58": {
+          "identity": 50,
+          "objectivity": 19,
+          "score": 69,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19
+          },
+          "status": "needs_review"
+        }
+      }
+    }
+  ],
   "resolved": {
     "media-2168a2d9403d6a71a2b3c982": [
       24
