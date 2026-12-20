@@ -33,21 +33,15 @@ const path = require('node:path');
     assert(await pedigree.locator('.pedigree-grandsire [data-profile-filter="bms_line"]').isVisible());
     assert(await pedigree.locator('.pedigree-cross .cross-item').first().isVisible());
     assert.equal(await pedigree.locator('.pedigree-branch details, details:not(.mare-membership)').count(),0);
-    const family = pedigree.locator('details.mare-membership');
-    await family.locator('summary').waitFor();
-    assert.equal(await family.count(),1);
-    assert.equal(await family.evaluate(el => el.open),false);
-    await family.locator('summary').click();
-    assert(await family.locator('.mare-path').isVisible());
-    assert.equal(await family.locator('.mare-crosses').count(),0);
+    // These two G1 winners have no membership in the selected historical lines.
+    await pedigree.locator('[data-mare-profile]').waitFor({state:'detached'});
+    assert.equal(await pedigree.locator('.mare-membership').count(),0);
     assert(await pedigree.locator('.pedigree-line').evaluate(el=>{
       const key=el.querySelector('[data-profile-filter="bms_line"]').dataset.value;
       const dot=el.querySelector('.pedigree-line-dot');
       return dot.offsetWidth===8 && dot.offsetHeight===8 &&
         dot.style.getPropertyValue('--lineage-color')===window.DuramenteColors.bms[key];
     }));
-    assert.match(await family.locator('a').getAttribute('href'),/pedigree=family&mare=/);
-    await family.locator('summary').click();
     await page.locator('#drawerPanel').evaluate(panel => { panel.scrollTop = 0; });
     assert.equal(await page.locator('.source-section').count(),0);
     assert.doesNotMatch(await page.locator('.profile-columns').textContent(),/血统细目与术语|资料来源与采集时间/);

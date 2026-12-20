@@ -8,16 +8,13 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
+from typing import NamedTuple
 from urllib.parse import urlparse
 
 from news_names import HK_TO_SC
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'data/famous_mare_lines.json'
-DUAL = {'stacelita', 'malpensa', 'listen', 'loves-only-me', 'donna-blini'}
-EMPTY = {'biwa-heidi', 'reve-doscar', 'azeri'}
-INCOMPLETE = {142, 200, 477, 478}
-REGIONS = {'德国': 6, '英国与爱尔兰': 7, '法国': 6, '北美': 9, '南美': 5, '澳新': 5}
 
 
 def require(condition, message):
@@ -37,74 +34,85 @@ def zh(text):
             .replace('法国橡树大赛', '法国橡树'))
 
 
-# Short catalogue headings. The longer source names remain searchable.
-HEADINGS = {
-    'peroxide': '气槽与同源旁支', 'florries-cup': '小岩井 · 百年母系',
-    'ballet-queen': '日本打吡与皋月赏家族', 'beautiful-dreamer': '小岩井 · 两代樱花赏',
-    'shinko-lovely': '一哩冠军的家族', 'antique-value': '织女星与同源旁支',
-    'astonishment': '小岩井 · 菊花赏兄弟', 'fancimine': '短途与长途的同源分支',
-    'propontis': '小岩井 · 两支经典赛母系', 'helen-surf': '小岩井 · 长途与一哩',
-    'enora': '刚劲力与德国橡树家族', 'scoubidou': '活快美韵母系',
-    'seresta': '阿根廷的泥草双线', 'la-charmante': '阿根廷橡树家族',
-    'yankee-rose': '自由岛母系', 'more-than-sacred': '坚韧力母系',
-    'shrilly': '澳洲老系的日本两支', 'mowen': '领衔母系',
-    'atab': '贤德之君母系', 'memorial-life': '钻彩母系',
-    'vain-gold': '蒙面家族', 'musical-romance': '心快意快母系',
-    'mi-sueno': '心倾慕母系', 'tizly': '北部玄驹与甜蜜时刻',
-    'salomina': '战舞者母系', 'serienholde': '速度大师母系',
-    'subtle-change': '曼哈顿咖啡母系', 'catherineofaragon': 'Monevassia 的女儿线',
-    'why': '约克郡橡树冠军的旁支', 'quan-am': '法国橡树冠军的女儿线',
-    'zakia': '法国凯旋门冠军家族', 'liliside': '雍容白荷母系',
-    'lune-d-or': '气自豪母系', 'life-for-sale': '野田幻想与自家专属',
-    'malacostumbrada': '拉丁城市母系', 'shamrocker': '塔斯曼海两岸的姐妹',
-    'mosheen': '大场面母系', 'dubai-majesty': '大帝与艾恩遗迹母系',
-    'wavell-avenue': '攻必胜母系', 'weep-no-more': '喜极之泪母系',
-    'sheave': '肯塔基橡树冠军的同母弟', 'skia': '初日高升母系',
-    'baldwina': '樱花赏冠军的姐妹支',
+# The order is editorial. The spelling at the end of a path follows the stud book,
+# even when modern Japanese uses smaller kana in the public heading.
+class Line(NamedTuple):
+    title: str
+    original: str
+    number: str
+    anchor: str
+    count: int
+
+
+SELECTION = {
+    'miesque': Line('Miesque 系', 'Miesque (USA)', 'F20', 'Miesque', 9),
+    'schwarzgold': Line('德国 Schwarzgold（S 系）', 'Schwarzgold (GER)', 'F16-c', 'Schwarzgold', 5),
+    'peroxide': Line('气槽一族（ダイナカール系）', 'パロクサイド / ダイナカール / エアグルーヴ系', 'F8-f', 'パロクサイド', 4),
+    'wind-in-her-hair': Line('秀发生风系', 'ウインドインハーヘア · Wind in Her Hair (IRE)', 'F2-f', 'ウインドインハーヘア', 6),
+    'florries-cup': Line('フロリースカツプ系（含シラオキ系）', 'Florrie’s Cup (GB)', 'F3-l', 'フロリースカツプ', 11),
+    'ballet-queen': Line('バレークイーン系', 'Ballet Queen (IRE)', 'F1-l', 'バレークイーン', 8),
+    'katies': Line('ケイティーズ（Katies）系', 'Katies (IRE)', 'F7-f', 'Katies', 7),
+    'stella-madrid': Line('ステラマドリッド系', 'Stella Madrid (USA)', 'F6-a', 'ステラマドリッド', 5),
+    'crafty-wife': Line('クラフティワイフ系', 'Crafty Wife (USA)', 'F9-a', 'クラフテイワイフ', 4),
+    'soninke': Line('ソニンク系', 'Soninke (GB)', 'B3', 'ソニンク', 3),
+    'beautiful-dreamer': Line('ビューチフルドリーマー系', 'Beautiful Dreamer (GB)', 'F12', 'ビユーチフルドリーマー', 3),
+    'rosa-nay': Line('玫瑰一族（ローザネイ系）', 'バラ一族 · Rosa Nay (FR)', 'F1-w', 'ローザネイ', 2),
+    'scarlet-ink': Line('绯红一族（スカーレットインク系）', '緋色の一族 · Scarlet Ink (USA)', 'F4-d', 'スカーレツトインク', 2),
+    'antique-value': Line('ベガ系（アンティックヴァリュー系）', 'Antique Value (USA)', 'F9-f', 'アンテイツクヴアリユー', 2),
+    'royal-sash': Line('ダイナサッシュ系（ロイヤルサッシュ系）', 'Royal Sash (GB)', 'F1-t', 'ロイヤルサツシユ', 2),
+    'dancing-key': Line('ダンス一族（ダンシングキイ系）', 'Dancing Key (USA)', 'F7', 'ダンシングキイ', 1),
 }
 
-# Reading-length edits of the longer entries in the two supplied studies.
+# Import names are branches, not separate families. The German paths all pass
+# through Schwarzgold's daughter, the point indexed by the overseas study.
+IMPORTS = {
+    'miesque': ('Miesque', ('atab', 'loves-only-me', 'catherineofaragon', 'why', 'quan-am')),
+    'schwarzgold': ('Schwarzblaurot', ('southern-stars', 'scoubidou', 'salomina', 'serienholde', 'subtle-change')),
+}
+BRANCH_NOTES = {
+    'atab': '贤德之君经 East of the Moon 一支上溯',
+    'loves-only-me': '愈战愈劲与唯独爱你、不挠真钢同母',
+    'catherineofaragon': 'Catherineofaragon 与 Rumplestiltskin 同母',
+    'why': 'Why 与约克郡橡树冠军 Tapestry 是全姐妹',
+    'quan-am': '经 Quan Yin 回到 East of the Moon',
+    'southern-stars': '星映天下的外祖母是胜多利大',
+    'scoubidou': '活快美韵经 Sabrina 一支上溯',
+    'salomina': 'サリーチェ是战舞者的同母妹',
+    'serienholde': 'シュネルラウフェン是速度大师的同母妹',
+    'subtle-change': '外祖母是曼哈顿咖啡的全妹，与ビワハイジ同出 Santa Luciana 一支',
+}
+
+# Examples to put first on each merged card. Keep the rest searchable as well.
+FEATURED = {
+    'miesque': ('Miesque', 'Kingmambo', 'East of the Moon', 'ラヴズオンリーユー'),
+    'schwarzgold': ('スタセリタ', 'サリオス', 'シュネルマイスター', 'マンハッタンカフェ'),
+}
+RELATIONS = {
+    'Miesque': 'Kingmambo、East of the Moon 与 Monevassia 的母亲',
+    'Kingmambo': 'Miesque 之子，见于大鸣大放的父系',
+    'East of the Moon': 'Miesque 之女，Atab 与 Quan Am 的外祖母',
+    'Tapestry': 'Rumplestiltskin 之女，与 Why 同父同母',
+    'Salomina': 'Serienholde 的母亲与 Salomina 的母亲是同母姐妹',
+}
+
 LEADS = {
-    'soninke': '日本打吡、英国拿骚锦标和安田纪念的冠军，分别出自ソニンク的三个分支。大鸣大放与这三支都留下了后代。',
-    'crafty-wife': 'カンパニー与东瀛佐敦都曾在东京赢得秋季天皇赏，两匹马的母亲是全姐妹。大鸣大放也与这个家族留下了四匹产驹。',
-    'scarlet-ink': '大和主将与大和赤骥同出スカーレットブーケ。大鸣大放的两匹同族产驹各走一支，到了根母这一代才与他们会合。',
-    'kirov-premiere': '西沙里奥赢下美国橡树，回国后又育出三匹一级赛雄马。大鸣大放配到的是她在澳洲出生的妹妹サバンナズチョイス。',
-    'katies': '爱尔兰一千坚尼冠军 Katies 的女儿们把母线带进日本。亚马逊一支留下三匹大鸣大放产驹，赏月一支则经他的同母姐妹延续。',
-    'life-for-sale': '母亲在阿根廷长途泥地赛夺冠，女儿野田幻想在日本草地一哩成名。她与大鸣大放所生的自家专属，擅长的又是草地二千二百米。',
-    'shamrocker': 'Shamrocker 在澳洲赢下坚尼与打吡，妹妹 Rock Diva 则在新西兰拿下两哩的奥克兰杯。',
-    'weep-no-more': 'Crosswinds 仅出赛一次，却育出了阿什兰锦标冠军 Weep No More 和草地分级赛赢家 Current。',
-    'mowen': '母亲在札幌赢过二千六百米，领衔在阪神又赢下三千米的菊花赏和三千二百米的春季天皇赏。沿母线上溯至 Lora，还能遇见金号角。',
-    'vain-gold': '美国母马 Vain Gold 的女儿在京都赢下天鹅锦标。传到マスクオフ这一代，她先后育出了假面歌姬与蒙面舞会。',
-    'more-than-sacred': '外祖母赢过二千六百米，母亲在二千四百米的新西兰橡树夺冠。坚韧力又把家族的胜程延伸到京都三千米。',
-    'ballet-queen': 'バレークイーン的儿子与外孙赢过日本打吡和两届皋月赏。这里的八匹产驹都来自女儿グレースアドマイヤ这一支。',
-    'peroxide': '大鸣大放的外祖母是气槽。四匹同族产驹中，有一匹的母系也经过气槽，另两匹则在她的母亲ダイナカール处交会。',
-    'stacelita': '胜多利大的女儿触动心弦和外孙女星映天下，相隔五年在东京赢下日本橡树。星映天下出自另一女 Southern Stars。',
-    'florries-cup': '特别周与伏特加都出自シラオキ一支。沿另一支トサモアー往下找，还能遇见大阪杯冠军丽冠花环和她的同母马レイフル。',
+    'miesque': '九匹产驹都从父系的 Kingmambo、母系的 East of the Moon 或 Monevassia 回到 Miesque。愈战愈劲与ソレンニータ为 3×4，贤德之君等七匹为 4×4。',
+    'schwarzgold': '星映天下经 Scheherezade，活快美韵经 Sabrina，另三支经 Suleika。五条母线都汇于 Schwarzgold 的女儿 Schwarzblaurot。',
+    'peroxide': '气槽是大鸣大放的外祖母。ムーンファイヤー的母系也经过气槽，形成 3×4 近交。另两匹在气槽的母亲ダイナカール这一代交会。',
     'wind-in-her-hair': '大震撼的姐妹各自延续了母线。レディブロンド一支出了金之霸，ランズエッジ一支的蕾丽宫与ドゥラドーレス同母。',
-    'loves-only-me': '愈战愈劲与唯独爱你、不挠真钢同母。另外两匹则出自它们的同母姐姐ラッドルチェンド，母线相差一代。',
-    'malpensa': '在阿根廷，Malpensa 的三场一级赛胜仗横跨草地与泥地。到了日本，儿子里见光钻赢下菊花赏，女儿マルケッサ育出尽得真传和冠军战衣。',
-    'listen': '大鸣大放先与アスコルティ育出アスコルターレ，随后又与她的母亲 Listen 育出跑车男儿。两匹相差一个辈分。',
-    'donna-blini': '贵妇人连夺两届日本杯，女儿吉典娜又赢得伊丽莎白女王杯。大鸣大放的女儿ヘンリエッタ与贵妇人同母。',
-    'subtle-change': '曼哈顿咖啡的全妹マンハッタンセレブ，是这匹未命名牝马的外祖母。再往上，母线与ビワハイジ在 Santa Luciana 处相接。',
-    'atab': '贤德之君的父系经 Kingmambo，母系经 East of the Moon，两条路径在第四代重逢于 Miesque。',
-    'shrilly': '生于 1925 年的澳洲母马 Shrilly 在日本留下两条母线。バーデンヴァイラー与コマノジェネシス沿不同分支上溯，在第一シユリリー会合。',
-    'liliside': '雍容白荷从宝冢纪念走到澳洲觉士盾，又回国夺下有马纪念。她的同母弟星象古盘，父亲是大鸣大放。',
-    'baldwina': 'Baldwina 的女儿サンシャイン育出サングラデーション。英国出生的另一女 Baldovina 则经 Memorial Life 延续出钻彩。',
+    'florries-cup': '特别周与伏特加都出自シラオキ一支。顺着トサモアー一支往下找，还能遇见大阪杯冠军丽冠花环和她的同母马レイフル。',
+    'ballet-queen': 'バレークイーン的儿子与外孙赢过日本打吡和两届皋月赏。这里的八匹产驹都来自女儿グレースアドマイヤ这一支。',
+    'katies': '爱尔兰一千坚尼冠军 Katies 的女儿们把母线带进日本。亚马逊一支留下三匹大鸣大放产驹，赏月一支则经他的同母姐妹延续。',
+    'stella-madrid': '觅奇岛与太空陨石先后赢过 NHK 一哩赛。大鸣大放与觅奇岛的母亲育出テネラメンテ，又与太空陨石育出コンドライト。',
+    'crafty-wife': 'カンパニー与东瀛佐敦都曾在东京赢得秋季天皇赏，两匹马的母亲是全姐妹。大鸣大放也与这个家族留下了四匹产驹。',
+    'soninke': '日本打吡、英国拿骚锦标和安田纪念的冠军，分别出自ソニンク的三个分支。大鸣大放与这三支都留下了后代。',
+    'beautiful-dreamer': 'エルプス夺下樱花赏，十六年后，外孙女テイエムオーシャン又在阪神重演这一幕。她后来与大鸣大放育出オーシャンズヨリ。',
+    'rosa-nay': '玫瑰帝国赢过日本杯，艳玫华彩赢过秋华赏。两匹冠军的母亲同为ロゼカラー所生。',
+    'scarlet-ink': '大和主将与大和赤骥同出スカーレットブーケ。大鸣大放的两匹同族产驹各走一支，到了根母这一代才与他们会合。',
+    'antique-value': 'ベガ先后夺下樱花赏和日本橡树，儿子爱慕织姬赢得日本打吡。外孙女织女星又在阪神摘下樱花，她与ライリッズ同母。',
+    'royal-sash': 'サッカーボーイ曾在京都称雄一哩，外甥黄金旅程远征沙田赢得香港瓶。大鸣大放的两匹产驹都能沿母线找到ダイナサッシュ。',
+    'dancing-key': '周日宁静与ダンシングキイ育出三匹经典赛冠军。ヤマミキララ出自长姐ダンスパートナー这一支。',
 }
-
-
-def intro(key, original):
-    text = zh(LEADS.get(key, original))
-    if key in LEADS or len(text) <= 74:
-        return text
-    # Retain complete sentences, never truncate a name or quote.
-    sentences = re.findall(r'[^。]+。', text)
-    pair = ''.join(sentences[:2])
-    return pair if len(pair) <= 74 else sentences[0]
-
-
-def canonical(key):
-    return 'stacelita' if key == 'southern-stars' else key
 
 
 def checked_member(horses, foal_id, name, dam, netkeiba, path, complete, crosses, sources):
@@ -145,156 +153,176 @@ def notable_grade(performance):
     return None
 
 
-def representatives(family, records, catalogue):
-    known = {n['name'] for n in family['representatives']}
+def add_representatives(line, records, catalogue, relative_to=''):
+    known = {r['name'] for r in line['representatives']}
     for record in records:
         name = record.get('nameJa') or record['name']
+        line['sources'].extend(record[k] for k in ('source', 'nameSource') if record.get(k))
         if name in known:
+            continue
+        win = zh(record.get('exampleWin') or record['performance'])
+        grade = record.get('grade') or notable_grade(win)
+        if not grade:
             continue
         known.add(name)
         if name in catalogue:
-            entry = {'name': name, 'foalId': catalogue[name]}
+            entry = dict(name=name, foalId=catalogue[name])
         else:
-            win = zh(record.get('exampleWin') or record['performance'])
-            entry = dict(name=name, nameZh=zh(record.get('nameZh') or record.get('name_zh') or ''),
-                         performance=win, grade=record.get('grade') or notable_grade(win))
-        family['representatives'].append(entry)
-        family['sources'].extend(record[k] for k in ('source', 'nameSource') if record.get(k))
+            name_zh = record.get('nameZh') or record.get('name_zh') or ''
+            if name == 'マンハッタンカフェ':
+                name_zh = '曼哈顿咖啡'
+            # Overseas relationships refer to the individual import, not the merged root.
+            relation = (f"{relative_to} 的{record['relationship']}" if relative_to
+                        else record['relationZh'])
+            entry = dict(name=name, nameZh=zh(name_zh), performance=win, grade=grade,
+                         relation=zh(RELATIONS.get(name, relation)))
+        line['representatives'].append(entry)
 
 
-def new_family(key, title, original, number, description):
-    return dict(id=key, nameZh=HEADINGS.get(key, zh(title)), original=original, familyNumber=number,
-                japan=False, region=None, intro=intro(key, description), aliases=[], sources=[],
-                representatives=[], members=[], branches=[])
+def add_japanese(line, source, foals, horses, names):
+    spec = SELECTION[line['id']]
+    require(source['focusMare'] == spec.anchor and source['familyNumber'] == spec.number, line['id'])
+    line['aliases'].extend([source['nameJa'], *source.get('aliases', [])])
+    if line['id'] == 'wind-in-her-hair':
+        line['aliases'].extend(['秀髮生風', '风中秀发', '風中秀髮'])
+        line['sources'].extend([
+            'https://www.horsechinaone.com/news/2016/6518.html',
+            'https://racing.hkjc.com/racing/overseas/chinese/20241110/S1/7/expert-column.aspx?para=%2F20241110%2FS1%2F7',
+        ])
+    line['sources'].extend(source['sources'])
+    add_representatives(line, source['champions'] + source['otherGrade1'], names)
+    for m in source['members']:
+        i = m['foalId']
+        crosses = [dict(name=c['name'], label=c['label']) for c in m.get('crosses', [])]
+        line['members'].append(checked_member(
+            horses, i, m['nameJa'], m['dam'], foals[str(i)]['netkeibaId'],
+            m['damPath'], m['completeToAnchor'], crosses, m['evidence']))
+
+
+def add_import(line, source, expected, japan, horses, names):
+    key = source['id']
+    spec = SELECTION[line['id']]
+    mare = source['imported_mare']
+    require(source['family_number'] == spec.number, key)
+    branch_name = mare['name_en']
+    if key == 'southern-stars':
+        branch_name = 'Stacelita / Southern Stars'
+        line['aliases'].append('stacelita')
+    line['aliases'].append(mare['name_ja'])
+    line['sources'].extend(s['url'] for s in source['sources'])
+    add_representatives(line, source['notable_horses'], names, mare['name_en'])
+
+    # Use the longer overseas pedigree. Keep the corroborating Japanese sources
+    # for the two imports also reviewed in the Japan study.
+    overlap = japan.get('stacelita' if key == 'southern-stars' else key)
+    other = {}
+    if overlap:
+        other = {m['foalId']: m for m in overlap['members']}
+        require(set(other) == set(expected), f'Conflicting studies for {key}')
+        line['sources'].extend(overlap['sources'])
+        for r in overlap['champions'] + overlap['otherGrade1']:
+            line['sources'].extend(r[k] for k in ('source', 'nameSource') if r.get(k))
+
+    ids = []
+    for m in source['matches']:
+        i = m['id']
+        path = m['maternal_path']
+        require(mare['name_ja'] in path[1:], f'Wrong branch for #{i}')
+        urls = list(m['profile_urls'])
+        if i in other:
+            prefix = other[i]['damPath']
+            require(path[:len(prefix)] == prefix, f'Conflicting pedigrees #{i}')
+            urls.extend(other[i]['evidence'])
+        line['members'].append(checked_member(
+            horses, i, m['name_ja'], m['dam_ja'], m['netkeiba_id'], path, True,
+            international_crosses(m), list(dict.fromkeys(urls))))
+        ids.append(i)
+    require(sorted(ids) == sorted(expected), f'Inconsistent import branch {key}')
+    line['branches'].append(dict(id=key, name=branch_name, mare=mare['name_ja'],
+                                 note=BRANCH_NOTES[key], foalIds=ids))
 
 
 def build(japan, overseas, horses):
-    lines = {}
+    domestic, imports = ({r['id']: r for r in study['families']} for study in (japan, overseas))
+    ancestors = {a['ancestor']: a for a in overseas['shared_ancestor_index']}
     names = {h['name']: h['id'] for h in horses.values()}
-    require({f['id'] for f in japan['families'] if not f['members']} == EMPTY, 'Empty families changed')
-    for f in japan['families']:
-        key = f['id']
-        if not f['members'] or f['parentId']:
-            continue
-        original = f['nameJa'].split('・')[0].split('（')[0].removesuffix('系')
-        if key == 'rosa-nay':
-            original = f['focusMare']
-        line = new_family(key, f['nameZh'], original, f['familyNumber'], f['introZh'])
-        line['japan'] = True
-        line['aliases'].extend([f['nameZh'], f['nameJa'], f['focusMare'], *f.get('aliases', [])])
-        line['sources'].extend(f['sources'])
-        representatives(line, f['champions'] + f['otherGrade1'], names)
-        for m in f['members']:
-            i = m['foalId']
-            crosses = [dict(name=c['name'], label=c['label']) for c in m.get('crosses', [])]
-            line['members'].append(checked_member(
-                horses, i, m['nameJa'], m['dam'], japan['foals'][str(i)]['netkeibaId'],
-                m['damPath'], m['completeToAnchor'], crosses, m['evidence']))
-        lines[key] = line
-
-    for f in japan['families']:
-        if not f['parentId']:
-            continue
-        line = lines[f['parentId']]
-        line['branches'].append(dict(id=f['id'], name=f['focusMare'], nameZh=f['nameZh'],
-                                     foalIds=[m['foalId'] for m in f['members']]))
-        line['sources'].extend(f['sources'])
-        representatives(line, f['champions'], names)
-
-    for f in overseas['families']:
-        key = canonical(f['id'])
-        mare = f['imported_mare']
-        if key not in lines:
-            lines[key] = new_family(key, f['name_zh'], mare['name_en'], f['family_number'], f['intro_zh'])
-        line = lines[key]
-        require(f['family_number'] == line['familyNumber'] and not line['region'], key)
-        line['region'] = f['region']
-        if key == 'stacelita':
-            line['original'] = 'Stacelita · Southern Stars'
-        elif line['japan']:
-            line['original'] = mare['name_en']
-        line['aliases'].extend([f['id'], f['name_zh'], mare['name_ja'], mare['name_en']])
-        line['sources'].extend(s['url'] for s in f['sources'])
-        members = {m['foalId']: m for m in line['members']}
-        for m in f['matches']:
-            i = m['id']
-            member = checked_member(horses, i, m['name_ja'], m['dam_ja'], m['netkeiba_id'],
-                                    m['maternal_path'], True, international_crosses(m), m['profile_urls'])
-            if i in members:
-                old = members[i]
-                path = old['damPath']
-                require(member['damPath'][:len(path)] == path, f"Conflicting pedigrees #{i}")
-                member['sources'] = list(dict.fromkeys(old['sources'] + member['sources']))
-            members[i] = member
-        line['members'] = list(members.values())
-        representatives(line, f['notable_horses'], names)
-
-    for line in lines.values():
+    lines = []
+    for key, spec in SELECTION.items():
+        line = dict(id=key, nameZh=spec.title, original=spec.original, familyNumber=spec.number,
+                    japan=key not in IMPORTS, intro=LEADS[key], aliases=[], sources=[],
+                    representatives=[], members=[], branches=[])
+        if key in IMPORTS:
+            ancestor, branch_ids = IMPORTS[key]
+            expected = {b['family_id']: b['foal_ids'] for b in ancestors[ancestor]['branches']}
+            for branch in branch_ids:
+                add_import(line, imports[branch], expected[branch], domestic, horses, names)
+            priority = {name: i for i, name in enumerate(FEATURED[key])}
+            line['representatives'].sort(key=lambda r: priority.get(r['name'], len(priority)))
+        else:
+            add_japanese(line, domestic[key], japan['foals'], horses, names)
+            if key == 'florries-cup':
+                branch = domestic['shiraoki']
+                require(branch['parentId'] == key, 'Shiraoki parent')
+                line['branches'].append(dict(id='shiraoki', name='シラオキ', mare=branch['focusMare'],
+                                             note='特别周与伏特加同出这一支',
+                                             foalIds=[m['foalId'] for m in branch['members']]))
+                line['sources'].extend(branch['sources'])
         line['sources'] = list(dict.fromkeys(line['sources']))
         line['aliases'] = list(dict.fromkeys(zh(a) for a in line['aliases'] if a))
-    topics = {
-        'Miesque': ('miesque', 'Miesque', '两条女儿线，父系同经 Kingmambo',
-                    '贤德之君经 East of the Moon，在两边的第四代遇见 Miesque，形成 4×4。愈战愈劲经 Monevassia，母方近一代，是 3×4。'),
-        'Schwarzblaurot': ('schwarzgold', 'Schwarzgold', '德国 S 系的五条母线',
-                          '星映天下与活快美韵的母线，在 Schwarzgold 的女儿 Schwarzblaurot 处相接。沿另三支还能找到战舞者和速度大师各自的同母妹，以及曼哈顿咖啡家族。'),
-        'バルドウィナ': ('baldwina', 'Baldwina', '从法国到英日两支',
-                    '钻彩经英国出生的 Baldovina 一支回到 Baldwina。另一支由日本出生的サンシャイン直接配大鸣大放，育出サングラデーション。'),
-    }
-    relatives = {223: '战舞者的同母妹', 323: '速度大师的同母妹', 647: '曼哈顿咖啡全妹的外孙女'}
-    features = []
-    for ancestor, (key, name, title, lead) in topics.items():
-        source, = [t for t in overseas['shared_ancestor_index'] if t['ancestor'] == ancestor]
-        branches = []
-        for b in source['branches']:
-            group = dict(familyId=canonical(b['family_id']), foalIds=b['foal_ids'])
-            if ancestor == 'Schwarzblaurot' and b['foal_ids'][0] in relatives:
-                group['relation'] = relatives[b['foal_ids'][0]]
-            branches.append(group)
-        features.append(dict(id=key, name=name, ancestor=ancestor, title=title, intro=lead, branches=branches))
-    result = dict(families=list(lines.values()), features=features,
-                  hkCharacters={chr(k): chr(v) for k, v in HK_TO_SC.items()})
+        lines.append(line)
+    result = dict(families=lines, hkCharacters={chr(k): chr(v) for k, v in HK_TO_SC.items()})
     validate(result, horses)
     return result
 
 
 def validate(data, horses):
-    lines = {line['id']: line for line in data['families']}
-    require(len(lines) == len(data['families']) == 61, 'Expected 61 distinct families')
-    require({k for k, f in lines.items() if f['japan'] and f['region']} == DUAL, 'Shared families')
-    require(not (set(lines) & (EMPTY | {'shiraoki', 'southern-stars'})), 'Duplicate or empty family')
-    require(Counter(f['region'] for f in lines.values() if f['region']) == REGIONS, 'Overseas regions')
+    require([f['id'] for f in data['families']] == list(SELECTION), 'Expected the 16 selected families')
     membership = {}
-    for key, line in lines.items():
-        require(line['members'] and line['intro'] and len(line['representatives']) >= 2, key)
-        require(line['japan'] or line['region'], key)
+    for line in data['families']:
+        key = line['id']
+        spec = SELECTION[key]
+        require((line['nameZh'], line['original'], line['familyNumber']) ==
+                (spec.title, spec.original, spec.number), f'Historical heading for {key}')
+        require(line['japan'] == (key not in IMPORTS) and line['intro'], key)
+        reps = [r for r in line['representatives'] if 'foalId' not in r]
+        require(len(reps) >= 2 and all(r['relation'] and r['grade'] for r in reps), key)
         urls = list(line['sources'])
+        paths = {}
         for member in line['members']:
             i = member['foalId']
             require(i in horses and i not in membership, f'Missing or duplicate foal #{i}')
             path = member['damPath']
-            require(path[0] == horses[i]['dam'], f'Dam mismatch #{i}')
-            require((i in INCOMPLETE) == ('…' in path) == (not member['completeToAnchor']), f'Gap #{i}')
+            require(path and path[0] == horses[i]['dam'], f'Dam mismatch #{i}')
+            require(path[-1] == spec.anchor and member['completeToAnchor'] and '…' not in path,
+                    f'Incomplete path to {key} for #{i}')
+            paths[i] = path
             membership[i] = key
             urls.extend(member['sources'])
+        require(len(paths) == spec.count, f'Foal count for {key}')
         require(urls and all(urlparse(url).scheme == 'https' and urlparse(url).hostname for url in urls), key)
-    require(len(membership) == 116 and membership[647] == 'subtle-change', 'Unique foal count or #647')
-    require(sum(len(f['members']) for f in lines.values() if f['japan']) == 79, 'Japan count')
-    require(sum(len(f['members']) for f in lines.values() if f['region']) == 46, 'Overseas count')
-    branch, = lines['florries-cup']['branches']
-    require(branch['id'] == 'shiraoki' and set(branch['foalIds']) == {624, 667} and
-            all(membership[i] == 'florries-cup' for i in branch['foalIds']), 'Shiraoki branch')
-    expected = {'miesque': (5, 9), 'schwarzgold': (5, 5), 'baldwina': (2, 2)}
-    require([t['id'] for t in data['features']] == list(expected), 'Shared ancestors')
-    for topic in data['features']:
-        ids = set()
-        for branch in topic['branches']:
+        for rep in line['representatives']:
+            if 'foalId' in rep:
+                require(rep['foalId'] in paths and horses[rep['foalId']]['name'] == rep['name'], key)
+        branch_ids = set()
+        for branch in line['branches']:
+            require(branch['foalIds'] and branch['note'], key)
             for i in branch['foalIds']:
-                key = branch['familyId']
-                require(membership[i] == key and i not in ids, f'Incorrect feature branch #{i}')
-                member = next(m for m in lines[key]['members'] if m['foalId'] == i)
-                require(topic['ancestor'] in member['damPath'], f'Unverified ancestor #{i}')
-                ids.add(i)
-        require((len(topic['branches']), len(ids)) == expected[topic['id']], topic['id'])
+                require(i in paths and i not in branch_ids and branch['mare'] in paths[i],
+                        f'Incorrect branch for #{i}')
+                branch_ids.add(i)
+        if key in IMPORTS:
+            ancestor, expected = IMPORTS[key]
+            require(tuple(b['id'] for b in line['branches']) == expected and branch_ids == set(paths)
+                    and all(ancestor in p for p in paths.values()), f'Import branches for {key}')
+        elif key == 'florries-cup':
+            require([b['id'] for b in line['branches']] == ['shiraoki']
+                    and branch_ids == {624, 667}, 'Shiraoki branch')
+        else:
+            require(not line['branches'], key)
+        if key == 'miesque':
+            forms = Counter(c['label'] for m in line['members'] for c in m['crosses'] if c['name'] == 'Miesque')
+            require(forms == {'S4×M3': 2, 'S4×M4': 7}, 'Miesque crosses')
+    require(len(membership) == 74, 'Expected 74 distinct foals')
 
 
 def main():
@@ -316,7 +344,8 @@ def main():
         validate(data, horses)
     else:
         parser.error('provide the source directory or use --check')
-    print(f"Verified {len(data['families'])} families and 116 distinct foals.")
+    count = sum(len(f['members']) for f in data['families'])
+    print(f"Verified {len(data['families'])} families and {count} distinct foals.")
 
 
 if __name__ == '__main__':
