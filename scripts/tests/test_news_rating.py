@@ -51,6 +51,21 @@ class CalibratedScoring(unittest.TestCase):
             self.assertNotIn('duplicate_of', score(r, horse, [dict(previous, **change)]))
         self.assertNotIn('duplicate_of', score(dict(r, title='エムズが追い切り'), horse, [previous]))
 
+    def test_month_only_archive_does_not_block_scoring_or_mask_a_real_duplicate(self):
+        row = SAMPLES[-1]
+        previous = row['previous']
+        month = dict(previous, date=previous['date'][:7])
+        horse = HORSES[row['horse_id']]
+        self.assertNotIn('duplicate_of', score(row, horse, [month]))
+        self.assertEqual(score(row, horse, [month, previous])['duplicate_of'], previous['id'])
+
+    def test_distance_in_stable_interview_is_not_a_foal(self):
+        for distance in ('2000m', '２０００Ｍ', '2000 メートル', '2050米'):
+            row = dict(source_name='ラジオNIKKEI', source_url='https://www.radionikkei.jp/', title=f'ドゥレッツァの追い切り 尾関調教師「新潟の{distance}」')
+            self.assertEqual(assess(row, HORSES[5])['status'], 'auto_ready')
+        for title in ('ドゥレッツァの2025が調教開始', 'ドゥレッツァ2025 初仔', 'ドゥレッツァの半妹が追い切り'):
+            self.assertEqual(assess(dict(row, title=title), HORSES[5])['status'], 'auto_rejected')
+
     def test_x_only_verified_original_supplies_role_and_controlled_caption(self):
         row = SAMPLES[0]
         for other in [dict(source_handle='@outsider'), dict(metadata_status='offline'),

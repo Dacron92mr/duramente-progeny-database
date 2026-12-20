@@ -55,6 +55,8 @@ EVENTS = {
     'hk_result': r'香港(?:カップ|杯).{0,60}(?:[0-9]着|第[一二三四五六七八九十])',
     'gallop': r'追い?切り|追い切っ|快操|试跑|三匹併せ|三驹合练',
 }
+# A race distance such as 中山の2000m is not a foaling year.
+FOAL_YEAR = r'20\d{2}(?!\d|\s*(?:[mM]|メートル|米))'
 TOPICS = {k: re.compile(v, re.I) for k, v in EVENTS.items()}
 
 
@@ -74,7 +76,8 @@ def duplicate_of(text, horse_id, published, events):
     same = {k for k, exp in TOPICS.items() if exp.search(text)}
     for ev in events:
         when = ev.get('event_date') or ev.get('date') or ev.get('published_at')
-        if ev.get('horse_id') != horse_id or not when:
+        # A month-only archive observation cannot establish a three-day overlap.
+        if ev.get('horse_id') != horse_id or not when or len(when) < 10:
             continue
         delta = (day - date.fromisoformat(when[:10])).days
         if not 0 <= delta <= 3:
@@ -123,9 +126,9 @@ def score(row, horse, events=(), *, checked='', evidence=False):
     call = hid in call_name_leads(raw, handle, roster, day) if handle and day else False
     media = bool(PHOTO.search(raw) or row.get('has_media'))
     relative = bool(
-        name and re.search(re.escape(normalized(name)) + r'\s*(?:の)?(?:半[妹弟兄姉]|全[妹弟兄姉]|妹|弟|20\d\d|産駒|の仔)', raw)
+        name and re.search(re.escape(normalized(name)) + rf'\s*(?:の)?(?:半[妹弟兄姉]|全[妹弟兄姉]|妹|弟|{FOAL_YEAR}|産駒|の仔)', raw)
         or name and re.search(r'(?:母|父|兄|姉)[：:\s]+' + re.escape(normalized(name)), raw)
-        or re.search(r'募集馬|(?:の|仔)20\d\d|の\d{2}の募集', raw)
+        or re.search(rf'募集馬|(?:の|仔){FOAL_YEAR}|の\d{2}の募集', raw)
         or (hid in row.get('related_horse_ids', []) and not exact and not call and not caption))
     context = horse_context(raw, handle) or TURF.search(raw) or FACT.search(raw) or (trusted and not social)
     noise = bool(NOISE.search(raw))
