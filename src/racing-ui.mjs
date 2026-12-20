@@ -9,15 +9,15 @@ export function finishBadge(place, label = place, context = '') {
 
 // Only explicit grade codes qualify; Jpn and jumping codes keep their own identity.
 export function gradeClass(value) {
-  const normalized = String(value || '').normalize('NFKC').toUpperCase();
-  const code = { GI: 'G1', GII: 'G2', GIII: 'G3' }[normalized] || normalized;
-  if (/^(?:JPN|J\.?G)(?:[123]|I{1,3})$/.test(code)) return 'grade-special';
+  const code = gradeText(value).toUpperCase();
+  const level = /^(?:G|JPN|J\.G)([123])$/.exec(code);
+  if (level) return 'grade-g' + level[1];
   if (/^(?:L|LR|LISTED|OP|OPEN|オープン|公开赛|(?:地方)?重[赏賞])$/.test(code)) return 'grade-open';
-  return /^G[123]$/.test(code) ? `grade-${code.toLowerCase()}` : 'grade-other';
+  return 'grade-other';
 }
 export function affiliationBadge(value) {
   if (!value) return '—';
-  const type = value === '美浦' ? 'miho' : value === '栗東' ? 'ritto' : value === '海外' ? 'overseas' : 'local';
+  const type = value === '美浦' ? 'miho' : value === '栗東' ? 'ritto' : value === '中央' ? 'central' : value === '海外' ? 'overseas' : 'local';
   return `<span class="region ${type}" aria-label="所属：${html(value)}">${html(value)}</span>`;
 }
 // Share the same explicit annotations between inline results and the aligned win column.

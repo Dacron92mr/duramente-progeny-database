@@ -131,12 +131,12 @@
           <button type="button" data-list-layout="list" aria-label="列表" title="列表" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#compact"></use></svg></button>
           <button type="button" data-list-layout="cards" aria-label="卡片" title="卡片" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#cards"></use></svg></button>
         </library-segments>
+        <library-segments class="density-select" role="group" aria-label="资料密度">
+          <button type="button" data-display-mode="compact" aria-pressed="true">紧凑</button>
+          <button type="button" data-display-mode="detailed" aria-pressed="false">详细</button>
+        </library-segments>
         <button class="list-options-button" type="button" popovertarget="listOptions" title="更多列表选项" aria-label="更多列表选项"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#more"></use></svg></button>
         <div class="list-options" id="listOptions" popover>
-          <library-segments class="density-select" role="group" aria-label="资料密度">
-            <button type="button" data-display-mode="compact" aria-pressed="true">紧凑</button>
-            <button type="button" data-display-mode="detailed" aria-pressed="false">详细</button>
-          </library-segments>
           <label for="sort">排序依据</label>
           <div class="sort-options"><library-segments class="choice-control" id="sort" role="radiogroup" aria-label="排序依据"><button type="button" value="earnings_netkeiba" role="radio" aria-checked="true" tabindex="0">奖金</button><button type="button" value="birth_year" role="radio" aria-checked="false" tabindex="-1">出生年</button><button type="button" value="name" role="radio" aria-checked="false" tabindex="-1">马名</button></library-segments>
           <button id="direction" type="button" aria-label="排序方向"><svg class="ui-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="./icons.svg#arrow-down"></use></svg></button></div>

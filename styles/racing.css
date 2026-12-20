@@ -41,8 +41,7 @@
 .grade-pill.grade-g1 { color: #fff; background: #2967aa; }
 .grade-g2 { --badge-hue: #C42B45; }
 .grade-g3 { --badge-hue: #31876C; }
-.grade-special { --badge-hue: #6D5BD0; }
-.grade-pill:is(.grade-g2,.grade-g3,.grade-special) {
+.grade-pill:is(.grade-g2,.grade-g3) {
   background: color-mix(in srgb, var(--badge-hue) 14%, var(--panel));
   color: color-mix(in srgb, var(--badge-hue) 52%, var(--ink));
 }

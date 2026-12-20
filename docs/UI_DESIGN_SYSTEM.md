@@ -27,7 +27,7 @@
 | 语义层 | 单一维护位置 | 约定 |
 | --- | --- | --- |
 | 通用 UI | `styles/tokens.css` | 丝绒绯红与中性表面 |
-| 赛事等级胶囊 | `src/racing-ui.mjs` 与 `styles/racing.css` | G1 深蓝白字，G2 绯红，G3 绿，Jpn 与 J.G 紫，Listed、OP 和地方重赏金，条件赛灰 |
+| 赛事等级胶囊 | `src/racing-ui.mjs` 与 `styles/racing.css` | G1 深蓝白字，G2 绯红，G3 绿，Jpn 与 J.G 保留前缀，一级至三级按对应 G 级同色显示，Listed、OP 和地方重赏金，条件赛灰 |
 | 所属 | `styles/racing.css` | 美浦暖粉／红字，栗東浅蓝／蓝字；地方中性、海外中性虚线 |
 | 血统关系 | `styles/racing.css` | sire 浅蓝、dam 粉、BMS 浅粉；分别提供深色主题 token |
 | 母父分类 | `chart-colors.js: bms` | Northern Dancer #8468CA、Sunday Silence #3489AD、Native Dancer #D38A3B、Nasrullah #C45D92、Turn-to #3B9D80、Other #7C899B |

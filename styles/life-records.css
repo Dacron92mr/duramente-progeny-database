@@ -26,15 +26,13 @@
 #profile-breeding .stud-section>h2{display:none}
 #profile-breeding .stud-profile{border:0;padding:0;background:transparent}
 
-/* Dates are observations. Keep course visits separate from the trainer record. */
-.affiliation-history h5 { font-size: 12px; color: var(--muted); margin: 16px 0 9px; font-weight: 500; }
 .affiliation-track { list-style: none; padding: 0; margin: 0 0 12px 4px; }
-.affiliation-track li { position: relative; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 3px 7px; padding: 0 0 12px 16px; }
+.affiliation-track li { position: relative; display: grid; grid-template-columns: minmax(0,1fr); gap: 3px 7px; padding: 0 0 12px 16px; }
 .affiliation-track li:last-child { padding-bottom: 0; }
 .affiliation-track li:not(:last-child)::before { content: ""; position: absolute; top: 8px; bottom: -7px; width: 1px; background: var(--hairline); }
 .affiliation-track li::after { content: ""; position: absolute; top: 5px; left: -3px; width: 7px; height: 7px; background: var(--muted); border-radius: 50%; }
 .affiliation-track li:last-child::after { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
-.affiliation-track span, .affiliation-track small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.affiliation-track span { grid-column: 1 / -1; }
-.affiliation-track strong { font-size: 13px; font-weight: 550; overflow-wrap: anywhere; }
-.affiliation-track small { max-width: 8em; overflow-wrap: anywhere; }
+.affiliation-track li > span, .affiliation-track small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.affiliation-track a { font-size: 12px; justify-self: start; }
+.affiliation-track strong { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 550; overflow-wrap: anywhere; }
+.affiliation-track small { overflow-wrap: anywhere; }

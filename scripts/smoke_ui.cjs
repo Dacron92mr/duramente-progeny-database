@@ -174,8 +174,8 @@ async function check(name, run) {
     await page.click('[data-quick=""]');await page.waitForFunction(()=>document.querySelectorAll('#horseRows [data-id]').length===50);
   });
   await check('display preference, page sizes, sorting and URL restoration',async()=>{
-    await page.getByRole('button',{name:'更多列表选项'}).click();await page.click('[data-display-mode="detailed"]');await page.reload();await page.locator('#horseRows [data-id]').first().waitFor();assert.equal(await page.locator('#progenyView').getAttribute('data-display'),'detailed');
-    await page.getByRole('button',{name:'更多列表选项'}).click();await page.click('[data-display-mode="compact"]');
+    await page.click('[data-display-mode="detailed"]');await page.reload();await page.locator('#horseRows [data-id]').first().waitFor();assert.equal(await page.locator('#progenyView').getAttribute('data-display'),'detailed');
+    await page.click('[data-display-mode="compact"]');
     for(const n of [20,100,50]) {await chooseOption(page.locator('#pageSize'),String(n));await page.waitForFunction(n=>document.querySelectorAll('#horseRows [data-id]').length===n,n);}
     await chooseOption(page.locator('#pageSize'),'20');await page.click('#next');await page.waitForFunction(()=>new URL(location.href).searchParams.get('offset')==='20');const before=await ids();await page.reload();await waitIds(before);assert.equal(await page.locator('#pageSize [aria-checked=true]').getAttribute('value'),'20');
     await page.getByRole('button',{name:'更多列表选项'}).click();await chooseOption(page.locator('#sort'),'name');const sorted=horses.toSorted((a,b)=>a.name.localeCompare(b.name,'ja')).slice(0,20).map(h=>String(h.id));await waitIds(sorted);
@@ -198,7 +198,7 @@ async function check(name, run) {
     await page.fill('#mobileSearch','NONEXISTENT-HORSE-XYZ');await page.locator('.progeny-table .empty-state').waitFor();await page.locator('.progeny-table [data-clear-filters]').click();await page.waitForFunction(()=>document.querySelectorAll('#horseRows [data-id]').length===20);
   });
   await check('detailed table scroll keeps name and header fixed; filter inspector',async()=>{
-    await list();await page.getByRole('button',{name:'更多列表选项'}).click();await page.click('[data-display-mode="detailed"]');
+    await list();await page.click('[data-display-mode="detailed"]');
     const wrap=page.locator('.progeny-table-wrap');const first=page.locator('#horseRows .horse-column').first();
     const before=await first.boundingBox();await wrap.evaluate(el=>{el.scrollLeft=500;el.scrollTop=200;});
     const after=await first.boundingBox();assert(Math.abs(before.x-after.x)<2);
@@ -206,7 +206,7 @@ async function check(name, run) {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.screenshot({path:path.join(output,'detailed-1440-light.png')});
     await page.click('#filterOpen');await page.screenshot({path:path.join(output,'filters-1440-light.png')});await page.keyboard.press('Escape');
-    await page.getByRole('button',{name:'更多列表选项'}).click();await page.click('[data-display-mode="compact"]');
+    await page.click('[data-display-mode="compact"]');
   });
   await check('blocked external photo shows source fallback',async()=>{
     await page.route('https://db.netkeiba.com/show_photo.php?**',route=>route.abort());

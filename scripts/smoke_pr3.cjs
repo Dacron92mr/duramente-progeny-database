@@ -58,7 +58,9 @@ const{chromium,webkit}=require('playwright'),assert=require('node:assert/strict'
   await page.locator('[data-sire-section="graded"]').click();
   const timeline = page.locator('.graded-timeline-column.is-active');
   await timeline.locator('.graded-event .grade-pill').first().waitFor();
-  assert(await timeline.locator('.grade-special').count()>0);
+  const national=timeline.locator('.grade-pill').filter({hasText:/^J(?:pn|\.G)[123]$/});
+  assert(await national.count()>0);
+  assert(await national.evaluateAll(nodes=>nodes.every(node=>node.classList.contains('grade-g'+node.textContent.at(-1)))));
   await page.locator('#gradedWinsMobileTabs [data-mode=horse]').click();
   assert.equal(await timeline.getAttribute('data-graded-column'),'horse');
   await page.goto(base+'?view=pedigree&pedigree=bms');

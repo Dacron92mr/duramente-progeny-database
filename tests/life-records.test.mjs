@@ -1,3 +1,4 @@
+import colors from '../chart-colors.js';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {renderMaternalPedigree,renderFemaleFamily} from '../src/horse-profile.mjs';
 import {createDetailContent} from '../src/detail-content.mjs';
@@ -96,7 +97,7 @@ test('generic local affiliation does not create a duplicate trainer tenure',()=>
  const before=JSON.stringify(events),rows=affiliationChanges(events);
  assert.equal(rows.length,2);assert.equal(rows[1].affiliation,'西脇');
  assert.equal(rows[1].sources.length,2);assert.equal(JSON.stringify(events),before);
- assert.equal((renderAffiliations(events).match(/大塚信次 · 西脇/g)||[]).length,1);
+ assert.equal((renderAffiliations(events).match(/西脇<\/span>大塚信次/g)||[]).length,1);
  assert.doesNotMatch(renderAffiliations(events),/马主：大黒富美子/);
  assert.equal(affiliationChanges([{trainer:'A',affiliation:'地'},{trainer:'A',affiliation:'栗東'}]).length,2);
  assert.equal(affiliationChanges([{trainer:'A',affiliation:'岩手'},{trainer:'A',affiliation:'西脇'}]).length,2);
@@ -111,6 +112,10 @@ test('the maternal line and crosses are directly readable without dosage data or
  const pedigree = {dam:{}, broodmareSire:{name:'Motivator',line:'Northern Dancer'}, crosses:'Mr. Prospector(USA) ：S4×M5 <b> ：M5xM5'};
  const helpers = {damAgeText:()=>''};
  const text = renderMaternalPedigree({pedigree},helpers);
+ for(const [line, color] of Object.entries(colors.bms)){
+  const row=renderMaternalPedigree({pedigree:{dam:{},broodmareSire:{line}}},helpers);
+  assert.ok(row.includes('--lineage-color:'+color),line);
+ }
  assert.match(text,/母父.*Motivator.*母父系.*data-profile-filter="bms_line" data-value="Northern Dancer"/);
  assert.match(text,/近交.*Mr\. Prospector.*S4×M5.*&lt;b&gt;.*M5×M5/);
  assert.doesNotMatch(text,/<details|术语/);
@@ -139,9 +144,9 @@ test('affiliations and actual starts stay distinct, with no trips or exclusions 
   return renderAffiliations(affiliations,race_attributions,races,horse.affiliation);
  }
  for (const id of [1,8,18,145]) assert.equal(html(id),'',String(id));
- assert.match(html(354),/2024\.10[\s\S]*JRA[\s\S]*地方 · 大井/);
+ assert.match(html(354),/2024\.10[\s\S]*中央[\s\S]*大井/);
  assert.doesNotMatch(html(354),/2024\.06/);
- assert.match(html(379),/大塚信次 · 西脇[\s\S]*菅原勲[\s\S]*及川良春/);
+ assert.match(html(379),/西脇<\/span>大塚信次[\s\S]*菅原勲[\s\S]*及川良春/);
  assert.match(html(9),/2025\.12[\s\S]*池添学[\s\S]*2026\.04[\s\S]*藤田輝信/);
  assert.match(html(86),/同日资料并列/);
 });
@@ -152,7 +157,7 @@ test('central returnees are visible from actual local classes even without a tra
   const {horse,races}=detail(id);
   const text=renderAffiliations([],[],races,horse.affiliation);
   assert.match(text,/所属与转厩履历/,String(id));
-  assert.match(text,/地方 · /,String(id));
+  assert.match(text,/class="region local"/,String(id));
  }
  // Graded visitors and invitational races carrying e.g. B2B3, C1 or 3歳 in the short title.
  for(const id of [8,18,30,36,112,140,142,144,151,167,186,207,210,256,266,285,314,414,420,519,545,550]){
@@ -165,7 +170,7 @@ test('one real ordinary NAR start is enough, but scratchings and exchanges are n
  const start={race_url:'https://example.org/1',meeting:'川崎',race_date:'2022-09-13',finish:1};
  const render=(race_name,patch={})=>renderAffiliations([],[],[{...start,race_name,...patch}],'美浦');
  for(const name of ['C1二組','Ｃ３五 六','B1','B2特別','3歳条件','一般','鈴蘭賞(C2)']) {
-  assert.match(render(name),/地方 · 川崎/,name);
+  assert.match(render(name),/class="region local"[^>]+>川崎/,name);
  }
  for(const name of ['川崎記念(JpnI)','中央交流特別(B2)','ＪＲＡ交流(C1)','Ｊ交 若葉賞(3歳)','マルチフェア特別(B2B3)']){
   assert.equal(render(name),'',name);
@@ -181,12 +186,26 @@ test('Preemie keeps its two documented stables and dates, independent of catalog
  assert.equal(history.netkeiba_id,'2019107061');
  assert.equal(horse.search_aliases,'Preemie 早产');
  const text=renderAffiliations(history.affiliations,history.race_attributions,races,horse.affiliation);
- const stables=text.split('出赛足迹')[0];
- assert.match(stables,/2022\.09 – 2024\.08[\s\S]*佐々木仁 · 川崎[\s\S]*2024\.11 – 2025\.01[\s\S]*田中博康 · 美浦/);
+ assert.doesNotMatch(text,/出赛足迹|时间与来源|首末|有练马师署名的赛果|<details/);
+ assert.equal((text.match(/<ol/g)||[]).length,1);
+ const stables=text;
+ assert.match(stables,/2022\.09 – 2024\.08[\s\S]*region local"[^>]+>川崎<\/span>佐々木仁[\s\S]*2024\.11 – 2025\.01[\s\S]*region miho"[^>]+>美浦<\/span>田中博康/);
  assert.equal((stables.match(/<li>/g)||[]).length,2);
  assert.match(stables,/https:\/\/[^"]*jra\.jp\/JRADB[^"]*2019107061[^"]*".*2024\.09\.28 转入中央/);
- assert.match(text,/地方 · 川崎[\s\S]*7 场[\s\S]*JRA · 中央[\s\S]*2 场/);
- assert.match(text,/https:\/\/db\.netkeiba\.com\/race\/202405050308\//);
- assert.match(text,/HorseMarkInfo\?k_lineageLoginCode=30038406966/);
- assert.match(text,/佐々木仁 7胜 \/ 7场，田中博康 0胜 \/ 2场/);
+ assert.doesNotMatch(text,/db\.netkeiba\.com|HorseMarkInfo/);
+});
+
+test('one timeline combines confirmed periods with the final stable, without counting graded visits',()=>{
+ const read=name=>JSON.parse(fs.readFileSync(new URL('../data/'+name+'.json',import.meta.url)));
+ const history=read('career_history').horses;
+ const show=id=>{
+  const {horse,races}=read('horses/'+id);
+  return renderAffiliations(history[id].affiliations,history[id].race_attributions,races,horse.affiliation);
+ };
+ const text=show(15);
+ assert.equal((text.match(/<li>/g)||[]).length,2);
+ assert.match(text,/中央[\s\S]*region local"[^>]+>川崎<\/span>内田勝義/);
+ assert.doesNotMatch(text,/盛岡|佐賀|名古屋|时间与来源|首末|<details|出赛足迹|—/);
+ assert.match(show(410),/門別[\s\S]*船橋/);
+ assert.deepEqual([...show(105).matchAll(/class="region (\w+)"/g)].map(m=>m[1]),['ritto','local','ritto']);
 });

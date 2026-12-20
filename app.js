@@ -3411,7 +3411,6 @@ function bindControls() {
   bindSidebar(refreshChartTheme);
   for (const button of document.querySelectorAll('[data-display-mode]')) button.addEventListener('click', () => {
     setDisplayMode(button.dataset.displayMode);
-    document.querySelector('#listOptions').hidePopover();
   });
   for (const button of document.querySelectorAll('[data-quick]')) button.addEventListener('click', () => {
     if (!button.dataset.quick) clearAllFilters();

@@ -49,7 +49,16 @@ test('the family and the profile share a path, preserving abbreviated old pedigr
     assert.match(profileLine(entry), /…/);
     assert.doesNotMatch(maternalPath(entry.member), /第\s*\d+\s*代/);
   }
-  assert.match(profileLine(index.byFoal.get(6)),/S4×M4/);
+  assert.match(maternalPath(index.byFoal.get(6).member),/S4×M4/);
+  for (const entry of index.byFoal.values()) {
+    const card = profileLine(entry);
+    assert.doesNotMatch(card, /mare-crosses|mare-branch/);
+    assert.match(card, /class="mare-path"/);
+    assert.ok(card.includes('mare=' + entry.line.id));
+    assert.ok(card.includes('查看这个家族的 ' + entry.line.members.length + ' 匹产驹'));
+  }
+  assert.match(maternalPath(index.byFoal.get(7).member),/Halo/);
+  assert.doesNotMatch(profileLine(index.byFoal.get(7)), /Halo|S4×M5/);
   assert.match(profileLine(index.byFoal.get(702)),/エアグルーヴ/);
   assert.equal(index.byFoal.get(26).member.name,'活快美韵');
   assert.equal(index.byFoal.get(45).member.name,'星象古盘');

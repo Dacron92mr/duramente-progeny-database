@@ -7,7 +7,16 @@ import { createRouter } from '../src/router.mjs';
 import { state as defaults } from '../src/state.mjs';
 test('explicit race grades never turn participation or local codes into horse achievements', () => {
   assert.equal(gradeClass('GⅠ'),'grade-g1');
-  for(const value of ['Jpn1','JpnIII','J.G1','JGII']) assert.equal(gradeClass(value),'grade-special');
+  for (const system of ['G','Jpn','J.G','JG']) {
+    for (const n of [1,2,3]) {
+      for (const level of [String(n),'I'.repeat(n),'ⅠⅡⅢ'[n-1]]) {
+        const grade = system + level;
+        assert.equal(gradeClass(grade), 'grade-g' + n);
+        const text = (system === 'JG' ? 'J.G' : system) + n;
+        assert.ok(raceLabel('競走(' + grade + ')').includes('>' + text + '</span>'));
+      }
+    }
+  }
   for(const value of ['Listed','L','LR','Open','OP','地方重赏','重賞']) assert.equal(gradeClass(value),'grade-open');
   for(const value of ['Unknown','参加G1','3胜级']) assert.equal(gradeClass(value),'grade-other');
   const gradedRace=raceLabel('有馬記念(GI)');
@@ -16,6 +25,8 @@ test('explicit race grades never turn participation or local codes into horse ac
   assert.match(raceLabel('<script>(GIII)'),/&lt;script&gt;/);
   assert.match(affiliationBadge('美浦'),/miho/); assert.match(affiliationBadge('栗東'),/ritto/);
   assert.match(affiliationBadge('海外'),/overseas/);
+  assert.match(affiliationBadge('中央'),/region central/);
+  assert.match(affiliationBadge('川崎'),/region local/);
 });
 test('full profile round trips on Pages and disappears when the horse closes',()=>{
   const state={...defaults}; const location={pathname:'/duramente-progeny-database/',search:'?horse=1&profile=full',hash:''};

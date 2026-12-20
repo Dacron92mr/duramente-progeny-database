@@ -110,6 +110,7 @@
 .mini-pedigree .pedigree-link .ui-icon { width: 12px; height: 12px; color: var(--muted); }
 .pedigree-grandsire dd, .pedigree-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px 4px; }
 .pedigree-line { color: var(--muted); font-size: 11px; padding-inline-start: 5px; }
+.pedigree-line .pedigree-line-dot { flex: none; align-self: center; width: 8px; height: 8px; border-radius: 50%; background: var(--lineage-color); }
 .pedigree-line .pedigree-link { font-size: 12px; font-weight: 500; color: inherit; padding-inline: 0 3px; }
 .pedigree-cross dd { padding: 3px 5px; font-size: 12px; line-height: 1.5; }
 .cross-list { display: grid; gap: 5px; }

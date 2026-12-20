@@ -15,7 +15,14 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   await page.locator('.discovery-paths a').first().click();await page.locator('#horseRows tr').first().waitFor({state:'attached'});assert(new URL(page.url()).searchParams.get('quick')==='g1');
   await guide.locator('summary').click();await page.reload();await guide.waitFor();
   assert.equal(await guide.getAttribute('open'),null);
-  await page.getByRole('button',{name:'更多列表选项'}).click();await page.locator('[data-display-mode="detailed"]').click();await page.getByRole('button',{name:'更多列表选项'}).click();await page.locator('[data-display-mode="compact"]').click();
+  const density=page.locator('.explorer-controls > .density-select');
+  assert.equal(await page.locator('#listOptions [data-display-mode]').count(),0);
+  await page.locator('[data-list-layout="cards"]').click();
+  assert(!await density.isVisible());
+  await page.locator('[data-list-layout="list"]').click();
+  assert(await density.isVisible());
+  assert(await page.locator('.explorer-controls').evaluate(el=>el.scrollWidth<=el.clientWidth));
+  await page.locator('[data-display-mode="detailed"]').click();await page.locator('[data-display-mode="compact"]').click();
   if(width===1440)await page.screenshot({path:`${out}/list-${theme}.png`});
  }
  // Explicit layout preference takes precedence across breakpoints and survives refresh.

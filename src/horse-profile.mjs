@@ -267,7 +267,9 @@ export function renderMaternalPedigree(vm, helpers) {
   const p = vm.pedigree, d = p.dam;
   const {name, line} = p.broodmareSire || {};
   const sire = name ? explore('broodmare_sire', name, 'pedigree-link') : '';
-  const lineage = line ? `<span class="pedigree-line">母父系 ${explore('bms_line', line, 'pedigree-link')}</span>` : '';
+  const color = globalThis.DuramenteColors?.bms?.[line];
+  const dot = color ? `<i class="pedigree-line-dot" aria-hidden="true" style="--lineage-color:${html(color)}"></i>` : '';
+  const lineage = line ? `<span class="pedigree-line">母父系 ${dot}${explore('bms_line', line, 'pedigree-link')}</span>` : '';
   const crosses = crossItems(p.crosses);
   const relatives = [
     d.name && `<div class="pedigree-mother"><dt>母马</dt><dd lang="ja">${helpers.horseDamCell(vm.sourceHorse, 'pedigree-link')}</dd></div>`,
@@ -339,9 +341,9 @@ export function renderProfile(vm,helpers) {
         <h3>身份与血统</h3>
         ${group('马主、练马师与牧场',fact('马主',owner)+fact('练马师',i.trainer ? `${i.region ? affiliationBadge(i.region) : ''} ${explore('trainer',i.trainer)}` : '')+fact('生产牧场',explore('breeder',i.breeder))+fact('产地',plain(i.birthplace)))}
         ${renderNameOrigin(i, vm.sources || [])}
-        ${renderAffiliations(vm.affiliations, vm.raceAttributions, vm.racing.records, i.affiliation || i.region)}
         ${renderMaternalPedigree(vm,helpers)}${renderFemaleFamily(p,vm.sourceHorse)}
         ${renderBlackType(vm.blackType)}${renderNotableSiblings(vm.notableSiblings)}
+        ${renderAffiliations(vm.affiliations, vm.raceAttributions, vm.racing.records, i.affiliation || i.region)}
       </section>
       ${racing || breeding || news ? `<div class="profile-main">
       ${racing || breeding ? `<div class="profile-reading-column">

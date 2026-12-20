@@ -64,12 +64,16 @@ function foalButton(member) {
     title="${html(horse.name)} · ${html(prize(horse))}">${html(name)} ${icon('arrow-right')}</button>`;
 }
 
-export function maternalPath(member) {
-  const { horse, damPath, crosses, branch } = member;
+function maternalChain({horse, damPath}) {
   const names = [horse.name, ...damPath];
   const path = names.map((name,i) => `<li${name === '…' ? ' aria-label="中间母系未完全记录"' : ''}>${i ? icon('chevron-right') : ''}${html(name)}</li>`).join('');
+  return `<ol lang="ja" class="mare-path" aria-label="母系上溯链">${path}</ol>`;
+}
+
+export function maternalPath(member) {
+  const {branch, crosses} = member;
   return `${branch ? `<span class="mare-branch">${html(branch.name)} 支 · ${html(branch.nameZh)}</span>` : ''}
-    <ol lang="ja" class="mare-path" aria-label="母系上溯链">${path}</ol>
+    ${maternalChain(member)}
     ${crosses.length ? `<div class="mare-crosses">${crosses.map(c =>
       `<span>${html(c.name)} <b>${html(c.label)}</b></span>`).join('')}</div>` : ''}`;
 }
@@ -126,7 +130,7 @@ function featureCard(topic) {
 
 export function profileLine({line, member}) {
   return `<details class="mare-membership"><summary><span>名牝系归属</span><b>${html(line.nameZh)}</b>${icon('chevron-down')}</summary>
-    ${maternalPath(member)}
+    ${maternalChain(member)}
     <a data-link-purpose="drill" href="?view=pedigree&amp;pedigree=family&amp;mare=${encodeURIComponent(line.id)}">查看这个家族的 ${line.members.length} 匹产驹 ${icon('arrow-right')}</a>
   </details>`;
 }
