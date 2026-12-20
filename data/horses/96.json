@@ -66,8 +66,8 @@
     "dosage_status": "verified",
     "dosage_source_url": "https://www.pedigreequery.com/m+s2",
     "dosage_chef_version": "international-2026-04",
-    "has_breeding": 0,
-    "breeding_role": "なし",
+    "has_breeding": 1,
+    "breeding_role": "Stud Record",
     "name_origin_ja": "馬主名より",
     "name_origin_zh": "取自马主的名字。"
   },
@@ -468,5 +468,35 @@
       "finish_note": null
     }
   ],
-  "stud": []
+  "stud": [
+    {
+      "id": 233,
+      "role": "stallion",
+      "studbook_url": "https://own.netkeiba.com/news/news_detail.html?id=352265",
+      "own_netkeiba_url": null,
+      "external_links_json": null,
+      "source_name": "netkeiba · East Stud 配种费报道",
+      "note": null,
+      "fees": [
+        {
+          "year": 2027,
+          "fee_text": "受胎后 20 万日元（可免费返配）或产驹时 30 万日元",
+          "service_year": "1年目",
+          "bred_count": null,
+          "registered_count": null,
+          "runners_count": null,
+          "winners_count": null,
+          "representative": null,
+          "source_url": "https://own.netkeiba.com/news/news_detail.html?id=352265",
+          "source_name": "netkeiba · East Stud 配种费报道",
+          "date": "2026-12-16",
+          "date_kind": "publication"
+        }
+      ],
+      "stallion_stats": [],
+      "coverings": [],
+      "foals": [],
+      "news": []
+    }
+  ]
 }

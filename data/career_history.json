@@ -1356,7 +1356,17 @@
           "kind": "observation"
         }
       ],
-      "registration": [],
+      "registration": [
+        {
+          "date": "2026-08-26",
+          "title": "JRA 竞赛登记注销",
+          "summary": "ミッキーツインクル在栗东中内田充正厩舍出赛，中央生涯 13 战 3 胜。",
+          "source_url": "https://jra.jp/JRADB/accessU.html?CNAME=pw01dud102020103487%2FDB",
+          "source_name": "JRA · 竞赛马档案",
+          "status": "confirmed",
+          "verified_at": "2026-12-20"
+        }
+      ],
       "race_attributions": []
     },
     "50": {
@@ -7545,7 +7555,17 @@
           "kind": "observation"
         }
       ],
-      "registration": [],
+      "registration": [
+        {
+          "date": "2026-08-06",
+          "title": "JRA 竞赛登记注销",
+          "summary": "テンダールック在美浦木村哲也厩舍出赛，中央生涯 5 战 1 胜。",
+          "source_url": "https://jra.jp/JRADB/accessU.html?CNAME=pw01dud102022104822%2F07",
+          "source_name": "JRA · 竞赛马档案",
+          "status": "confirmed",
+          "verified_at": "2026-12-20"
+        }
+      ],
       "race_attributions": []
     },
     "273": {

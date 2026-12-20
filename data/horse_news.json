@@ -39915,6 +39915,22 @@
       "date_basis": "按原文刊发日期，未确定具体发生日。",
       "verified_at": "2026-12-20",
       "historical": true
+    },
+    {
+      "id": "ems-east-stud-fees-2027",
+      "horse_id": 96,
+      "netkeiba_id": "2022105105",
+      "date": "2026-12-16",
+      "published_at": "2026-12-16",
+      "date_kind": "publication",
+      "date_basis": "按报道刊发日归档，12 月 13 日抵达牧场另有记录。",
+      "title": "自家专属在 East Stud 的首季配种费有两种付款方式。2027 年确认受胎后付 20 万日元，附免费返配特约。选择产驹时付款则为 30 万日元。",
+      "source_url": "https://own.netkeiba.com/news/news_detail.html?id=352265",
+      "source_name": "netkeiba · East Stud 配种费报道",
+      "verified_at": "2026-12-20",
+      "event_kind": "stud_fee",
+      "service_year": 2027,
+      "category": "news"
     }
   ]
 }

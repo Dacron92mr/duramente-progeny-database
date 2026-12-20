@@ -1,3 +1,4 @@
+import { verifiedCareer } from './career-categories.mjs';
 import { createProfileModel } from './profile-model.mjs';
 import { renderProfile, bindProfile } from './horse-profile.mjs';
 import {mountHorsePhoto} from './horse-photo.mjs';
@@ -62,7 +63,7 @@ export function createHorseDrawer({ state, els, writeUrlState, getHorseIds, ensu
     const horse = data.horse;
     const siblings = window.DuramenteRelatives.gradedSiblings(horse, allHorses, relatives);
     const vm = createProfileModel(data, siblings, allHorses);
-    const career=careers.horses[String(id)];
+    const career = verifiedCareer(horse, careers);
     const history=histories.horses[String(id)];
     vm.affiliations=horse.netkeiba_id && history?.netkeiba_id===horse.netkeiba_id?history.affiliations:[];
     vm.raceAttributions=horse.netkeiba_id && history?.netkeiba_id===horse.netkeiba_id?history.race_attributions:[];
@@ -72,7 +73,7 @@ export function createHorseDrawer({ state, els, writeUrlState, getHorseIds, ensu
       return !event.netkeiba_id && ['name', 'dam', 'foal_birth_date'].every(key =>
         horse[key] && event.catalog_identity?.[key] === horse[key]);
     });
-    vm.postRacing=career?.netkeiba_id===horse.netkeiba_id?career.events:[];
+    vm.postRacing = career?.events || [];
     vm.blackType=(blackTypes.dams[horse.dam_netkeiba_id]||[]).filter(s=>s.netkeiba_id!==horse.netkeiba_id);
     vm.notableSiblings=(notables.dams[horse.dam_netkeiba_id]||[]).filter(s=>s.netkeiba_id!==horse.netkeiba_id);
     const helpers = { horseDamCell, raceRows, studSection, damAgeText, ownerCell };

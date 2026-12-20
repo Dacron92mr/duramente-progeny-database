@@ -22,6 +22,7 @@
 | [种牡马生涯](https://dacron92mr.github.io/duramente-progeny-database/?view=sire) | 年度排名、重赏胜鞍、配种费，以及五个出生世代在相同年龄时的成绩 |
 | [血统分析](https://dacron92mr.github.io/duramente-progeny-database/?view=pedigree) | 不同母父、母父系和牝系的产驹数量、胜马率及重赏胜马比例 |
 | [生产与繁殖](https://dacron92mr.github.io/duramente-progeny-database/?view=production) | 各牧场的产驹、俱乐部所属马，以及母龄、胎次和出生月份的分布 |
+| [第二马生](https://dacron92mr.github.io/duramente-progeny-database/?view=second-career) | 离开赛场后的生活、种马场和繁殖牧场记录、诱导马与马术赛场近况 |
 | [赛马场](https://dacron92mr.github.io/duramente-progeny-database/?view=racecourse) | 在日本及海外各赛马场出赛和获胜的马匹，以及具体场次的赛果 |
 
 ## 资料来源与更正

@@ -49,11 +49,11 @@ export const FILTER_META = {
   dam_age_bucket: { label: "母龄", element: "damAgeBucket" },
   bms_line: { label: "母父系", element: "bmsLine" },
   achievement: { label: "最高成就", element: "achievement" },
-  breeding: { label: "退役后与繁殖", element: "breeding" },
+  breeding: { label: "第二马生", element: "breeding" },
 };
 
 export const FILTER_KEYS = Object.keys(FILTER_META);
-export const VALID_VIEWS = new Set(["progeny", "sire", "pedigree", "production", "racecourse"]);
+export const VALID_VIEWS = new Set(["progeny", "sire", "pedigree", "production", "second-career", "racecourse"]);
 export const VALID_PEDIGREE_SECTIONS = new Set(["bms", "family", "inbreeding", "dosage"]);
 export const VALID_SIRE_SECTIONS = new Set(["annual", "crop", "graded", "market"]);
 export const VALID_PRODUCTION_SECTIONS = new Set(["farm", "broodmare", "club"]);

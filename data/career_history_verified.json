@@ -1485,6 +1485,34 @@
           "source_url": "https://greenfarm.co.jp/photo/1811.shtml"
         }
       ]
+    },
+    "49": {
+      "netkeiba_id": "2020103487",
+      "registration": [
+        {
+          "date": "2026-08-26",
+          "title": "JRA 竞赛登记注销",
+          "summary": "ミッキーツインクル在栗东中内田充正厩舍出赛，中央生涯 13 战 3 胜。",
+          "source_url": "https://jra.jp/JRADB/accessU.html?CNAME=pw01dud102020103487%2FDB",
+          "source_name": "JRA · 竞赛马档案",
+          "status": "confirmed",
+          "verified_at": "2026-12-20"
+        }
+      ]
+    },
+    "272": {
+      "netkeiba_id": "2022104822",
+      "registration": [
+        {
+          "date": "2026-08-06",
+          "title": "JRA 竞赛登记注销",
+          "summary": "テンダールック在美浦木村哲也厩舍出赛，中央生涯 5 战 1 胜。",
+          "source_url": "https://jra.jp/JRADB/accessU.html?CNAME=pw01dud102022104822%2F07",
+          "source_name": "JRA · 竞赛马档案",
+          "status": "confirmed",
+          "verified_at": "2026-12-20"
+        }
+      ]
     }
   }
 }

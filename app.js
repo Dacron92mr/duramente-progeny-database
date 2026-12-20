@@ -22,6 +22,7 @@ import { affiliationBadge, gradePill, achievementBadge } from './src/racing-ui.m
 import { state, FILTER_META, FILTER_KEYS, VALID_VIEWS, VALID_PEDIGREE_SECTIONS, VALID_SIRE_SECTIONS, VALID_PRODUCTION_SECTIONS } from "./src/state.mjs";
 import { fmt, money, prize, escapeHtml, raceDateValue, uiValue, careerSummaryText, formatNumber, formatRate, horseDamAgeBucket } from "./src/format.mjs";
 import { createDataClient } from "./src/data.mjs";
+import { careerLabels } from './src/career-categories.mjs';
 import { createRouter } from "./src/router.mjs";
 import { createThemeController } from "./src/theme.mjs";
 import { createHorseDrawer } from "./src/horse-drawer.mjs";
@@ -334,6 +335,7 @@ function activeFilterCount() {
 function renderActiveFilters() {
   const active = FILTER_KEYS.filter((key) => state[key]);
   const filterLabel = key => {
+    if (key === 'breeding' && careerLabels[state.breeding]) return '第二马生 · ' + careerLabels[state.breeding];
     if (key === 'sibling') return document.querySelector('#filtersPanel [data-sibling][aria-pressed="true"]')?.textContent || FILTER_META.sibling.label;
     const value = key === 'quick' ? QUICK_FILTER_LABELS[state[key]] : uiValue(state[key], key);
     return `${FILTER_META[key].label}: ${value}`;
@@ -418,7 +420,8 @@ async function loadSummary() {
   fillFacet(els.damAgeBucket, summary.facets.damAgeBuckets || []);
   fillFacet(els.bmsLine, summary.facets.bmsLines);
   fillFacet(els.achievement, summary.facets.achievements);
-  fillFacet(els.breeding, summary.facets.breeding);
+  for (const [key, label] of Object.entries(careerLabels)) els.breeding.add(new Option(label, key));
+  if (state.breeding === 'なし') els.breeding.add(new Option('无繁殖记录', 'なし'));
 }
 
 let historyFacetsReady;
@@ -3111,7 +3114,17 @@ async function showView(name, { updateHistory = true } = {}) {
   syncReturnButton();
   const content = document.getElementById(`${name}Content`);
   if (content && !content.dataset.loaded) content.innerHTML = name==='racecourse'?atlasLoading:'<p class="analysis-loading" role="status">正在加载图表与数据…</p>';
-  if (name !== 'progeny' && name !== 'racecourse') {
+  if (name === 'second-career' && !content.dataset.loaded) {
+    content.innerHTML = '<p class="analysis-loading" role="status">正在翻开马匹档案…</p>';
+    const [{ mountSecondCareer }, horses, catalog, summaries] = await Promise.all([
+      import('./src/second-career.mjs'), getStaticHorses(), fetchStaticData('post_racing_careers.json'),
+      fetchStaticData('second_careers.json'),
+    ]);
+    if (state.view !== name || content.dataset.loaded) return;
+    mountSecondCareer(content, { horses, catalog, summaries, openHorse });
+    content.dataset.loaded = 'true';
+  }
+  if (['sire','pedigree','production'].includes(name)) {
     await Promise.all([loadChartLibrary(), getAnalytics('methodology')]);
     if (state.view !== name) return;
   }
@@ -3581,7 +3594,7 @@ function bindControls() {
     button.addEventListener("click", () => {
       showView(button.dataset.view).catch((error) => {
         console.error(error);
-        const content = els[`${button.dataset.view}Content`];
+        const content = document.getElementById(button.dataset.view + 'Content');
         if (content) content.innerHTML = `<div class="load-error">本页资料暂时无法载入，请稍后重试。</div>`;
       });
     });

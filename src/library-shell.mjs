@@ -7,7 +7,7 @@ import { readPreference, savePreference } from './preferences.mjs';
 const sections = [
   ['progeny', '产驹列表', 'collection'], ['sire', '种牡马生涯', 'podium'],
   ['pedigree', '血统分析', 'pedigree'], ['production', '生产与繁殖', 'leaf'],
-  ['racecourse', '赛马场', 'course'], ['updates', '更新履历', 'book'],
+  ['second-career', '第二马生', 'horseshoe'], ['racecourse', '赛马场', 'course'], ['updates', '更新履历', 'book'],
 ];
 
 function navItem([view, title, symbol], page) {

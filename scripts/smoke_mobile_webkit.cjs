@@ -27,7 +27,11 @@ const assert=require('node:assert/strict');
   const zoom=async()=>Number(await page.locator('.atlas-svg').getAttribute('data-scale'));
   const before=await zoom();await page.getByRole('button',{name:'放大地图',exact:true}).tap();assert(await zoom()>before);
   await page.locator('[data-course-name="東京"]').tap();await page.locator('[data-course-population]').tap();
-  await page.locator('[data-map-horse]').first().tap();await page.locator('#drawer.open').waitFor();
+  // Opening the drawer shell precedes the actual profile. Check the loaded profile
+  // and finish its on-demand requests before the next navigation tears it down.
+  await page.locator('[data-map-horse]').first().tap();
+  await page.locator('#drawer.open .profile-columns').waitFor();
+  await page.waitForLoadState('networkidle');
   assert(await page.locator('#drawerPanel').evaluate(e=>e.scrollWidth<=e.clientWidth));
   console.log('PASS touch WebKit',width,theme,'photo, Quick/Full, map zoom and horse navigation');
  }

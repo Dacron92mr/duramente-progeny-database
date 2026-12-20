@@ -5706,7 +5706,7 @@
     "breeding": [
       {
         "value": "Stud Record",
-        "count": 5
+        "count": 6
       },
       {
         "value": "Progeny Record",
@@ -5714,7 +5714,7 @@
       },
       {
         "value": "なし",
-        "count": 495
+        "count": 494
       }
     ],
     "achievements": [

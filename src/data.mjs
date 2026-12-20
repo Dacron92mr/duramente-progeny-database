@@ -1,3 +1,4 @@
+import { withCareers } from './career-categories.mjs';
 import { withChampions } from './sibling-champions.mjs';
 import { staticHorseList } from "./filtering.mjs";
 
@@ -76,6 +77,9 @@ export function createDataClient() {
     if (includeChampions || params.get('sibling')) {
       horses = withChampions(horses, await fetchStaticData('black_type_siblings.json'));
     }
+    if (params.get('breeding')) {
+      horses = withCareers(horses, await fetchStaticData('post_racing_careers.json'));
+    }
     const course = params.get('course');
     if (!course) return horses;
     const index = await getAnalytics('racecourse_population');
@@ -104,7 +108,7 @@ export function createDataClient() {
     if (isStaticMode()) return getStaticJson(url);
     if (url.startsWith('/api/horses?')) {
       const params = new URL(url, location.href).searchParams;
-      if (params.get('course') || params.get('sibling')) return getStaticJson(url);
+      if (params.get('course') || params.get('sibling') || params.get('breeding')) return getStaticJson(url);
     }
     const response = await fetch(url);
     if (!response.ok) throw new Error(`Request failed: ${response.status}`);

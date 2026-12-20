@@ -34,7 +34,10 @@ export function profileStatus(vm) {
     p.news?.some(item => item.event_kind === 'broodmare_expectation' && item.url)));
   if (confirmedBroodmare) return starts.length ? '退役 · 繁殖母马' : '繁殖母马';
   const lastRace = starts.reduce((latest,r) => dateKey(r.race_date) > latest ? dateKey(r.race_date) : latest, '');
-  if (vm.postRacing?.some(e => e.source_url && dateKey(e.date) >= lastRace && (e.status === 'confirmed' || /已退役|退役后已/.test(e.summary)))) return '已退役';
+  const datedCareer = vm.postRacing?.filter(e => e.source_url && dateKey(e.date) >= lastRace);
+  if (datedCareer?.some(e => e.role === 'stallion' && e.status === 'confirmed')) return '退役 · 种牡马';
+  if (datedCareer?.some(e => e.role === 'broodmare_sale')) return '繁殖拍卖成交';
+  if (datedCareer?.some(e => e.status === 'confirmed' || /已退役|退役后已/.test(e.summary))) return '已退役';
   const laterNews = (vm.news || []).filter(e => {
     const date = dateKey(e.date) || (/^\d{4}-(?:0[1-9]|1[012])$/.test(e.date) ? e.date : '');
     return e.source_url && date && date >= lastRace;
@@ -185,8 +188,12 @@ function renderOwner(owner, silk) {
 
 export function renderPostRacing(events=[]) {
   if(!events.length)return '';
-  const roles={planned_teaser:'预定转为试情马',stallion_transition:'退役 · 种牡马去向已公布',leading:'诱导马',riding:'乘马',equestrian:'马术竞赛马',planned_riding:'预定转为乘马'};
-  return `<section class="profile-group post-racing"><h4>退役后去向</h4>${[...events].sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<article><strong>${roles[e.role]||'退役后记录'}</strong><small>${html(e.date)} · ${e.status==='announced'?'已公布计划':'已确认'}</small><p>${html(e.summary)}</p>${e.organization?`<small>所属 · ${html(e.organization)}</small>`:''}${e.location?`<small>地点 · ${html(e.location)}</small>`:''}<a data-link-purpose="source" href="${html(e.source_url)}" target="_blank" rel="noopener noreferrer">${html(e.source_name)} ${icon('external')}</a></article>`).join('')}</section>`;
+  const roles = {
+    stallion:'种牡马', broodmare:'繁殖牝马', broodmare_sale:'繁殖母马拍卖',
+    university_equestrian:'大学马术部', therapy:'马辅助治疗', entry:'马术报名',
+    aftercare:'退役安养', ceremonial:'祭典御神马', retraining:'再调教',
+    planned_teaser:'预定转为试情马',stallion_transition:'退役 · 种牡马去向已公布',leading:'诱导马',riding:'乘马',equestrian:'马术竞赛马',planned_riding:'预定转为乘马'};
+  return `<section class="profile-group post-racing"><h4>退役后去向</h4>${[...events].sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<article><strong>${roles[e.role]||'退役后记录'}</strong><small>${html(e.date)} · ${e.status==='announced'?'已公布计划':'已确认'}</small><p>${html(e.summary)}</p>${e.organization?`<small>${({reported_by:'分享',buyer:'买方'})[e.organization_relation] || '机构'} · ${html(e.organization)}</small>`:''}${e.location?`<small>地点 · ${html(e.location)}</small>`:''}<a data-link-purpose="source" href="${html(e.source_url)}" target="_blank" rel="noopener noreferrer">${html(e.source_name)} ${icon('external')}</a></article>`).join('')}</section>`;
 }
 function siblingLink(sibling) {
   const name = html(sibling.name);
@@ -323,7 +330,11 @@ export function renderProfile(vm,helpers) {
   const recent = latestProfileEvent(vm);
   const earlierNews = (vm.news || []).filter(event => event !== recent?.news);
   const news = renderHorseNews(earlierNews);
-  const career = renderPostRacing(vm.postRacing);
+  // Indexed news has no internal IDs. Fold only explicitly linked reports on the same date.
+  const destinations = (vm.postRacing || []).filter(e => !e.news_id || e.status === 'announced' ||
+    !vm.news?.some(n => n.source_url === e.source_url && (e.date === n.date || e.date === n.published_at)));
+  const career = renderPostRacing((vm.postRacing || []).filter(e => destinations.includes(e) ||
+    destinations.some(plan => plan.status === 'announced' && plan.role === e.role && plan.date <= e.date)));
   const racing = records || registration || career;
   const silk = /^https:\/\//.test(i.ownerSilk || '') ? i.ownerSilk : '';
   const owner = renderOwner(i.owner, silk);

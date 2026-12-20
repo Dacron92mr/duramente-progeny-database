@@ -1,3 +1,4 @@
+import { careerFilter } from './career-categories.mjs';
 import { FILTER_KEYS, VALID_VIEWS, VALID_PEDIGREE_SECTIONS, VALID_SIRE_SECTIONS, VALID_PRODUCTION_SECTIONS } from "./state.mjs";
 
 export function createRouter(state, location = window.location, history = window.history) {
@@ -38,6 +39,7 @@ export function createRouter(state, location = window.location, history = window
     state.sire = VALID_SIRE_SECTIONS.has(params.get("sire")) ? params.get("sire") : "annual";
     state.production = VALID_PRODUCTION_SECTIONS.has(params.get("production")) ? params.get("production") : "farm";
     for (const key of FILTER_KEYS) state[key] = params.get(key) || "";
+    state.breeding = careerFilter(state.breeding);
     state.sort = ["earnings_netkeiba", "birth_year", "name"].includes(params.get("sort")) ? params.get("sort") : "earnings_netkeiba";
     state.dir = ["asc", "desc"].includes(params.get("dir")) ? params.get("dir") : (state.sort === "name" ? "asc" : "desc");
     state.limit = [20, 50, 100].includes(Number(params.get('limit'))) ? Number(params.get('limit')) : 50;

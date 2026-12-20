@@ -97,7 +97,8 @@ class CalibratedScoring(unittest.TestCase):
             base = {h.get('name_en'), h.get('hkjc_name_zh'), brief_name(h)}
             extra = set(aliases[hid].split()) - set(' '.join(filter(None, base)).split())
             valid = {alias for (id_, _), alias in SOURCE_TERMS.items() if id_ == hid}
-            valid.update({591: {'ポケットロケット'}, 677: {'ソルテ','ドゥラメンタ'}, 709: {'ディアソニック'}}.get(hid, set()))
+            # RRC Fukuoka lists カーテンコール beside the racing name, sire and dam of #139.
+            valid.update({139: {'カーテンコール'}, 591: {'ポケットロケット'}, 677: {'ソルテ','ドゥラメンタ'}, 709: {'ディアソニック'}}.get(hid, set()))
             valid.update(SEARCH_ALIASES.get(h['name'], ()))
             self.assertEqual(extra, valid)
         self.assertEqual(len(SEARCH_ALIASES), 65)

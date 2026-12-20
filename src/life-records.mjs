@@ -43,7 +43,7 @@ export function renderBreedingYears(profile) {
   for (const year of years) {
    const fee = fees.find(record => Number(record.year) === year) || {};
    const stat = stats.find(record => Number(record.year) === year) || {};
-   const amount = String(fee.fee_text || '').replaceAll('万円', ' 万日元');
+   const amount = String(fee.fee_terms || fee.fee_text || '').replaceAll('万円', ' 万日元');
    const source = /^https:\/\//.test(fee.source_url || '') && fee.source_name ? `<a class="season-source" data-link-purpose="source" href="${h(fee.source_url)}" target="_blank" rel="noreferrer">${h(fee.source_name)} ${icon('external')}</a>` : '';
    const covers = stat.bred_total ?? fee.bred_count;
    const details = row('供用年次',String(fee.service_year ?? '').replace(/^(\d+)年目$/, '第$1年')) +

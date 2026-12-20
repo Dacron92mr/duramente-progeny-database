@@ -1,6 +1,102 @@
 {
   "scope": "Dated verified events, not a live location register. Organizations are those reported at the event; deregistration alone is not evidence of occupation.",
   "horses": {
+    "1": {
+      "netkeiba_id": "2018103559",
+      "name": "タイトルホルダー",
+      "dam": "メーヴェ",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "stallion",
+          "status": "confirmed",
+          "date": "2026-09-23",
+          "date_kind": "publication",
+          "summary": "在 LEX Stud 度过第三个配种季，2026 年共配种 138 匹母马。",
+          "organization": "LEX Stud",
+          "location": "北海道新日高町",
+          "news_id": "x-2102530882972111191-horse-1",
+          "source_url": "https://x.com/thoroughbred_ma/status/2102530882972111191",
+          "source_name": "サラブレッドマーケット · @thoroughbred_ma",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://thoroughbred-market.com/news/2026-lex-stud-result",
+            "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB%E3%83%9B%E3%83%AB%E3%83%80%E3%83%BC&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+          ],
+          "event_kind": "stallion_covering_season"
+        },
+        {
+          "role": "stallion",
+          "status": "confirmed",
+          "date": "2026-12-04",
+          "date_kind": "event",
+          "summary": "LEX Stud 公布了新一季的费用，继续按确认受胎后 350 万日元收费。",
+          "organization": "LEX Stud",
+          "location": "北海道新日高町",
+          "news_id": "lex-2027-titleholder-fee",
+          "source_url": "https://umaichi-news.hatenablog.com/entry/2026/12/05/174352",
+          "source_name": "馬市ドットコム · LEX Stud 公告报道",
+          "verified_at": "2026-12-06",
+          "event_kind": "stud_fee"
+        }
+      ],
+      "category": "stallion",
+      "first_season": 2024,
+      "season_status": "started"
+    },
+    "9": {
+      "netkeiba_id": "2020103626",
+      "name": "ドゥラエレーデ",
+      "dam": "マルケッサ",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "stallion_transition",
+          "status": "confirmed",
+          "date": "2026-10-01",
+          "summary": "退役后已确定种牡马安置去向；10月1日近况称身在浦河町，牧场名称暂未公布。",
+          "location": "浦河町（10月1日公布）",
+          "source_url": "https://x.com/dolcemore___/status/2105466292128166156",
+          "source_name": "ドルチェモア X · ドゥラエレーデ近况",
+          "verified_at": "2026-10-23"
+        },
+        {
+          "role": "stallion",
+          "status": "confirmed",
+          "date": "2026-10-31",
+          "date_kind": "event",
+          "summary": "10 月 31 日清晨抵达浦河的 East Stud，为第一个配种季做准备。",
+          "organization": "East Stud",
+          "location": "北海道浦河町",
+          "news_id": "x-2116326600904196551",
+          "source_url": "https://x.com/tanikawastud/status/2116326600904196551",
+          "source_name": "谷川牧場 · @tanikawastud",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://uma-furusato.com/news/entry-69404.html",
+            "https://umaichi-news.hatenablog.com/entry/2026/10/31/181611",
+            "https://x.com/bajitsuushin/status/2122232013155639726"
+          ]
+        },
+        {
+          "role": "stallion",
+          "status": "confirmed",
+          "date": "2026-12-02",
+          "date_kind": "event",
+          "summary": "East Stud 公布首季配种费，按确认受胎后 50 万日元收费。",
+          "organization": "East Stud",
+          "location": "北海道浦河町",
+          "news_id": "x-2128075190244630585",
+          "source_url": "https://x.com/thoroughbred_ma/status/2128075190244630585",
+          "source_name": "サラブレッドマーケット · @thoroughbred_ma",
+          "verified_at": "2026-12-06",
+          "event_kind": "stud_fee"
+        }
+      ],
+      "category": "stallion",
+      "first_season": 2027,
+      "season_status": "planned"
+    },
     "14": {
       "netkeiba_id": "2018104919",
       "name": "フォーヴィスム",
@@ -18,8 +114,77 @@
           "source_url": "https://www.keiba.go.jp/furlong/2025/20250919_01/",
           "source_name": "NAR web Furlong · 高橋華代子（2025-09-19）",
           "verified_at": "2026-10-16"
+        },
+        {
+          "role": "leading",
+          "status": "confirmed",
+          "date": "2026-10-14",
+          "date_kind": "publication",
+          "summary": "川崎竞马分享了它在场内练习领路的片段。",
+          "organization": "秦野国際乗馬クラブ",
+          "location": "川崎赛马场",
+          "news_id": "x-2110266681725694021",
+          "source_url": "https://x.com/Keiba_Kawasaki/status/2110266681725694021",
+          "source_name": "川崎競馬 · @Keiba_Kawasaki",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "role": "leading",
+          "status": "confirmed",
+          "date": "2026-10-26",
+          "date_kind": "event",
+          "summary": "在川崎领马之外，也和西田ひかる搭档，参加了退役赛马杯神奈川站的盛装舞步。",
+          "organization": "秦野国際乗馬クラブ",
+          "location": "神奈川",
+          "competition": "RRC 神奈川站 · 盛装舞步",
+          "news_id": "rrc-14-2026-10-26",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/D9_r8_kanagawa_result.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）",
+          "verified_at": "2026-12-06"
         }
-      ]
+      ],
+      "category": "leading"
+    },
+    "15": {
+      "netkeiba_id": "2018104951",
+      "name": "バーデンヴァイラー",
+      "dam": "ヴィートマルシェ",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "aftercare",
+          "status": "confirmed",
+          "date": "2024-07-27",
+          "date_kind": "event",
+          "summary": "中午抵达珠洲 Horse Park，见过角居胜彦和照料人员，又和牧场的伙伴打了招呼。",
+          "organization": "珠洲 Horse Park",
+          "location": "石川县",
+          "news_id": "suzu-arrival-badenweiler-20240727",
+          "source_url": "https://minnanouma.bitfan.id/contents/187062",
+          "source_name": "珠洲 Horse Park · みんなの馬",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://intaiba-project.carrotclub.net/info.html?newsid=5377"
+          ]
+        },
+        {
+          "role": "aftercare",
+          "status": "confirmed",
+          "date": "2024-09-22",
+          "date_kind": "event",
+          "summary": "在珠洲 Horse Park 因急性肠炎离世，六岁。牧场里，大家习惯叫它「バーデン」。",
+          "organization": "珠洲 Horse Park",
+          "location": "石川县",
+          "news_id": "suzu-badenweiler-20240922",
+          "source_url": "https://minnanouma.bitfan.id/contents/201416",
+          "source_name": "珠洲 Horse Park · みんなの馬",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://intaiba-project.carrotclub.net/info.html?newsid=5713"
+          ]
+        }
+      ],
+      "category": "aftercare"
     },
     "17": {
       "netkeiba_id": "2018104960",
@@ -42,6 +207,21 @@
         {
           "role": "equestrian",
           "status": "confirmed",
+          "date": "2024-09-29",
+          "date_kind": "event",
+          "summary": "在北海道的 Northern Horse Park，它与モモセライディングファーム的若生五月参加盛装舞步，获得第九名。",
+          "organization": "モモセライディングファーム",
+          "location": null,
+          "news_id": "rrc-history-17-2024-09-29",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2024/assets/result/D7_r6_hokkaido_result.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）",
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian_career",
+          "competition": "RRC 北海道站 · 盛装舞步"
+        },
+        {
+          "role": "equestrian",
+          "status": "confirmed",
           "date": "2025-09-28",
           "summary": "参加 RRC 北海道大会盛装舞步，获第19名，得分率64.242%。",
           "organization": "モモセライディングファーム",
@@ -49,87 +229,207 @@
           "competition_name": null,
           "source_url": "https://jouba.nrca.or.jp/rrc/2025/assets/result/D7_r7_hokkaido_result.pdf",
           "source_name": "NRCA · RRC2025 官方成绩",
-          "verified_at": "2026-10-16"
+          "verified_at": "2026-10-16",
+          "competition": "RRC 北海道站 · 盛装舞步"
         }
-      ]
+      ],
+      "category": "equestrian"
     },
-    "591": {
-      "netkeiba_id": "2018105029",
-      "name": "ケルボヌール",
+    "24": {
+      "netkeiba_id": "2021100244",
+      "name": "ニシノティアモ",
+      "dam": "ニシノアモーレ",
       "sire": "ドゥラメンテ",
-      "dam": "ケルシャンス",
+      "events": [
+        {
+          "role": "broodmare",
+          "status": "announced",
+          "date": "2026-11-30",
+          "date_kind": "publication",
+          "summary": "JRA 公布它已于 11 月 29 日注销竞赛登记，计划前往西山牧场担任繁殖牝马。",
+          "organization": "西山牧场",
+          "location": "北海道日高町",
+          "news_id": "jra-20261130-nishino-ti-amo",
+          "source_url": "https://www.jra.go.jp/news/202611/113005.html",
+          "source_name": "JRA",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://www.sanspo.com/race/article/general/20261130-I5OYO6CE7JJE7A5YJOQIPUNX6U/",
+            "https://www.chunichi.co.jp/article/1346785",
+            "https://hochi.news/articles/20261130-OHT1T51071.html",
+            "https://x.com/StayDream21/status/2127352166042194099",
+            "https://x.com/keibalab/status/2127323067655557222",
+            "https://x.com/thoroughbred_ma/status/2127537406903799994",
+            "https://x.com/keibalab/status/2127322807503925708"
+          ]
+        }
+      ],
+      "category": "broodmare"
+    },
+    "27": {
+      "netkeiba_id": "2018105478",
+      "name": "ヴァリアメンテ",
+      "dam": "ヴァリディオル",
+      "sire": "ドゥラメンテ",
       "events": [
         {
           "role": "equestrian",
           "status": "confirmed",
-          "date": "2023-09-30",
-          "summary": "以「ポケットロケット」参赛 RRC 北海道大会障碍马术，获第13名。",
-          "organization": "マオイホースパーク",
-          "location": "ノーザンホースパーク",
-          "competition_name": "ポケットロケット",
-          "source_url": "https://jouba.nrca.or.jp/rrc/2023/assets/result/J11_r5_hokkaido_result.pdf",
-          "source_name": "NRCA · RRC2023 官方成绩",
-          "verified_at": "2026-10-16"
+          "date": "2026-09-26",
+          "date_kind": "event",
+          "summary": "跑过障碍赛的它，与成田浩平搭档参加北海道站场地障碍赛。",
+          "organization": "日本軽種馬協会静内種馬場",
+          "location": null,
+          "competition": "RRC 北海道站 · 场地障碍",
+          "news_id": "rrc-27-2026-09-26",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/J11_r8_hokkaido_result.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）",
+          "verified_at": "2026-12-06"
         }
-      ]
+      ],
+      "category": "equestrian"
     },
-    "677": {
-      "netkeiba_id": "2021102414",
-      "name": "レッドフェルマータ",
+    "40": {
+      "netkeiba_id": "2021102224",
+      "name": "シュガークン",
+      "dam": "シュガーハート",
       "sire": "ドゥラメンテ",
-      "dam": "ジョリージョコンド",
+      "events": [
+        {
+          "role": "stallion",
+          "status": "confirmed",
+          "date": "2026-12-03",
+          "date_kind": "event",
+          "summary": "Arrow Stud 公布首季配种费，确认受胎后 80 万日元，附免费返配特约。",
+          "organization": "Arrow Stud",
+          "location": "北海道新日高町",
+          "news_id": "x-2128380497256751293",
+          "source_url": "https://x.com/JS_CompanyJP/status/2128380497256751293",
+          "source_name": "JS Company · @JS_CompanyJP",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://www.jscompany.jp/info/2026/12031636113476.html"
+          ],
+          "event_kind": "stud_fee"
+        },
+        {
+          "role": "stallion",
+          "status": "confirmed",
+          "date": "2026-12-09",
+          "date_kind": "event",
+          "summary": "12 月 9 日抵达 Arrow Stud。牧场分享了入厩的影像，场方说它很放松。",
+          "organization": "Arrow Stud",
+          "location": "北海道新日高町",
+          "news_id": "x-2130467665508790724-horse-40",
+          "source_url": "https://x.com/JS_CompanyJP/status/2130467665508790724",
+          "source_name": "Arrow Stud（株式会社ジェイエス） · @JS_CompanyJP",
+          "verified_at": "2026-12-16",
+          "supporting_sources": [
+            "https://uma-furusato.com/news/entry-69706.html",
+            "https://x.com/bajitsuushin/status/2132022721425097096",
+            "https://x.com/arrowstud_staff/status/2130468576574513472",
+            "https://x.com/netkeiba/status/2130588262842425551",
+            "https://x.com/gallop_keiba/status/2130549239055106268"
+          ],
+          "event_kind": "stud_arrival"
+        },
+        {
+          "role": "stallion",
+          "status": "confirmed",
+          "date": "2026-12-12",
+          "date_kind": "publication",
+          "summary": "Arrow Stud 的非官方账号分享了一段短片。它好奇地四处张望，难得没有张口咬。",
+          "organization": "Arrow Stud",
+          "location": "北海道新日高町",
+          "news_id": "x-2131679502875111628-horse-40",
+          "source_url": "https://x.com/arrowstud_staff/status/2131679502875111628",
+          "source_name": "アローの中の人（非官方） · @arrowstud_staff",
+          "verified_at": "2026-12-16",
+          "event_kind": "reported_update"
+        }
+      ],
+      "category": "stallion",
+      "first_season": 2027,
+      "season_status": "planned"
+    },
+    "41": {
+      "netkeiba_id": "2018105085",
+      "name": "ジュンブルースカイ",
+      "dam": "ジュントップヒトミ",
+      "sire": "ドゥラメンテ",
       "events": [
         {
           "role": "equestrian",
           "status": "confirmed",
-          "date": "2024-09-22",
-          "summary": "以「ソルテ」参赛 RRC 冈山大会盛装舞步，获第12名，得分率65.151%。",
-          "organization": "ミックルファーム",
-          "location": "蒜山ホースパーク",
-          "competition_name": "ソルテ",
-          "source_url": "https://jouba.nrca.or.jp/rrc/2024/assets/result/D6_r6_okayama_result.pdf",
-          "source_name": "NRCA · RRC2024 官方成绩",
-          "verified_at": "2026-10-16"
-        }
-      ]
-    },
-    "689": {
-      "netkeiba_id": "2021105314",
-      "name": "ルージュグレイシア",
-      "sire": "ドゥラメンテ",
-      "dam": "ドライヴンスノー",
-      "events": [
+          "date": "2025-05-10",
+          "date_kind": "event",
+          "summary": "退役后转练盛装舞步，在御殿场与アイリッシュアラン乗馬学校的東郷翔搭档，获得静冈站第十三名。",
+          "organization": "アイリッシュアラン乗馬学校",
+          "location": null,
+          "news_id": "rrc-history-41-2025-05-10",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2025/assets/result/D2_r7_shizuoka_result.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）",
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian_career",
+          "competition": "RRC 静冈站 · 盛装舞步"
+        },
         {
           "role": "equestrian",
           "status": "confirmed",
-          "date": "2025-04-20",
-          "summary": "参加 RRC 栃木大会障碍马术，获并列第26名。",
-          "organization": "中島トニアシュタール",
-          "location": "那須トレーニングファーム",
-          "competition_name": null,
-          "source_url": "https://jouba.nrca.or.jp/rrc/2025/assets/result/J3_r7_tochigi_result2.pdf",
-          "source_name": "NRCA · RRC2025 官方成绩",
-          "verified_at": "2026-10-16"
+          "date": "2026-05-09",
+          "date_kind": "event",
+          "summary": "在御殿场与東郷翔搭档，以 62.500% 获得盛装舞步第六名。",
+          "organization": "アイリッシュアラン乗馬学校",
+          "location": null,
+          "competition": "RRC 静冈站 · 盛装舞步",
+          "news_id": "archive-41-equestrian_result-2026-05-09",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/D1_r8_shizuoka_result.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）· 官方成绩",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2026-10-26",
+          "date_kind": "event",
+          "summary": "转练盛装舞步后，又与東郷翔搭档，在神奈川站获得第十五名。",
+          "organization": "アイリッシュアラン乗馬学校",
+          "location": null,
+          "competition": "RRC 神奈川站 · 盛装舞步",
+          "news_id": "rrc-41-2026-10-26",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/D9_r8_kanagawa_result.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）",
+          "verified_at": "2026-12-06"
         }
-      ]
+      ],
+      "category": "equestrian"
     },
-    "9": {
-      "netkeiba_id": "2020103626",
-      "name": "ドゥラエレーデ",
-      "dam": "マルケッサ",
+    "49": {
+      "netkeiba_id": "2020103487",
+      "name": "ミッキーツインクル",
+      "dam": "テーブルロンド",
       "sire": "ドゥラメンテ",
       "events": [
         {
-          "role": "stallion_transition",
+          "role": "broodmare_sale",
           "status": "confirmed",
-          "date": "2026-10-01",
-          "summary": "退役后已确定种牡马安置去向；10月1日近况称身在浦河町，牧场名称暂未公布。",
-          "location": "浦河町（10月1日公布）",
-          "source_url": "https://x.com/dolcemore___/status/2105466292128166156",
-          "source_name": "ドルチェモア X · ドゥラエレーデ近况",
-          "verified_at": "2026-10-23"
+          "date": "2026-10-20",
+          "date_kind": "event",
+          "summary": "在北方牧场的繁殖母马拍卖会上，下屋敷牧場以 1.2 亿日元拍得了它（未税）。",
+          "organization": "下屋敷牧場",
+          "location": null,
+          "organization_relation": "buyer",
+          "news_id": "northern-broodmare-2026-311",
+          "source_url": "https://www.jbis.or.jp/seri/2026/H9N1/sale/",
+          "source_name": "北方牧场／JBIS · 繁殖母马成交记录",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://www.northernfarm.jp/sale/mix/",
+            "https://www.northernfarm-mixed-sale.jp/topicsdetail/?id=823"
+          ]
         }
-      ]
+      ],
+      "category": "broodmare"
     },
     "57": {
       "netkeiba_id": "2020103132",
@@ -148,8 +448,26 @@
           "source_url": "https://x.com/JRA_Special/status/2113527397241008200",
           "source_name": "JRA 公式 X",
           "verified_at": "2026-10-23"
+        },
+        {
+          "role": "leading",
+          "status": "confirmed",
+          "date": "2026-10-24",
+          "date_kind": "event",
+          "summary": "第一次在新潟为参赛马领路。赛马场介绍这位新伙伴时，说它聪明又温和。",
+          "organization": "JRA",
+          "location": "新潟赛马场",
+          "news_id": "x-2113890712463061362",
+          "source_url": "https://x.com/JRA_Niigata/status/2113890712463061362",
+          "source_name": "JRA新潟竞马场 · @JRA_Niigata",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://www.jra.go.jp/facilities/race/niigata/yuudouba/",
+            "https://x.com/Liz_contrail_20/status/2131025898342412460"
+          ]
         }
-      ]
+      ],
+      "category": "leading"
     },
     "67": {
       "netkeiba_id": "2019106739",
@@ -168,9 +486,446 @@
           "source_url": "https://x.com/yanofarm1/status/2114552849350918493",
           "source_name": "矢野牧場 X",
           "verified_at": "2026-10-26",
-          "verification_basis": "User-supplied original post screenshot, verified 2026-10-26"
+          "verification_basis": "User-supplied original post screenshot, verified 2026-10-26",
+          "date_kind": "publication"
         }
-      ]
+      ],
+      "category": "teaser"
+    },
+    "84": {
+      "netkeiba_id": "2019106370",
+      "name": "ジャスティンヴェル",
+      "dam": "プレシャスライフ",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "riding",
+          "status": "confirmed",
+          "date": "2026-12-12",
+          "date_kind": "event",
+          "summary": "骑手むい记录了这天和它搭档骑乘的经历，随后分享了它戴着马勒的近照。",
+          "organization": null,
+          "location": null,
+          "organization_relation": "observation",
+          "news_id": "x-2131606717779845494-horse-84",
+          "source_url": "https://x.com/muichan_uky/status/2131606717779845494",
+          "source_name": "骑乘者 むい · @muichan_uky",
+          "verified_at": "2026-12-17",
+          "supporting_sources": [
+            "https://x.com/muichan_uky/status/2131631627315069271",
+            "https://x.com/MSpecialweek/status/2122815026486780084",
+            "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102019106370%2FC3",
+            "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud002019106342%2F92"
+          ]
+        }
+      ],
+      "category": "equestrian"
+    },
+    "88": {
+      "netkeiba_id": "2020103664",
+      "name": "バトルハーデン",
+      "dam": "ラヴズオンリーミー",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "stallion",
+          "status": "confirmed",
+          "date": "2025-12-22",
+          "date_kind": "event",
+          "summary": "抵达 LEX Stud，准备迎来第一个配种季。",
+          "organization": "LEX Stud",
+          "location": "北海道新日高町",
+          "news_id": "lex-arrival-battle-harden-20251222",
+          "source_url": "https://uma-furusato.com/news/entry-67362.html",
+          "source_name": "日本轻种马协会 · 竞走马故乡案内所",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://stud.lex-inc.com/stallions/1702/",
+            "https://stud.lex-inc.com/wp/wp-content/uploads/2025/12/8578616fb1219d26d2515b12d1966f70.pdf"
+          ],
+          "event_kind": "stud_arrival"
+        },
+        {
+          "role": "stallion",
+          "status": "confirmed",
+          "date": "2026-09-23",
+          "date_kind": "publication",
+          "summary": "LEX Stud 公布了它的首季成绩，2026 年共配种 9 匹母马。",
+          "organization": "LEX Stud",
+          "location": "北海道新日高町",
+          "news_id": "x-2102530882972111191-horse-88",
+          "source_url": "https://x.com/thoroughbred_ma/status/2102530882972111191",
+          "source_name": "サラブレッドマーケット · @thoroughbred_ma",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://thoroughbred-market.com/news/2026-lex-stud-result",
+            "https://www.studbook.jp/users/ja/SearchBameiList?initial_forward=%E3%83%90%E3%83%88%E3%83%AB%E3%83%8F%E3%83%BC%E3%83%87%E3%83%B3&submit=%E9%A6%AC%E5%90%8D%E6%A4%9C%E7%B4%A2"
+          ],
+          "event_kind": "stallion_covering_season"
+        }
+      ],
+      "category": "stallion",
+      "first_season": 2026,
+      "season_status": "started"
+    },
+    "96": {
+      "netkeiba_id": "2022105105",
+      "name": "エムズ",
+      "dam": "ライフフォーセール",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "stallion",
+          "status": "confirmed",
+          "date": "2026-12-13",
+          "date_kind": "event",
+          "summary": "12 月 13 日抵达浦河。熟悉大鸣大放的工作人员说，它的模样和柔韧的步伐都很像父亲。",
+          "organization": "East Stud",
+          "location": "北海道浦河町",
+          "news_id": "x-2132304308612034853-horse-96",
+          "source_url": "https://x.com/keibalab/status/2132304308612034853",
+          "source_name": "競馬ラボ · @keibalab",
+          "verified_at": "2026-12-17",
+          "supporting_sources": [
+            "https://uma-furusato.com/news/entry-69736.html",
+            "https://x.com/keiba_wire/status/2132426874945220741",
+            "https://x.com/thoroughbred_ma/status/2132412262740849001",
+            "https://x.com/gallop_keiba/status/2132373703828848831",
+            "https://x.com/sanspoyosouou/status/2132369999625154611",
+            "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102022105105%2FD8"
+          ],
+          "event_kind": "stud_arrival"
+        },
+        {
+          "role": "stallion",
+          "status": "confirmed",
+          "date": "2026-12-16",
+          "date_kind": "publication",
+          "summary": "自家专属在 East Stud 的首季配种费有两种付款方式。2027 年确认受胎后付 20 万日元，附免费返配特约。选择产驹时付款则为 30 万日元。",
+          "organization": "East Stud",
+          "location": "北海道浦河町",
+          "news_id": "ems-east-stud-fees-2027",
+          "source_url": "https://own.netkeiba.com/news/news_detail.html?id=352265",
+          "source_name": "netkeiba · East Stud 配种费报道",
+          "verified_at": "2026-12-20",
+          "event_kind": "stud_fee"
+        }
+      ],
+      "category": "stallion",
+      "first_season": 2027,
+      "season_status": "planned"
+    },
+    "108": {
+      "netkeiba_id": "2019102820",
+      "name": "メイショウラナキラ",
+      "dam": "サンタローズ",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2026-04-29",
+          "date_kind": "event",
+          "summary": "退役后与松本大輝搭档，代表俱乐部参加滋贺站场地障碍赛。",
+          "organization": "カシオペアライディングパーク",
+          "location": null,
+          "competition": "RRC 滋贺站 · 场地障碍",
+          "news_id": "rrc-108-2026-04-29",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/J4_r8_shiga_result3.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "category": "equestrian"
+    },
+    "139": {
+      "netkeiba_id": "2018100994",
+      "name": "アウリガテソーロ",
+      "dam": "チェストケリリー",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2026-06-14",
+          "date_kind": "event",
+          "summary": "与吉田篤史搭档，获得福冈站盛装舞步第七名。",
+          "organization": "福岡馬事公苑",
+          "location": null,
+          "competition": "RRC 福冈站 · 盛装舞步",
+          "competition_name": "カーテンコール",
+          "news_id": "rrc-139-2026-06-14",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/D3_r8_fukuoka_result3.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "category": "equestrian"
+    },
+    "170": {
+      "netkeiba_id": "2021105561",
+      "name": "ミッキーラッキー",
+      "dam": "シャンパンエニワン",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "university_equestrian",
+          "status": "confirmed",
+          "date": "2026-06-10",
+          "date_kind": "publication",
+          "summary": "马术部介绍了这匹新来的栗毛马。它个头大，第一天就和伙伴们相处得很好。",
+          "organization": "关西大学马术部",
+          "location": null,
+          "news_id": "x-2064604804606009483",
+          "source_url": "https://x.com/kandai_uma/status/2064604804606009483",
+          "source_name": "関西大学体育会馬術部 · @kandai_uma",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://www.kansai-u.ac.jp/sports/activity/group/detail.php?c=00083",
+            "https://www.jbis.or.jp/horse/0001341001/"
+          ]
+        },
+        {
+          "role": "university_equestrian",
+          "status": "confirmed",
+          "date": "2026-11-07",
+          "date_kind": "publication",
+          "summary": "进厩约五个月，已经能在训练中越过一道 110 厘米的障碍。",
+          "organization": "关西大学马术部",
+          "location": null,
+          "news_id": "x-2119044636857807250",
+          "source_url": "https://x.com/kandai_uma/status/2119044636857807250",
+          "source_name": "関西大学体育会馬術部 · @kandai_uma",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://x.com/kandai_uma/status/2064604804606009483",
+            "https://x.com/kandai_uma/status/2119047101304963465"
+          ]
+        },
+        {
+          "role": "university_equestrian",
+          "status": "confirmed",
+          "date": "2026-12-04",
+          "date_kind": "publication",
+          "summary": "马术部又分享了一段短片，给它配了一句「软乎乎的呢」。",
+          "organization": "关西大学马术部",
+          "location": null,
+          "news_id": "x-2128797536416887137",
+          "source_url": "https://x.com/kandai_uma/status/2128797536416887137",
+          "source_name": "関西大学体育会馬術部 · @kandai_uma",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://x.com/kandai_uma/status/2064604804606009483"
+          ]
+        },
+        {
+          "role": "university_equestrian",
+          "status": "confirmed",
+          "date": "2026-12-17",
+          "date_kind": "publication",
+          "summary": "马术部拍下了它的回笼觉。听着雨声，它发现有人在看自己，想了想又睡了过去。",
+          "organization": "关西大学马术部",
+          "location": null,
+          "news_id": "x-2133540190996324570-horse-170",
+          "source_url": "https://x.com/kandai_uma/status/2133540190996324570",
+          "source_name": "関西大学体育会馬術部 · @kandai_uma",
+          "verified_at": "2026-12-17",
+          "event_kind": "reported_update"
+        }
+      ],
+      "category": "university_equestrian"
+    },
+    "183": {
+      "netkeiba_id": "2018103194",
+      "name": "セイウンロミオ",
+      "dam": "ラブジュリエット",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "entry",
+          "status": "confirmed",
+          "date": "2025-08-31",
+          "date_kind": "event",
+          "summary": "学校为它报名了冈山站的场地障碍赛，搭档小山創。成绩表记为退赛。",
+          "organization": "高知县立幡多农业高中",
+          "location": null,
+          "competition": "RRC 冈山站 · 场地障碍",
+          "news_id": "rrc-history-183-2025-08-31",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2025/assets/result/J8_r7_okayama_result.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "category": "equestrian"
+    },
+    "200": {
+      "netkeiba_id": "2018103832",
+      "name": "バルネージュ",
+      "dam": "ミスホーユー",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "ceremonial",
+          "status": "confirmed",
+          "date": "2025-12-03",
+          "date_kind": "event",
+          "summary": "随神轿走在秩父夜祭的神幸行列里。",
+          "organization": null,
+          "location": "埼玉县秩父市",
+          "news_id": "chichibu-balle-neige-20251203",
+          "source_url": "https://ameblo.jp/tweet-tweeties/entry-12949135577.html",
+          "source_name": "ハニーちゃん · 参拜者现场记录",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "role": "ceremonial",
+          "status": "confirmed",
+          "date": "2026-12-03",
+          "date_kind": "event",
+          "summary": "连续第二年在秩父夜祭亮相，和鹿毛的カシオペア一同担任御神马。",
+          "organization": null,
+          "location": "埼玉县秩父市",
+          "news_id": "x-2128378193346465866",
+          "source_url": "https://x.com/chissy_nyny218/status/2128378193346465866",
+          "source_name": "秩父夜祭现场 · @chissy_nyny218",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://x.com/JendIzayoi/status/2128679204950790444",
+            "https://www.chichibu-jinja.or.jp/saiten/",
+            "https://navi.city.chichibu.lg.jp/wp/wp-content/uploads/2026/10/R8_yomatsuri_hanabi.pdf",
+            "https://www.keiba.go.jp/KeibaWeb/DataRoom/HorseMarkInfo?k_lineageLoginCode=30005407756"
+          ]
+        }
+      ],
+      "category": "ceremonial"
+    },
+    "245": {
+      "netkeiba_id": "2018100409",
+      "name": "ドゥラヴェルデ",
+      "dam": "タミーン",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "planned_riding",
+          "status": "announced",
+          "date": "2022-07-09",
+          "date_kind": "event",
+          "summary": "马主公布了退役安排，计划回到曾经放牧的大瀧ステーブル，转作乘马。",
+          "organization": "大瀧ステーブル",
+          "location": null,
+          "news_id": "archive-245-retirement_plan-2022-07-09",
+          "source_url": "https://banusy.dmm.com/service/benefit/newsletter/2022/20220714/",
+          "source_name": "DMMバヌーシー · 马主会报",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "category": "equestrian"
+    },
+    "251": {
+      "netkeiba_id": "2020103420",
+      "name": "セレンディピティ",
+      "dam": "ジェラシー",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "retraining",
+          "status": "confirmed",
+          "date": "2024-11-23",
+          "date_kind": "publication",
+          "summary": "Thanks Horse 公布它已入厩，将先调养身体，再做初步的转用训练。",
+          "organization": "TAW 临时接收马房",
+          "location": "宇都宫",
+          "news_id": "archive-251-taw-retraining-2024-11-23",
+          "source_url": "https://web.archive.org/web/20250113102608/https://thankshorseplatform.com/news/",
+          "source_name": "Thanks Horse Platform · 原站存档",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102020103420%2F56",
+            "https://taw.or.jp/business/"
+          ]
+        }
+      ],
+      "category": "equestrian"
+    },
+    "272": {
+      "netkeiba_id": "2022104822",
+      "name": "テンダールック",
+      "dam": "シングルゲイズ",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "broodmare_sale",
+          "status": "confirmed",
+          "date": "2026-10-20",
+          "date_kind": "event",
+          "summary": "在北方牧场的繁殖母马拍卖会上，追分ブラッドストック以 1,200 万日元拍得了它（未税）。",
+          "organization": "追分ブラッドストック",
+          "location": null,
+          "organization_relation": "buyer",
+          "news_id": "northern-broodmare-2026-313",
+          "source_url": "https://www.jbis.or.jp/seri/2026/H9N1/sale/",
+          "source_name": "北方牧场／JBIS · 繁殖母马成交记录",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://www.northernfarm.jp/sale/mix/",
+            "https://www.northernfarm-mixed-sale.jp/topicsdetail/?id=823"
+          ]
+        }
+      ],
+      "category": "broodmare"
+    },
+    "278": {
+      "netkeiba_id": "2021105351",
+      "name": "コンドライト",
+      "dam": "アエロリット",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2025-05-24",
+          "date_kind": "event",
+          "summary": "在北海道新绿马术大会上，它与モモセライディングファーム的百瀬利宏搭档。两人在第十四项比赛中用时 76.64 秒，零罚分，获得第八名。",
+          "organization": "モモセライディングファーム",
+          "location": null,
+          "news_id": "archive-doubaren-278-2025-shinryoku",
+          "source_url": "https://www.doubaren.com/data/2025/39th_shinryoku_kiroku.pdf#page=31",
+          "source_name": "北海道馬術連盟 · 大会成绩表",
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian_result",
+          "competition": "北海道新绿马术大会"
+        },
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2025-06-22",
+          "date_kind": "event",
+          "summary": "一个月后，它与同一马场的百瀬航参加了北海道春季马术大会，完成了小障碍 C 组第二场比赛。",
+          "organization": "モモセライディングファーム",
+          "location": null,
+          "news_id": "archive-doubaren-278-2025-spring",
+          "source_url": "https://www.doubaren.com/data/2025/60th_spring_kiroku.pdf#page=48",
+          "source_name": "北海道馬術連盟 · 大会成绩表",
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian_result",
+          "competition": "北海道春季马术大会"
+        },
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2026-09-26",
+          "date_kind": "event",
+          "summary": "在北海道与百瀬利宏搭档参加场地障碍赛。",
+          "organization": "モモセライディングファーム",
+          "location": "Northern Horse Park",
+          "competition": "RRC 北海道站 · 场地障碍",
+          "news_id": "rrc-278-2026-09-26",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/J11_r8_hokkaido_result.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "category": "equestrian"
     },
     "288": {
       "netkeiba_id": "2022105129",
@@ -189,9 +944,546 @@
           "source_url": "https://www.nikkansports.com/keiba/news/202605110001242.html",
           "source_name": "日刊スポーツ · 栗东训练中心注销名单（2026-05-11）",
           "verified_at": "2026-12-06",
-          "news_id": "jra-campidoglio-riding-shiga-2026"
+          "news_id": "jra-campidoglio-riding-shiga-2026",
+          "date_kind": "publication"
         }
-      ]
+      ],
+      "category": "equestrian"
+    },
+    "305": {
+      "netkeiba_id": "2019105647",
+      "name": "ソクラテス",
+      "dam": "ブルーダイアモンド",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "therapy",
+          "status": "confirmed",
+          "date": "2024-06-15",
+          "date_kind": "publication",
+          "summary": "在福山陪伴孩子们做马辅助治疗。孩子们叫它「ソックス」。",
+          "organization": "福山ホースクラブ",
+          "location": "福山",
+          "news_id": "x-1801811869369270679",
+          "source_url": "https://x.com/thoroughb_ret/status/1801811869369270679",
+          "source_name": "サラブリトレーニング・ジャパン · @thoroughb_ret",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://www.thoroughbret.org/retraininghorse/graduated/horse158.html",
+            "https://horse-therapy-net.jp/horse/"
+          ]
+        },
+        {
+          "role": "university_equestrian",
+          "status": "confirmed",
+          "date": "2024-08-09",
+          "date_kind": "publication",
+          "summary": "马术部在福山拍下它的近照，打趣说它是俱乐部里最帅的一匹。此前，退役马再训练机构也记录了它陪伴孩子们的日常。",
+          "organization": "冈山理科大学今治校区马术部",
+          "location": "福山ホースクラブ",
+          "organization_relation": "reported_by",
+          "news_id": "x-1821780740897698180",
+          "source_url": "https://x.com/ous_vet_horse/status/1821780740897698180",
+          "source_name": "岡山理科大学今治キャンパス馬術部 · @ous_vet_horse",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://x.com/thoroughb_ret/status/1801811869369270679"
+          ]
+        }
+      ],
+      "category": "university_equestrian"
+    },
+    "307": {
+      "netkeiba_id": "2021107242",
+      "name": "ルージュラメンテ",
+      "dam": "ディエンティ",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2026-04-29",
+          "date_kind": "event",
+          "summary": "与小牧加矢太搭档，两阶段都以零罚分完赛，排名第十一。",
+          "organization": "カシオペアライディングパーク",
+          "location": null,
+          "competition": "RRC 滋贺站 · 场地障碍",
+          "news_id": "rrc-307-2026-04-29",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/J4_r8_shiga_result3.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "category": "equestrian"
+    },
+    "437": {
+      "netkeiba_id": "2020105841",
+      "name": "ララプロフォン",
+      "dam": "クイーンオブトロイ",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "university_equestrian",
+          "status": "confirmed",
+          "date": "2025-12-18",
+          "date_kind": "publication",
+          "summary": "马术部介绍了十二月搬进学校马厩的新伙伴。",
+          "organization": "名古屋工业大学马术部",
+          "location": null,
+          "news_id": "x-2001501717972840933",
+          "source_url": "https://x.com/nit_horse/status/2001501717972840933",
+          "source_name": "名古屋工業大学馬術部 · @nit_horse",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://www.nitech.ac.jp/campus/student/club/horsemanship.html",
+            "https://app.jra.jp/JRADB/accessU.html?CNAME=sj01ude102020105841%2F00",
+            "https://x.com/nit_horse/status/2042225727672885572"
+          ]
+        },
+        {
+          "role": "university_equestrian",
+          "status": "confirmed",
+          "date": "2026-10-11",
+          "date_kind": "event",
+          "summary": "与小山搭档赢得技巧赛，还在 30 厘米和 60 厘米障碍中分别拿下第三和第四。",
+          "organization": "名古屋工业大学马术部",
+          "location": null,
+          "competition": "第 58 届爱知学生自马竞技会",
+          "news_id": "x-2109795201162317859-horse-437",
+          "source_url": "https://x.com/nit_horse/status/2109795201162317859",
+          "source_name": "名古屋工業大学馬術部 · @nit_horse",
+          "verified_at": "2026-12-17",
+          "supporting_sources": [
+            "https://www.nitech.ac.jp/campus/student/club/horsemanship.html",
+            "https://jodhpurs.jp/contents/blog/20261011-32955/"
+          ]
+        }
+      ],
+      "category": "university_equestrian"
+    },
+    "465": {
+      "netkeiba_id": "2018106026",
+      "name": "タカイチイチロウ",
+      "dam": "ハナズゴール",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "stallion",
+          "status": "confirmed",
+          "date": "2024-03-25",
+          "date_kind": "event",
+          "summary": "日本血统书协会的 2024 年首次供用名册记载，当时登记在新冠町的白馬牧場。",
+          "organization": "白馬牧場",
+          "location": "北海道新冠町",
+          "news_id": "archive-465-first_stud_season-2024-03-25",
+          "source_url": "https://www.jairs.jp/contents/tokei/tokei_pdf/24-12-1.pdf#page=22",
+          "source_name": "日本血统书协会 · 2024 年供用名册",
+          "verified_at": "2026-12-06",
+          "event_kind": "first_stud_season"
+        },
+        {
+          "role": "stallion",
+          "status": "confirmed",
+          "date": "2026-05-16",
+          "date_kind": "event",
+          "summary": "与ユアインマイハート的女儿在三石出生。",
+          "organization": null,
+          "location": "北海道三石",
+          "news_id": "archive-465-foal_birth-2026-05-16",
+          "source_url": "https://www.jbis.or.jp/horse/0001432730/",
+          "source_name": "JBIS · 产驹登记",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://www.jbis.or.jp/horse/0001266968/sire/progeny/?year=2026"
+          ],
+          "event_kind": "foal_birth"
+        }
+      ],
+      "category": "stallion",
+      "first_season": 2024,
+      "season_status": "started"
+    },
+    "584": {
+      "netkeiba_id": "2018104419",
+      "name": "バスク",
+      "dam": "ローズアダージョ",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "riding",
+          "status": "confirmed",
+          "date": "2023-04-30",
+          "date_kind": "event",
+          "summary": "全国乘用马名册登记在爱知牧场乘马俱乐部，登记号 22-11-004。",
+          "organization": "爱知牧场乘马俱乐部",
+          "location": null,
+          "news_id": "nrca-roster-584-20230430",
+          "source_url": "https://jouba.nrca.or.jp/assets/pdf/horse-list/12tokai.pdf#page=1",
+          "source_name": "全国乗馬倶楽部振興協会 · 注册乘用马名册",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://jouba.nrca.or.jp/horse-list.html",
+            "https://www.jbis.or.jp/horse/0001266604/"
+          ]
+        },
+        {
+          "role": "riding",
+          "status": "confirmed",
+          "date": "2024-03-22",
+          "date_kind": "publication",
+          "summary": "暖和又没什么风的春日，爱知牧场拍到它止不住打瞌睡的样子。",
+          "organization": "爱知牧场乘马俱乐部",
+          "location": null,
+          "news_id": "x-1771097163906331073",
+          "source_url": "https://x.com/aiboku/status/1771097163906331073",
+          "source_name": "愛知牧場 · @aiboku",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://jouba.nrca.or.jp/assets/pdf/horse-list/12tokai.pdf"
+          ]
+        }
+      ],
+      "category": "equestrian"
+    },
+    "591": {
+      "netkeiba_id": "2018105029",
+      "name": "ケルボヌール",
+      "sire": "ドゥラメンテ",
+      "dam": "ケルシャンス",
+      "events": [
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2023-09-30",
+          "summary": "以「ポケットロケット」参赛 RRC 北海道大会障碍马术，获第13名。",
+          "organization": "マオイホースパーク",
+          "location": "ノーザンホースパーク",
+          "competition_name": "ポケットロケット",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2023/assets/result/J11_r5_hokkaido_result.pdf",
+          "source_name": "NRCA · RRC2023 官方成绩",
+          "verified_at": "2026-10-16"
+        },
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2024-09-28",
+          "date_kind": "event",
+          "summary": "与森崎正介搭档，两阶段都以零罚分完赛，获得第三名。",
+          "organization": "マオイホースパーク",
+          "location": null,
+          "competition_name": "ポケットロケット",
+          "competition": "RRC 北海道站 · 场地障碍",
+          "news_id": "rrc-history-591-2024-09-28",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2024/assets/result/J11_D7_r6_hokkaido_result.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "category": "equestrian"
+    },
+    "619": {
+      "netkeiba_id": "2019102779",
+      "name": "セイウンリーチ",
+      "dam": "アドマイヤウイング",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "riding",
+          "status": "confirmed",
+          "date": "2023-04-30",
+          "date_kind": "event",
+          "summary": "全国乘用马名册列在福山乘马俱乐部名下，登记号 23-15-034。",
+          "organization": "福山ホースクラブ",
+          "location": null,
+          "news_id": "nrca-roster-619-20230430",
+          "source_url": "https://jouba.nrca.or.jp/assets/pdf/horse-list/16chugoku.pdf#page=4",
+          "source_name": "全国乗馬倶楽部振興協会 · 注册乘用马名册",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://jouba.nrca.or.jp/horse-list.html",
+            "https://www.jbis.or.jp/horse/0001313106/"
+          ]
+        }
+      ],
+      "category": "equestrian"
+    },
+    "631": {
+      "netkeiba_id": "2019104338",
+      "name": "コマノジェネシス",
+      "dam": "コマノサラサ",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2022-10-30",
+          "date_kind": "event",
+          "summary": "退役后在滋贺县水口乘马俱乐部参加场地障碍赛，和瀬口竜也搭档，获得第八名。",
+          "organization": null,
+          "location": "水口乗馬クラブ",
+          "news_id": "rrc-history-631-2022-10-30",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2022/assets/result/r4_rrc_jumping--kansai1--_result.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）",
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian_career"
+        },
+        {
+          "role": "riding",
+          "status": "confirmed",
+          "date": "2023-04-30",
+          "date_kind": "event",
+          "summary": "在截至 4 月 30 日的全国乘用马名册中，它已列在カシオペアライディングパーク名下，登记号为 22-13-061。",
+          "organization": "カシオペアライディングパーク",
+          "location": null,
+          "news_id": "nrca-roster-631-20230430",
+          "source_url": "https://jouba.nrca.or.jp/assets/pdf/horse-list/14kinki.pdf#page=4",
+          "source_name": "全国乗馬倶楽部振興協会 · 注册乘用马名册",
+          "verified_at": "2026-12-06",
+          "event_kind": "riding_roster_observation"
+        },
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2024-07-07",
+          "date_kind": "event",
+          "summary": "和梅田信搭档，两阶段都以零罚分完赛，拿下兵库站场地障碍第一名。",
+          "organization": "Riding Club CARECA",
+          "location": "三木 Horse Land Park",
+          "competition": "RRC 兵库站 · 场地障碍",
+          "news_id": "rrc-history-631-2024-07-07",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2024/assets/result/J7_r6_hyogo_result.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "category": "equestrian"
+    },
+    "677": {
+      "netkeiba_id": "2021102414",
+      "name": "レッドフェルマータ",
+      "sire": "ドゥラメンテ",
+      "dam": "ジョリージョコンド",
+      "events": [
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2024-09-22",
+          "summary": "以「ソルテ」参赛 RRC 冈山大会盛装舞步，获第12名，得分率65.151%。",
+          "organization": "ミックルファーム",
+          "location": "蒜山ホースパーク",
+          "competition_name": "ソルテ",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2024/assets/result/D6_r6_okayama_result.pdf",
+          "source_name": "NRCA · RRC2024 官方成绩",
+          "verified_at": "2026-10-16"
+        },
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2026-04-04",
+          "date_kind": "event",
+          "summary": "曾以「ソルテ」出赛。这一次搭档本多保乃香，参加静冈站场地障碍赛。",
+          "organization": "乗馬クラブニューシーズン御殿場",
+          "location": "御殿场",
+          "competition": "RRC 静冈站 · 场地障碍",
+          "competition_name": "ドゥラメンタ",
+          "news_id": "rrc-677-2026-04-04",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/J1_r8_shizuoka_result.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "category": "equestrian"
+    },
+    "689": {
+      "netkeiba_id": "2021105314",
+      "name": "ルージュグレイシア",
+      "sire": "ドゥラメンテ",
+      "dam": "ドライヴンスノー",
+      "events": [
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2025-04-20",
+          "summary": "参加 RRC 栃木大会障碍马术，获并列第26名。",
+          "organization": "中島トニアシュタール",
+          "location": "那須トレーニングファーム",
+          "competition_name": null,
+          "source_url": "https://jouba.nrca.or.jp/rrc/2025/assets/result/J3_r7_tochigi_result2.pdf",
+          "source_name": "NRCA · RRC2025 官方成绩",
+          "verified_at": "2026-10-16"
+        },
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2026-07-12",
+          "date_kind": "event",
+          "summary": "与飯沼陽羽搭档，完成盛装舞步和场地障碍两个阶段。",
+          "organization": "中島トニアシュタール",
+          "location": null,
+          "competition": "RRC 茨城站 · 综合马术",
+          "news_id": "rrc-689-2026-07-12",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/E1_r8_ibaraki_result.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "role": "riding",
+          "status": "confirmed",
+          "date": "2026-10-03",
+          "date_kind": "publication",
+          "summary": "茨城大学乘马同好会分享了它吃草料的日常。照料它的同学说，打扫时要配合它的用餐习惯。",
+          "organization": "茨城大学乘马同好会",
+          "location": null,
+          "organization_relation": "reported_by",
+          "news_id": "x-2106179589680906593",
+          "source_url": "https://x.com/uma_fromnts/status/2106179589680906593",
+          "source_name": "茨城大学乗馬同好会 · @uma_fromnts",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://jouba.nrca.or.jp/rrc/2026/assets/result/E1_r8_ibaraki_result.pdf"
+          ]
+        },
+        {
+          "role": "riding",
+          "status": "confirmed",
+          "date": "2026-10-05",
+          "date_kind": "publication",
+          "summary": "茨城大学乘马同好会又拍到了「ルージュ大小姐」。同学们打趣，大小姐什么时候背着大家去插秧了？",
+          "organization": "茨城大学乘马同好会",
+          "location": null,
+          "news_id": "x-2106767379569205517-horse-689",
+          "source_url": "https://x.com/uma_fromnts/status/2106767379569205517",
+          "source_name": "茨城大学乗馬同好会 · @uma_fromnts",
+          "verified_at": "2026-12-17",
+          "event_kind": "reported_update",
+          "organization_relation": "reported_by"
+        }
+      ],
+      "category": "equestrian"
+    },
+    "699": {
+      "netkeiba_id": "2021105906",
+      "name": "リンドバーグ",
+      "dam": "ロベルタ",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2024-12-01",
+          "date_kind": "event",
+          "summary": "退役后的第一个冬天，它已经和後東恵子一起出现在兵库的障碍场上。12 月 1 日这场比赛，代表 KISS HORSE VILLAGE 的两位搭档获得第八名。",
+          "organization": "KISS HORSE VILLAGE",
+          "location": "兵库",
+          "news_id": "archive-699-equestrian_result-2024-12-01",
+          "source_url": "https://www.hyogobaren.jp/wp-content/uploads/2024/12/20241128_result.pdf#page=24",
+          "source_name": "兵庫県馬術連盟 · 第49回兵庫県乗馬競技場馬術大会成绩",
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian_result"
+        },
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2026-04-05",
+          "date_kind": "event",
+          "summary": "在福冈的樱花马术展，它与 KISS HORSE VILLAGE 的後東恵子搭档参加场地障碍赛。第一阶段零罚分，第二阶段两次拒跳后止步。",
+          "organization": "KISS HORSE VILLAGE",
+          "location": null,
+          "news_id": "archive-699-equestrian_result-2026-04-05",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/J2_r8_fukuoka_result.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）· 官方成绩",
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian_result",
+          "competition": "RRC 福冈站 · 场地障碍"
+        },
+        {
+          "role": "equestrian",
+          "status": "confirmed",
+          "date": "2026-08-30",
+          "date_kind": "event",
+          "summary": "代表俱乐部和東郷正也搭档，获得冈山站场地障碍第十二名。",
+          "organization": "KISS HORSE VILLAGE",
+          "location": "蒜山 Horse Park",
+          "competition": "RRC 冈山站 · 场地障碍",
+          "news_id": "rrc-699-2026-08-30",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/J7_r8_okayama_result.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）",
+          "verified_at": "2026-12-06"
+        }
+      ],
+      "category": "equestrian"
+    },
+    "709": {
+      "netkeiba_id": "2022104809",
+      "name": "チルウィズミー",
+      "dam": "シャルマント",
+      "sire": "ドゥラメンテ",
+      "events": [
+        {
+          "role": "university_equestrian",
+          "status": "confirmed",
+          "date": "2026-08-15",
+          "date_kind": "event",
+          "summary": "以「ディアソニック」之名，与名古屋大学马术部的青島由樹搭档，在山梨站综合马术赛获得第二十名。",
+          "organization": "名古屋大学马术部",
+          "location": null,
+          "news_id": "archive-709-equestrian_result-2026-08-15",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/E2_r8_yamanashi_result.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）· 官方成绩",
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian_result",
+          "competition_name": "ディアソニック",
+          "competition": "RRC 山梨站 · 综合马术"
+        },
+        {
+          "role": "university_equestrian",
+          "status": "confirmed",
+          "date": "2026-09-13",
+          "date_kind": "event",
+          "summary": "与青島由樹搭档，在退役赛马杯爱知站综合马术中获得第九名。",
+          "organization": "名古屋大学马术部",
+          "location": null,
+          "competition_name": "ディアソニック",
+          "competition": "RRC 爱知站 · 综合马术",
+          "news_id": "archive-709-equestrian_result-2026-09-13",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/E3_r8_aichi_result.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）· 官方成绩",
+          "verified_at": "2026-12-06"
+        },
+        {
+          "role": "university_equestrian",
+          "status": "announced",
+          "date": "2026-12-04",
+          "date_kind": "event",
+          "summary": "以「ディアソニック」之名入选 12 月 4 日至 6 日的综合马术总决赛名单。",
+          "organization": "名古屋大学马术部",
+          "location": null,
+          "competition_name": "ディアソニック",
+          "competition": "RRC 综合马术总决赛",
+          "news_id": "rrc-709-2026-12-04",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/entrylist/E5_r8_final_entry3.pdf",
+          "source_name": "全国乗馬倶楽部振興協会（RRC）",
+          "verified_at": "2026-12-06",
+          "supporting_sources": [
+            "https://jouba.nrca.or.jp/rrc/2026/assets/result/E3_r8_aichi_result.pdf"
+          ]
+        },
+        {
+          "role": "university_equestrian",
+          "status": "confirmed",
+          "date": "2026-12-06",
+          "date_kind": "event",
+          "organization": "名古屋大学马术部",
+          "location": "JRA 马事公苑",
+          "competition_name": "ディアソニック",
+          "competition": "2026 RRC 综合马术总决赛",
+          "summary": "与青島由樹完成盛装舞步、越野和场地障碍三项，总罚分 49.1，在退役赛马杯综合马术总决赛中获得第十名。",
+          "source_name": "全国乗馬倶楽部振興協会 · RRC 综合马术总决赛成绩表",
+          "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/E5_r8_final_result.pdf",
+          "verified_at": "2026-12-20"
+        }
+      ],
+      "category": "university_equestrian"
     }
   }
 }

@@ -1,3 +1,4 @@
+import { careerFilter, careerOf } from './career-categories.mjs';
 import {historyNames} from './life-records.mjs';
 import { horseDamAgeBucket } from "./format.mjs";
 
@@ -94,10 +95,11 @@ export function filterAndSortHorses(horses, params) {
     ["female_family", "female_family"],
     ["bms_line", "bms_line"],
     ["achievement", "achievement_class"],
-    ["breeding", "breeding_role"],
   ];
 
+  const career = careerFilter(params.get('breeding'));
   const filtered = horses.filter((horse) => {
+    if (career === 'なし' ? horse.breeding_role !== career : career && careerOf(horse) !== career) return false;
     if (params.get('sibling') === 'g1' && !horse.sibling_g1) return false;
     if (params.get('sibling') === 'graded' && !horse.sibling_graded) return false;
     if (!matchesQuickFilter(horse, params.get("quick"))) return false;

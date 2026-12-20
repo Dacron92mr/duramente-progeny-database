@@ -7,7 +7,7 @@ LAYERS = (
     "tokens", "foundations", "shell", "analysis", "detail", "racing", "progeny",
     "profile", "relatives", "research-workspace", "analysis-exhibits", "chart-materials", "cohort-bento",
     "discovery", "life-records", "race-history", "navigation", "updates",
-    "segmented-control", "racecourse-atlas", "cross-explorer", "famous-mare-lines",
+    "segmented-control", "racecourse-atlas", "cross-explorer", "famous-mare-lines", "second-career",
 )
 
 

@@ -6,7 +6,7 @@ import { icon } from './icons.mjs';
 
 const views = [
   ['产驹列表', 'progeny'], ['种牡马生涯', 'sire'], ['血统分析', 'pedigree'],
-  ['生产与繁殖', 'production'], ['赛马场', 'racecourse'],
+  ['生产与繁殖', 'production'], ['第二马生', 'second-career'], ['赛马场', 'racecourse'],
 ];
 
 
