@@ -4,6 +4,25 @@ import { renderProfile, bindProfile } from './horse-profile.mjs';
 import {mountHorsePhoto} from './horse-photo.mjs';
 import { setBackgroundInert } from './dialog.mjs';
 
+// The dam key groups editorial cards. An aunt is a relative of the dam,
+// not a sibling of the horse. Only verified local identities become buttons.
+export function notableRelatives(horse, catalog, horses) {
+  const entries = catalog?.dams?.[horse.dam_netkeiba_id] || [];
+  return entries.flatMap(relative => {
+    if (relative.netkeiba_id === horse.netkeiba_id || relative.localId === horse.id) return [];
+    if (relative.localId != null) {
+      const target = horses.find(h => h.id === relative.localId);
+      if (!target || target.netkeiba_id !== relative.netkeiba_id || target.name !== relative.name ||
+          (relative.relation === 'sibling' && target.dam_netkeiba_id !== horse.dam_netkeiba_id)) return [];
+    }
+    const offspring = (relative.offspring_ids || []).flatMap(id => {
+      const foal = horses.find(h => h.id === id && h.dam_netkeiba_id === relative.netkeiba_id);
+      return foal ? [{localId:foal.id, name:foal.name}] : [];
+    });
+    return [{...relative, offspring}];
+  });
+}
+
 /** Owns drawer lifecycle, async identity checks and focus restoration. */
 export function createHorseDrawer({ state, els, writeUrlState, getHorseIds, ensureHorseSequence,
   fetchStaticData, getStaticHorses, getJson, horseDamCell, raceRows, studSection,
@@ -75,7 +94,7 @@ export function createHorseDrawer({ state, els, writeUrlState, getHorseIds, ensu
     });
     vm.postRacing = career?.events || [];
     vm.blackType=(blackTypes.dams[horse.dam_netkeiba_id]||[]).filter(s=>s.netkeiba_id!==horse.netkeiba_id);
-    vm.notableSiblings=(notables.dams[horse.dam_netkeiba_id]||[]).filter(s=>s.netkeiba_id!==horse.netkeiba_id);
+    vm.notableSiblings = notableRelatives(horse, notables, allHorses);
     const helpers = { horseDamCell, raceRows, studSection, damAgeText, ownerCell };
     const profile = renderProfile(vm, helpers);
     els.detail.innerHTML = profile.html;

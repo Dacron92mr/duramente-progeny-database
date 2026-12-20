@@ -63,7 +63,10 @@ class HistoryTests(unittest.TestCase):
                 '5': [dict(sibling, localId=5)],
             }
         }
-        notable = {'dams': {'9': [sibling]}}
+        notable = {'dams': {
+            '8': [dict(sibling, relation='maternal_aunt', role='姨母')],
+            '9': [sibling],
+        }}
         result = history.make_queue(horses, black, notable)
         self.assertEqual(
             [(h['horse_id'], h['tier']) for h in result], [(1, 1), (2, 1), (9, 1), (6, 2), (7, 3)]

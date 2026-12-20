@@ -19,6 +19,16 @@
   line-height: 1.6;
 }
 .sibling-card p { margin: 8px 0; line-height: 1.65; }
+.notable-foals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.notable-foals .horse-link { font-size: inherit; line-height: 1.6; }
 .sibling-card footer, .sibling-race-date {
   display: flex;
   flex-wrap: wrap;

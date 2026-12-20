@@ -1,17 +1,106 @@
 {
-  "verified_at": "2026-10-20",
+  "verified_at": "2026-12-20",
   "dams": {
-    "2008110046": [{
-      "name": "メロディーレーン",
-      "name_en": "Melody Lane",
-      "netkeiba_id": "2016105526",
-      "jbis_id": "0001220953",
-      "role": "同母姐姐",
-      "summary": "2019 年菊花赏第五，2021 年古都锦标（3胜级）冠军。以 338 公斤创下 JRA 最轻马体重获胜纪录。",
-      "classification": "知名同母马；不据此标注国际黑体资格",
-      "identity_source": "https://www.jbis.or.jp/horse/0001220953/pedigree/broodmare/",
-      "performance_source": "https://www.jbis.or.jp/horse/0001220953/record/",
-      "story_source": "https://girls.jbis.or.jp/2026/03/post-c162.html"
-    }]
+    "2008110046": [
+      {
+        "name": "メロディーレーン",
+        "name_en": "Melody Lane",
+        "netkeiba_id": "2016105526",
+        "jbis_id": "0001220953",
+        "role": "同母姐姐",
+        "summary": "2019 年菊花赏第五，2021 年古都锦标（3胜级）冠军。以 338 公斤创下 JRA 最轻马体重获胜纪录。",
+        "classification": "知名同母马；不据此标注国际黑体资格",
+        "identity_source": "https://www.jbis.or.jp/horse/0001220953/pedigree/broodmare/",
+        "performance_source": "https://www.jbis.or.jp/horse/0001220953/record/",
+        "story_source": "https://girls.jbis.or.jp/2026/03/post-c162.html",
+        "relation": "sibling"
+      }
+    ],
+    "2004104670": [
+      {
+        "name": "シーブリーズライフ",
+        "name_en": "Sea Breeze Life",
+        "netkeiba_id": "2010103002",
+        "jbis_id": "0001125575",
+        "relation": "sibling",
+        "role": "同母姐姐",
+        "summary": "在中央赢了 3 场。女儿サークルオブライフ（Circle of Life）赢得 2021 年阪神两岁牝马锦标（G1），当选 JRA 最优秀两岁牝马。ジャスティンヴェル是它的舅父。",
+        "identity_source": "https://www.jbis.or.jp/horse/0000802373/broodmare/info/",
+        "performance_source": "https://db.netkeiba.com/horse/2010103002/",
+        "story_source": "https://news.netkeiba.com/?no=201710&pid=news_view",
+        "pedigree_source": "https://cdn.jrha.or.jp/select/2024/pe109.pdf"
+      }
+    ],
+    "000a011aa0": [
+      {
+        "name": "アスコルティ",
+        "name_en": "Ascolti",
+        "netkeiba_id": "2011104104",
+        "jbis_id": "0001143482",
+        "relation": "sibling",
+        "role": "同母姐姐",
+        "summary": "在中央赢了 2 场。女儿百塔意城（アスコリピチェーノ）先后夺得 2023 年阪神两岁牝马锦标和 2025 年维多利亚一哩赛，两场均为 G1。",
+        "identity_source": "https://cdn.jrha.or.jp/select/2025/pe364.pdf",
+        "performance_source": "https://www.jbis.or.jp/horse/0001143482/",
+        "story_source": "https://jra-van.jp/fun/memorial/2021105354.html",
+        "offspring_ids": [
+          83
+        ],
+        "translation_source": "https://consvc.hkjc.com/-/media/Sites/JCRW/FormGuide/Simulcast/24_25/20250518/OSC20250518_starter_s3_r1.pdf#page=3"
+      }
+    ],
+    "000a01179f": [
+      {
+        "name": "ラッドルチェンド",
+        "name_en": "Raddolcendo",
+        "netkeiba_id": "2010104341",
+        "jbis_id": "0001128941",
+        "relation": "sibling",
+        "role": "同母姐姐",
+        "summary": "在大井赢得生涯唯一一场胜利。女儿三重协奏（テルツェット）三夺 G3，赢过达比卿挑战杯，还在 2021、2022 年连夺皇后锦标。",
+        "identity_source": "https://www.jbis.or.jp/horse/0001128941/broodmare/info/",
+        "performance_source": "https://db.netkeiba.com/horse/result/2010104341/",
+        "story_source": "https://news.netkeiba.com/?no=205831&pid=news_view",
+        "offspring_ids": [
+          184,
+          187
+        ],
+        "pedigree_source": "https://cdn.jrha.or.jp/select/2021/pe361.pdf",
+        "win_source": "https://sp.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_babaCode=20&k_raceDate=2013%2F11%2F08&k_raceNo=2",
+        "translation_source": "https://racing.hkjc.com/racing/overseas/chinese/20221113/S1/6/form-comment.aspx?para=%2F20221113%2FS1%2F6"
+      }
+    ],
+    "000a014271": [
+      {
+        "name": "プリーミー",
+        "name_en": "Preemie",
+        "netkeiba_id": "2019107061",
+        "jbis_id": "0001331664",
+        "relation": "sibling",
+        "role": "全兄",
+        "summary": "生于 2019 年 12 月 27 日，昵称「早产」。在川崎出道后 7 战全胜，随后转入中央。",
+        "identity_source": "https://www.jbis.or.jp/horse/0001303234/broodmare/info/",
+        "performance_source": "https://www.jbis.or.jp/horse/0001331664/record/main/",
+        "story_source": "https://news.netkeiba.com/?no=280185&pid=news_view",
+        "localId": 299
+      }
+    ],
+    "000a013892": [
+      {
+        "name": "ソウルスターリング",
+        "name_en": "Soul Stirring",
+        "netkeiba_id": "2014105535",
+        "jbis_id": "0001194124",
+        "relation": "maternal_aunt",
+        "role": "姨母",
+        "summary": "触动心弦是星映天下母亲サザンスターズ的同母妹妹，曾夺得 2016 年阪神两岁牝马锦标（G1）和 2017 年日本橡树大赛（G1）。",
+        "identity_source": "https://own.netkeiba.com/db/horse.html?id=000a0124bf",
+        "performance_source": "https://www.jbis.or.jp/horse/0001194124/",
+        "story_source": "https://jra-van.jp/fun/memorial/2019104740.html",
+        "name_zh": "触动心弦",
+        "pedigree_source": "https://cdn.jrha.or.jp/select/2025/pe054.pdf",
+        "translation_source": "https://racing.hkjc.com/racing/overseas/chinese/20171126/S1/1/entries.aspx?para=%2F20171126%2FS1%2F1"
+      }
+    ]
   }
 }

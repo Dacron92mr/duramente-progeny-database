@@ -266,12 +266,16 @@ export function renderBlackType(siblings = []) {
 export function renderNotableSiblings(siblings = []) {
   if (!siblings.length) return '';
   return `<section class="profile-group notable-siblings">
-    <h4>其他知名同母马</h4>
+    <h4>${siblings.every(s => s.relation === 'sibling') ? '其他知名同母马' : '其他知名近亲'}</h4>
     ${siblings.map(sibling => `<article class="sibling-card">
       ${siblingLink(sibling)}
-      <small>${[sibling.name_en, sibling.role].filter(Boolean).map(html).join(' · ')}</small>
+      <small>${[sibling.role, sibling.name_zh, sibling.name_en].filter(Boolean).map(html).join(' · ')}</small>
       <p>${html(sibling.summary)}</p>
+      ${sibling.offspring?.length ? `<div class="notable-foals"><span>库内产驹</span>
+        ${sibling.offspring.map(foal => siblingLink({...foal, name:`#${foal.localId} ${foal.name}`})).join('')}
+      </div>` : ''}
       <footer>
+        ${sibling.localId != null ? `<a class="sibling-source" data-link-purpose="source" href="${html(sibling.identity_source)}" target="_blank" rel="noreferrer">亲缘 ${icon('external')}</a>` : ''}
         <a class="sibling-source" data-link-purpose="source" href="${html(sibling.performance_source)}" target="_blank" rel="noreferrer">查看赛绩 ${icon('external')}</a>
         <a class="sibling-source" data-link-purpose="source" href="${html(sibling.story_source)}" target="_blank" rel="noreferrer">相关报道 ${icon('external')}</a>
       </footer>

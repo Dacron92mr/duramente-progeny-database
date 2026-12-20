@@ -103,6 +103,28 @@ const{chromium,webkit}=require('playwright'),assert=require('node:assert/strict'
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.goto(base+'?horse=8&profile=full');await page.locator('.profile-columns').waitFor();assert.match(await page.locator('.profile-highlight .grade-pill').innerText(),/Jpn1/);await page.locator('[data-race-records] .race-open').first().waitFor();assert.match(await page.locator('#profile-racing .race-table').textContent(),/Jpn1/);
   await page.goto(base+'?horse=1&profile=full');await page.locator('.notable-siblings').waitFor();assert.match(await page.locator('.notable-siblings').innerText(),/Melody Lane/);
+  if ([390,1440].includes(width)) {
+   for (const [id, name, target, linkedName] of [
+    [2,'触动心弦'], [84,'シーブリーズライフ'], [58,'アスコルティ',83,'アスコルターレ'],
+    [88,'ラッドルチェンド',184,'モルトマエストーソ'], [340,'プリーミー',299,'プリーミー']
+   ]) {
+    await page.goto(base+`?horse=${id}&profile=full`,{waitUntil:'domcontentloaded'});
+    const card=page.locator('#drawer.open .notable-siblings');
+    await card.waitFor();
+    assert.equal(await card.locator('h4').innerText(),id===2?'其他知名近亲':'其他知名同母马');
+    assert((await card.innerText()).includes(name));
+    await card.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+    await page.waitForTimeout(180);
+    assert(await card.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    assert(await page.locator('#drawerPanel').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await page.screenshot({path:`${out}/relative-${id}-${width}-${theme}.png`});
+    if (target) {
+     await card.locator(`button[data-related-horse="${target}"]`).click();
+     await page.waitForFunction(expected=>document.querySelector('#drawerTitle')?.textContent===expected,linkedName);
+     if (target===299) assert.equal(await card.count(),0);
+    }
+   }
+  }
   await page.goto(base+'?horse=40');await page.locator('.profile-columns').waitFor();assert.match(await page.locator('#detail').innerText(),/富士/);
   assert(await page.locator('#drawerPanel').evaluate(e=>e.scrollWidth<=e.clientWidth));
   console.log('PASS PR3',width,theme);
