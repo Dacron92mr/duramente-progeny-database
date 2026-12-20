@@ -2348,5 +2348,83 @@
     },
     "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE83NDN0ZHFOQndiOHd4ZXlrMU15bm1xZ1llWlk4ZHdJY1FqU0dGZkFoQ19NNHV4b25MaHRZUS1tVU5HMFExRTFmcFl1YmQwd0IxUFZodFo1S1pGT19uWE1FVmRwZ3c0c1HSAWxBVV95cUxOVWViQmEweENGb3IxeEdnY0JLZnVLU1czb0VhNU1xVFhjMktLYkpmajRvVU5ybE9RNGJEU0c2RkNXb3dkMFU0b1ZzZVpELVU5RHBUZ0pLREY4a3FJbTVqUHhkRlJjQUN2b19NSXI?oc=5",
     "published_at": "2026-12-16"
+  },
+  "media-25c07e959d3ac5f05f253b9d:6": {
+    "status": "auto_rejected",
+    "reason": "insufficient_evidence",
+    "rating": {
+      "identity": 39,
+      "objectivity": 19,
+      "score": 58,
+      "identity_rules": {
+        "body_match": 23,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19
+      },
+      "status": "auto_rejected"
+    },
+    "published_at": "2026-12-20",
+    "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39359.html"
+  },
+  "media-d17223524604d36b1108e9c5:253": {
+    "status": "auto_rejected",
+    "reason": "wrong_domain, relative_only, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16,
+        "wrong_domain": -60,
+        "relative_only": -55
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "published_at": "2026-12-17",
+    "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPNEthMWw2SVRCQVlGaWtkRk8zMUFyNkJhVVhLQ0pFVW1WaEZveTgxYjVCcy12bm9qRndoVmRQS3JCM21HTU1tTUtWOC1ibVV1SDdVbVVYaGthQjJ5a3lhNUl2akplNU1kWm5IRjZMbjBBRXhxd29NWGMxTlEyUzNkNNIBhgFBVV95cUxQM0J3LUR6d2VRMUVEc3psM0laM01jZVdiQURkbFk5djB4ZGVMc1RtYmZmSUwxNDZTU0kyZ29XYmZGaEZDSldIN0RPQTVKaFgweHgtcFB0bnM1Tk5fNFlQYl91V2ZjdFVQaUdCT1hOU3QxOGdHQXRST0tzVXlpTTh5RjFhdFRJUQ?oc=5"
+  },
+  "media-3212bcafc5b1460a5b8df3cc:253": {
+    "status": "auto_rejected",
+    "reason": "wrong_domain, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16,
+        "wrong_domain": -60
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "published_at": "2026-12-17",
+    "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNR0NYQ0VMeE5WdFpCOU5mRGtGdEJlaUphdnNQcUhoMXFxZk9KN3lheHZCbFBTZmhXMEREWF9vSkFTMW1laExEN0JZRmNPNGFfRjFzbFR0Q2ZLc3BmeW05TjNJaXBkb3Vodkh1ZEJaWUdfbDhQdDZmRVNFcm5BVEdRVjVjRnRlQUpGVlI5bGw0MXdZQdIBlwFBVV95cUxQUHg0eE9WOTdTSEk5c0stZ2tXbFZvMVNaYzd3ZjI3Zmx3MWo2TzM0b3N4cEszWW4tblRVcWRxWlZUenh0X0xKZnF5YW5nRC1aS00xVzl0WGRjMll3VkNJbWRYY0ZmTy1MNy16RmFzWHFuQlBWNk9ER0dMM19meXY3ejFhSkR6aGNDVlJ5aEprRDlNVDFLM2Vz?oc=5"
+  },
+  "x-2134039702068187192:0": {
+    "status": "auto_rejected",
+    "reason": "insufficient_evidence",
+    "rating": {
+      "identity": 0,
+      "objectivity": 6,
+      "score": 6,
+      "identity_rules": {},
+      "information_rules": {
+        "detail": 6
+      },
+      "status": "auto_rejected"
+    },
+    "published_at": "2026-12-19",
+    "source_url": "https://x.com/fujiko_r_fujiko/status/2134039702068187192"
   }
 }

@@ -1,6 +1,72 @@
 {
   "items": [
     {
+      "id": "media-22265c90e73deda78f9ef76c",
+      "source_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQaVNJNDR0bGpLQUJQbGR2NXczb1pRWGhBd2FaTnZwVlBzSGJrcTJIVVdEbmJ2d0g2aVo2OUVkQlowbHRpVjFWX3FJVVBCUzFsdGpZUEFmbE5UVFIzWWdpS1J1M1p1VmRpb3ZwMTBNcWRhY2t4ODQ2bHBhNEJmeWlIeFN1X2l5MzZKSWY5VmxOWVczRnFiWU1XTS1MTGtEMkttY0VYSnJNOVRiTXE0RGFhMlN4ZEJZUHFPTnRtM0p0dFlhR3phZHl4bTFsV2xzejV6MGtCUVZXaUZ3YTZzYl9DNXQzamF2cUNuZ1h6LWNxQWdXdFV1VklWNXdMWk9LaWVpb2QzQXRIbXVyeFk?oc=5",
+      "title": "【有馬記念】JC４着マスカレードボールはゆったり登坂「毎食完食」張りツヤ抜群／日曜追い切り - 日刊スポーツ",
+      "source_name": "日刊スポーツ",
+      "published_at": "2026-12-20",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
+      "id": "media-40f7db4a65c202816a27cb28",
+      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1BVGt0RDQ4NUNOc3pTS2tUZzRiRWhPN1JUTDJoMHVReEZ6bXpwTDhySmVkbG5VdnJMZy1YRDd5WjB6dWlwM1UyRHpEOHV6eV80cWVzZlhkUzhqY1hVR0hyNWFNWUVWNHhDYkZsUdIBdEFVX3lxTE5PZnRXdXExV1RsdkQ2MUpKNURfM1RlYjc1X1NlYmZTd1Rvdy1yNlNqYk5ZZWNMOGZGVGhsNUIxYWVGbGt4b0pxZ0o3WUlPenRhS3FZUWhVb0k2c0VZRnZfUXR2ZEVmbTU5dzBYZ051Z1ZidXdl?oc=5",
+      "title": "【有馬記念】JC４着マスカレードボールはゆったり登坂「毎食完食」張りツヤ抜群／日曜追い切り - 日刊スポーツ",
+      "source_name": "日刊スポーツ",
+      "published_at": "2026-12-20",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-9cd6f6f57eb1be3b7f5beb05",
       "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE50WGlwaTJXemdXR2J4SjBlMko3b091bGFkbkpDMl9QSjd2aGlTMlkwZk9saHlwYmdtaEh4Q0ROTkxBeExTY1plS1cxZ01IU0xRMlBWYk9RaVNfYVY1a3J6bWhsNjNpRmk0UmVCcW43Z2TSAXZBVV95cUxOalR0QUxGOHBUak9YT2ZvbGRKbzJYQUJtZVdXbXNWbXB2MXQzR05mUXVDV3ctME54b3QxSFRxZG9xT2ItT2R6VGhTZFpOcWZIbGhRMVVXcjBFbEdpcEdWc2xWMFl6WmczWEdiSTR4aUptY25DSmRn?oc=5",
       "title": "【尾頭橋Sレース後コメント】ミスタージーティー富田暁騎手ら | 競馬ニュース - netkeiba - netkeiba",
@@ -17,6 +83,38 @@
       "score": 92,
       "ratings": {
         "58": {
+          "identity": 50,
+          "objectivity": 42,
+          "score": 92,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
+      "id": "media-bfd44201530e090e2608ae37",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9mMmpGRC1QQzVWdXpLbUpyaXdjbTQ2SVRzVGxjdEpyQTFENmdIZUo4eWNQU2hYUkV1SW5OTXdWbS1NWW01aDFFY18xUWdTaTBNbFZNOVhrVXZELTZZVExPdTdHamROOWxLaG9mNS1vM1BJMDdfcnfSAXZBVV95cUxPZjJqRkQtUEM1VnV6S21Kcml3Y200NklUc1RsY3RKckExRDZnSGVKOHljUFNoWFJFdUluTk13Vm0tTVltNWgxRWNfMVFnU2kwTWxWTTlYa1V2RC02WVRMT3U3R2pkTjlsS2hvZjUtbzNQSTA3X3J3?oc=5",
+      "title": "【有馬記念・日曜気配】マスカレードボールは坂路を軽やかに駆け上がる 陣営「元気だけど我慢が利いている」 | 競馬ニュース - netkeiba - netkeiba",
+      "source_name": "netkeiba",
+      "published_at": "2026-12-20",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 92,
+      "ratings": {
+        "3": {
           "identity": 50,
           "objectivity": 42,
           "score": 92,
@@ -81,6 +179,37 @@
       "score": 69,
       "ratings": {
         "58": {
+          "identity": 50,
+          "objectivity": 19,
+          "score": 69,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19
+          },
+          "status": "needs_review"
+        }
+      }
+    },
+    {
+      "id": "media-eabf29c7e6009310db969592",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39358.html",
+      "title": "【中山大障害】エコロデュエル、ディナースタなど１１頭が登録",
+      "source_name": "ラジオNIKKEI",
+      "published_at": "2026-12-20",
+      "horse_ids": [
+        11
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "media",
+      "status": "needs_review",
+      "score": 69,
+      "ratings": {
+        "11": {
           "identity": 50,
           "objectivity": 19,
           "score": 69,
