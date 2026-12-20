@@ -631,7 +631,7 @@
       ]
     },
     "34": {
-      "attempted": "2026-12-07",
+      "attempted": "2026-12-20",
       "checked": "2026-12-07",
       "result_date": "2026-10-11",
       "pending": [
@@ -645,7 +645,8 @@
           "race_id": "202606050511",
           "url": "https://race.netkeiba.com/race/result.html?race_id=202606050511"
         }
-      ]
+      ],
+      "failed_at": "2026-12-20"
     },
     "37": {
       "attempted": "2026-12-07",
@@ -724,7 +725,7 @@
       "result_date": "2026-04-11"
     },
     "58": {
-      "attempted": "2026-12-07",
+      "attempted": "2026-12-20",
       "checked": "2026-12-07",
       "result_date": "2026-10-04",
       "pending": [
@@ -738,7 +739,8 @@
           "race_id": "202607040511",
           "url": "https://race.netkeiba.com/race/result.html?race_id=202607040511"
         }
-      ]
+      ],
+      "failed_at": "2026-12-20"
     },
     "59": {
       "attempted": "2026-12-07",
@@ -1160,7 +1162,7 @@
       ]
     },
     "126": {
-      "attempted": "2026-12-07",
+      "attempted": "2026-12-20",
       "checked": "2026-12-07",
       "result_date": "2026-10-25",
       "pending": [
@@ -1174,7 +1176,8 @@
           "race_id": "202609050512",
           "url": "https://race.netkeiba.com/race/result.html?race_id=202609050512"
         }
-      ]
+      ],
+      "failed_at": "2026-12-20"
     },
     "190": {
       "attempted": "2026-12-08",
@@ -1388,7 +1391,7 @@
       "result_date": "2026-11-19"
     },
     "151": {
-      "attempted": "2026-12-08",
+      "attempted": "2026-12-20",
       "checked": "2026-12-08",
       "result_date": "2026-10-10",
       "pending": [
@@ -1402,7 +1405,8 @@
           "race_id": "202607040503",
           "url": "https://race.netkeiba.com/race/result.html?race_id=202607040503"
         }
-      ]
+      ],
+      "failed_at": "2026-12-20"
     },
     "153": {
       "attempted": "2026-12-08",
@@ -1435,7 +1439,7 @@
       "result_date": "2026-02-15"
     },
     "163": {
-      "attempted": "2026-12-08",
+      "attempted": "2026-12-20",
       "checked": "2026-12-08",
       "result_date": "2026-08-29",
       "pending": [
@@ -1449,7 +1453,8 @@
           "race_id": "202607040503",
           "url": "https://race.netkeiba.com/race/result.html?race_id=202607040503"
         }
-      ]
+      ],
+      "failed_at": "2026-12-20"
     },
     "164": {
       "attempted": "2026-12-08",

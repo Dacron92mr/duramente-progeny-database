@@ -1,11 +1,11 @@
 {
-  "last_attempt_at": "2026-12-19T21:29:28.938951+00:00",
+  "last_attempt_at": "2026-12-20T03:01:46.179670+00:00",
   "run_url": "",
   "sources": [
     {
       "name": "netkeiba",
-      "status": "ok",
-      "detail": "48 匹中核对成功 48 匹"
+      "status": "failed",
+      "detail": "5 匹中核对成功 0 匹"
     },
     {
       "name": "JBIS",
@@ -14,13 +14,13 @@
     },
     {
       "name": "JRA",
-      "status": "ok",
-      "detail": "核对了 4 条官方胜鞍"
+      "status": "skipped",
+      "detail": "本轮未核对官方赛果"
     },
     {
       "name": "JRA results",
-      "status": "ok",
-      "detail": "官方成绩目录匹配 0 条出赛记录"
+      "status": "partial",
+      "detail": "官方目录未完全取得，保留轮转复核"
     },
     {
       "name": "NAR results",
@@ -28,12 +28,12 @@
       "detail": "官方成绩目录匹配 7 条出赛记录"
     },
     {
-      "name": "netkeiba 赛场",
-      "status": "ok",
-      "detail": "另核对 12 月 19 日中山、阪神和中京的 6 匹出赛马，等待逐马档案复核"
+      "name": "netkeiba sire",
+      "status": "partial",
+      "detail": "备用名单覆盖不全，将在下轮补查。"
     }
   ],
-  "last_attempt_status": "success",
+  "last_attempt_status": "failed",
   "consecutive_blocked": 0,
   "last_success_at": "2026-12-19T21:29:28.938951+00:00",
   "checked_horses": 48,
@@ -42,15 +42,15 @@
   "race_reviews": {
     "incremental": {
       "mode": "incremental",
-      "hot": 474,
-      "cold": 251,
+      "hot": 469,
+      "cold": 256,
       "selected": 48,
-      "deferred": 0,
+      "deferred": 5,
       "unlinked": 1,
-      "at": "2026-12-19T21:29:28.938951+00:00",
-      "status": "success",
-      "checked": 48,
-      "updated": 7
+      "at": "2026-12-20T03:01:46.179670+00:00",
+      "status": "failed",
+      "checked": 5,
+      "updated": 0
     },
     "monthly": {
       "mode": "monthly",
@@ -79,20 +79,21 @@
   },
   "race_scope": {
     "as_of": "2026-12-20",
-    "hot": 474,
-    "cold": 251,
+    "hot": 469,
+    "cold": 256,
     "unlinked": 1,
     "monthly_completed": 73,
-    "monthly_remaining": 178
+    "monthly_remaining": 183
   },
   "last_attempt_event": "local",
   "last_complete_race_discovery": "2026-12-20",
+  "last_attempt_detail": "逐马赛绩核对未通过，已保留原赛绩。",
   "race_review": {
     "mode": "incremental",
-    "hot": 474,
-    "cold": 251,
+    "hot": 469,
+    "cold": 256,
     "selected": 48,
-    "deferred": 0,
+    "deferred": 5,
     "unlinked": 1
   }
 }
