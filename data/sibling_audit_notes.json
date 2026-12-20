@@ -2,14 +2,30 @@
   "verified_at": "2026-10-20",
   "horses": {
     "717": {
-      "note": "已核对母马与本马身份；公开检索返回单马页面，完整同母目录尚待取得。",
-      "status": "list-unavailable",
-      "source_url": "https://db.netkeiba.com/horse/ped/2005190003/"
+      "note": "母马产驹页仅列出本马，未见其他已登记产驹。",
+      "status": "source-bounded",
+      "siblings_listed": 0,
+      "histories_unavailable": 0,
+      "identity_source": "https://db.netkeiba.com/horse/mare/000a01593f/",
+      "source_url": "https://db.netkeiba.com/horse/mare/000a01593f/",
+      "checked_at": "2026-12-20"
     },
     "2371": {
-      "note": "Racing NSW 已确认母马为 Bulbinella；澳洲完整同母目录尚待核实。",
-      "status": "list-unavailable",
-      "source_url": "https://mdata.racingnsw.com.au/InteractiveForm/HorseFullForm.aspx?horsecode=MTYxNzE3NDUwNA%3D%3D&src=horseform"
+      "note": "Racing NSW 确认母马 Bulbinella。拍卖记录另见 Kotaishi 和 The Torque Factor，两匹均未查到合资格上名。拍卖记录仅覆盖公开出售的产驹。",
+      "status": "partial-list",
+      "source_url": "https://mdata.racingnsw.com.au/InteractiveForm/HorseFullForm.aspx?horsecode=MTYxNzE3NDUwNA%3D%3D&src=horseform",
+      "checked_at": "2026-12-20",
+      "identity_source": "https://www.breednet.com.au/search/?dam=bulbinella",
+      "known_siblings": [
+        {
+          "name": "Kotaishi",
+          "source_url": "https://www.breednet.com.au/horse/kotaishi"
+        },
+        {
+          "name": "The Torque Factor",
+          "source_url": "https://www.breednet.com.au/horse/the-torque-factor"
+        }
+      ]
     }
   }
 }

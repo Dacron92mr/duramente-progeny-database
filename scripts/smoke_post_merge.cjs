@@ -53,11 +53,21 @@ const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict
   await page.locator('#racecourseDynamic').scrollIntoViewIfNeeded();if(width===390||width===1440)await snap(`course-${width}-${theme}`);
   console.log('PASS jurisdiction switching',width,theme);
  }
- for(const width of [390,1440])for(const id of [14,17,591,677,689]){
+ for(const width of [390,1440])for(const id of [14,17,278,591,677,689,709]){
   await page.setViewportSize({width,height:900});await page.goto(base+'?horse='+id+'&profile=full');await page.locator('.profile-columns').waitFor();
   assert(await page.locator('.profile-columns .post-racing').isVisible());
-  await page.locator('.profile-sections a[href="#profile-racing"]').click();await page.waitForTimeout(250);
-  const positions=await page.evaluate(()=>({header:document.querySelector('#drawerHeader').getBoundingClientRect().bottom,section:document.querySelector('#profile-racing').getBoundingClientRect().top}));
+  const raceCount = JSON.parse(fs.readFileSync(path.join(__dirname,'../data/horses/'+id+'.json'))).races.length;
+  const nav = await page.locator('.profile-sections a').evaluateAll(links=>links.map(a=>a.hash));
+  assert(nav.includes('#profile-career'));
+  if (raceCount) assert(nav.indexOf('#profile-career') < nav.indexOf('#profile-racing'));
+  else {
+    assert.equal(id,591); // A riding horse with no competition record in the database.
+    assert(!nav.includes('#profile-racing'));
+    assert.equal(await page.locator('#profile-racing').count(),0);
+  }
+  const target = raceCount ? '#profile-racing' : '#profile-career';
+  await page.locator(`.profile-sections a[href="${target}"]`).click();await page.waitForTimeout(250);
+  const positions=await page.evaluate(target=>({header:document.querySelector('#drawerHeader').getBoundingClientRect().bottom,section:document.querySelector(target).getBoundingClientRect().top}),target);
   assert(positions.section>=positions.header-2,JSON.stringify(positions));assert(await page.locator('#drawerCompactName').isVisible());
   if(id===689)await snap('career-'+width);
   assert.equal(await page.locator('#detail .post-racing').count(),1);

@@ -25,9 +25,9 @@
 
 `data/verified_siblings.json` 保存已核实条目及全体 726 匹的核查状态；`data/sibling_race_designations.json` 保存逐场、逐年的资格依据。`black_type_siblings.json` 在正常统计重建时合并这些证据，避免周更覆盖人工核验结果。
 
-自动提取 JRA 平地 G / Listed 前三名；地方、海外、历史等级及仅标 OP 的赛事必须另核当年资格。Jpn 等国内标识仍原样保留，国际 L / LR / G 依据单独链接。不把 OP 全部视为 Listed，不把未收录当作没有同母黑体马。
+自动提取附赛果链接的 JRA 平地 G / Listed 和指定国际 Part I 赛场的平地 G1 至 G3 前三名。海外 Listed、个别获得国际资格的赛事、地方和历史等级要另核当年资格。Jpn 等国内标识仍原样保留，国际 L / LR / G 依据单独链接。不把 OP 全部视为 Listed，不把未收录当作没有同母黑体马。
 
-资料来源包括 netkeiba 的按母马检索名单与逐场赛果、NAR 年度国际赛事名单、对应年度 International Cataloguing Standards，以及 NYRA 官方赛事报道。Melody Lane 的母系和赛绩另由 JBIS 核实。
+更新补充名录后，先运行 `python3 scripts/build_verified_siblings.py --refresh-international` 合并核准记录，再运行 `python3 scripts/build_black_type_siblings.py`。仅有同名或母系中出现该马时，先确认它是同一母马的直接产驹。按 JRA 历年海外远征表查名次，再用当年的国际编目核实特别指定的赛事。海外出生的同母马可对照 JRHA 英文目录中的 1st dam 与当地赛果。保存身份和赛绩链接。\n\n资料来源包括 netkeiba 的按母马检索名单与逐场赛果、NAR 年度国际赛事名单、对应年度 International Cataloguing Standards，以及 NYRA 官方赛事报道。Melody Lane 的母系和赛绩另由 JBIS 核实。
 
 本次取得 629 份母马产驹名单，逐一检查 4,861 个马匹条目：4,017 个有可读赛绩，844 个源站明确暂无赛绩。全体 726 匹产驹都有核查状态；Style Presa 的完整同母名单与 Daiya 的海外同母名录仍待补足。
 

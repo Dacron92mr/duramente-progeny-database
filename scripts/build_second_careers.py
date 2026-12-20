@@ -47,6 +47,7 @@ def validate_entries(horses, careers, news):
                 item = evidence[event['news_id']]
                 when = item.get('published_at') if event.get('date_kind') == 'publication' else item.get('event_date')
                 if (item['horse_id'] != int(key) or item['netkeiba_id'] != row['netkeiba_id']
+                        or item.get('event_kind') != event.get('event_kind')
                         or item['source_url'] != reference or event['date'] != (when or item['date'])):
                     raise ValueError(f'News mismatch #{key} {reference}')
 
@@ -78,6 +79,9 @@ def broodmare_summary(record):
         for item in record['news']:
             if item.get('event_kind') == 'broodmare_expectation' and valid_url(item.get('url')):
                 stats.update(report=item['article'], source=item['url'])
+                if item.get('placement_year') and item.get('placement_farm') and valid_url(item.get('placement_source')):
+                    stats.update(placement_year=item['placement_year'], placement_farm=item['placement_farm'],
+                                 placement_source=item['placement_source'])
                 break
     return stats
 

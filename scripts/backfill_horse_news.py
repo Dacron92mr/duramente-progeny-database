@@ -88,8 +88,8 @@ def make_queue(horses, black, notable, winning_grades=None):
         for collection, champion in ((black, True), (notable, False)):
             for sibling in collection.get('dams', {}).get(dam, []):
                 if (
-                    not sibling.get('netkeiba_id')
-                    or sibling['netkeiba_id'] == identity
+                    not (sibling.get('netkeiba_id') or sibling.get('catalogue_id'))
+                    or (identity and sibling.get('netkeiba_id') == identity)
                     or sibling.get('localId') == horse['id']
                     or sibling['name'] == horse['name']
                 ):

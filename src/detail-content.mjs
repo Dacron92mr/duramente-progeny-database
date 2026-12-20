@@ -64,6 +64,13 @@ export function createDetailContent() {
       .replace(/^(\d+)年目$/, "第$1年");
   }
 
+  function studSource(profile) {
+    const note = profile.news?.find(n => n.article === profile.note && n.placement_source);
+    const url = note?.url || profile.studbook_url;
+    if (!/^https:\/\//.test(url || '') || !profile.source_name) return '';
+    return `<a class="season-source" data-link-purpose="source" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(profile.source_name)} ${icon('external')}</a>`;
+  }
+
   function studSection(studProfiles) {
     if (!studProfiles || !studProfiles.length) return "";
     return `
@@ -72,7 +79,7 @@ export function createDetailContent() {
         ${studProfiles.map((profile) => `
           <div class="stud-profile">
             ${renderBreedingYears(profile)}
-            ${/^https:\/\//.test(profile.studbook_url || '') && profile.source_name ? `<a class="season-source" data-link-purpose="source" href="${escapeHtml(profile.studbook_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(profile.source_name)} ${icon('external')}</a>` : ''}
+            ${studSource(profile)}
             ${profile.note && (!['供用種雄馬。','父ドゥラメンテの繁殖登録馬。','繁殖牝馬。2025年にエピファネイアを種付、2026年に牡馬を出産。'].includes(profile.note) || !(profile.coverings?.length || profile.fees?.length || profile.foals?.length || profile.stallion_stats?.length)) ? `<p class="muted stud-note">${escapeHtml(localizedRecordText(profile.note))}</p>` : ""}
           </div>
         `).join("")}

@@ -1,5 +1,5 @@
 {
-  "description": "Event-year international catalogue designation, independent of domestic grade labels. Only exact dated reviewed races qualify.",
+  "description": "Dated catalogue decisions. International entries identify the runner and dam and carry the qualifying race results. Listed status requires a race-year or sales catalogue source.",
   "races": [
     {
       "date": "2019/02/27",
@@ -150,6 +150,1665 @@
       "race_prefix": "UAEダービー",
       "designation": "G2",
       "source_url": "https://www.tjcis.com/pdf/icsc15/2015_EntireBook.pdf"
+    }
+  ],
+  "international_checked_at": "2026-12-20",
+  "international": [
+    {
+      "dam_id": "000a010eb8",
+      "dam": "ドナブリーニ",
+      "netkeiba_id": "2009106253",
+      "name": "ジェンティルドンナ",
+      "birth_year": "2009",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a010eb8",
+      "evidence": [
+        {
+          "date": "2013/03/30",
+          "country": "阿联酋",
+          "race": "ドバイシーマクラシック",
+          "grade": "G1",
+          "finish": 2,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2013.html"
+        },
+        {
+          "date": "2014/03/29",
+          "country": "阿联酋",
+          "race": "ドバイシーマクラシック",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2014.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "2000101626",
+      "dam": "アドマイヤテレサ",
+      "netkeiba_id": "2008103079",
+      "name": "アドマイヤラクティ",
+      "birth_year": "2008",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=2000101626",
+      "evidence": [
+        {
+          "date": "2014/10/18",
+          "country": "澳大利亚",
+          "race": "コーフィールドカップ",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2014.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a012628",
+      "dam": "マザーロシア",
+      "netkeiba_id": "2012110100",
+      "name": "ゴールデンバローズ",
+      "birth_year": "2012",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a012628",
+      "evidence": [
+        {
+          "date": "2015/03/28",
+          "country": "阿联酋",
+          "race": "UAEダービー",
+          "grade": "G2",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2015.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "2005102526",
+      "dam": "ココシュニック",
+      "netkeiba_id": "2011103854",
+      "name": "ステファノス",
+      "birth_year": "2011",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=2005102526",
+      "evidence": [
+        {
+          "date": "2015/04/26",
+          "country": "中国香港",
+          "race": "クイーンエリザベスⅡ世カップ",
+          "grade": "G1",
+          "finish": 2,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2015.html"
+        },
+        {
+          "date": "2016/12/11",
+          "country": "中国香港",
+          "race": "香港カップ",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2016.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "2001102438",
+      "dam": "オメガスピリット",
+      "netkeiba_id": "2011104201",
+      "name": "ヌーヴォレコルト",
+      "birth_year": "2011",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=2001102438",
+      "evidence": [
+        {
+          "date": "2015/12/13",
+          "country": "中国香港",
+          "race": "香港カップ",
+          "grade": "G1",
+          "finish": 2,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2015.html"
+        },
+        {
+          "date": "2016/11/24",
+          "country": "美国",
+          "race": "レッドカーペットハンデ",
+          "grade": "G3",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2016.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a01179f",
+      "dam": "ラヴズオンリーミー",
+      "netkeiba_id": "2012104889",
+      "name": "リアルスティール",
+      "birth_year": "2012",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a01179f",
+      "evidence": [
+        {
+          "date": "2016/03/26",
+          "country": "阿联酋",
+          "race": "ドバイターフ",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2016.html"
+        },
+        {
+          "date": "2018/03/31",
+          "country": "阿联酋",
+          "race": "ドバイターフ",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2018.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "2002102806",
+      "dam": "スターペスミツコ",
+      "netkeiba_id": "2014103121",
+      "name": "エピカリス",
+      "birth_year": "2014",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=2002102806",
+      "evidence": [
+        {
+          "date": "2017/03/25",
+          "country": "阿联酋",
+          "race": "UAEダービー",
+          "grade": "G2",
+          "finish": 2,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2017.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "2007102800",
+      "dam": "ナリタブルースター",
+      "netkeiba_id": "2014101173",
+      "name": "アディラート",
+      "birth_year": "2014",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=2007102800",
+      "evidence": [
+        {
+          "date": "2018/03/31",
+          "country": "阿联酋",
+          "race": "ゴドルフィンマイル",
+          "grade": "G2",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2018.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a011a19",
+      "dam": "リリサイド",
+      "netkeiba_id": "2014106220",
+      "name": "リスグラシュー",
+      "birth_year": "2014",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a011a19",
+      "evidence": [
+        {
+          "date": "2018/12/09",
+          "country": "中国香港",
+          "race": "香港ヴァーズ",
+          "grade": "G1",
+          "finish": 2,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2018.html"
+        },
+        {
+          "date": "2019/04/28",
+          "country": "中国香港",
+          "race": "クイーンエリザベスⅡ世カップ",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2019.html"
+        },
+        {
+          "date": "2019/10/26",
+          "country": "澳大利亚",
+          "race": "コックスプレート",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2019.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "2008102538",
+      "dam": "メジロツボネ",
+      "netkeiba_id": "2015104063",
+      "name": "グローリーヴェイズ",
+      "birth_year": "2015",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=2008102538",
+      "evidence": [
+        {
+          "date": "2019/12/08",
+          "country": "中国香港",
+          "race": "香港ヴァーズ",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2019.html"
+        },
+        {
+          "date": "2021/04/25",
+          "country": "中国香港",
+          "race": "クイーンエリザベスⅡ世カップ",
+          "grade": "G1",
+          "finish": 2,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2021.html"
+        },
+        {
+          "date": "2021/12/12",
+          "country": "中国香港",
+          "race": "香港ヴァーズ",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2021.html"
+        },
+        {
+          "date": "2022/12/11",
+          "country": "中国香港",
+          "race": "香港ヴァーズ",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2022.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a012fc1",
+      "dam": "ヴィアメディチ",
+      "netkeiba_id": "2016104422",
+      "name": "アドマイヤマーズ",
+      "birth_year": "2016",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a012fc1",
+      "evidence": [
+        {
+          "date": "2019/12/08",
+          "country": "中国香港",
+          "race": "香港マイル",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2019.html"
+        },
+        {
+          "date": "2020/12/13",
+          "country": "中国香港",
+          "race": "香港マイル",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2020.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a012f7d",
+      "dam": "スキア",
+      "netkeiba_id": "2016105067",
+      "name": "ヴァンドギャルド",
+      "birth_year": "2016",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a012f7d",
+      "evidence": [
+        {
+          "date": "2021/03/27",
+          "country": "阿联酋",
+          "race": "ドバイターフ",
+          "grade": "G1",
+          "finish": 2,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2021.html"
+        },
+        {
+          "date": "2022/03/26",
+          "country": "阿联酋",
+          "race": "ドバイターフ",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2022.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a01179f",
+      "dam": "ラヴズオンリーミー",
+      "netkeiba_id": "2016104648",
+      "name": "ラヴズオンリーユー",
+      "birth_year": "2016",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a01179f",
+      "evidence": [
+        {
+          "date": "2021/03/27",
+          "country": "阿联酋",
+          "race": "ドバイシーマクラシック",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2021.html"
+        },
+        {
+          "date": "2021/04/25",
+          "country": "中国香港",
+          "race": "クイーンエリザベスⅡ世カップ",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2021.html"
+        },
+        {
+          "date": "2021/11/06",
+          "country": "美国",
+          "race": "ブリーダーズカップフィリー&メアターフ",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2021.html"
+        },
+        {
+          "date": "2021/12/12",
+          "country": "中国香港",
+          "race": "香港カップ",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2021.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "2008105100",
+      "dam": "ゼフィランサス",
+      "netkeiba_id": "2017102170",
+      "name": "ディープボンド",
+      "birth_year": "2017",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=2008105100",
+      "evidence": [
+        {
+          "date": "2021/09/12",
+          "country": "法国",
+          "race": "フォワ賞",
+          "grade": "G2",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2021.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "2002100843",
+      "dam": "ヴィートマルシェ",
+      "netkeiba_id": "2016104426",
+      "name": "マルシュロレーヌ",
+      "birth_year": "2016",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=2002100843",
+      "evidence": [
+        {
+          "date": "2021/11/06",
+          "country": "美国",
+          "race": "ブリーダーズカップディスタフ",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2021.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a012b0b",
+      "dam": "マラコスタムブラダ",
+      "netkeiba_id": "2017105563",
+      "name": "レシステンシア",
+      "birth_year": "2017",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a012b0b",
+      "evidence": [
+        {
+          "date": "2021/12/12",
+          "country": "中国香港",
+          "race": "香港スプリント",
+          "grade": "G1",
+          "finish": 2,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2021.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a0121c3",
+      "dam": "サロミナ",
+      "netkeiba_id": "2017105327",
+      "name": "サリオス",
+      "birth_year": "2017",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a0121c3",
+      "evidence": [
+        {
+          "date": "2021/12/12",
+          "country": "中国香港",
+          "race": "香港マイル",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2021.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "2011104118",
+      "dam": "ルミナスパレード",
+      "netkeiba_id": "2018105355",
+      "name": "ソングライン",
+      "birth_year": "2018",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=2011104118",
+      "evidence": [
+        {
+          "date": "2022/02/26",
+          "country": "沙特阿拉伯",
+          "race": "1351ターフスプリント",
+          "grade": "G3",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2022.html",
+          "designation_source": "https://www.tjcis.com/pdf/icsc22/2022_EntireBook.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "2010100657",
+      "dam": "バスラットアマル",
+      "netkeiba_id": "2018106532",
+      "name": "バスラットレオン",
+      "birth_year": "2018",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=2010100657",
+      "evidence": [
+        {
+          "date": "2022/03/26",
+          "country": "阿联酋",
+          "race": "ゴドルフィンマイル",
+          "grade": "G2",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2022.html"
+        },
+        {
+          "date": "2023/02/25",
+          "country": "沙特阿拉伯",
+          "race": "1351ターフスプリント",
+          "grade": "G3",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2023.html",
+          "designation_source": "https://www.tjcis.com/pdf/icsc23/2023_EntireBook.pdf"
+        },
+        {
+          "date": "2023/09/10",
+          "country": "韩国",
+          "race": "コリアスプリント",
+          "grade": "G3",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2023.html",
+          "designation_source": "https://www.tjcis.com/pdf/icsc23/2023_EntireBook.pdf#page=114"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a011a63",
+      "dam": "ドバイマジェスティ",
+      "netkeiba_id": "2018105165",
+      "name": "シャフリヤール",
+      "birth_year": "2018",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a011a63",
+      "evidence": [
+        {
+          "date": "2022/03/26",
+          "country": "阿联酋",
+          "race": "ドバイシーマクラシック",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2022.html"
+        },
+        {
+          "date": "2023/11/04",
+          "country": "美国",
+          "race": "ブリーダーズカップターフ",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2023.html"
+        },
+        {
+          "date": "2024/03/30",
+          "country": "阿联酋",
+          "race": "ドバイシーマクラシック",
+          "grade": "G1",
+          "finish": 2,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2024.html"
+        },
+        {
+          "date": "2024/11/02",
+          "country": "美国",
+          "race": "ブリーダーズカップターフ",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2024.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "2003110225",
+      "dam": "コスモチェーロ",
+      "netkeiba_id": "2017101431",
+      "name": "ウインマリリン",
+      "birth_year": "2017",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=2003110225",
+      "evidence": [
+        {
+          "date": "2022/12/11",
+          "country": "中国香港",
+          "race": "香港ヴァーズ",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2022.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a011dce",
+      "dam": "エピックラヴ",
+      "netkeiba_id": "2018104963",
+      "name": "ダノンザキッド",
+      "birth_year": "2018",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a011dce",
+      "evidence": [
+        {
+          "date": "2022/12/11",
+          "country": "中国香港",
+          "race": "香港カップ",
+          "grade": "G1",
+          "finish": 2,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2022.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "2015105019",
+      "dam": "マルケッサ",
+      "netkeiba_id": "2020103626",
+      "name": "ドゥラエレーデ",
+      "birth_year": "2020",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=2015105019",
+      "evidence": [
+        {
+          "date": "2023/03/25",
+          "country": "阿联酋",
+          "race": "UAEダービー",
+          "grade": "G2",
+          "finish": 2,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2023.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a013daf",
+      "dam": "コーステッド",
+      "netkeiba_id": "2019105195",
+      "name": "ダノンベルーガ",
+      "birth_year": "2019",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a013daf",
+      "evidence": [
+        {
+          "date": "2023/03/25",
+          "country": "阿联酋",
+          "race": "ドバイターフ",
+          "grade": "G1",
+          "finish": 2,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2023.html"
+        },
+        {
+          "date": "2024/03/30",
+          "country": "阿联酋",
+          "race": "ドバイターフ",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2024.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a01205f",
+      "dam": "キラーグレイシス",
+      "netkeiba_id": "2019105155",
+      "name": "キラーアビリティ",
+      "birth_year": "2019",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a01205f",
+      "evidence": [
+        {
+          "date": "2024/02/24",
+          "country": "沙特阿拉伯",
+          "race": "ネオムターフカップ",
+          "grade": "G2",
+          "finish": 2,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2024.html",
+          "designation_source": "https://www.tjcis.com/pdf/icsc24/2024_EntireBook.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a013bb2",
+      "dam": "ヤンキーローズ",
+      "netkeiba_id": "2020103656",
+      "name": "リバティアイランド",
+      "birth_year": "2020",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a013bb2",
+      "evidence": [
+        {
+          "date": "2024/03/30",
+          "country": "阿联酋",
+          "race": "ドバイシーマクラシック",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2024.html"
+        },
+        {
+          "date": "2024/12/08",
+          "country": "中国香港",
+          "race": "香港カップ",
+          "grade": "G1",
+          "finish": 2,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2024.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "2010106120",
+      "dam": "アメージングムーン",
+      "netkeiba_id": "2018102348",
+      "name": "ノースブリッジ",
+      "birth_year": "2018",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=2010106120",
+      "evidence": [
+        {
+          "date": "2024/04/28",
+          "country": "中国香港",
+          "race": "クイーンエリザベスⅡ世カップ",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2024.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "2011104104",
+      "dam": "アスコルティ",
+      "netkeiba_id": "2021105354",
+      "name": "アスコリピチェーノ",
+      "birth_year": "2021",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=2011104104",
+      "evidence": [
+        {
+          "date": "2025/02/22",
+          "country": "沙特阿拉伯",
+          "race": "1351ターフスプリント",
+          "grade": "G2",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2025.html",
+          "designation_source": "https://www.tjcis.com/pdf/icsc25/2025_EntireBook.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a01295d",
+      "dam": "モアザンセイクリッド",
+      "netkeiba_id": "2020103650",
+      "name": "ドゥレッツァ",
+      "birth_year": "2020",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a01295d",
+      "evidence": [
+        {
+          "date": "2025/04/05",
+          "country": "阿联酋",
+          "race": "ドバイシーマクラシック",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2025.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "2016104514",
+      "dam": "エスポワール",
+      "netkeiba_id": "2022104682",
+      "name": "アロヒアリイ",
+      "birth_year": "2022",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=2016104514",
+      "evidence": [
+        {
+          "date": "2025/08/16",
+          "country": "法国",
+          "race": "ギヨームドルナノ賞",
+          "grade": "G2",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2025.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a012955",
+      "dam": "シスタリーラヴ",
+      "netkeiba_id": "2018104475",
+      "name": "ディープモンスター",
+      "birth_year": "2018",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a012955",
+      "evidence": [
+        {
+          "date": "2026/02/14",
+          "country": "卡塔尔",
+          "race": "アミールトロフィー",
+          "grade": "G2",
+          "finish": 1,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2026.html",
+          "designation_source": "https://www.tjcis.com/pdf/icsc26/2026_EntireBook.pdf#page=121"
+        },
+        {
+          "date": "2026/05/24",
+          "country": "中国香港",
+          "race": "チャンピオンズ&チャターカップ",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2026.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a01447f",
+      "dam": "アタブ",
+      "netkeiba_id": "2020106851",
+      "name": "ルガル",
+      "birth_year": "2020",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a01447f",
+      "evidence": [
+        {
+          "date": "2026/03/28",
+          "country": "阿联酋",
+          "race": "アルクオーツスプリント",
+          "grade": "G1",
+          "finish": 2,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2026.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "2009105916",
+      "dam": "マスクオフ",
+      "netkeiba_id": "2022105519",
+      "name": "マスカレードボール",
+      "birth_year": "2022",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=2009105916",
+      "evidence": [
+        {
+          "date": "2026/04/26",
+          "country": "中国香港",
+          "race": "クイーンエリザベスⅡ世カップ",
+          "grade": "G1",
+          "finish": 2,
+          "source_url": "https://www.jra.go.jp/keiba/overseas/historia/2026.html"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a0137fc",
+      "dam": "シーヴ",
+      "netkeiba_id": "000a0143fb",
+      "name": "キャスリンソフィア",
+      "name_en": "Cathryn Sophia",
+      "birth_year": "2013",
+      "identity_source": "https://cdn.jrha.or.jp/select/2022/pe063.pdf",
+      "evidence": [
+        {
+          "date": "2016/05/06",
+          "country": "美国",
+          "race": "Kentucky Oaks",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://www.churchilldowns.com/horses/news/cathryn-sophia-prevails-in-2016-kentucky-oaks/",
+          "designation_source": "https://cdn.jrha.or.jp/select/2022/pe063.pdf"
+        },
+        {
+          "date": "2016/01/30",
+          "country": "美国",
+          "race": "Forward Gal Stakes",
+          "grade": "G2",
+          "finish": 1,
+          "source_url": "https://www.darleyamerica.com/index.php/news/cathryn-sophia-sails-victory-g2-forward-gal-stakes",
+          "designation_source": "https://cdn.jrha.or.jp/select/2022/pe063.pdf"
+        },
+        {
+          "date": "2016/02/27",
+          "country": "美国",
+          "race": "Davona Dale Stakes",
+          "grade": "G2",
+          "finish": 1,
+          "source_url": "https://www.darleyamerica.com/index.php/news/cathryn-sophia-cruises-victory-g2-davona-dale-stakes",
+          "designation_source": "https://cdn.jrha.or.jp/select/2022/pe063.pdf"
+        },
+        {
+          "date": "2016/04/09",
+          "country": "美国",
+          "race": "Ashland Stakes",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.churchilldowns.com/horses/news/cathryn-sophia-prevails-in-2016-kentucky-oaks/",
+          "designation_source": "https://cdn.jrha.or.jp/select/2022/pe063.pdf"
+        },
+        {
+          "date": "2016/06/11",
+          "country": "美国",
+          "race": "Acorn Stakes",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.americasbestracing.net/races/2016-acorn-s",
+          "designation_source": "https://cdn.jrha.or.jp/select/2022/pe063.pdf"
+        },
+        {
+          "date": "2016/09/24",
+          "country": "美国",
+          "race": "Cotillion Stakes",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.americasbestracing.net/races/2016-cotillion-s",
+          "designation_source": "https://cdn.jrha.or.jp/select/2022/pe063.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a0124d2",
+      "dam": "パレスルーマー",
+      "netkeiba_id": "000a014a1a",
+      "name": "パレスマリス",
+      "name_en": "Palace Malice",
+      "birth_year": "2010",
+      "identity_source": "https://cdn.jrha.or.jp/select/2023/pe020.pdf",
+      "evidence": [
+        {
+          "date": "2013/02/23",
+          "country": "美国",
+          "race": "Risen Star Stakes",
+          "grade": "G2",
+          "finish": 3,
+          "source_url": "https://cdn.jrha.or.jp/select/2023/pe020.pdf"
+        },
+        {
+          "date": "2013/04/13",
+          "country": "美国",
+          "race": "Blue Grass Stakes",
+          "grade": "G1",
+          "finish": 2,
+          "source_url": "https://cdn.jrha.or.jp/select/2023/pe020.pdf"
+        },
+        {
+          "date": "2013/06/08",
+          "country": "美国",
+          "race": "Belmont Stakes",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://www.racingpost.com/results/258/belmont-park/2013-06-08/581622/",
+          "designation_source": "https://cdn.jrha.or.jp/select/2023/pe020.pdf"
+        },
+        {
+          "date": "2013/07/27",
+          "country": "美国",
+          "race": "Jim Dandy Stakes",
+          "grade": "G2",
+          "finish": 1,
+          "source_url": "https://www.thoroughbreddailynews.com/pdf/tdn/2013/tdn130728.pdf#page=11",
+          "designation_source": "https://cdn.jrha.or.jp/select/2023/pe020.pdf"
+        },
+        {
+          "date": "2013/09/28",
+          "country": "美国",
+          "race": "Jockey Club Gold Cup",
+          "grade": "G1",
+          "finish": 2,
+          "source_url": "https://cdn.jrha.or.jp/select/2023/pe020.pdf"
+        },
+        {
+          "date": "2014/03/08",
+          "country": "美国",
+          "race": "Gulfstream Park Handicap",
+          "grade": "G2",
+          "finish": 1,
+          "source_url": "https://cdn.jrha.or.jp/select/2023/pe020.pdf"
+        },
+        {
+          "date": "2014/03/29",
+          "country": "美国",
+          "race": "New Orleans Handicap",
+          "grade": "G2",
+          "finish": 1,
+          "source_url": "https://cdn.jrha.or.jp/select/2023/pe020.pdf"
+        },
+        {
+          "date": "2014/05/11",
+          "country": "美国",
+          "race": "Westchester Stakes",
+          "grade": "G3",
+          "finish": 1,
+          "source_url": "https://cdn.jrha.or.jp/select/2023/pe020.pdf"
+        },
+        {
+          "date": "2014/06/07",
+          "country": "美国",
+          "race": "Metropolitan Handicap",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://cdn.jrha.or.jp/select/2023/pe020.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a012e9a",
+      "dam": "サンダーカップ",
+      "netkeiba_id": "000a012efd",
+      "name": "ラブリーマリア",
+      "name_en": "Lovely Maria",
+      "birth_year": "2012",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a012e9a",
+      "evidence": [
+        {
+          "date": "2015/02/21",
+          "country": "美国",
+          "race": "Rachel Alexandra Stakes",
+          "grade": "G3",
+          "finish": 2,
+          "source_url": "https://cms.equibase.com/node/13065",
+          "designation_source": "https://cdn.jrha.or.jp/select/2021/pe039.pdf"
+        },
+        {
+          "date": "2015/04/04",
+          "country": "美国",
+          "race": "Ashland Stakes",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://cdn.jrha.or.jp/select/2021/pe039.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a011de2",
+      "dam": "ヒルダズパッション",
+      "netkeiba_id": "2014106077",
+      "name": "ヨシダ",
+      "name_en": "Yoshida",
+      "birth_year": "2014",
+      "identity_source": "https://db.netkeiba.com/horse/list.html?mare_id=000a011de2",
+      "evidence": [
+        {
+          "date": "2017/05/20",
+          "country": "美国",
+          "race": "James W. Murphy Stakes",
+          "grade": "L",
+          "finish": 1,
+          "source_url": "https://www.darley.co.jp/stallions/our-stallions/yoshida?page=1",
+          "designation_source": "https://cdn.jrha.or.jp/select/2026/pe005.pdf"
+        },
+        {
+          "date": "2017/08/04",
+          "country": "美国",
+          "race": "National Museum of Racing Hall of Fame Stakes",
+          "grade": "G2",
+          "finish": 2,
+          "source_url": "https://www.nyra.com/saratoga/news/bricks-and-mortar-seals-victory-to-remain-perfect-in-g2-national-museum-of-racing-hall-of-fame",
+          "designation_source": "https://cdn.jrha.or.jp/select/2026/pe005.pdf"
+        },
+        {
+          "date": "2017/09/02",
+          "country": "美国",
+          "race": "Saranac Stakes",
+          "grade": "G3",
+          "finish": 2,
+          "source_url": "https://www.americasbestracing.net/races/2017-saranac-s",
+          "designation_source": "https://cdn.jrha.or.jp/select/2026/pe005.pdf"
+        },
+        {
+          "date": "2017/10/07",
+          "country": "美国",
+          "race": "Hill Prince Stakes",
+          "grade": "G3",
+          "finish": 1,
+          "source_url": "https://cdn.jrha.or.jp/select/2026/pe005.pdf"
+        },
+        {
+          "date": "2018/05/05",
+          "country": "美国",
+          "race": "Old Forester Turf Classic Stakes",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://www.darley.co.jp/stallions/our-stallions/yoshida?page=1",
+          "designation_source": "https://cdn.jrha.or.jp/select/2026/pe005.pdf"
+        },
+        {
+          "date": "2019/08/03",
+          "country": "美国",
+          "race": "Whitney Stakes",
+          "grade": "G1",
+          "finish": 2,
+          "source_url": "https://cdn.jrha.or.jp/select/2026/pe005.pdf"
+        },
+        {
+          "date": "2019/08/31",
+          "country": "美国",
+          "race": "Woodward Stakes",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://cdn.jrha.or.jp/select/2026/pe005.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a011c6e",
+      "dam": "ホームフロムオズ",
+      "netkeiba_id": "000a01f8ec",
+      "name": "Madefromlucky",
+      "birth_year": "2012",
+      "identity_source": "https://cdn.jrha.or.jp/select/2019/pe024.pdf",
+      "evidence": [
+        {
+          "date": "2015/03/14",
+          "country": "美国",
+          "race": "Rebel Stakes",
+          "grade": "G2",
+          "finish": 2,
+          "source_url": "https://cms.equibase.com/node/15355",
+          "designation_source": "https://cdn.jrha.or.jp/select/2019/pe024.pdf"
+        },
+        {
+          "date": "2015/05/09",
+          "country": "美国",
+          "race": "Peter Pan Stakes",
+          "grade": "G2",
+          "finish": 1,
+          "source_url": "https://cdn.jrha.or.jp/select/2019/pe024.pdf"
+        },
+        {
+          "date": "2015/08/01",
+          "country": "美国",
+          "race": "West Virginia Derby",
+          "grade": "G2",
+          "finish": 1,
+          "source_url": "https://cdn.jrha.or.jp/select/2019/pe024.pdf"
+        },
+        {
+          "date": "2015/11/11",
+          "country": "美国",
+          "race": "Discovery Handicap",
+          "grade": "G3",
+          "finish": 2,
+          "source_url": "https://www.thoroughbreddailynews.com/tommy-macho-flexes-his-muscles-in-the-discovery/",
+          "designation_source": "https://cdn.jrha.or.jp/select/2019/pe024.pdf"
+        },
+        {
+          "date": "2016/04/09",
+          "country": "美国",
+          "race": "Excelsior Stakes",
+          "grade": "G3",
+          "finish": 2,
+          "source_url": "https://www.americasbestracing.net/races/2016-excelsior-s",
+          "designation_source": "https://cdn.jrha.or.jp/select/2019/pe024.pdf"
+        },
+        {
+          "date": "2017/03/18",
+          "country": "美国",
+          "race": "Essex Handicap",
+          "grade": "L",
+          "finish": 3,
+          "source_url": "https://www.brisnet.com/racing/news/mor-spirit-ends-losing-skid-essex/",
+          "designation_source": "https://cdn.jrha.or.jp/select/2019/pe024.pdf"
+        },
+        {
+          "date": "2017/09/04",
+          "country": "美国",
+          "race": "Greenwood Cup Stakes",
+          "grade": "G3",
+          "finish": 1,
+          "source_url": "https://cdn.patha.org/wp-content/uploads/2017/11/21095831/PTHA-News-4-2017.pdf#page=6",
+          "designation_source": "https://cdn.jrha.or.jp/select/2019/pe024.pdf"
+        },
+        {
+          "date": "2017/10/01",
+          "country": "美国",
+          "race": "Temperence Hill Invitational Stakes",
+          "grade": "L",
+          "finish": 1,
+          "source_url": "https://www.thoroughbreddailynews.com/pdf/tdn/2017/tdn171002e.pdf#page=50",
+          "designation_source": "https://cdn.jrha.or.jp/select/2019/pe024.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a012321",
+      "dam": "タイタンクイーン",
+      "netkeiba_id": "000a014e82",
+      "name": "レネーズタイタン",
+      "name_en": "Renee's Titan",
+      "birth_year": "2010",
+      "identity_source": "https://cdn.jrha.or.jp/select/2025/pe551.pdf",
+      "evidence": [
+        {
+          "date": "2012/11/11",
+          "country": "美国",
+          "race": "Sharp Cat Stakes",
+          "grade": "L",
+          "finish": 2,
+          "source_url": "https://www.thorograph.com/archive/files/bc2013.pdf#page=84",
+          "designation_source": "https://cdn.jrha.or.jp/select/2025/pe551.pdf"
+        },
+        {
+          "date": "2013/01/21",
+          "country": "美国",
+          "race": "Santa Ynez Stakes",
+          "grade": "G2",
+          "finish": 1,
+          "source_url": "https://www.latimes.com/sports/la-xpm-2013-jan-21-la-sp-newswire-20130122-story.html",
+          "designation_source": "https://cdn.jrha.or.jp/select/2025/pe551.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a012321",
+      "dam": "タイタンクイーン",
+      "netkeiba_id": "000a015a40",
+      "name": "Fashion Alert",
+      "birth_year": "2012",
+      "identity_source": "https://cdn.jrha.or.jp/select/2025/pe551.pdf",
+      "evidence": [
+        {
+          "date": "2014/07/18",
+          "country": "美国",
+          "race": "Schuylerville Stakes",
+          "grade": "G3",
+          "finish": 1,
+          "source_url": "https://jockeyclub.com/pdfs/pps_fillies14.pdf#page=27",
+          "designation_source": "https://cdn.jrha.or.jp/select/2025/pe551.pdf"
+        },
+        {
+          "date": "2015/01/03",
+          "country": "美国",
+          "race": "Old Hat Stakes",
+          "grade": "G3",
+          "finish": 3,
+          "source_url": "https://cdn.jrha.or.jp/select/2025/pe551.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a013e1b",
+      "dam": "カーリンホーク",
+      "netkeiba_id": "000a01f535",
+      "name": "Seabhac",
+      "birth_year": "2015",
+      "identity_source": "https://cdn.jrha.or.jp/select/2022/pe345.pdf",
+      "evidence": [
+        {
+          "date": "2017/09/30",
+          "country": "美国",
+          "race": "Pilgrim Stakes",
+          "grade": "G3",
+          "finish": 1,
+          "source_url": "https://www.americasbestracing.net/races/2017-pilgrim-s",
+          "designation_source": "https://cdn.jrha.or.jp/select/2022/pe345.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a01a8db",
+      "dam": "コールバック",
+      "netkeiba_id": "000a02991e",
+      "name": "Tommy Bee",
+      "birth_year": "2019",
+      "identity_source": "https://cdn.jrha.or.jp/select/2026/pe403.pdf",
+      "evidence": [
+        {
+          "date": "2022/05/18",
+          "country": "美国",
+          "race": "Caesars Stakes",
+          "grade": "L",
+          "finish": 2,
+          "source_url": "https://paulickreport.com/news/thoroughbred-racing/stitched-goes-all-the-way-in-caesars-heavenly-hellos-surprises-in-horseshoe-indianapolis-stakes",
+          "designation_source": "https://cdn.jrha.or.jp/select/2026/pe403.pdf"
+        },
+        {
+          "date": "2022/07/02",
+          "country": "美国",
+          "race": "Kent Stakes",
+          "grade": "G3",
+          "finish": 3,
+          "source_url": "https://www.sportinglife.com/racing/results/2022-07-02/delaware-park/691976/race-7-kent-stakes-grade-3",
+          "designation_source": "https://cdn.jrha.or.jp/select/2026/pe403.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a01293d",
+      "dam": "ミスティックソウル",
+      "catalogue_id": "000a01293d-2011-Encryption",
+      "name": "Encryption",
+      "birth_year": "2011",
+      "identity_source": "https://cdn.jrha.or.jp/select/2019/pe061.pdf",
+      "evidence": [
+        {
+          "date": "2014/06/15",
+          "country": "美国",
+          "race": "Pegasus Stakes",
+          "grade": "G3",
+          "finish": 2,
+          "source_url": "https://www.brisnet.com/racing/news/albano-flies-home-in-pegasus-2/",
+          "designation_source": "https://cdn.jrha.or.jp/select/2019/pe061.pdf"
+        },
+        {
+          "date": "2014/07/05",
+          "country": "美国",
+          "race": "Long Branch Stakes",
+          "grade": "L",
+          "finish": 3,
+          "source_url": "https://cdn.jrha.or.jp/select/2019/pe061.pdf",
+          "designation_source": "https://cdn.jrha.or.jp/select/2019/pe061.pdf"
+        },
+        {
+          "date": "2015/03/28",
+          "country": "美国",
+          "race": "Skip Away Stakes",
+          "grade": "G3",
+          "finish": 3,
+          "source_url": "https://cdn.jrha.or.jp/select/2019/pe061.pdf"
+        },
+        {
+          "date": "2015/10/30",
+          "country": "美国",
+          "race": "Fayette Stakes",
+          "grade": "G2",
+          "finish": 3,
+          "source_url": "https://www.keeneland.com/sites/default/files/Fayette-Hagyard.pdf#page=1",
+          "designation_source": "https://cdn.jrha.or.jp/select/2019/pe061.pdf"
+        },
+        {
+          "date": "2016/05/21",
+          "country": "美国",
+          "race": "Majestic Light Stakes",
+          "grade": "L",
+          "finish": 3,
+          "source_url": "https://washingtonthoroughbred.com/wp-content/uploads/2016/08/WTBOA-Sale-Sire-Updates_8-21-16.pdf#page=5",
+          "designation_source": "https://cdn.jrha.or.jp/select/2019/pe061.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a013895",
+      "dam": "インナーレルム",
+      "netkeiba_id": "000a01460c",
+      "name": "イントリケイトリー",
+      "name_en": "Intricately",
+      "birth_year": "2014",
+      "identity_source": "https://cdn.jrha.or.jp/select/2024/pe056.pdf",
+      "evidence": [
+        {
+          "date": "2016/07/21",
+          "country": "爱尔兰",
+          "race": "Silver Flash Stakes",
+          "grade": "G3",
+          "finish": 3,
+          "source_url": "https://cdn.jrha.or.jp/select/2024/pe056.pdf"
+        },
+        {
+          "date": "2016/08/21",
+          "country": "爱尔兰",
+          "race": "Debutante Stakes",
+          "grade": "G2",
+          "finish": 3,
+          "source_url": "https://cdn.jrha.or.jp/select/2024/pe056.pdf"
+        },
+        {
+          "date": "2016/09/11",
+          "country": "爱尔兰",
+          "race": "Moyglare Stud Stakes",
+          "grade": "G1",
+          "finish": 1,
+          "source_url": "https://www.racingpost.com/results/178/curragh/2016-09-11/652699/",
+          "designation_source": "https://cdn.jrha.or.jp/select/2024/pe056.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a013db6",
+      "dam": "モヒニ",
+      "netkeiba_id": "000a01a402",
+      "name": "Pista",
+      "birth_year": "2017",
+      "identity_source": "https://cdn.jrha.or.jp/select/2025/pe128.pdf",
+      "evidence": [
+        {
+          "date": "2020/08/13",
+          "country": "爱尔兰",
+          "race": "Vinnie Roe Stakes",
+          "grade": "L",
+          "finish": 1,
+          "source_url": "https://cdn.jrha.or.jp/select/2025/pe128.pdf",
+          "designation_source": "https://cdn.jrha.or.jp/select/2025/pe128.pdf"
+        },
+        {
+          "date": "2020/09/10",
+          "country": "英国",
+          "race": "Park Hill Stakes",
+          "grade": "G2",
+          "finish": 1,
+          "source_url": "https://www.racingpost.com/results/15/doncaster/2020-09-10/764526/",
+          "designation_source": "https://cdn.jrha.or.jp/select/2025/pe128.pdf"
+        },
+        {
+          "date": "2020/10/03",
+          "country": "法国",
+          "race": "Prix de Royallieu",
+          "grade": "G1",
+          "finish": 2,
+          "source_url": "https://www.sportinglife.com/racing/results/2020-10-03/parislongchamp/591762/qatar-prix-de-royallieu-fillies-and-mares-group-1",
+          "designation_source": "https://cdn.jrha.or.jp/select/2025/pe128.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a012f85",
+      "dam": "エノラ",
+      "netkeiba_id": "000a015647",
+      "name": "Erasmus",
+      "birth_year": "2015",
+      "identity_source": "https://cdn.jrha.or.jp/select/2024/pe187.pdf",
+      "evidence": [
+        {
+          "date": "2017/10/15",
+          "country": "德国",
+          "race": "Preis des Winterfavoriten",
+          "grade": "G3",
+          "finish": 1,
+          "source_url": "https://www.mehl-muelhens-stiftung.de/profil/pferd/24661294/",
+          "designation_source": "https://cdn.jrha.or.jp/select/2024/pe187.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a013e71",
+      "dam": "ミッドナイトフラッシュ",
+      "netkeiba_id": "000a013379",
+      "name": "Aim To Please",
+      "birth_year": "2013",
+      "identity_source": "https://cdn.jrha.or.jp/select/2025/pe108.pdf",
+      "evidence": [
+        {
+          "date": "2015/08/16",
+          "country": "法国",
+          "race": "Prix François Boutin",
+          "grade": "L",
+          "finish": 1,
+          "source_url": "https://www.zone-turf.fr/rapports/r1-c2-prix-francois-boutin-340218.html",
+          "designation_source": "https://cdn.jrha.or.jp/select/2025/pe108.pdf"
+        },
+        {
+          "date": "2016/06/05",
+          "country": "法国",
+          "race": "Prix de Sandringham",
+          "grade": "G2",
+          "finish": 3,
+          "source_url": "https://www.racingpost.com/results/204/chantilly/2016-06-05/653178/",
+          "designation_source": "https://cdn.jrha.or.jp/select/2025/pe108.pdf"
+        },
+        {
+          "date": "2016/08/15",
+          "country": "法国",
+          "race": "Prix de Lieurey",
+          "grade": "G3",
+          "finish": 3,
+          "source_url": "https://www.canalturf.com/resultats-PMU/2016-08-15/deauville/139824_prix-de-lieurey.html",
+          "designation_source": "https://cdn.jrha.or.jp/select/2025/pe108.pdf"
+        },
+        {
+          "date": "2016/09/21",
+          "country": "法国",
+          "race": "Prix Bertrand de Tarragon",
+          "grade": "G3",
+          "finish": 1,
+          "source_url": "https://www.zone-turf.fr/actualite/plat/aim-to-please-s-adjuge-le-prix-bertrand-de-tarragon-83440.html",
+          "designation_source": "https://cdn.jrha.or.jp/select/2025/pe108.pdf"
+        },
+        {
+          "date": "2017/05/07",
+          "country": "英国",
+          "race": "Dahlia Stakes",
+          "grade": "G2",
+          "finish": 3,
+          "source_url": "https://www.racingpost.com/results/38/newmarket/2017-05-07/671810/",
+          "designation_source": "https://cdn.jrha.or.jp/select/2025/pe108.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a011531",
+      "dam": "リッチダンサー",
+      "netkeiba_id": "000a014521",
+      "name": "Stubbs Art",
+      "birth_year": "2005",
+      "identity_source": "https://en.netkeiba.com/db/horse/ped/000a014521/",
+      "evidence": [
+        {
+          "date": "2008/05/03",
+          "country": "英国",
+          "race": "2000 Guineas Stakes",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.theguardian.com/sport/2008/may/03/2000guineas"
+        },
+        {
+          "date": "2008/05/24",
+          "country": "爱尔兰",
+          "race": "Irish 2000 Guineas",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.racingpost.com/results/178/curragh/2008-05-24/439835/"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a012fc1",
+      "dam": "ヴィアメディチ",
+      "netkeiba_id": "000a01f5d2",
+      "name": "Via Pisa",
+      "birth_year": "2012",
+      "identity_source": "https://cdn.jrha.or.jp/select/2017/pe005.pdf",
+      "evidence": [
+        {
+          "date": "2015/09/25",
+          "country": "法国",
+          "race": "Prix Coronation",
+          "grade": "L",
+          "finish": 1,
+          "source_url": "https://www.canalturf.com/resultats-PMU/2015-09-25/saint-cloud/124935_prix-coronation.html",
+          "designation_source": "https://cdn.jrha.or.jp/select/2017/pe005.pdf"
+        },
+        {
+          "date": "2015/10/25",
+          "country": "意大利",
+          "race": "Premio Lydia Tesio",
+          "grade": "G1",
+          "finish": 3,
+          "source_url": "https://www.thoroughbreddailynews.com/pdf/tdn/2015/tdn151026.pdf#page=13",
+          "designation_source": "https://cdn.jrha.or.jp/select/2017/pe005.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a012fc1",
+      "dam": "ヴィアメディチ",
+      "netkeiba_id": "000a01a8dc",
+      "name": "ヴィアフィレンツェ",
+      "name_en": "Via Firenze",
+      "birth_year": "2013",
+      "identity_source": "https://cdn.jrha.or.jp/stallion_2024/pdf/black/Admire_Mars.pdf",
+      "evidence": [
+        {
+          "date": "2016/12/28",
+          "country": "法国",
+          "race": "Prix Miss Satamixa",
+          "grade": "L",
+          "finish": 3,
+          "source_url": "https://www.zone-turf.fr/cheval/via-firenze-503676/",
+          "designation_source": "https://cdn.jrha.or.jp/stallion_2024/pdf/black/Admire_Mars.pdf"
+        },
+        {
+          "date": "2017/02/16",
+          "country": "阿联酋",
+          "race": "Balanchine",
+          "grade": "G2",
+          "finish": 2,
+          "source_url": "https://www.godolphin.com/runners-and-results/racecard/669153",
+          "designation_source": "https://cdn.jrha.or.jp/stallion_2024/pdf/black/Admire_Mars.pdf"
+        },
+        {
+          "date": "2017/05/24",
+          "country": "法国",
+          "race": "Prix de Montretout",
+          "grade": "L",
+          "finish": 3,
+          "source_url": "https://www.zone-turf.fr/rapports/r3-c5-prix-de-montretout-446352.html",
+          "designation_source": "https://cdn.jrha.or.jp/stallion_2024/pdf/black/Admire_Mars.pdf"
+        },
+        {
+          "date": "2017/08/11",
+          "country": "法国",
+          "race": "Prix Luth Enchantée (Prix École Blondeau)",
+          "grade": "L",
+          "finish": 1,
+          "source_url": "https://www.zone-turf.fr/rapports/r4-c4-prix-ecole-blondeau-prix-luth-enchantee-fonds-europeen-de-l-462058.html",
+          "designation_source": "https://cdn.jrha.or.jp/stallion_2024/pdf/black/Admire_Mars.pdf"
+        },
+        {
+          "date": "2017/09/20",
+          "country": "法国",
+          "race": "Prix Bertrand de Tarragon",
+          "grade": "G3",
+          "finish": 2,
+          "source_url": "https://www.zone-turf.fr/cheval/via-firenze-503676/",
+          "designation_source": "https://cdn.jrha.or.jp/stallion_2024/pdf/black/Admire_Mars.pdf"
+        },
+        {
+          "date": "2017/11/11",
+          "country": "法国",
+          "race": "Prix Fille de l’Air",
+          "grade": "G3",
+          "finish": 3,
+          "source_url": "https://www.zone-turf.fr/cheval/via-firenze-503676/",
+          "designation_source": "https://cdn.jrha.or.jp/stallion_2024/pdf/black/Admire_Mars.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a013db7",
+      "dam": "レディホークフィールド",
+      "netkeiba_id": "000a018e58",
+      "name": "Master Apprentice",
+      "birth_year": "2012",
+      "identity_source": "https://cdn.jrha.or.jp/select/2020/pe154.pdf",
+      "evidence": [
+        {
+          "date": "2015/04/24",
+          "country": "英国",
+          "race": "Classic Trial",
+          "grade": "G3",
+          "finish": 1,
+          "source_url": "https://cdn.jrha.or.jp/select/2020/pe154.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a012517",
+      "dam": "フリーティングスピリット",
+      "catalogue_id": "000a012517-2013-Khaleesy",
+      "name": "Khaleesy",
+      "birth_year": "2013",
+      "identity_source": "https://cdn.jrha.or.jp/select/2020/pe484.pdf",
+      "evidence": [
+        {
+          "date": "2016/07/25",
+          "country": "法国",
+          "race": "Prix Madame Jean Couturié",
+          "grade": "L",
+          "finish": 1,
+          "source_url": "https://www.thoroughbreddailynews.com/pdf/tdn/2016/tdn160726e.pdf#page=12",
+          "designation_source": "https://cdn.jrha.or.jp/select/2020/pe484.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a0124c0",
+      "dam": "イルーシヴウェーヴ",
+      "catalogue_id": "000a0124c0-2012-Brandybend",
+      "name": "Brandybend",
+      "birth_year": "2012",
+      "identity_source": "https://cdn.jrha.or.jp/select/2021/pe141.pdf",
+      "evidence": [
+        {
+          "date": "2015/10/09",
+          "country": "英国",
+          "race": "Pride Stakes",
+          "grade": "L",
+          "finish": 3,
+          "source_url": "https://www.zone-turf.fr/cheval/brandybend-437256/",
+          "designation_source": "https://cdn.jrha.or.jp/select/2021/pe141.pdf"
+        },
+        {
+          "date": "2016/04/03",
+          "country": "法国",
+          "race": "Prix Zarkava",
+          "grade": "L",
+          "finish": 2,
+          "source_url": "https://www.zone-turf.fr/cheval/brandybend-437256/",
+          "designation_source": "https://cdn.jrha.or.jp/select/2021/pe141.pdf"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a01199a",
+      "dam": "マーモリー",
+      "netkeiba_id": "000a0200a0",
+      "name": "Mister Big Shuffle",
+      "birth_year": "2010",
+      "identity_source": "https://cdn.jrha.or.jp/select/2021/pe511.pdf",
+      "evidence": [
+        {
+          "date": "2012/11/03",
+          "country": "意大利",
+          "race": "Premio Chiusura",
+          "grade": "G3",
+          "finish": 3,
+          "source_url": "https://emiratesracing.com/horses/2066994",
+          "designation_source": "https://cdn.jrha.or.jp/select/2021/pe511.pdf"
+        },
+        {
+          "date": "2013/08/25",
+          "country": "挪威",
+          "race": "Norsk Derby",
+          "grade": "L",
+          "finish": 3,
+          "source_url": "https://ovrevoll.no/Spill/Resultater-Ovrevoll/?date=20130825",
+          "designation_source": "https://www.tjcis.com/pdf/icsc13/2013_EntireBook.pdf#page=160"
+        }
+      ]
+    },
+    {
+      "dam_id": "000a01460f",
+      "dam": "サバンナズチョイス",
+      "netkeiba_id": "000a014610",
+      "name": "Overshare",
+      "birth_year": "2014",
+      "identity_source": "https://www.breednet.com.au/horse/overshare",
+      "evidence": [
+        {
+          "date": "2017/08/26",
+          "country": "澳大利亚",
+          "race": "McKenzie Stakes",
+          "grade": "L",
+          "finish": 1,
+          "source_url": "https://countryracingsa.com.au/risa/horse/5019420",
+          "designation_source": "https://www.breednet.com.au/horse/overshare"
+        },
+        {
+          "date": "2018/02/03",
+          "country": "澳大利亚",
+          "race": "Manfred Stakes",
+          "grade": "G3",
+          "finish": 2,
+          "source_url": "https://www.breednet.com.au/race-results/australia/caulfield/2018-02-03"
+        },
+        {
+          "date": "2018/02/24",
+          "country": "澳大利亚",
+          "race": "Zeditave Stakes",
+          "grade": "G3",
+          "finish": 1,
+          "source_url": "https://countryracingsa.com.au/risa/horse/5019420"
+        }
+      ]
     }
   ]
 }

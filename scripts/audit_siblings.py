@@ -8,7 +8,7 @@ from datetime import datetime,timezone
 from urllib.parse import urljoin
 from sync_sources import Tables,clean,parse_races,identity
 from weekly_sync import Client,SourceUnavailable
-from analytics_core import canonical_racecourse
+from sibling_internationals import local_result
 
 def parse_offspring(page,dam):
  p=Tables();p.feed(page)
@@ -31,12 +31,15 @@ def evidence(races):
  confirmed=[];regional=[]
  for r in races:
   if not isinstance(r.get('finish'),int) or not 1<=r['finish']<=3:continue
+  confirmed_result=local_result(r)
+  if confirmed_result:
+   confirmed.append(confirmed_result)
+   continue
   n=r.get('race_name','');g=re.search(r'\((G(?:III|II|I|[123])|Jpn(?:III|II|I|[123])|L|OP)\)',n)
   if not g:continue
-  grade=g[1];jurisdiction=canonical_racecourse(r.get('meeting'))[1]
+  grade=g[1]
   e={'date':r['race_date'],'race':n,'grade':grade,'finish':r['finish'],'source_url':r['race_url']}
-  if jurisdiction=='JRA' and r.get('surface') in ['芝','ダ'] and r['race_date']>='2007/01/01' and (grade.startswith('G') or grade=='L'):confirmed.append(e)
-  else:regional.append(e) # International/NAR designation requires race-year catalogue review.
+  regional.append(e)  # Keep other dated designations for manual review.
  return confirmed,regional
 
 def run(args):

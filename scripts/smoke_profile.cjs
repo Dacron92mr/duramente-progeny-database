@@ -72,8 +72,12 @@ const path = require('node:path');
       assert(await news.getByRole('heading',{name:'相关新闻'}).isVisible());
       const races = await page.locator('#profile-racing').boundingBox();
       const headlines = await news.boundingBox();
+      const breeding = await page.locator('#profile-breeding').boundingBox();
+      assert(breeding.y + breeding.height <= races.y);
+      assert.deepEqual(await page.locator('.profile-sections a').evaluateAll(links=>links.map(a=>a.hash)),
+        await page.locator('.profile-columns .profile-section').evaluateAll(rows=>rows.map(row=>'#'+row.id)));
       if (width > 390) {
-        assert(headlines.x >= races.x + races.width && Math.abs(headlines.y - races.y) < 1);
+        assert(headlines.x >= races.x + races.width && Math.abs(headlines.y - breeding.y) < 1);
       } else {
         assert(headlines.y >= races.y + races.height);
       }

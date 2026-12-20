@@ -3103,7 +3103,11 @@ body.drawer-open {
 .profile-section .profile-explore { min-height: 24px; }
 .profile-explore:hover { text-decoration: underline; }
 .profile-siblings { list-style: none; margin: 0; padding: 0; }
-.profile-siblings li + li, .post-racing article + article { margin-top: 12px; }
+.profile-siblings li + li { margin-top: 12px; }
+.post-racing article header { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
+.post-racing article { margin-left: 4px; font-size: 14px; }
+.post-racing a { display: inline-flex; gap: 3px; align-items: center; margin-top: 4px; }
+.post-racing a .ui-icon { width: 13px; height: 13px; }
 .profile-siblings small, .post-racing small, .horse-news small { display: block; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .post-racing strong, .horse-news strong { display: block; margin-bottom: 4px; }
 .post-racing p, .horse-news p { margin: 5px 0; font-size: 14px; line-height: 1.65; }
@@ -4625,7 +4629,7 @@ select:not([multiple]):not([data-choice-model]) {
   .sc-stars:has(> :nth-child(7):last-child) > * { grid-column: span 3; }
   .sc-stars:has(> :nth-child(7):last-child) > :nth-child(-n+3) { grid-column: span 4; }
 }
-.sc-card { position: relative; padding: 19px 20px 15px; display: flex; flex-direction: column; }
+.sc-card { position: relative; scroll-margin-top: 88px; padding: 19px 20px 15px; display: flex; flex-direction: column; }
 .sc-top { justify-content: space-between; align-items: flex-start; }
 .sc-top > :last-child { flex: none; margin-top: 2px; }
 .sc-open, button.sc-row {
@@ -4639,6 +4643,10 @@ select:not([multiple]):not([data-choice-model]) {
 }
 .sc-open { padding: 0; min-height: 0; }
 .sc-open::after { position: absolute; inset: 0; content: ""; border-radius: 17px; }
+.sc-sex { white-space: nowrap; }
+.sc-stars .sc-top { min-height: 45px; }
+/* Use the whole-card keyboard halo only once, around the actual hit area. */
+:root .sc-open:focus-visible:not([tabindex="-1"]) { box-shadow: none !important; }
 .sc-open:focus-visible::after { box-shadow: var(--focus-ring); }
 .sc-name, .sc-name strong, .sc-name small { display: block; min-width: 0; }
 .sc-name strong { font-size: 16px; line-height: 1.5; font-weight: 600; transition: color .2s; }
@@ -4678,6 +4686,30 @@ select:not([multiple]):not([data-choice-model]) {
 .sc-card[data-role="university_equestrian"] { --role: light-dark(#3567a0, #93c0fa); }
 .sc-card[data-role="equestrian"] { --role: light-dark(#26755d, #82d5b9); }
 .sc-card[data-role="teaser"], .sc-card[data-role="ceremonial"] { --role: var(--gold); }
+/* The first timeline entry contains the full preview and its original link. */
+.sc-card:has(> .sc-history[open]) > :is(.sc-details, p, footer) { display: none; }
+.sc-grid:has(.sc-history[open]) { align-items: start; }
+.sc-history { position: relative; border-top: 1px solid var(--hairline); margin-top: 9px; font-size: 12px; }
+.sc-history summary { cursor: pointer; width: fit-content; padding-block: 10px 2px; font-weight: 550; color: var(--accent); }
+.sc-history ol { list-style: none; margin: 14px 0 0 4px; padding: 0; }
+.sc-history li, .post-racing article { position: relative; padding: 0 0 16px 16px; border-left: 1px solid var(--hairline); }
+.sc-history li:last-child, .post-racing article:last-child { padding-bottom: 0; border-color: transparent; }
+.sc-history li::before, .post-racing article::before {
+  content: ""; position: absolute; left: -4px; top: 7px; width: 7px; height: 7px;
+  border-radius: 50%; background: color-mix(in srgb, var(--muted) 50%, var(--panel));
+}
+.sc-history li:first-child::before, .post-racing article:first-of-type::before { background: var(--accent); }
+.sc-history li > div { color: var(--muted); margin-bottom: 4px; }
+.sc-history li p { margin-top: 4px; color: var(--ink); }
+.sc-breeding { display: grid; margin: 16px 0 0; gap: 9px; font-size: 13px; line-height: 1.55; }
+.sc-breeding div { display: grid; gap: 8px; grid-template-columns: auto minmax(0,1fr); align-items: baseline; }
+.sc-breeding dt, .sc-card .sc-note { color: var(--muted); font-size: 12px; }
+.sc-breeding dd { margin: 0; }
+.sc-breeding dd [lang] { display: inline-block; max-width: 100%; font-weight: 550; }
+.sc-notices { margin-top: 24px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.sc-notices button { display: flex; gap: 5px; align-items: center; font-size: 13px; height: auto; padding: 8px; }
+.sc-notices small { color: var(--muted); }
+.sc-notices .ui-icon { width: 14px; height: 14px; }
 .sc-directory label { position: relative; max-width: 100%; }
 .sc-directory label .ui-icon { position: absolute; left: 10px; color: var(--muted); width: 15px; }
 .sc-directory input { width: 222px; min-width: 0; padding-inline: 32px 9px; border-radius: 10px; font-size: 13px; }
@@ -4685,7 +4717,7 @@ select:not([multiple]):not([data-choice-model]) {
 .sc-list p { padding: 20px; text-align: center; color: var(--muted); }
 .sc-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0,.65fr) minmax(0,.85fr) minmax(0,1.25fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0,.55fr) minmax(0,1.05fr) minmax(0,1.45fr);
   align-items: center;
   width: 100%;
   padding: 10px 20px;
@@ -4696,7 +4728,7 @@ select:not([multiple]):not([data-choice-model]) {
 .sc-row .sc-name strong { font-size: 14px; }
 .sc-row .sc-name small { margin: 1px 0 0; }
 .sc-row small { font-size: 12px; color: var(--muted); }
-.sc-row :is(.sc-partner, .sc-counts) small { margin-left: 8px; }
+.sc-row :is(.sc-partner, .sc-foals) small { display: none; }
 .sc-list button.sc-row { border-radius: 0; border-top: 1px solid var(--hairline); }
 .sc-columns, .sc-pager { background: var(--panel-soft); color: var(--muted); font-size: 12px; }
 .sc-pager { padding: 10px 18px; }
@@ -4738,9 +4770,9 @@ select:not([multiple]):not([data-choice-model]) {
   .sc-row { grid-template-columns: minmax(0,1fr) auto; gap: 5px 8px; padding: 12px; }
   .sc-columns { display: none; }
   .sc-row > :nth-child(2) { justify-self: end; }
-  .sc-counts, .sc-partner { font-size: 12px; color: var(--muted); }
-  .sc-counts::before { content: "配种 / 产驹　"; }
-  .sc-partner { max-width: 40cqi; text-align: right; }
+  .sc-foals, .sc-partner { grid-column: 1 / -1; display: block; font-size: 12px; }
+  .sc-row :is(.sc-partner, .sc-foals) small { display: inline-block; margin-right: 9px; }
+  .sc-notices h3 { width: 100%; }
   .sc-pager { padding-inline: 10px; gap: 5px; }
   .sc-pager button { padding: 5px 8px; min-height: 36px; }
 }

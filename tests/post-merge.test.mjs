@@ -81,10 +81,10 @@ test('sibling cards rank wins before placings, preserve source links and hide in
  const originalOrder=sister.evidence.map(e=>e.source_url);
  const html=renderBlackType([sister],{note:'内部备注'});
  assert.deepEqual(sister.evidence.map(e=>e.source_url),originalOrder);
- const orderedRaces=['有馬記念', '宝塚記念', 'エリザベス女王杯', '東京新聞杯', 'ヴィクトリアマイル', '金鯱賞'];
+ const orderedRaces=['有馬記念', 'コックスプレート', '宝塚記念', 'エリザベス女王杯', '東京新聞杯', 'ヴィクトリアマイル', '金鯱賞'];
  const positions=orderedRaces.map(race=>html.indexOf(race));
  assert(positions.every((index,i)=>index>=0 && (!i || index>positions[i-1])));
- assert.equal(html.match(/class="finish first sibling-place"/g).length,5);
+ assert.equal(html.match(/class="finish first sibling-place"/g).length,6);
  assert(html.includes(catalog.definition_source));
  assert.doesNotMatch(html,/内部备注|同母名单|已核对赛绩|收录说明与来源/);
  assert.equal(renderBlackType([],{siblings_listed:3}),'');
@@ -161,4 +161,16 @@ test('aftercare dates and later starts determine the retirement label',()=>{
  vm.news=[];
  vm.sourceHorse.status='中央抹消';
  assert.equal(profileStatus(vm),'中央竞马登记已注销');
+});
+
+test('international G1 wins remain in view and catalogue names link to their own source', () => {
+ const dams=read('black_type_siblings.json').dams;
+ const love=dams['000a01179f'].find(row=>row.name==='ラヴズオンリーユー');
+ const first=renderBlackType([love]).split('<details')[0];
+ for (const name of ['クイーンエリザベスⅡ世カップ','香港カップ','ブリーダーズカップフィリー','優駿牝馬']) assert(first.includes(name),name);
+ const cathryn=dams['000a0137fc'].find(row=>row.name_en==='Cathryn Sophia');
+ const html=renderBlackType([cathryn]);
+ assert.match(html,/キャスリンソフィア[\s\S]*Cathryn Sophia[\s\S]*Kentucky Oaks/);
+ assert(html.includes(cathryn.identity_source));
+ assert(html.includes(cathryn.evidence[0].source_url));
 });

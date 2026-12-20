@@ -140,7 +140,8 @@
           "news_id": "rrc-14-2026-10-26",
           "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/D9_r8_kanagawa_result.pdf",
           "source_name": "全国乗馬倶楽部振興協会（RRC）",
-          "verified_at": "2026-12-06"
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian"
         }
       ],
       "category": "leading"
@@ -165,7 +166,8 @@
           "verified_at": "2026-12-06",
           "supporting_sources": [
             "https://intaiba-project.carrotclub.net/info.html?newsid=5377"
-          ]
+          ],
+          "event_kind": "aftercare_arrival"
         },
         {
           "role": "aftercare",
@@ -181,7 +183,8 @@
           "verified_at": "2026-12-06",
           "supporting_sources": [
             "https://intaiba-project.carrotclub.net/info.html?newsid=5713"
-          ]
+          ],
+          "event_kind": "death"
         }
       ],
       "category": "aftercare"
@@ -284,7 +287,8 @@
           "news_id": "rrc-27-2026-09-26",
           "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/J11_r8_hokkaido_result.pdf",
           "source_name": "全国乗馬倶楽部振興協会（RRC）",
-          "verified_at": "2026-12-06"
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian"
         }
       ],
       "category": "equestrian"
@@ -385,7 +389,8 @@
           "news_id": "archive-41-equestrian_result-2026-05-09",
           "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/D1_r8_shizuoka_result.pdf",
           "source_name": "全国乗馬倶楽部振興協会（RRC）· 官方成绩",
-          "verified_at": "2026-12-06"
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian_result"
         },
         {
           "role": "equestrian",
@@ -399,7 +404,8 @@
           "news_id": "rrc-41-2026-10-26",
           "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/D9_r8_kanagawa_result.pdf",
           "source_name": "全国乗馬倶楽部振興協会（RRC）",
-          "verified_at": "2026-12-06"
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian"
         }
       ],
       "category": "equestrian"
@@ -426,7 +432,8 @@
           "supporting_sources": [
             "https://www.northernfarm.jp/sale/mix/",
             "https://www.northernfarm-mixed-sale.jp/topicsdetail/?id=823"
-          ]
+          ],
+          "event_kind": "broodmare_sale"
         }
       ],
       "category": "broodmare"
@@ -464,7 +471,8 @@
           "supporting_sources": [
             "https://www.jra.go.jp/facilities/race/niigata/yuudouba/",
             "https://x.com/Liz_contrail_20/status/2131025898342412460"
-          ]
+          ],
+          "event_kind": "leading_debut"
         }
       ],
       "category": "leading"
@@ -516,7 +524,8 @@
             "https://x.com/MSpecialweek/status/2122815026486780084",
             "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102019106370%2FC3",
             "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud002019106342%2F92"
-          ]
+          ],
+          "event_kind": "riding_club_update"
         }
       ],
       "category": "equestrian"
@@ -633,7 +642,8 @@
           "news_id": "rrc-108-2026-04-29",
           "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/J4_r8_shiga_result3.pdf",
           "source_name": "全国乗馬倶楽部振興協会（RRC）",
-          "verified_at": "2026-12-06"
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian"
         }
       ],
       "category": "equestrian"
@@ -657,7 +667,8 @@
           "news_id": "rrc-139-2026-06-14",
           "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/D3_r8_fukuoka_result3.pdf",
           "source_name": "全国乗馬倶楽部振興協会（RRC）",
-          "verified_at": "2026-12-06"
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian"
         }
       ],
       "category": "equestrian"
@@ -683,7 +694,8 @@
           "supporting_sources": [
             "https://www.kansai-u.ac.jp/sports/activity/group/detail.php?c=00083",
             "https://www.jbis.or.jp/horse/0001341001/"
-          ]
+          ],
+          "event_kind": "riding_club_arrival_report"
         },
         {
           "role": "university_equestrian",
@@ -700,7 +712,8 @@
           "supporting_sources": [
             "https://x.com/kandai_uma/status/2064604804606009483",
             "https://x.com/kandai_uma/status/2119047101304963465"
-          ]
+          ],
+          "event_kind": "show_jumping_training"
         },
         {
           "role": "university_equestrian",
@@ -716,7 +729,8 @@
           "verified_at": "2026-12-06",
           "supporting_sources": [
             "https://x.com/kandai_uma/status/2064604804606009483"
-          ]
+          ],
+          "event_kind": "riding_club_update"
         },
         {
           "role": "university_equestrian",
@@ -753,7 +767,8 @@
           "news_id": "rrc-history-183-2025-08-31",
           "source_url": "https://jouba.nrca.or.jp/rrc/2025/assets/result/J8_r7_okayama_result.pdf",
           "source_name": "全国乗馬倶楽部振興協会（RRC）",
-          "verified_at": "2026-12-06"
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian_entry"
         }
       ],
       "category": "equestrian"
@@ -775,7 +790,8 @@
           "news_id": "chichibu-balle-neige-20251203",
           "source_url": "https://ameblo.jp/tweet-tweeties/entry-12949135577.html",
           "source_name": "ハニーちゃん · 参拜者现场记录",
-          "verified_at": "2026-12-06"
+          "verified_at": "2026-12-06",
+          "event_kind": "public_appearance"
         },
         {
           "role": "ceremonial",
@@ -794,7 +810,8 @@
             "https://www.chichibu-jinja.or.jp/saiten/",
             "https://navi.city.chichibu.lg.jp/wp/wp-content/uploads/2026/10/R8_yomatsuri_hanabi.pdf",
             "https://www.keiba.go.jp/KeibaWeb/DataRoom/HorseMarkInfo?k_lineageLoginCode=30005407756"
-          ]
+          ],
+          "event_kind": "post_racing_appearance"
         }
       ],
       "category": "ceremonial"
@@ -816,7 +833,8 @@
           "news_id": "archive-245-retirement_plan-2022-07-09",
           "source_url": "https://banusy.dmm.com/service/benefit/newsletter/2022/20220714/",
           "source_name": "DMMバヌーシー · 马主会报",
-          "verified_at": "2026-12-06"
+          "verified_at": "2026-12-06",
+          "event_kind": "retirement_plan"
         }
       ],
       "category": "equestrian"
@@ -842,7 +860,8 @@
           "supporting_sources": [
             "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102020103420%2F56",
             "https://taw.or.jp/business/"
-          ]
+          ],
+          "event_kind": "retraining_arrival_report"
         }
       ],
       "category": "equestrian"
@@ -869,7 +888,8 @@
           "supporting_sources": [
             "https://www.northernfarm.jp/sale/mix/",
             "https://www.northernfarm-mixed-sale.jp/topicsdetail/?id=823"
-          ]
+          ],
+          "event_kind": "broodmare_sale"
         }
       ],
       "category": "broodmare"
@@ -922,7 +942,8 @@
           "news_id": "rrc-278-2026-09-26",
           "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/J11_r8_hokkaido_result.pdf",
           "source_name": "全国乗馬倶楽部振興協会（RRC）",
-          "verified_at": "2026-12-06"
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian"
         }
       ],
       "category": "equestrian"
@@ -945,7 +966,8 @@
           "source_name": "日刊スポーツ · 栗东训练中心注销名单（2026-05-11）",
           "verified_at": "2026-12-06",
           "news_id": "jra-campidoglio-riding-shiga-2026",
-          "date_kind": "publication"
+          "date_kind": "publication",
+          "event_kind": "retirement_destination"
         }
       ],
       "category": "equestrian"
@@ -971,7 +993,8 @@
           "supporting_sources": [
             "https://www.thoroughbret.org/retraininghorse/graduated/horse158.html",
             "https://horse-therapy-net.jp/horse/"
-          ]
+          ],
+          "event_kind": "therapy_horse_update"
         },
         {
           "role": "university_equestrian",
@@ -988,7 +1011,8 @@
           "verified_at": "2026-12-06",
           "supporting_sources": [
             "https://x.com/thoroughb_ret/status/1801811869369270679"
-          ]
+          ],
+          "event_kind": "riding_club_update"
         }
       ],
       "category": "university_equestrian"
@@ -1011,7 +1035,8 @@
           "news_id": "rrc-307-2026-04-29",
           "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/J4_r8_shiga_result3.pdf",
           "source_name": "全国乗馬倶楽部振興協会（RRC）",
-          "verified_at": "2026-12-06"
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian"
         }
       ],
       "category": "equestrian"
@@ -1038,7 +1063,8 @@
             "https://www.nitech.ac.jp/campus/student/club/horsemanship.html",
             "https://app.jra.jp/JRADB/accessU.html?CNAME=sj01ude102020105841%2F00",
             "https://x.com/nit_horse/status/2042225727672885572"
-          ]
+          ],
+          "event_kind": "riding_club_arrival"
         },
         {
           "role": "university_equestrian",
@@ -1056,7 +1082,8 @@
           "supporting_sources": [
             "https://www.nitech.ac.jp/campus/student/club/horsemanship.html",
             "https://jodhpurs.jp/contents/blog/20261011-32955/"
-          ]
+          ],
+          "event_kind": "equestrian_result"
         }
       ],
       "category": "university_equestrian"
@@ -1124,7 +1151,8 @@
           "supporting_sources": [
             "https://jouba.nrca.or.jp/horse-list.html",
             "https://www.jbis.or.jp/horse/0001266604/"
-          ]
+          ],
+          "event_kind": "riding_roster_observation"
         },
         {
           "role": "riding",
@@ -1140,7 +1168,8 @@
           "verified_at": "2026-12-06",
           "supporting_sources": [
             "https://jouba.nrca.or.jp/assets/pdf/horse-list/12tokai.pdf"
-          ]
+          ],
+          "event_kind": "riding_club_update"
         }
       ],
       "category": "equestrian"
@@ -1176,7 +1205,8 @@
           "news_id": "rrc-history-591-2024-09-28",
           "source_url": "https://jouba.nrca.or.jp/rrc/2024/assets/result/J11_D7_r6_hokkaido_result.pdf",
           "source_name": "全国乗馬倶楽部振興協会（RRC）",
-          "verified_at": "2026-12-06"
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian_career"
         }
       ],
       "category": "equestrian"
@@ -1202,7 +1232,8 @@
           "supporting_sources": [
             "https://jouba.nrca.or.jp/horse-list.html",
             "https://www.jbis.or.jp/horse/0001313106/"
-          ]
+          ],
+          "event_kind": "riding_roster_observation"
         }
       ],
       "category": "equestrian"
@@ -1253,7 +1284,8 @@
           "news_id": "rrc-history-631-2024-07-07",
           "source_url": "https://jouba.nrca.or.jp/rrc/2024/assets/result/J7_r6_hyogo_result.pdf",
           "source_name": "全国乗馬倶楽部振興協会（RRC）",
-          "verified_at": "2026-12-06"
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian_career"
         }
       ],
       "category": "equestrian"
@@ -1289,7 +1321,8 @@
           "news_id": "rrc-677-2026-04-04",
           "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/J1_r8_shizuoka_result.pdf",
           "source_name": "全国乗馬倶楽部振興協会（RRC）",
-          "verified_at": "2026-12-06"
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian"
         }
       ],
       "category": "equestrian"
@@ -1324,7 +1357,8 @@
           "news_id": "rrc-689-2026-07-12",
           "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/E1_r8_ibaraki_result.pdf",
           "source_name": "全国乗馬倶楽部振興協会（RRC）",
-          "verified_at": "2026-12-06"
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian"
         },
         {
           "role": "riding",
@@ -1341,7 +1375,8 @@
           "verified_at": "2026-12-06",
           "supporting_sources": [
             "https://jouba.nrca.or.jp/rrc/2026/assets/result/E1_r8_ibaraki_result.pdf"
-          ]
+          ],
+          "event_kind": "riding_club_update"
         },
         {
           "role": "riding",
@@ -1408,7 +1443,8 @@
           "news_id": "rrc-699-2026-08-30",
           "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/J7_r8_okayama_result.pdf",
           "source_name": "全国乗馬倶楽部振興協会（RRC）",
-          "verified_at": "2026-12-06"
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian"
         }
       ],
       "category": "equestrian"
@@ -1448,7 +1484,8 @@
           "news_id": "archive-709-equestrian_result-2026-09-13",
           "source_url": "https://jouba.nrca.or.jp/rrc/2026/assets/result/E3_r8_aichi_result.pdf",
           "source_name": "全国乗馬倶楽部振興協会（RRC）· 官方成绩",
-          "verified_at": "2026-12-06"
+          "verified_at": "2026-12-06",
+          "event_kind": "equestrian_result"
         },
         {
           "role": "university_equestrian",
@@ -1466,7 +1503,8 @@
           "verified_at": "2026-12-06",
           "supporting_sources": [
             "https://jouba.nrca.or.jp/rrc/2026/assets/result/E3_r8_aichi_result.pdf"
-          ]
+          ],
+          "event_kind": "equestrian_entry"
         },
         {
           "role": "university_equestrian",

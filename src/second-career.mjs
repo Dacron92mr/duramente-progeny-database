@@ -1,4 +1,4 @@
-import { careerLabels, careerOf, verifiedCareer } from './career-categories.mjs';
+import { careerLabels, careerOf, careerTimeline, verifiedCareer } from './career-categories.mjs';
 import { horseSearchRank, normalizeSearch } from './filtering.mjs';
 import { escapeHtml as html, uiValue } from './format.mjs';
 import { icon } from './icons.mjs';
@@ -19,8 +19,7 @@ export function secondCareerRoster(horses, catalog, summaries) {
     const role = careerOf(horse, record);
     if (!byRole[role]) continue;
     const stats = summaries[horse.id];
-    const events = [...(record?.events || [])].sort((a,b) => b.date.localeCompare(a.date) ||
-      Number(b.status === 'confirmed') - Number(a.status === 'confirmed'));
+    const events = careerTimeline(record?.events);
     byRole[role].push({horse, role, record, events, stats: stats?.netkeiba_id === horse.netkeiba_id ? stats : {}});
   }
   byRole.stallion.sort((a,b) => a.horse.id - b.horse.id);
@@ -28,13 +27,16 @@ export function secondCareerRoster(horses, catalog, summaries) {
   const stars = byRole.broodmare.filter(row => rank(row.horse) <= 3 &&
     (row.stats.covers || row.stats.foals || row.stats.report)).slice(0,8);
   const outside = jobs.flatMap(key => byRole[key].sort((a,b) => b.events[0].date.localeCompare(a.events[0].date)));
-  return {byRole, outside, stars};
+  // Announcements and auction results do not imply a recorded covering.
+  const registered = byRole.broodmare.filter(row => row.horse.breeding_role === 'Progeny Record');
+  const notices = byRole.broodmare.filter(row => row.horse.breeding_role !== 'Progeny Record');
+  return {byRole, outside, stars, registered, notices};
 }
 
 export function marePage(rows, query, requested = 1) {
   const q = normalizeSearch(query);
   const matches = q ? rows.filter(({horse,stats}) => horseSearchRank(horse, q) < 3 ||
-    normalizeSearch(stats.partner).includes(q)) : rows;
+    [stats.partner, stats.foal_sire].some(name => normalizeSearch(name).includes(q))) : rows;
   const pages = Math.max(1, Math.ceil(matches.length / pageSize));
   const page = Math.min(pages, Math.max(1, requested));
   return {page, pages, total: matches.length, rows: matches.slice((page - 1) * pageSize, page * pageSize)};
@@ -62,11 +64,11 @@ function time(event) {
 }
 
 // The name button stretches across the card. Source links remain distinct keyboard targets.
-function card(row, content, footer, tag = badge(row)) {
+function card(row, content, footer, tag = badge(row), history = '') {
   return `<article class="sc-card" data-role="${row.role}">
     <div class="sc-top"><button type="button" class="sc-open" data-career-horse="${row.horse.id}">${identity(row, row.role === 'stallion')}</button>${tag}</div>
     ${content}
-    <footer>${footer}</footer>
+    <footer>${footer}</footer>${history}
   </article>`;
 }
 
@@ -87,14 +89,24 @@ function stallionCard(row) {
     story ? `${time(story)}<span>${feeNotice && feeNotice.source_url !== story?.source_url ? source(feeNotice, '配种费') : ''}${source(story)}</span>` : '');
 }
 
-function jobCard(row) {
+function historyPanel(events) {
+  if (events.length < 2) return '';
+  return `<details class="sc-history"><summary>全部 ${events.length} 条履历</summary>
+    <ol>${events.map(e => `<li><div>${time(e)}${e.status === 'announced' ? ' · 已公布计划' : ''}${source(e)}</div>
+      ${e.competition_name ? `<small>马术名 · ${html(e.competition_name)}</small> ` : ''}
+      ${e.competition ? `<strong>${html(e.competition)}</strong>` : ''}
+      <p>${html(e.summary)}</p></li>`).join('')}</ol></details>`;
+}
+
+export function jobCard(row) {
   const {role, events} = row;
   const event = events[0];
+  const reporter = row.record.events.find(e => e.organization_relation === 'reported_by' && e.organization);
   const official = events.find(e => e.organization && e.organization_relation !== 'reported_by');
   const venue = role === 'leading' ? [events.find(e => e.role === 'leading' && e.location?.includes('赛马场'))?.location, official?.organization]
     : [official?.organization || event.organization || event.location];
-  if (role === 'university_equestrian' && event.organization_relation === 'reported_by') {
-    venue.unshift(event.organization + ' 分享');
+  if (role === 'university_equestrian' && reporter) {
+    venue.unshift(reporter.organization + ' 分享');
   }
   const names = [...new Set(events.map(e => e.competition_name).filter(Boolean))];
   const competition = events.find(e => e.competition)?.competition;
@@ -103,27 +115,48 @@ function jobCard(row) {
   return card(row, `<div class="sc-position">${html(venue.filter(Boolean).join(' · ') || '骑乘近况')}</div>
     ${detail.length ? `<small class="sc-details">${html(detail.join(' · '))}</small>` : ''}
     <p>${html(event.summary)}</p>`, time(event) + source(event),
-    `<span class="sc-role">${html(label)}</span>`);
+    `<span class="sc-role">${html(label)}</span>`, historyPanel(events));
 }
 
-function starCard(row) {
+function foalDescription(s) {
+  const sex = ({'♂':'牡驹','♀':'牝驹','牡':'牡驹','牝':'牝驹'})[s.foal_sex] || '幼驹';
+  const father = s.foal_sire ? `父 <span lang="ja">${html(s.foal_sire)}</span><span class="sc-sex">（${sex}）</span>` : sex;
+  return father + (s.neonatal_loss ? ' · 出生后不久离世' : '');
+}
+
+function latestCover(s) {
+  return s.partner ? `${s.year} 年 · <span lang="ja">${html(s.partner)}</span>` : '首季配种记录待更新';
+}
+
+export function starCard(row) {
   const s = row.stats;
-  const sex = ({'♂':'牡驹','♀':'牝驹','牡':'牡驹','牝':'牝驹'})[s.foal_sex] || '小马';
-  const report = s.foal_year ? `${s.foal_year} 年诞下${s.foal_sire}的${sex}${s.neonatal_loss ? '，出生后不久离世' : ''}。` : s.report;
-  return card(row, `${s.partner ? `<div class="sc-position">${s.year} 年配种 · <span lang="ja">${html(s.partner)}</span></div>` : ''}
-    ${report ? `<p>${html(report)}</p>` : ''}`,
-    `<span>${s.covers ? `配种 ${s.covers} 次 · 产驹 ${s.foals} 匹` : '牧场近况'}</span>${s.source ? source({source_url:s.source,source_name:'牧场消息'}) : icon('arrow-right')}`);
+  const arrival = s.placement_farm && !s.partner
+    ? `<div><dt>入繁牧场</dt><dd>${s.placement_year} 年入驻${html(s.placement_farm)}</dd></div>` : '';
+  const birth = s.foal_year
+    ? `<div><dt>最新生产</dt><dd>${s.foal_year} 年 · ${foalDescription(s)}</dd></div>` : '';
+  const placement = s.placement_source ? source({source_url:s.placement_source,source_name:'JRA'},'JRA') : '';
+  return card(row, `<dl class="sc-breeding">${arrival}${birth}
+    <div><dt>最新配种</dt><dd>${latestCover(s)}</dd></div></dl>
+    ${s.report ? `<p class="sc-note">${html(s.report)}</p>` : ''}`,
+    `<span>${s.foals ? `已产 ${s.foals} 匹` : '尚无产驹记录'}</span>
+    <span>${placement}${s.source ? source({source_url:s.source,source_name:'牧场消息'},'牧场') : icon('arrow-right')}</span>`);
 }
 
-function mareRow(row) {
-  const {horse,stats:s,events} = row;
+export function mareRow(row) {
+  const {horse,stats:s} = row;
   const status = ({'死亡':'已故','輸出':'已出口','転売不明':'结束登记','用途変更':'已转用途'})[s.closed];
-  const counts = s.covers || s.foals ? `${s.covers} 次 / ${s.foals} 匹` : events[0]?.status === 'announced' ?
-    '已公布计划' : events[0]?.role === 'broodmare_sale' ? '繁殖拍卖成交' : '已登记';
-  const partner = s.partner ? `<span lang="ja">${html(s.partner)}</span><small>${s.year}</small>` : '—';
+  const birth = s.foals ? `已产 ${s.foals} 匹 · ${foalDescription(s)}` : '尚无产驹记录';
   return `<button type="button" class="sc-row" data-career-horse="${horse.id}">${identity(row)}
-    <span>${badge(row)}</span><span class="sc-counts">${html(counts)}${status ? `<small>${html(status)}</small>` : ''}</span>
-    <span class="sc-partner">${partner}</span></button>`;
+    <span>${badge(row)}</span>
+    <span class="sc-partner"><small>最新配种</small>${latestCover(s)}</span>
+    <span class="sc-foals"><small>产驹记录</small>${birth}${status ? ` · ${status}` : ''}</span></button>`;
+}
+
+function breedingNotices(rows) {
+  if (!rows.length) return '';
+  return `<aside class="sc-notices"><h3>入繁消息与拍卖</h3>${rows.map(({horse,events}) =>
+    `<button type="button" data-career-horse="${horse.id}"><span lang="ja">${html(horse.name)}</span>
+      <small>${events[0]?.role === 'broodmare_sale' ? '拍卖成交' : '去向公布'}</small>${icon('arrow-right')}</button>`).join('')}</aside>`;
 }
 
 function scrollToSection(node) {
@@ -131,7 +164,7 @@ function scrollToSection(node) {
 }
 
 export function mountSecondCareer(root, {horses,catalog,summaries,openHorse}) {
-  const {byRole, outside, stars} = secondCareerRoster(horses, catalog, summaries);
+  const {byRole, outside, stars, registered, notices} = secondCareerRoster(horses, catalog, summaries);
   const counts = groups.filter(key => byRole[key].length).map(key => `<button type="button" data-career-group="${key}">
     <strong>${byRole[key].length}</strong><span>${careerLabels[key]}</span></button>`);
   const options = [['all','全部'], ...jobs.filter(key => byRole[key].length).map(key => [key,shortRole[key] || careerLabels[key]])];
@@ -148,10 +181,11 @@ export function mountSecondCareer(root, {horses,catalog,summaries,openHorse}) {
       <div class="sc-directory"><div class="sc-heading"><h3>全部繁殖牝马名录</h3>
         <label>${icon('search')}<input type="search" aria-label="搜索繁殖牝马或配种对象" placeholder="马名、花名或配种对象" autocomplete="off"></label></div>
         <div class="sc-list"><div class="sc-row sc-columns" aria-hidden="true"><span>马名</span><span>最高成就</span>
-          <span>配种 / 产驹</span><span>最近配种对象</span></div><div data-mares></div>
+          <span>最新配种</span><span>产驹记录</span></div><div data-mares></div>
           <div class="sc-pager"><span role="status" aria-live="polite"></span>
             <button type="button" data-page="-1">上一页</button><button type="button" data-page="1">下一页</button></div>
         </div></div>
+      ${breedingNotices(notices)}
     </section>`;
 
   const role = root.querySelector('#secondRole');
@@ -166,7 +200,7 @@ export function mountSecondCareer(root, {horses,catalog,summaries,openHorse}) {
     jobsGrid.innerHTML = (key === 'all' ? outside : byRole[key]).map(jobCard).join('');
   }
   function showMares(n) {
-    const result = marePage(byRole.broodmare, query.value, n);
+    const result = marePage(registered, query.value, n);
     page = result.page;
     directory.querySelector('[data-mares]').innerHTML = result.rows.map(mareRow).join('') || '<p>没有找到匹配的繁殖牝马</p>';
     pager.querySelector('[role=status]').textContent = `${result.total} 匹 · 第 ${page} / ${result.pages} 页`;

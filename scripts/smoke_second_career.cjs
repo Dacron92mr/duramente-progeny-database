@@ -25,7 +25,7 @@ async function check(browser, width, theme) {
   const shot = async (name, anchor) => {
     if (anchor) await anchor.evaluate(el => el.scrollIntoView({block:'start', behavior:'instant'}));
     await page.waitForTimeout(330);
-    const broken = await page.evaluate(() => [...document.querySelectorAll('html,.sc-overview,.sc-grid,.sc-card,.sc-top,.sc-row,.sc-heading,#secondRole,.sc-directory,.sc-source')]
+    const broken = await page.evaluate(() => [...document.querySelectorAll('html,.sc-overview,.sc-grid,.sc-card,.sc-top,.sc-row,.sc-heading,#secondRole,.sc-directory,.sc-source,.sibling-card,.sibling-race,.sibling-result')]
       .filter(el => el.clientWidth && el.scrollWidth > el.clientWidth + 2).map(el=>el.className || el.id || el.tagName));
     assert.deepEqual(broken,[],name + ' overflow ' + broken.join(' '));
     await page.screenshot({path:prefix + name + '.png'});
@@ -72,10 +72,41 @@ async function check(browser, width, theme) {
       assert.equal(await jobs.locator('.sc-card').count(), count);
     }
     await host.locator('#secondRole button[value="all"]').click();
+    const rose = jobs.locator('.sc-card:has([data-career-horse="689"])');
+    assert.match(await rose.innerText(),/盛装舞步和场地障碍/);
+    await rose.locator('summary').click();
+    assert.equal(await rose.locator('li:visible').count(),2);
+    assert.equal((await rose.innerText()).split('盛装舞步和场地障碍').length,2);
+    await shot('timeline',rose);
+    await rose.locator('summary').click();
+    for (const id of [689,17,278,20,2]) {
+      await clickHorse(id);
+      const drawer = page.locator('#drawer.open');
+      const first = id === 2 || id === 20 ? 'profile-breeding' : 'profile-career';
+      await drawer.locator('#'+first).waitFor();
+      assert.equal(await drawer.locator('.profile-reading-column > section').first().getAttribute('id'),first);
+      const nav = await drawer.locator('.profile-sections a').evaluateAll(links=>links.map(a=>a.hash));
+      assert(nav.indexOf('#'+first)>0 && nav.indexOf('#'+first)<nav.indexOf('#profile-racing'));
+      if (id===20) {
+        assert.match(await drawer.locator('.breeding-years').innerText(),/入驻白老牧场[\s\S]*首季配种/);
+        assert.equal(await drawer.locator('.stud-profile > a.season-source').getAttribute('href'),'https://x.com/shiraoifarm/status/2099052968498860142');
+      }
+      if (id===689) {
+        assert.equal(await drawer.locator('.post-racing article').count(),2);
+        assert.doesNotMatch(await drawer.locator('.post-racing').innerText(), /插秧|大小姐/);
+        assert.match(await drawer.locator('#profile-news').innerText(), /插秧|大小姐/);
+      }
+      await drawer.locator('a[href="#'+first+'"]').click();
+      await shot('profile-'+id);
+      await close();
+    }
     await shot('jobs',jobs);
     await shot('mares',host.locator('#secondMares'));
     const rows = host.locator('[data-mares] button');
     assert.equal(await rows.count(),20);
+    assert.match(await host.locator('.sc-pager').innerText(),/226 匹/);
+    assert.match(await host.locator('.sc-stars').innerText(),/首季配种记录待更新/);
+    assert.equal(await rows.first().locator(':scope > span').count(),4);
     await host.locator('[data-page="1"]').click();
     assert.match(await host.locator('.sc-pager').textContent(),/第 2 \//);
     await page.waitForTimeout(850);
@@ -87,6 +118,8 @@ async function check(browser, width, theme) {
     assert.match(await page.locator('#drawerTitle').innerText(), /アイコンテーラー/);
     await close();
     await page.goto(base);
+    // Wait for data and event binding before invoking the native popover in WebKit.
+    await page.locator('#horseRows [data-id]').first().waitFor({state:'attached'});
     await page.locator('#filterOpen').click();
     await page.locator('#breeding').selectOption('university_equestrian');
     await page.waitForFunction(n => document.querySelectorAll('#horseRows [data-id]').length === n &&
@@ -101,6 +134,16 @@ async function check(browser, width, theme) {
         assert.equal(await page.locator('#horseRows [data-id]').count(), Math.min(n,50));
         assert.match(await page.locator('#resultCount').textContent(),new RegExp(String(n)));
       }
+    }
+    for (const [id, name, win] of [[63,'Cathryn Sophia','Kentucky Oaks'],[88,'ラヴズオンリーユー','香港カップ'],[45,'リスグラシュー','コックスプレート']]) {
+      await page.goto(base+'?horse='+id+'&profile=full');
+      const card = page.locator('#drawer.open .black-type-siblings .sibling-card').filter({hasText:name}).first();
+      await card.waitFor();
+      const race = card.locator('.sibling-result:visible').filter({hasText:win});
+      assert.match(await race.innerText(), /第1名/);
+      assert.match(await race.locator('.sibling-race > a').getAttribute('href'), /^https:\/\//);
+      if (id===88) assert.equal(await card.locator('.sibling-result:visible .sibling-place.first').count(),4);
+      await shot('siblings-'+id,card);
     }
     await page.goto(base+'updates.html');
     assert.equal(await page.locator('.main-nav a[title="第二马生"]').getAttribute('href'),'./?view=second-career');

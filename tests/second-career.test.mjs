@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { careerLabels, withCareers } from '../src/career-categories.mjs';
-import { secondCareerRoster, marePage } from '../src/second-career.mjs';
+import { secondCareerRoster, marePage, jobCard, starCard, mareRow } from '../src/second-career.mjs';
 import { filterAndSortHorses } from '../src/filtering.mjs';
 import { createRouter } from '../src/router.mjs';
 import { state as defaults } from '../src/state.mjs';
@@ -10,7 +10,7 @@ import { commandIndex, commandResults } from '../src/command-palette.mjs';
 
 const read = file => JSON.parse(fs.readFileSync(new URL('../data/' + file + '.json',import.meta.url)));
 const horses = read('horses'), catalog = read('post_racing_careers'), summaries = read('second_careers');
-const {byRole, outside, stars} = secondCareerRoster(horses, catalog, summaries);
+const {byRole, outside, stars, registered, notices} = secondCareerRoster(horses, catalog, summaries);
 const population = withCareers(horses, catalog);
 const filtered = breeding => filterAndSortHorses(population, new URLSearchParams({breeding}));
 const ids = rows => rows.map(r => r.horse.id).sort((a,b)=>a-b);
@@ -66,10 +66,13 @@ test('wrong identity, stray references, or a missing index cannot attach another
 });
 
 test('a complete, nonrepeating directory pages 20 at a time and matches names and mates', () => {
-  const rows = byRole.broodmare;
+  assert.deepEqual(ids(notices), [24, 49, 272]);
+  assert.equal(registered.length, 226);
+  assert.deepEqual(ids([...registered,...notices]),ids(byRole.broodmare));
+  const rows = registered;
   const first = marePage(rows, ''), last = marePage(rows, '', 100);
   assert.equal(first.rows.length,20);
-  assert.equal(last.rows.length,9);
+  assert.equal(last.rows.length,6);
   const pages = Array.from({length:first.pages}, (_,i) => marePage(rows,'',i+1).rows);
   assert.deepEqual(ids(pages.flat()),ids(rows));
   assert.equal(marePage(rows,'ｉＫＵＮ',6).rows[0].horse.id,8);
@@ -92,4 +95,32 @@ test('direct, command-palette and legacy breeding links resolve to the same dest
   params.search = '?breeding=university_equestrian';
   router.readUrlState();
   assert.match(router.urlForState(),/breeding=university_equestrian/);
+});
+
+test('the latest competition leads and the timeline keeps formal milestones and their sources', () => {
+  const job = id => outside.find(row => row.horse.id === id);
+  const horse = job(689);
+  const card = jobCard(horse);
+  assert.deepEqual(horse.events.map(e => e.date), ['2026-07-12', '2025-04-20']);
+  assert.match(card, /盛装舞步和场地障碍[\s\S]*全部 2 条履历[\s\S]*并列第26名/);
+  assert.doesNotMatch(card,/插秧|吃草料/);
+  for (const e of horse.events) assert.ok(card.includes(e.source_url));
+  assert.match(jobCard(job(170)),/110 厘米/);
+  assert.match(jobCard(job(584)),/乘用马名册/);
+  assert.match(jobCard(job(84)),/骑乘/);
+  assert.doesNotMatch(jobCard(job(84)),/全部 1 条/);
+  assert.match(jobCard(job(305)),/冈山理科大学今治校区马术部 分享/);
+  assert.match(jobCard(job(709)),/全部 4 条履历/);
+});
+
+test('latest birth and latest covering never swap years, sire or sex', () => {
+  const star = id => stars.find(row => row.horse.id === id);
+  const html = starCard(star(2));
+  assert.match(html,/最新生产.*2026 年 · 父 .*エピファネイア.*牡驹/);
+  assert.match(html,/最新配种.*2026 年 · .*キタサンブラック/);
+  assert.match(starCard(star(8)),/エピファネイア.*牝驹/);
+  assert.match(starCard(star(20)),/2026 年入驻白老牧场[\s\S]*首季配种记录待更新/);
+  assert.doesNotMatch(starCard(star(20)), /最新生产|undefined|已产 0/);
+  assert.match(mareRow(star(2)),/最新配种.*キタサンブラック[\s\S]*产驹记录.*已产 1 匹.*エピファネイア.*牡驹/);
+  for (const row of registered) assert.doesNotMatch(mareRow(row),/undefined|null|次 \/ /);
 });

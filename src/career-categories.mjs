@@ -26,3 +26,12 @@ export function careerOf(horse, entry) {
 export function withCareers(horses, catalog) {
   return horses.map(horse => ({...horse, second_career: careerOf(horse, verifiedCareer(horse, catalog))}));
 }
+
+// A social update can corroborate a placement without being a career change.
+const dailyKinds = new Set(['reported_update', 'riding_club_update', 'broodmare_update']);
+export function careerTimeline(events = []) {
+  const sorted = [...events].sort((a,b) => b.date.localeCompare(a.date) ||
+    Number(b.status === 'confirmed') - Number(a.status === 'confirmed'));
+  const milestones = sorted.filter(e => !dailyKinds.has(e.event_kind));
+  return milestones.length ? milestones : sorted.slice(0, 1);
+}

@@ -65,6 +65,12 @@ export function renderBreedingYears(profile) {
     (foal?.note ? row('生产记录',recordText(foal.note)) : '');
    seasons.push({year:cover.cover_year, html:season(cover.cover_year,'配种年度',cover.stallion_name && `配种对象 · ${cover.stallion_name}`,details)});
   }
+  const placement = profile.news?.find(n => n.placement_year && n.placement_farm && /^https:\/\//.test(n.placement_source));
+  if (placement && !seasons.length && !foals.length) {
+   const {placement_year:year, placement_farm:farm, placement_source:url} = placement;
+   const link = `<a class="season-source" data-link-purpose="source" href="${h(url)}" target="_blank" rel="noreferrer">JRA ${icon('external')}</a>`;
+   seasons.push({year, html:season(year,'入繁',`入驻${farm}`,row('首季配种','记录待更新'),link)});
+  }
   // A production report may exist independently of a covering, even for the same mare and year.
   for (const foal of foals) {
    if (paired.has(foal)) continue;

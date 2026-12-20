@@ -1,3 +1,4 @@
+import { careerTimeline } from './career-categories.mjs';
 import { bindRaceHistory } from './race-history.mjs';
 import { sourceCredit, syncTime, xPost } from './news-source.mjs';
 import { submissionButton } from './news-submission.mjs';
@@ -193,7 +194,21 @@ export function renderPostRacing(events=[]) {
     university_equestrian:'大学马术部', therapy:'马辅助治疗', entry:'马术报名',
     aftercare:'退役安养', ceremonial:'祭典御神马', retraining:'再调教',
     planned_teaser:'预定转为试情马',stallion_transition:'退役 · 种牡马去向已公布',leading:'诱导马',riding:'乘马',equestrian:'马术竞赛马',planned_riding:'预定转为乘马'};
-  return `<section class="profile-group post-racing"><h4>退役后去向</h4>${[...events].sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<article><strong>${roles[e.role]||'退役后记录'}</strong><small>${html(e.date)} · ${e.status==='announced'?'已公布计划':'已确认'}</small><p>${html(e.summary)}</p>${e.organization?`<small>${({reported_by:'分享',buyer:'买方'})[e.organization_relation] || '机构'} · ${html(e.organization)}</small>`:''}${e.location?`<small>地点 · ${html(e.location)}</small>`:''}<a data-link-purpose="source" href="${html(e.source_url)}" target="_blank" rel="noopener noreferrer">${html(e.source_name)} ${icon('external')}</a></article>`).join('')}</section>`;
+  const entries = events.map(e => {
+    const date = e.date_kind === 'publication' ? '发布于 ' : '';
+    const organization = ({reported_by:'分享', buyer:'买方'})[e.organization_relation] || '机构';
+    const extra = [e.competition_name && '马术名 · ' + e.competition_name,
+      e.organization && organization + ' · ' + e.organization, e.location].filter(Boolean);
+    return `<article>
+      <header><strong>${roles[e.role] || '退役后记录'}</strong>
+        <small>${date}<time datetime="${html(e.date)}">${html(e.date)}</time> · ${e.status==='announced'?'已公布计划':'已确认'}</small></header>
+      ${e.competition ? `<small>${html(e.competition)}</small>` : ''}
+      <p>${html(e.summary)}</p>
+      ${extra.length ? `<small>${html(extra.join('　'))}</small>` : ''}
+      <a data-link-purpose="source" href="${html(e.source_url)}" target="_blank" rel="noopener noreferrer">${html(e.source_name)} ${icon('external')}</a>
+    </article>`;
+  });
+  return `<section class="profile-section post-racing" id="profile-career" data-section="career"><h3>退役后去向</h3>${entries.join('')}</section>`;
 }
 function siblingLink(sibling) {
   const name = html(sibling.name);
@@ -214,14 +229,14 @@ function compareSiblingRaces(a, b) {
 function siblingRace(record) {
   const name = record.race.replace(/[（(](?:(?:G|Jpn)(?:III|II|I|[123])|LR?)[）)]$/, '');
   const grade = record.catalogue_designation || record.grade;
-  const designation = record.designation_source
-    ? `<a class="sibling-source" href="${html(record.designation_source)}" data-link-purpose="source" target="_blank" rel="noreferrer">国际编目 ${html(grade)} ${icon('external')}</a>`
+  const designation = record.designation_source && record.designation_source !== record.source_url
+    ? `<a class="sibling-source" href="${html(record.designation_source)}" data-link-purpose="source" target="_blank" rel="noreferrer">分级依据 ${html(grade)} ${icon('external')}</a>`
     : '';
   return `<div class="sibling-result">
     <span class="sibling-grade">${gradePill(record.grade)}</span>
     <div class="sibling-race">
       <a href="${html(record.source_url)}" data-link-purpose="source" target="_blank" rel="noreferrer">${html(name)} ${icon('external')}</a>
-      <div class="sibling-race-date"><time datetime="${dateKey(record.date)}">${html(record.date)}</time>${designation}</div>
+      <div class="sibling-race-date"><time datetime="${dateKey(record.date)}">${html(record.date)}</time>${record.country ? `<span>${html(record.country)}</span>` : ''}${designation}</div>
     </div>
     ${finishBadge(record.finish, `第${record.finish}名`, 'sibling-place')}
   </div>`;
@@ -229,10 +244,12 @@ function siblingRace(record) {
 
 function blackTypeCard(sibling) {
   const races = [...sibling.evidence].sort(compareSiblingRaces);
-  const additional = races.slice(3);
+  const visible = Math.max(3, races.filter(r => r.finish === 1 && (r.catalogue_designation || r.grade) === 'G1').length);
+  const additional = races.slice(visible);
   return `<article class="sibling-card">
     ${siblingLink(sibling)}
-    ${races.slice(0,3).map(siblingRace).join('')}
+    ${sibling.name_en ? `<small lang="en">${html(sibling.name_en)}</small>` : ''}
+    ${races.slice(0, visible).map(siblingRace).join('')}
     ${additional.length ? `<details class="sibling-more"><summary>其余 ${additional.length} 场赛绩</summary>${additional.map(siblingRace).join('')}</details>` : ''}
   </article>`;
 }
@@ -327,22 +344,24 @@ export function renderProfile(vm,helpers) {
   const breeding = renderBreedingRecords(vm, helpers);
   const records = vm.racing.records.length > 0;
   const registration = renderRegistration(vm);
-  const recent = latestProfileEvent(vm);
-  const earlierNews = (vm.news || []).filter(event => event !== recent?.news);
-  const news = renderHorseNews(earlierNews);
-  // Indexed news has no internal IDs. Fold only explicitly linked reports on the same date.
-  const destinations = (vm.postRacing || []).filter(e => !e.news_id || e.status === 'announced' ||
-    !vm.news?.some(n => n.source_url === e.source_url && (e.date === n.date || e.date === n.published_at)));
-  const career = renderPostRacing((vm.postRacing || []).filter(e => destinations.includes(e) ||
-    destinations.some(plan => plan.status === 'announced' && plan.role === e.role && plan.date <= e.date)));
-  const racing = records || registration || career;
+  const milestones = careerTimeline(vm.postRacing);
+  const latest = latestProfileEvent(vm);
+  // Once retired, lead with the career itself. Keep farm snapshots in related news.
+  const recent = (!breeding && !milestones.length) || latest?.news?.event_kind === 'stud_fee' ? latest : null;
+  const destinations = milestones.filter(e => !breeding || e.event_kind !== 'stud_fee');
+  const career = renderPostRacing(destinations);
+  const news = renderHorseNews((vm.news || []).filter(n => n !== recent?.news &&
+    !destinations.some(e => e.source_url === n.source_url && (e.date === n.date || e.date === n.published_at))));
+  const racing = records || registration;
+  const hasRecords = racing || breeding || career;
   const silk = /^https:\/\//.test(i.ownerSilk || '') ? i.ownerSilk : '';
   const owner = renderOwner(i.owner, silk);
   const navigation = `<div class="profile-controls">
     <nav class="profile-sections" aria-label="资料分段">
       <a href="#profile-identity">身份与血统</a>
-      ${racing ? '<a href="#profile-racing">竞赛生涯</a>' : ''}
       ${breeding ? '<a href="#profile-breeding">繁殖生涯</a>' : ''}
+      ${career ? '<a href="#profile-career">退役后去向</a>' : ''}
+      ${racing ? '<a href="#profile-racing">竞赛生涯</a>' : ''}
       ${news ? '<a href="#profile-news">相关新闻</a>' : ''}
     </nav>
   </div>`;
@@ -356,13 +375,14 @@ export function renderProfile(vm,helpers) {
         ${renderBlackType(vm.blackType)}${renderNotableSiblings(vm.notableSiblings)}
         ${renderAffiliations(vm.affiliations, vm.raceAttributions, vm.racing.records, i.affiliation || i.region)}
       </section>
-      ${racing || breeding || news ? `<div class="profile-main">
-      ${racing || breeding ? `<div class="profile-reading-column">
+      ${hasRecords || news ? `<div class="profile-main">
+      ${hasRecords ? `<div class="profile-reading-column">
+        ${breeding ? `<section class="profile-section" id="profile-breeding" data-section="breeding"><h3>繁殖生涯</h3>${breeding}</section>` : ''}
+        ${career}
         ${racing ? `<section class="profile-section" id="profile-racing" data-section="racing"><h3>竞赛生涯</h3>
           ${records ? `<div data-performance>${renderPerformance(vm)}</div>${renderRacingHistory()}` : ''}
-          ${registration}${career}
+          ${registration}
         </section>` : ''}
-        ${breeding ? `<section class="profile-section" id="profile-breeding" data-section="breeding"><h3>繁殖生涯</h3>${breeding}</section>` : ''}
       </div>` : ''}
       ${news}
       </div>` : ''}

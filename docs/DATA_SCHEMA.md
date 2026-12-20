@@ -87,7 +87,9 @@ Cross 文字解析支持同一祖先后以逗号、分号、顿号或日文全�
 ## 退役后记录、黑体资格与场地修正
 
 - `post_racing_careers.json`：人工核验。以本地 ID 与 netkeiba ID 双重匹配；事件保存日期、角色、`confirmed` / `announced`、摘要、当时所属及来源。不从注销推定职业，不要求存在繁殖记录。
-- `black_type_siblings.json`：由 `build_black_type_siblings.py` 从带赛果链接的 JRA 平地 G1/G2/G3/L 前三名记录生成，并加入逐例核验的外部马匹。按母马 ID 关联，排除自己。并非全球完整黑体名录；原 `graded_siblings.json` 继续保留在独立折叠栏。
+- `sibling_race_designations.json` 的 `international` 逐匹保存同母身份来源、出生年、当地比赛日、地区、名次、级别和赛果链接。外部马优先用 `netkeiba_id`，无对应编号时用含母马编号和出生年的 `catalogue_id`。海外 Listed 必须附当年编目或明确标示 [L] 的拍卖目录。`international_checked_at` 只记录补充核查日期。
+- `verified_siblings.json` 保留原有同母调查和补充资料。`black_type_siblings.json` 另合并库内 JRA 平地分级赛、Listed 和可确认的国际分级赛前三。按母马编号、赛马编号与比赛日期去重，冠军优先，同类别按 G1、G2、G3、Listed 排列。查看档案时排除本马。资料不足的母马保留核查状态。
+- `post_racing_careers.json` 中与新闻相连的去向用 `event_kind` 区分正式履历和日常近照。`second_careers.json` 分别提取最新有效配种和实际生产，未登记配种的入繁消息可另存 `placement_year`、`placement_farm` 与 `placement_source`。
 - `surface_classifications.json`：合成跑道证据目录。`race-surfaces.mjs` 与 `analytics_core.effective_surface` 采用同一精确场名规则；回归测试核对两种实现与目录一致。原始场地不改写，派生记录保留 `source_surface`。
 - `racecourses.overseas_history`：精简的逐场投影，保留马匹 ID、日期、赛事、结果与链接，补充经核验的国家/地区及赛马场名。包含无正式名次记录；汇总比例仍只采用正式名次。首尔、约克原“其他”归类已修正为海外。
 

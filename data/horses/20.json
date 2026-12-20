@@ -1725,6 +1725,9 @@
         {
           "date": "2026-09-13",
           "event_kind": "broodmare_expectation",
+          "placement_year": 2026,
+          "placement_farm": "白老牧场",
+          "placement_source": "https://jra.jp/news/202601/010704.html",
           "article": "白老牧场在 2026 年 9 月介绍了它和サーマルソアリング，期待两匹同父姊妹来年春天第一次当妈妈。",
           "url": "https://x.com/shiraoifarm/status/2099052968498860142"
         }

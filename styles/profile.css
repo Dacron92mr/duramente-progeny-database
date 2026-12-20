@@ -136,7 +136,11 @@
 .profile-section .profile-explore { min-height: 24px; }
 .profile-explore:hover { text-decoration: underline; }
 .profile-siblings { list-style: none; margin: 0; padding: 0; }
-.profile-siblings li + li, .post-racing article + article { margin-top: 12px; }
+.profile-siblings li + li { margin-top: 12px; }
+.post-racing article header { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
+.post-racing article { margin-left: 4px; font-size: 14px; }
+.post-racing a { display: inline-flex; gap: 3px; align-items: center; margin-top: 4px; }
+.post-racing a .ui-icon { width: 13px; height: 13px; }
 .profile-siblings small, .post-racing small, .horse-news small { display: block; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .post-racing strong, .horse-news strong { display: block; margin-bottom: 4px; }
 .post-racing p, .horse-news p { margin: 5px 0; font-size: 14px; line-height: 1.65; }
