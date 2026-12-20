@@ -6,7 +6,7 @@ import { setBackgroundInert } from './dialog.mjs';
 /** Owns drawer lifecycle, async identity checks and focus restoration. */
 export function createHorseDrawer({ state, els, writeUrlState, getHorseIds, ensureHorseSequence,
   fetchStaticData, getStaticHorses, getJson, horseDamCell, raceRows, studSection,
-  damAgeText, ownerCell, navigateToProgeny }) {
+  damAgeText, ownerCell, navigateToProgeny, mountMareProfile }) {
   let lastFocusedElement = null;
   let notableCatalog;
   function updateHorseNavigation() {
@@ -78,6 +78,7 @@ export function createHorseDrawer({ state, els, writeUrlState, getHorseIds, ensu
     const helpers = { horseDamCell, raceRows, studSection, damAgeText, ownerCell };
     const profile = renderProfile(vm, helpers);
     els.detail.innerHTML = profile.html;
+    mountMareProfile?.(els.detail.querySelector('[data-mare-profile]'), horse);
     const header=els.drawerPanel.querySelector('#drawerHeader');
     header.querySelector('.profile-controls')?.remove();
     header.append(els.detail.querySelector('.profile-controls'));

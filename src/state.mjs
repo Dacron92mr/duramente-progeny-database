@@ -1,6 +1,7 @@
 export const state = {
   view: "progeny",
   pedigree: "bms",
+  mare: "",
   sire: "annual",
   production: "farm",
   horse: "",

@@ -5,6 +5,7 @@ export function createRouter(state, location = window.location, history = window
     const params = new URLSearchParams();
     if (state.view !== "progeny") params.set("view", state.view);
     if (state.view === "pedigree" && state.pedigree !== "bms") params.set("pedigree", state.pedigree);
+    if (state.view === 'pedigree' && state.pedigree === 'family' && state.mare) params.set('mare',state.mare);
     if (state.view === "sire" && state.sire !== "annual") params.set("sire", state.sire);
     if (state.view === "production" && state.production !== "farm") params.set("production", state.production);
     for (const key of FILTER_KEYS) {
@@ -33,6 +34,7 @@ export function createRouter(state, location = window.location, history = window
     const params = new URLSearchParams(location.search);
     state.view = VALID_VIEWS.has(params.get("view")) ? params.get("view") : "progeny";
     state.pedigree = VALID_PEDIGREE_SECTIONS.has(params.get("pedigree")) ? params.get("pedigree") : "bms";
+    state.mare = state.view === 'pedigree' && state.pedigree === 'family' ? params.get('mare') || '' : '';
     state.sire = VALID_SIRE_SECTIONS.has(params.get("sire")) ? params.get("sire") : "annual";
     state.production = VALID_PRODUCTION_SECTIONS.has(params.get("production")) ? params.get("production") : "farm";
     for (const key of FILTER_KEYS) state[key] = params.get(key) || "";

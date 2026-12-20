@@ -1,3 +1,4 @@
+import { createMareLines } from './src/famous-mare-lines.mjs';
 import { dosageMarkers, dosageGuide, damsireHighlights, mountSiblingGallery } from './src/pedigree-exhibits.mjs';
 import { formatMeeting, raceName, referenceLink } from './src/race-references.mjs';
 import { choiceField } from './src/segmented-control.mjs';
@@ -110,6 +111,18 @@ const { openHorse, closeDrawer, openAdjacentHorse, updateHorseNavigation } = cre
   state, els, writeUrlState, getHorseIds: () => currentHorseIds, ensureHorseSequence,
   fetchStaticData, getStaticHorses, getJson, horseDamCell, raceRows, studSection,
   damAgeText, ownerCell, navigateToProgeny,
+  mountMareProfile: (host, horse) => mareLines.attach(host, horse),
+});
+const mareLines = createMareLines({
+  fetchStaticData, getStaticHorses, openHorse,
+  onRoute(value, mode) {
+    state.mare = value;
+    if (mode !== 'profile') return writeUrlState(mode);
+    history.replaceState({ ...history.state, position: savePosition() }, '');
+    closeDrawer({ updateHistory: false, restoreFocus: false });
+    state.pedigree = 'family';
+    showView('pedigree');
+  },
 });
 
 const RACECOURSE_COORDINATES = {
@@ -2396,6 +2409,7 @@ function renderDamAgeCharts(damAge) {
 function activatePedigreeSection(section, { updateHistory = true } = {}) {
   const next = VALID_PEDIGREE_SECTIONS.has(section) ? section : "bms";
   state.pedigree = next;
+  if (next !== 'family') state.mare = '';
   for (const button of els.pedigreeContent.querySelectorAll("[data-pedigree-section]")) {
     const active = button.dataset.pedigreeSection === next;
     button.classList.toggle("active", active);
@@ -2407,6 +2421,7 @@ function activatePedigreeSection(section, { updateHistory = true } = {}) {
   }
   updateWorkspaceTitle();
   if (updateHistory) writeUrlState("push");
+  if (next === 'family') mareLines.mount(document.querySelector('#famousMareLines'), state.mare);
   if (pedigreeRuntime) {
     requestAnimationFrame(() => renderPedigreeCharts(pedigreeRuntime));
   }
@@ -2479,8 +2494,8 @@ async function renderPedigreeAnalysis() {
 
     <div id="pedigree-family" class="pedigree-panel" role="tabpanel" data-pedigree-panel="family" hidden>
       ${renderResearchSection('family',{title:'牝系家族'})}
+      <section id="famousMareLines" class="mare-collection" aria-label="著名名牝系" tabindex="-1"></section>
       <section class="sibling-gallery" id="siblingGallery" aria-label="名门同母产驹"></section>
-      <section id="japaneseDamFamilies" aria-label="日本名门牝系" hidden></section>
       <p class="analysis-finding">产驹来自 ${familyRows.length} 支已知牝系，其中 ${escapeHtml(familyRows[0]?.label)} 有 ${formatNumber(familyRows[0]?.foals)} 匹。</p>
       <div class="chart-grid">
         ${controlledChartBlock("牝系整体表现", "按产驹规模、奖金、胜马率或重赏马率比较主要牝系。", "femaleFamilyOverallChart", `
@@ -3082,7 +3097,7 @@ async function showView(name, { updateHistory = true } = {}) {
   document.body.classList.remove('nav-open');
   syncSidebarButton();
   document.querySelector('.skip-link').href = `#${name}View`;
-  if (name !== "progeny" && state.horse) closeDrawer({ updateHistory: false });
+  if (updateHistory && name !== "progeny" && state.horse) closeDrawer({ updateHistory: false });
   for (const view of els.views) {
     const active = view.id === `${name}View`;
     view.hidden = !active;

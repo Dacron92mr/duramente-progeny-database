@@ -276,7 +276,7 @@ export function renderMaternalPedigree(vm, helpers) {
     crosses && `<div class="pedigree-cross"><dt>近交</dt><dd>${crosses}</dd></div>`,
   ].filter(Boolean).join('');
   const motherDetails = fact('母马出生年',plain(d.birthYear)) + fact('产驹时母龄',plain(helpers.damAgeText(vm.sourceHorse))) + fact('生产胎次',plain(d.parity)) + fact('登记产驹序次',plain(d.registeredOrder));
-  return (relatives ? `<section class="profile-group mini-pedigree"><h4>母系血统</h4><dl class="pedigree-branch">${relatives}</dl></section>` : '') +
+  return (relatives ? `<section class="profile-group mini-pedigree"><h4>母系血统</h4><dl class="pedigree-branch">${relatives}</dl><div data-mare-profile hidden></div></section>` : '') +
     (motherDetails ? `<details class="profile-method"><summary>母马资料</summary><dl>${motherDetails}</dl></details>` : '');
 }
 export function renderFemaleFamily(p,horse={}) {
