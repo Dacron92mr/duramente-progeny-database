@@ -26138,7 +26138,8 @@
       "source_url": "https://x.com/gendai_keiba/status/1738847643898642809",
       "supporting_sources": [
         "https://www.youtube.com/watch?v=CSy_doSDwTI",
-        "https://x.com/kaito_0131_blue/status/1738846012113035441"
+        "https://x.com/kaito_0131_blue/status/1738846012113035441",
+        "https://www.radionikkei.jp/keiba_article/news/post_31067.html"
       ],
       "historical": true,
       "verified_at": "2026-12-06"
@@ -28766,7 +28767,10 @@
       "category": "news",
       "date_basis": "按原文刊发日期，未确定具体发生日。",
       "verified_at": "2026-12-15",
-      "historical": true
+      "historical": true,
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/post_25356.html"
+      ]
     },
     {
       "horse_id": 1,
@@ -28784,7 +28788,10 @@
       "category": "news",
       "date_basis": "按原文刊发日期，未确定具体发生日。",
       "verified_at": "2026-12-15",
-      "historical": true
+      "historical": true,
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/post_26343.html"
+      ]
     },
     {
       "horse_id": 1,
@@ -28802,7 +28809,10 @@
       "category": "news",
       "date_basis": "按原文刊发日期，未确定具体发生日。",
       "verified_at": "2026-12-15",
-      "historical": true
+      "historical": true,
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/post_26736.html"
+      ]
     },
     {
       "horse_id": 1,
@@ -28876,7 +28886,10 @@
       "category": "news",
       "date_basis": "按原文刊发日期，未确定具体发生日。",
       "verified_at": "2026-12-15",
-      "historical": true
+      "historical": true,
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/post_27631.html"
+      ]
     },
     {
       "horse_id": 2,
@@ -28895,7 +28908,10 @@
       "category": "news",
       "date_basis": "按来源记载的事件日期。",
       "verified_at": "2026-12-15",
-      "historical": true
+      "historical": true,
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/post_29018.html"
+      ]
     },
     {
       "horse_id": 2,
@@ -29078,7 +29094,10 @@
       "category": "news",
       "date_basis": "按来源记载的事件日期。",
       "verified_at": "2026-12-15",
-      "historical": true
+      "historical": true,
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/post_29070.html"
+      ]
     },
     {
       "horse_id": 4,
@@ -29096,7 +29115,10 @@
       "category": "news",
       "date_basis": "按原文刊发日期，未确定具体发生日。",
       "verified_at": "2026-12-15",
-      "historical": true
+      "historical": true,
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/post_29384.html"
+      ]
     },
     {
       "horse_id": 4,
@@ -29114,7 +29136,10 @@
       "category": "news",
       "date_basis": "按原文刊发日期，未确定具体发生日。",
       "verified_at": "2026-12-15",
-      "historical": true
+      "historical": true,
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/post_30428.html"
+      ]
     },
     {
       "horse_id": 4,
@@ -29529,7 +29554,10 @@
       "category": "news",
       "date_basis": "按原文刊发日期，未确定具体发生日。",
       "verified_at": "2026-12-15",
-      "historical": true
+      "historical": true,
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/post_29432.html"
+      ]
     },
     {
       "horse_id": 9,
@@ -29644,7 +29672,10 @@
       "category": "news",
       "date_basis": "按来源记载的事件日期。",
       "verified_at": "2026-12-15",
-      "historical": true
+      "historical": true,
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/post_29471.html"
+      ]
     },
     {
       "horse_id": 13,
@@ -38297,6 +38328,302 @@
       "date_kind": "publication",
       "category": "news",
       "date_basis": "按原文刊发日期，未确定具体发生日。",
+      "verified_at": "2026-12-20",
+      "historical": true
+    },
+    {
+      "horse_id": 2,
+      "netkeiba_id": "2019104740",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_25722.html",
+      "source_name": "ラジオNIKKEI",
+      "title": "女王杯前，高柳瑞树请首次骑上星映天下的横山武史留意它会不会再向右斜跑。晨练时右侧有马相伴，这回它跑得很直。",
+      "event_kind": "reported_update",
+      "identity_evidence": "スターズオンアース，2019 年生，母サザンスターズ。2022-02-12 1東京5 デイリー杯クイーンC(GIII)，骑师横山武史，与原文赛事及参赛马匹对应。",
+      "date_evidence": "原文明确记载 2022-02-09 的情况，另存报道刊发日。",
+      "event_date": "2022-02-09",
+      "published_at": "2022-02-09",
+      "id": "history-bc8d468cc2800add07bf",
+      "date": "2022-02-09",
+      "date_kind": "event",
+      "category": "news",
+      "date_basis": "按来源记载的事件日期。",
+      "verified_at": "2026-12-20",
+      "historical": true
+    },
+    {
+      "horse_id": 2,
+      "netkeiba_id": "2019104740",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/i_8.html",
+      "source_name": "ラジオNIKKEI",
+      "title": "樱花赏赛后，川田将雅说，星映天下前段走得比预想慢，他便顺着它的节奏。直路上空间很窄，和别的马碰到一起，它仍一路拼到终点。",
+      "event_kind": "reported_update",
+      "identity_evidence": "スターズオンアース，2019 年生，母サザンスターズ。2022-04-10 2阪神6 桜花賞(GI)，骑师川田将雅，与原文赛事及参赛马匹对应。",
+      "date_evidence": "赛后采访刊发于比赛当日，已对照逐场赛绩。",
+      "event_date": "2022-04-10",
+      "published_at": "2022-04-10",
+      "id": "history-cd138c5bf56573849b7d",
+      "date": "2022-04-10",
+      "date_kind": "event",
+      "category": "news",
+      "date_basis": "按来源记载的事件日期。",
+      "verified_at": "2026-12-20",
+      "historical": true
+    },
+    {
+      "horse_id": 1,
+      "netkeiba_id": "2018103559",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_28273.html",
+      "source_name": "ラジオNIKKEI",
+      "title": "从法国回来备战有马纪念，领衔最后一课跟在另一匹马身后。横山和生和马房逐项核对了上周发现的问题，栗田彻把最后怎么跑交给骑师判断。",
+      "event_kind": "reported_update",
+      "identity_evidence": "タイトルホルダー，2018 年生，母メーヴェ。2022-12-25 5中山8 有馬記念(GI)，骑师横山和生，与原文赛事及参赛马匹对应。",
+      "date_evidence": "原文明确记载 2022-12-21 的情况，另存报道刊发日。",
+      "event_date": "2022-12-21",
+      "published_at": "2022-12-21",
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/post_28274.html"
+      ],
+      "id": "history-6b127231f687c8b0a495",
+      "date": "2022-12-21",
+      "date_kind": "event",
+      "category": "news",
+      "date_basis": "按来源记载的事件日期。",
+      "verified_at": "2026-12-20",
+      "historical": true
+    },
+    {
+      "horse_id": 9,
+      "netkeiba_id": "2020103626",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_28347.html",
+      "source_name": "ラジオNIKKEI",
+      "title": "希望锦标赛后，骑师说，他原想让尽得真传顺利出闸后盯住内侧的领放马。两匹马几乎同时冲线，连他自己都没看清谁在前面。",
+      "event_kind": "reported_update",
+      "identity_evidence": "ドゥラエレーデ，2020 年生，母マルケッサ。2022-12-28 5中山9 ホープフルS(GI)，骑师ムルザバ，与原文赛事及参赛马匹对应。",
+      "date_evidence": "赛后采访刊发于比赛当日，已对照逐场赛绩。",
+      "event_date": "2022-12-28",
+      "published_at": "2022-12-28",
+      "id": "history-e9c81118030a77642ab1",
+      "date": "2022-12-28",
+      "date_kind": "event",
+      "category": "news",
+      "date_basis": "按来源记载的事件日期。",
+      "verified_at": "2026-12-20",
+      "historical": true
+    },
+    {
+      "horse_id": 1,
+      "netkeiba_id": "2018103559",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_29211.html",
+      "source_name": "ラジオNIKKEI",
+      "title": "春季天皇赏前，横山和生说领衔上周已充分跑开。考虑到还要运往京都，这一课收着跑，主要看它的动作和精神有何变化。",
+      "event_kind": "reported_update",
+      "identity_evidence": "タイトルホルダー，2018 年生，母メーヴェ。2023-04-30 1京都4 天皇賞(春)(GI)，骑师横山和生，与原文赛事及参赛马匹对应。",
+      "date_evidence": "原文明确记载 2023-04-26 的情况，另存报道刊发日。",
+      "event_date": "2023-04-26",
+      "published_at": "2023-04-26",
+      "id": "history-c5773302bd5bd5470574",
+      "date": "2023-04-26",
+      "date_kind": "event",
+      "category": "news",
+      "date_basis": "按来源记载的事件日期。",
+      "verified_at": "2026-12-20",
+      "historical": true
+    },
+    {
+      "horse_id": 2,
+      "netkeiba_id": "2019104740",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_29330.html",
+      "source_name": "ラジオNIKKEI",
+      "title": "维多利亚一哩赛前，李慕华在木屑跑道上带星映天下与另一匹马合练。它自己就往前走，稍一示意便有反应，骑师觉得它比大阪杯时又进了一步。",
+      "event_kind": "reported_update",
+      "identity_evidence": "スターズオンアース，2019 年生，母サザンスターズ。2023-05-14 2東京8 ヴィクトリアマイル(GI)，骑师ルメール，与原文赛事及参赛马匹对应。",
+      "date_evidence": "原文明确记载 2023-05-10 的情况，另存报道刊发日。",
+      "event_date": "2023-05-10",
+      "published_at": "2023-05-10",
+      "id": "history-07349301a881fd544420",
+      "date": "2023-05-10",
+      "date_kind": "event",
+      "category": "news",
+      "date_basis": "按来源记载的事件日期。",
+      "verified_at": "2026-12-20",
+      "historical": true
+    },
+    {
+      "horse_id": 4,
+      "netkeiba_id": "2020103656",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/476.html",
+      "source_name": "ラジオNIKKEI",
+      "title": "日本橡树大赛前，自由岛在栗东训练后称重 476 公斤，较樱花赏出赛时重了 10 公斤。",
+      "event_kind": "reported_update",
+      "identity_evidence": "リバティアイランド，2020 年生，母ヤンキーローズ。2023-05-21 2東京10 優駿牝馬(GI)，骑师川田将雅，与原文赛事及参赛马匹对应。",
+      "date_evidence": "原文明确记载 2023-05-17 的情况，另存报道刊发日。",
+      "event_date": "2023-05-17",
+      "published_at": "2023-05-18",
+      "id": "history-891fc1a2f886070cb6cd",
+      "date": "2023-05-17",
+      "date_kind": "event",
+      "category": "news",
+      "date_basis": "按来源记载的事件日期。",
+      "verified_at": "2026-12-20",
+      "historical": true
+    },
+    {
+      "horse_id": 4,
+      "netkeiba_id": "2020103656",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/18490.html",
+      "source_name": "ラジオNIKKEI",
+      "title": "秋华赏前，自由岛在栗东训练后称重 490 公斤，比春天跑日本橡树大赛时重了 24 公斤。",
+      "event_kind": "reported_update",
+      "identity_evidence": "リバティアイランド，2020 年生，母ヤンキーローズ。2023-10-15 2京都5 秋華賞(GI)，骑师川田将雅，与原文赛事及参赛马匹对应。",
+      "date_evidence": "原文明确记载 2023-10-11 的情况，另存报道刊发日。",
+      "event_date": "2023-10-11",
+      "published_at": "2023-10-12",
+      "id": "history-4bf553c7d8b026860994",
+      "date": "2023-10-11",
+      "date_kind": "event",
+      "category": "news",
+      "date_basis": "按来源记载的事件日期。",
+      "verified_at": "2026-12-20",
+      "historical": true
+    },
+    {
+      "horse_id": 8,
+      "netkeiba_id": "2018104240",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/jbc_21.html",
+      "source_name": "ラジオNIKKEI",
+      "title": "JBC 雌马经典赛后，临时接手策骑的松山弘平说，考虑到アイコンテーラー不太喜欢吃沙，他让它顺势跟在第二位。一路手感很好，一催就拉开了距离。",
+      "event_kind": "reported_update",
+      "identity_evidence": "アイコンテーラー，2018 年生，母ボイルトウショウ。2023-11-03 大井 JBCレディスクラシ(JpnI)，骑师松山弘平，与原文赛事及参赛马匹对应。",
+      "date_evidence": "赛后采访刊发于比赛当日，已对照逐场赛绩。",
+      "event_date": "2023-11-03",
+      "published_at": "2023-11-03",
+      "id": "history-ea21319d92a92ec9d19b",
+      "date": "2023-11-03",
+      "date_kind": "event",
+      "category": "news",
+      "date_basis": "按来源记载的事件日期。",
+      "verified_at": "2026-12-20",
+      "historical": true
+    },
+    {
+      "horse_id": 4,
+      "netkeiba_id": "2020103656",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_30777.html",
+      "source_name": "ラジオNIKKEI",
+      "title": "日本杯前，川田将雅带自由岛跑了六弗隆，用时 1 分 20 秒 7。他特意和前面的马拉开距离，好让它在直路上充分舒展。",
+      "event_kind": "reported_update",
+      "identity_evidence": "リバティアイランド，2020 年生，母ヤンキーローズ。2023-11-26 5東京8 ジャパンC(GI)，骑师川田将雅，与原文赛事及参赛马匹对应。",
+      "date_evidence": "原文明确记载 2023-11-22 的情况，另存报道刊发日。",
+      "event_date": "2023-11-22",
+      "published_at": "2023-11-22",
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/c18499484464.html"
+      ],
+      "id": "history-eaf1a05e52ab2a3612cd",
+      "date": "2023-11-22",
+      "date_kind": "event",
+      "category": "news",
+      "date_basis": "按来源记载的事件日期。",
+      "verified_at": "2026-12-20",
+      "historical": true
+    },
+    {
+      "horse_id": 2,
+      "netkeiba_id": "2019104740",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_30778.html",
+      "source_name": "ラジオNIKKEI",
+      "title": "高柳瑞树说，星映天下伤蹄后休息了约一周，随后逐步加量。日本杯前的晨练交给布宜学，让他先熟悉它，也比上周多给了一点强度。",
+      "event_kind": "reported_update",
+      "identity_evidence": "スターズオンアース，2019 年生，母サザンスターズ。2023-11-26 5東京8 ジャパンC(GI)，骑师ビュイッ，与原文赛事及参赛马匹对应。",
+      "date_evidence": "原文明确记载 2023-11-22 的情况，另存报道刊发日。",
+      "event_date": "2023-11-22",
+      "published_at": "2023-11-22",
+      "id": "history-0ec6b404a8d4780a4242",
+      "date": "2023-11-22",
+      "date_kind": "event",
+      "category": "news",
+      "date_basis": "按来源记载的事件日期。",
+      "verified_at": "2026-12-20",
+      "historical": true
+    },
+    {
+      "horse_id": 1,
+      "netkeiba_id": "2018103559",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_30779.html",
+      "source_name": "ラジオNIKKEI",
+      "title": "日本杯前，横山和生让领衔跟在另一匹马身后，观察它能否放松跟跑。他觉得它的反应比上周快了，末段还可以更利落些。",
+      "event_kind": "reported_update",
+      "identity_evidence": "タイトルホルダー，2018 年生，母メーヴェ。2023-11-26 5東京8 ジャパンC(GI)，骑师横山和生，与原文赛事及参赛马匹对应。",
+      "date_evidence": "原文明确记载 2023-11-22 的情况，另存报道刊发日。",
+      "event_date": "2023-11-22",
+      "published_at": "2023-11-22",
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/post_30780.html"
+      ],
+      "id": "history-dff1f9c40bb3ce11b395",
+      "date": "2023-11-22",
+      "date_kind": "event",
+      "category": "news",
+      "date_basis": "按来源记载的事件日期。",
+      "verified_at": "2026-12-20",
+      "historical": true
+    },
+    {
+      "horse_id": 2,
+      "netkeiba_id": "2019104740",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_31019.html",
+      "source_name": "ラジオNIKKEI",
+      "title": "有马纪念前，李慕华带星映天下从六弗隆处起步，跟在第三位。他说，转入直路后自己没怎么催，它就主动加速了。",
+      "event_kind": "reported_update",
+      "identity_evidence": "スターズオンアース，2019 年生，母サザンスターズ。2023-12-24 5中山8 有馬記念(GI)，骑师ルメール，与原文赛事及参赛马匹对应。",
+      "date_evidence": "原文明确记载 2023-12-20 的情况，另存报道刊发日。",
+      "event_date": "2023-12-20",
+      "published_at": "2023-12-20",
+      "id": "history-36836fc339114bdfc155",
+      "date": "2023-12-20",
+      "date_kind": "event",
+      "category": "news",
+      "date_basis": "按来源记载的事件日期。",
+      "verified_at": "2026-12-20",
+      "historical": true
+    },
+    {
+      "horse_id": 1,
+      "netkeiba_id": "2018103559",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_31021.html",
+      "source_name": "ラジオNIKKEI",
+      "title": "栗田彻说，领衔这次跑完日本杯便留在马房，没有照惯例短期放牧。他和牧场场长商量好护理细节，先花一周让它恢复，再备战有马纪念。",
+      "event_kind": "reported_update",
+      "identity_evidence": "タイトルホルダー，2018 年生，母メーヴェ。2023-12-24 5中山8 有馬記念(GI)，骑师横山和生，与原文赛事及参赛马匹对应。",
+      "date_evidence": "按原文刊发日归档，计划与实际出赛分开记录。",
+      "published_at": "2023-12-20",
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/post_31020.html"
+      ],
+      "id": "history-888d6ceb8cf8bb214fc7",
+      "date": "2023-12-20",
+      "date_kind": "publication",
+      "category": "news",
+      "date_basis": "按原文刊发日期，未确定具体发生日。",
+      "verified_at": "2026-12-20",
+      "historical": true
+    },
+    {
+      "horse_id": 1,
+      "netkeiba_id": "2018103559",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/16482496476.html",
+      "source_name": "ラジオNIKKEI",
+      "title": "告别战有马纪念前，领衔在美浦训练后称重 476 公斤，和日本杯出赛时相同。",
+      "event_kind": "reported_update",
+      "identity_evidence": "タイトルホルダー，2018 年生，母メーヴェ。2023-12-24 5中山8 有馬記念(GI)，骑师横山和生，与原文赛事及参赛马匹对应。",
+      "date_evidence": "原文明确记载 2023-12-21 的情况，另存报道刊发日。",
+      "event_date": "2023-12-21",
+      "published_at": "2023-12-21",
+      "id": "history-ace1e1166b2ac21f34de",
+      "date": "2023-12-21",
+      "date_kind": "event",
+      "category": "news",
+      "date_basis": "按来源记载的事件日期。",
       "verified_at": "2026-12-20",
       "historical": true
     }
