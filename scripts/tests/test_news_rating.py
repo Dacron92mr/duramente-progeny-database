@@ -85,8 +85,10 @@ class CalibratedScoring(unittest.TestCase):
             valid.update({591: {'ポケットロケット'}, 677: {'ソルテ','ドゥラメンタ'}, 709: {'ディアソニック'}}.get(hid, set()))
             valid.update(SEARCH_ALIASES.get(h['name'], ()))
             self.assertEqual(extra, valid)
-        self.assertEqual(len(SEARCH_ALIASES), 64)
-        self.assertEqual(sum(map(len, SEARCH_ALIASES.values())), 112)
+        self.assertEqual(len(SEARCH_ALIASES), 65)
+        self.assertEqual(sum(map(len, SEARCH_ALIASES.values())), 113)
+        self.assertEqual(aliases[299], 'Preemie 早产')
+        self.assertEqual(json.loads((ROOT / 'data/horses/299.json').read_text())['horse']['search_aliases'], aliases[299])
         for name, words in SEARCH_ALIASES.items():
             horse, = [h for h in HORSES.values() if h['name'] == name]
             for word in words:

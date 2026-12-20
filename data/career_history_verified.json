@@ -134,6 +134,1357 @@
           "source_name": "JRA 日本中央竞马会"
         }
       ]
+    },
+    "105": {
+      "netkeiba_id": "2021101397",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2024-07-07",
+          "trainer": "石坂公一",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202410030402/",
+          "race_id": "202410030402"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-08-17",
+          "trainer": "石坂公一",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202407020302/",
+          "race_id": "202407020302"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-10-06",
+          "trainer": "菅原右吉",
+          "affiliation": "岩手",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202435100603/",
+          "race_id": "202435100603"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-10-21",
+          "trainer": "菅原右吉",
+          "affiliation": "岩手",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202435102106/",
+          "race_id": "202435102106"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-02-10",
+          "trainer": "石坂公一",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202508010307/",
+          "race_id": "202508010307",
+          "jra_entry": {
+            "date": "2024-12-27",
+            "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102021101397%2F68"
+          }
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2026-08-15",
+          "trainer": "石坂公一",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202604020707/",
+          "race_id": "202604020707"
+        }
+      ]
+    },
+    "164": {
+      "netkeiba_id": "2020102864",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2023-02-04",
+          "trainer": "堀宣行",
+          "affiliation": "美浦",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202305010305/",
+          "race_id": "202305010305"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-10-28",
+          "trainer": "堀宣行",
+          "affiliation": "美浦",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202304040509/",
+          "race_id": "202304040509"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-01-05",
+          "trainer": "山崎裕也",
+          "affiliation": "川崎",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202445010503/",
+          "race_id": "202445010503"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-07-25",
+          "trainer": "山崎裕也",
+          "affiliation": "川崎",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202445072510/",
+          "race_id": "202445072510"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-09-16",
+          "trainer": "千葉直人",
+          "affiliation": "美浦",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202406040508/",
+          "race_id": "202406040508",
+          "jra_entry": {
+            "date": "2024-08-22",
+            "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud002020102864%2F50"
+          }
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2026-11-21",
+          "trainer": "千葉直人",
+          "affiliation": "美浦",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202603030505/",
+          "race_id": "202603030505"
+        }
+      ]
+    },
+    "173": {
+      "netkeiba_id": "2018106561",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2021-02-21",
+          "trainer": "矢作芳人",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202110020405/",
+          "race_id": "202110020405"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2021-03-13",
+          "trainer": "矢作芳人",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202107020104/",
+          "race_id": "202107020104"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2022-04-21",
+          "trainer": "田中淳司",
+          "affiliation": "北海道",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202230042108/",
+          "race_id": "202230042108"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2022-08-25",
+          "trainer": "田中淳司",
+          "affiliation": "北海道",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202230082511/",
+          "race_id": "202230082511"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-05-20",
+          "trainer": "須貝尚介",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202308010908/",
+          "race_id": "202308010908",
+          "jra_entry": {
+            "date": "2022-08-31",
+            "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud002018106561%2F15"
+          }
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-11-08",
+          "trainer": "須貝尚介",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202508040109/",
+          "race_id": "202508040109"
+        }
+      ]
+    },
+    "217": {
+      "netkeiba_id": "2022100637",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2024-11-10",
+          "trainer": "杉山晴紀",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202408060405/",
+          "race_id": "202408060405"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-05-25",
+          "trainer": "杉山晴紀",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202504010806/",
+          "race_id": "202504010806"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-11-11",
+          "trainer": "村上頼章",
+          "affiliation": "大井",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202544111105/",
+          "race_id": "202544111105"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-12-01",
+          "trainer": "村上頼章",
+          "affiliation": "大井",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202544120112/",
+          "race_id": "202544120112"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2026-02-01",
+          "trainer": "武幸四郎",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202608020207/",
+          "race_id": "202608020207",
+          "jra_entry": {
+            "date": "2026-01-10",
+            "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud002022100637%2F51"
+          }
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2026-11-22",
+          "trainer": "武幸四郎",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202605050508/",
+          "race_id": "202605050508"
+        }
+      ]
+    },
+    "219": {
+      "netkeiba_id": "2019103021",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2022-04-17",
+          "trainer": "安田翔伍",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202209020803/",
+          "race_id": "202209020803"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2022-07-17",
+          "trainer": "安田翔伍",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202202011206/",
+          "race_id": "202202011206"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2022-08-23",
+          "trainer": "田中淳司",
+          "affiliation": "北海道",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202230082306/",
+          "race_id": "202230082306"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2022-10-20",
+          "trainer": "田中淳司",
+          "affiliation": "北海道",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202230102004/",
+          "race_id": "202230102004"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-01-15",
+          "trainer": "和田勇介",
+          "affiliation": "美浦",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202306010607/",
+          "race_id": "202306010607",
+          "jra_entry": {
+            "date": "2022-12-07",
+            "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102019103021%2F86"
+          }
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-04-27",
+          "trainer": "和田勇介",
+          "affiliation": "美浦",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202505020207/",
+          "race_id": "202505020207"
+        }
+      ]
+    },
+    "246": {
+      "netkeiba_id": "2019101462",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2021-11-20",
+          "trainer": "浜田多実雄",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202103020505/",
+          "race_id": "202103020505"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2022-07-16",
+          "trainer": "浜田多実雄",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202210030502/",
+          "race_id": "202210030502"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2022-09-26",
+          "trainer": "永田幸宏",
+          "affiliation": "岩手",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202235092606/",
+          "race_id": "202235092606"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2022-12-20",
+          "trainer": "永田幸宏",
+          "affiliation": "岩手",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202236122005/",
+          "race_id": "202236122005"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-01-19",
+          "trainer": "榎屋充",
+          "affiliation": "愛知",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202348011906/",
+          "race_id": "202348011906"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-02-02",
+          "trainer": "榎屋充",
+          "affiliation": "愛知",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202348020207/",
+          "race_id": "202348020207"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-04-04",
+          "trainer": "浅野洋一郎",
+          "affiliation": "美浦",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202345040410/",
+          "race_id": "202345040410",
+          "jra_entry": {
+            "date": "2023-03-03",
+            "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102019101462%2F1F"
+          }
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-09-02",
+          "trainer": "浅野洋一郎",
+          "affiliation": "美浦",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202301020706/",
+          "race_id": "202301020706"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-09-21",
+          "trainer": "堀内岳志",
+          "affiliation": "美浦",
+          "source_name": "netkeiba · 浅野洋一郎退任后的转厩名单",
+          "source_url": "https://dir.netkeiba.com/keiba/news/news_preview_amp.html?no=242087"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-01-08",
+          "trainer": "堀内岳志",
+          "affiliation": "美浦",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202406010307/",
+          "race_id": "202406010307"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-11-26",
+          "trainer": "堀内岳志",
+          "affiliation": "美浦",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202548112610/",
+          "race_id": "202548112610"
+        }
+      ]
+    },
+    "264": {
+      "netkeiba_id": "2022100613",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2024-10-06",
+          "trainer": "小栗実",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202404040205/",
+          "race_id": "202404040205"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-11-08",
+          "trainer": "小栗実",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202505050107/",
+          "race_id": "202505050107"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-12-14",
+          "trainer": "打越勇児",
+          "affiliation": "高知",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202554121408/",
+          "race_id": "202554121408"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2026-02-01",
+          "trainer": "打越勇児",
+          "affiliation": "高知",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202654020108/",
+          "race_id": "202654020108"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2026-10-10",
+          "trainer": "小栗実",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202605040312/",
+          "race_id": "202605040312",
+          "jra_entry": {
+            "date": "2026-03-12",
+            "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102022100613%2F4C"
+          }
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2026-10-25",
+          "trainer": "小栗実",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202605040907/",
+          "race_id": "202605040907"
+        }
+      ]
+    },
+    "279": {
+      "netkeiba_id": "2020106380",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2022-08-28",
+          "trainer": "武英智",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202210040605/",
+          "race_id": "202210040605"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-09-02",
+          "trainer": "武英智",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202301020703/",
+          "race_id": "202301020703"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-11-09",
+          "trainer": "古澤悟",
+          "affiliation": "川崎",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202345110903/",
+          "race_id": "202345110903"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-06-10",
+          "trainer": "古澤悟",
+          "affiliation": "川崎",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202445061011/",
+          "race_id": "202445061011"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-07-23",
+          "trainer": "永田幸宏",
+          "affiliation": "岩手",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202435072308/",
+          "race_id": "202435072308"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-09-24",
+          "trainer": "永田幸宏",
+          "affiliation": "岩手",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202436092412/",
+          "race_id": "202436092412"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-12-08",
+          "trainer": "河嶋宏樹",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202407040407/",
+          "race_id": "202407040407",
+          "jra_entry": {
+            "date": "2024-11-13",
+            "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102020106380%2F52"
+          }
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-09-03",
+          "trainer": "河嶋宏樹",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202548090310/",
+          "race_id": "202548090310"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-11-05",
+          "trainer": "河嶋宏樹",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202550110511/",
+          "race_id": "202550110511"
+        }
+      ]
+    },
+    "293": {
+      "netkeiba_id": "2018106353",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2020-11-15",
+          "trainer": "橋田満",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202009050405/",
+          "race_id": "202009050405"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2021-09-04",
+          "trainer": "橋田満",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202101020703/",
+          "race_id": "202101020703"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2021-10-25",
+          "trainer": "斉藤雄一",
+          "affiliation": "岩手",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202135102507/",
+          "race_id": "202135102507"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-09-18",
+          "trainer": "斉藤雄一",
+          "affiliation": "岩手",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202335091807/",
+          "race_id": "202335091807"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-12-10",
+          "trainer": "藤沢則雄",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202307040406/",
+          "race_id": "202307040406",
+          "jra_entry": {
+            "date": "2023-11-16",
+            "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102018106353%2F70"
+          }
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-08-08",
+          "trainer": "藤沢則雄",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202450080808/",
+          "race_id": "202450080808"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-01-25",
+          "trainer": "藤沢則雄",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202510010108/",
+          "race_id": "202510010108"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-03-05",
+          "trainer": "前川恭子",
+          "affiliation": "栗東",
+          "source_name": "JRA · 藤沢則雄厩舍转厩名单",
+          "source_url": "https://www.jra.go.jp/news/202503/pdf/030401_07.pdf#page=1"
+        }
+      ]
+    },
+    "299": {
+      "netkeiba_id": "2019107061",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2022-09-13",
+          "trainer": "佐々木仁",
+          "affiliation": "川崎",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202245091301/",
+          "race_id": "202245091301"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-08-07",
+          "trainer": "佐々木仁",
+          "affiliation": "川崎",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202445080706/",
+          "race_id": "202445080706"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-11-09",
+          "trainer": "田中博康",
+          "affiliation": "美浦",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202405050308/",
+          "race_id": "202405050308",
+          "jra_entry": {
+            "date": "2024-09-28",
+            "source_url": "https://jra.jp/JRADB/accessU.html?CNAME=pw01dud102019107061%2F82"
+          }
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-01-12",
+          "trainer": "田中博康",
+          "affiliation": "美浦",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202506010409/",
+          "race_id": "202506010409"
+        }
+      ],
+      "race_attributions": [
+        {
+          "date": "2022-09-13",
+          "race_id": "202245091301",
+          "trainer": "佐々木仁",
+          "finish": 1,
+          "source_name": "NAR · 川崎赛绩",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/DataRoom/HorseMarkInfo?k_lineageLoginCode=30038406966"
+        },
+        {
+          "date": "2023-08-22",
+          "race_id": "202345082201",
+          "trainer": "佐々木仁",
+          "finish": 1,
+          "source_name": "NAR · 川崎赛绩",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/DataRoom/HorseMarkInfo?k_lineageLoginCode=30038406966"
+        },
+        {
+          "date": "2024-02-01",
+          "race_id": "202445020104",
+          "trainer": "佐々木仁",
+          "finish": 1,
+          "source_name": "NAR · 川崎赛绩",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/DataRoom/HorseMarkInfo?k_lineageLoginCode=30038406966"
+        },
+        {
+          "date": "2024-03-13",
+          "race_id": "202445031303",
+          "trainer": "佐々木仁",
+          "finish": 1,
+          "source_name": "NAR · 川崎赛绩",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/DataRoom/HorseMarkInfo?k_lineageLoginCode=30038406966"
+        },
+        {
+          "date": "2024-04-05",
+          "race_id": "202445040504",
+          "trainer": "佐々木仁",
+          "finish": 1,
+          "source_name": "NAR · 川崎赛绩",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/DataRoom/HorseMarkInfo?k_lineageLoginCode=30038406966"
+        },
+        {
+          "date": "2024-05-10",
+          "race_id": "202445051008",
+          "trainer": "佐々木仁",
+          "finish": 1,
+          "source_name": "NAR · 川崎赛绩",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/DataRoom/HorseMarkInfo?k_lineageLoginCode=30038406966"
+        },
+        {
+          "date": "2024-08-07",
+          "race_id": "202445080706",
+          "trainer": "佐々木仁",
+          "finish": 1,
+          "source_name": "NAR · 川崎赛绩",
+          "source_url": "https://www.keiba.go.jp/KeibaWeb/DataRoom/HorseMarkInfo?k_lineageLoginCode=30038406966"
+        },
+        {
+          "date": "2024-11-09",
+          "race_id": "202405050308",
+          "trainer": "田中博康",
+          "finish": 13,
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202405050308/"
+        },
+        {
+          "date": "2025-01-12",
+          "race_id": "202506010409",
+          "trainer": "田中博康",
+          "finish": 14,
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202506010409/"
+        }
+      ]
+    },
+    "303": {
+      "netkeiba_id": "2021102318",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2024-12-09",
+          "trainer": "秋山直之",
+          "affiliation": "川崎",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202445120902/",
+          "race_id": "202445120902"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-02-05",
+          "trainer": "秋山直之",
+          "affiliation": "川崎",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202545020506/",
+          "race_id": "202545020506"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-03-23",
+          "trainer": "前川恭子",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202507020407/",
+          "race_id": "202507020407",
+          "jra_entry": {
+            "date": "2025-03-05",
+            "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102021102318%2F4A"
+          }
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2026-06-16",
+          "trainer": "前川恭子",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202645061610/",
+          "race_id": "202645061610"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2026-10-22",
+          "trainer": "前川恭子",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202642102210/",
+          "race_id": "202642102210"
+        }
+      ]
+    },
+    "307": {
+      "netkeiba_id": "2021107242",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2023-09-30",
+          "trainer": "斉藤崇史",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202306040805/",
+          "race_id": "202306040805"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-08-17",
+          "trainer": "斉藤崇史",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202407020307/",
+          "race_id": "202407020307"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-09-21",
+          "trainer": "加藤和義",
+          "affiliation": "金沢",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202446092101/",
+          "race_id": "202446092101"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-10-08",
+          "trainer": "加藤和義",
+          "affiliation": "金沢",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202446100811/",
+          "race_id": "202446100811"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-12-15",
+          "trainer": "高橋一哉",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202407040608/",
+          "race_id": "202407040608",
+          "jra_entry": {
+            "date": "2024-11-27",
+            "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102021107242%2F42"
+          }
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-10-21",
+          "trainer": "高橋一哉",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202546102111/",
+          "race_id": "202546102111"
+        }
+      ]
+    },
+    "326": {
+      "netkeiba_id": "2022104746",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2025-10-20",
+          "trainer": "坂井英光",
+          "affiliation": "大井",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202544102004/",
+          "race_id": "202544102004"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2026-04-29",
+          "trainer": "坂井英光",
+          "affiliation": "大井",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202644042903/",
+          "race_id": "202644042903"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2026-05-30",
+          "trainer": "田中博康",
+          "affiliation": "美浦",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202605021108/",
+          "race_id": "202605021108",
+          "jra_entry": {
+            "date": "2026-05-07",
+            "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102022104746%2FC2"
+          }
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2026-07-07",
+          "trainer": "田中博康",
+          "affiliation": "美浦",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202645070710/",
+          "race_id": "202645070710"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2026-08-22",
+          "trainer": "田中博康",
+          "affiliation": "美浦",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202604030110/",
+          "race_id": "202604030110"
+        }
+      ]
+    },
+    "342": {
+      "netkeiba_id": "2018105444",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2021-02-13",
+          "trainer": "石坂公一",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202110020102/",
+          "race_id": "202110020102"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2021-09-04",
+          "trainer": "石坂公一",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202110040703/",
+          "race_id": "202110040703"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2021-10-27",
+          "trainer": "加藤幸保",
+          "affiliation": "笠松",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202147102706/",
+          "race_id": "202147102706"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2021-12-16",
+          "trainer": "加藤幸保",
+          "affiliation": "笠松",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202147121608/",
+          "race_id": "202147121608"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2022-03-27",
+          "trainer": "石坂公一",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202207020608/",
+          "race_id": "202207020608",
+          "jra_entry": {
+            "date": "2022-01-15",
+            "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102018105444%2F15"
+          }
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-02-26",
+          "trainer": "石坂公一",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202310020606/",
+          "race_id": "202310020606"
+        }
+      ]
+    },
+    "351": {
+      "netkeiba_id": "2019106001",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2022-02-06",
+          "trainer": "辻野泰之",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202210010805/",
+          "race_id": "202210010805"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2022-03-27",
+          "trainer": "辻野泰之",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202207020601/",
+          "race_id": "202207020601"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-01-03",
+          "trainer": "内田勝義",
+          "affiliation": "川崎",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202345010305/",
+          "race_id": "202345010305"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-04-04",
+          "trainer": "内田勝義",
+          "affiliation": "川崎",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202345040406/",
+          "race_id": "202345040406"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-06-24",
+          "trainer": "斉藤崇史",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202309030707/",
+          "race_id": "202309030707",
+          "jra_entry": {
+            "date": "2023-05-31",
+            "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102019106001%2F33"
+          }
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-01-14",
+          "trainer": "斉藤崇史",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202410010208/",
+          "race_id": "202410010208"
+        }
+      ]
+    },
+    "390": {
+      "netkeiba_id": "2018109095",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2021-03-13",
+          "trainer": "吉岡辰弥",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202107020105/",
+          "race_id": "202107020105"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2021-08-08",
+          "trainer": "吉岡辰弥",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202102011206/",
+          "race_id": "202102011206"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2021-09-02",
+          "trainer": "田中淳司",
+          "affiliation": "北海道",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202130090205/",
+          "race_id": "202130090205"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2021-11-03",
+          "trainer": "田中淳司",
+          "affiliation": "北海道",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202130110309/",
+          "race_id": "202130110309"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2021-12-09",
+          "trainer": "坂井英光",
+          "affiliation": "大井",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202144120901/",
+          "race_id": "202144120901"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-07-04",
+          "trainer": "後藤佑耶",
+          "affiliation": "笠松",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202347070404/",
+          "race_id": "202347070404"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-12-10",
+          "trainer": "堀内岳志",
+          "affiliation": "美浦",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202306050408/",
+          "race_id": "202306050408",
+          "jra_entry": {
+            "date": "2023-08-31",
+            "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102018109095%2FD0"
+          }
+        }
+      ]
+    },
+    "398": {
+      "netkeiba_id": "2021102801",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2024-07-06",
+          "trainer": "佐々木晶三",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202410030306/",
+          "race_id": "202410030306"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-08-18",
+          "trainer": "佐々木晶三",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202407020406/",
+          "race_id": "202407020406"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-10-29",
+          "trainer": "池田敦",
+          "affiliation": "金沢",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202446102901/",
+          "race_id": "202446102901"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-12-23",
+          "trainer": "池田敦",
+          "affiliation": "金沢",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202446122309/",
+          "race_id": "202446122309"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-02-23",
+          "trainer": "佐々木晶三",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202508010808/",
+          "race_id": "202508010808",
+          "jra_entry": {
+            "date": "2025-01-24",
+            "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102021102801%2F0A"
+          }
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2026-03-01",
+          "trainer": "佐々木晶三",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202609010408/",
+          "race_id": "202609010408"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2026-03-04",
+          "trainer": "柴田卓",
+          "affiliation": "栗東",
+          "source_name": "JRA · 佐々木晶三厩舍转厩名单",
+          "source_url": "https://www.jra.go.jp/news/202603/pdf/030301_06.pdf#page=1"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2026-03-22",
+          "trainer": "柴田卓",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202609011007/",
+          "race_id": "202609011007"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2026-11-22",
+          "trainer": "柴田卓",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202608050607/",
+          "race_id": "202608050607"
+        }
+      ]
+    },
+    "437": {
+      "netkeiba_id": "2020105841",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2023-03-26",
+          "trainer": "辻野泰之",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202307020602/",
+          "race_id": "202307020602"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2023-06-10",
+          "trainer": "辻野泰之",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202309030301/",
+          "race_id": "202309030301"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-01-24",
+          "trainer": "打越勇児",
+          "affiliation": "高知",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202454012401/",
+          "race_id": "202454012401"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-03-20",
+          "trainer": "打越勇児",
+          "affiliation": "高知",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202454032004/",
+          "race_id": "202454032004"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2024-08-10",
+          "trainer": "坂口智康",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202407020112/",
+          "race_id": "202407020112",
+          "jra_entry": {
+            "date": "2024-07-11",
+            "source_url": "https://www.jra.go.jp/JRADB/accessU.html?CNAME=pw01dud102020105841%2F8B"
+          }
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2025-05-04",
+          "trainer": "坂口智康",
+          "affiliation": "栗東",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202504010204/",
+          "race_id": "202504010204"
+        }
+      ]
+    },
+    "494": {
+      "netkeiba_id": "2018102084",
+      "affiliations": [
+        {
+          "kind": "historical_observation",
+          "date": "2021-03-27",
+          "trainer": "田中博康",
+          "affiliation": "美浦",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202107020503/",
+          "race_id": "202107020503"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2021-11-08",
+          "trainer": "角田輝也",
+          "affiliation": "愛知",
+          "source_name": "グリーンファーム爱马会 · 入厩近况",
+          "source_url": "https://greenfarm.co.jp/photo/1811.shtml"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2021-12-08",
+          "trainer": "角田輝也",
+          "affiliation": "愛知",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202148120803/",
+          "race_id": "202148120803"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2022-02-16",
+          "trainer": "角田輝也",
+          "affiliation": "愛知",
+          "source_name": "netkeiba",
+          "source_url": "https://db.netkeiba.com/race/202248021611/",
+          "race_id": "202248021611"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2022-04-09",
+          "trainer": "小笠倫弘",
+          "affiliation": "美浦",
+          "source_name": "グリーンファーム爱马会 · 入厩近况",
+          "source_url": "https://greenfarm.co.jp/photo/1811.shtml"
+        },
+        {
+          "kind": "historical_observation",
+          "date": "2022-07-15",
+          "trainer": "小笠倫弘",
+          "affiliation": "美浦",
+          "source_name": "グリーンファーム爱马会 · 入厩近况",
+          "source_url": "https://greenfarm.co.jp/photo/1811.shtml"
+        }
+      ]
     }
   }
 }

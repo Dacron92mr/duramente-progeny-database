@@ -12,7 +12,7 @@ test('Both catalogue searches normalize width, Japanese kana and case', () => {
     ['アイコンＴ', 8], ['ｱｲｺﾝt', 8], ['ｉＣｏｎ ＴＡＩＬＯＲ', 8],
     ['ﾎﾟｹｯﾄﾛｹｯﾄ', 591], ['ﾃﾞｨｱｿﾆｯｸ', 709], ['ソルテ', 677], ['ドゥラメンタ', 677],
     ['コンセちゃん', 675], ['ドゥラ子', 617], ['ソクちゃま', 305],
-    ['ルージュお嬢様', 689], ['ティアちゃん', 24], ['冠军战衣', 47], ['冠軍戰衣', 47],
+    ['ルージュお嬢様', 689], ['ティアちゃん', 24], ['冠军战衣', 47], ['冠軍戰衣', 47], ['早产', 299],
   ]) {
     const list = filterAndSortHorses(horses, new URLSearchParams({q:term}));
     assert.ok(list.some(h => h.id === id), term);
@@ -23,8 +23,8 @@ test('Both catalogue searches normalize width, Japanese kana and case', () => {
 
 test('all curated nicknames find the registered horse, including substrings and short exact matches', () => {
   const names=JSON.parse(readFileSync(new URL('../scripts/search_aliases.json',import.meta.url)));
-  assert.equal(Object.keys(names).length,64);
-  assert.equal(Object.values(names).flat().length,112);
+  assert.equal(Object.keys(names).length,65);
+  assert.equal(Object.values(names).flat().length,113);
   const top=term=>[
     filterAndSortHorses(horses,new URLSearchParams({q:term}))[0]?.name,
     commandResults(term,index)[0]?.label,

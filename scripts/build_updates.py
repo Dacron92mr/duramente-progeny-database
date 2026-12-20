@@ -268,6 +268,9 @@ def affiliation_events(horse, entries):
     previous = {}
     fields = ('trainer', 'owner', 'affiliation')
     for row in sorted(entries, key=lambda r: r.get('date') or r.get('observed_at') or ''):
+        # Dated race/club evidence anchors the profile, not an announcement of a transfer.
+        if row.get('kind') == 'historical_observation':
+            continue
         current = {field: row[field] for field in fields if row.get(field)}
         changed = any(key in previous and previous[key] != value for key,value in current.items())
         previous.update(current)

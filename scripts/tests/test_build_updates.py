@@ -9,6 +9,17 @@ from build_updates import build, editorial_race, recent_edition, RECENT_BYTES, c
 
 
 class EditorialUpdatesTests(unittest.TestCase):
+    def test_historical_race_observations_do_not_announce_transfers(self):
+        source = 'https://example.org/result'
+        rows = [dict(kind='historical_observation', trainer='A', affiliation='川崎',
+                     date='2022-09-13', source_url=source),
+                dict(kind='historical_observation', trainer='B', affiliation='美浦',
+                     date='2024-11-09', source_url=source),
+                dict(kind='observation', trainer='B', affiliation='東',
+                     observed_at='2026-07-06', source_url=source)]
+        self.write('career_history.json', {'horses': {'1': {'netkeiba_id':'123', 'affiliations': rows}}})
+        self.assertEqual(build(self.root, '2026-12-20')['events'], [])
+
     def test_partial_source_dates_do_not_grow_an_invented_day(self):
         row = dict(id='old',horse_id=1,netkeiba_id='123',date='2023-09',date_precision='month',
                    title='机构收到这匹马',source_url='https://example.org/aftercare')

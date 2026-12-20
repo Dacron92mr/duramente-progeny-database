@@ -104,6 +104,17 @@ const path = require('node:path');
     await page.waitForFunction(()=>!new URL(location.href).searchParams.has('horse'));
     console.log('PASS profile',id,width,theme);
   }
+  for (const id of [299,8,18]) {
+    await page.goto(`${process.env.TEST_BASE_URL || 'http://127.0.0.1:8765/'}?horse=${id}`);
+    await page.locator('.profile-columns').waitFor();
+    const history = page.locator('.affiliation-history');
+    assert.equal(await history.count(), id === 299 ? 1 : 0);
+    if (id === 299) {
+      assert.match(await history.innerText(), /佐々木仁 · 川崎[\s\S]*田中博康 · 美浦/);
+      assert.match(await history.getByRole('link',{name:/转入中央/}).getAttribute('href'), /2019107061/);
+      assert(await history.evaluate(el => el.scrollWidth <= el.clientWidth));
+    }
+  }
   // Exercise both real source systems and a horse with no verified origin.
   await page.route('**/db/colours/*.gif', route => route.abort());
   for (const id of [1,4]) {

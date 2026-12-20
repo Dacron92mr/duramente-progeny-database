@@ -5,6 +5,20 @@ from build_career_history import build
 from build_updates import build as updates
 from weekly_sync import merge
 class CareerTests(unittest.TestCase):
+ def test_manual_anchors_must_match_horse_and_start(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp);data=root/'data';(data/'horses').mkdir(parents=True)
+   (data/'horses.json').write_text(json.dumps([{'id':1,'netkeiba_id':'123'}]))
+   (data/'horses/1.json').write_text(json.dumps({'races':[{'race_id':'abc','race_date':'2024/11/09'}]}))
+   path=data/'career_history_verified.json'
+   def attempt(nid,day):
+    anchor={'kind':'historical_observation','race_id':'abc','date':day,'trainer':'T'}
+    path.write_text(json.dumps({'horses':{'1':{'netkeiba_id':nid,'affiliations':[anchor]}}}))
+    return build(root)['horses']['1']['affiliations']
+   with self.assertRaisesRegex(ValueError,'identity'):attempt('456','2024-11-09')
+   with self.assertRaisesRegex(ValueError,'race'):attempt('123','2024-11-10')
+   self.assertEqual(attempt('123','2024-11-09'),attempt('123','2024-11-09'))
+   self.assertEqual(len(attempt('123','2024-11-09')),1)
  def test_history_observation_preserved_and_deduplicated(self):
   horse={'id':1,'name':'A','netkeiba_id':'123','trainer':'Old'};detail={'horse':horse,'sources':[]}
   new,record=merge(horse,detail,{'trainer':'New','owner':'Owner','affiliation':'栗東'})

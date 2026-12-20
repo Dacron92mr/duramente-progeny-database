@@ -22,7 +22,20 @@ def build(root):
    if any(e.get('trainer')==fields['trainer'] and e.get('owner')==fields['owner'] for e in events):continue
    events.append({**fields,'observed_at':date,'source_url':source['url'],'source_name':source['source'],'kind':'observation'})
   verified=manual.get(hid,{})
+  if verified.get('netkeiba_id') and verified['netkeiba_id']!=horse.get('netkeiba_id'):
+   raise ValueError(f'verified career identity mismatch for horse {hid}')
+  # Rebuild only curated history. Retain all original, independently fetched observations.
+  if 'affiliations' in verified:
+   events[:]=[e for e in events if e.get('kind')!='historical_observation']
   for event in verified.get('affiliations',[]):
+   if event.get('jra_entry'):
+    registration=event['jra_entry']
+    if horse['netkeiba_id'] not in registration['source_url'] or registration['date']>event['date']:
+     raise ValueError(f'inconsistent JRA entry for horse {hid}')
+   if event.get('race_id'):
+    race=next((r for r in detail.get('races',[]) if r.get('race_id')==event['race_id']),None)
+    if not race or race['race_date'].replace('/','-')!=event.get('date'):
+     raise ValueError(f'verified affiliation does not match a race for horse {hid}')
    if event not in events:events.append(event)
   entry['registration']=verified.get('registration',entry.get('registration',[]))
   entry['race_attributions']=verified.get('race_attributions',entry.get('race_attributions',[]))

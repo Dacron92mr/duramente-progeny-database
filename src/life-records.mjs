@@ -137,8 +137,24 @@ function months(start,end) {
  return month(start)===month(end) ? month(start) : `${month(start)} – ${month(end)}`;
 }
 function timeline(heading,items) {
- return `<h5>${heading}</h5><ol class="affiliation-track">${items.map(({start,end,label,info})=>
-  `<li><span>${h(months(start,end))}</span><strong>${h(label)}</strong>${info ? `<small>${h(info)}</small>` : ''}</li>`).join('')}</ol>`;
+ return `<h5>${heading}</h5><ol class="affiliation-track">${items.map(({start,end,label,info,entry})=>{
+  const registration=entry?.date && entry.source_url?.startsWith('https://') ?
+   `<span><a data-link-purpose="source" href="${h(entry.source_url)}" target="_blank" rel="noreferrer">${h(entry.date.replaceAll('-','.'))} 转入中央 ${icon('external')}</a></span>` : '';
+  return `<li><span>${h(months(start,end))}</span><strong>${h(label)}</strong>${info ? `<small>${h(info)}</small>` : ''}${registration}</li>`;
+ }).join('')}</ol>`;
+}
+
+const isCentral = value => value==='JRA' || ['美浦','栗東','中央'].includes(affiliationName(value));
+
+// A JRA guest can run in a named NAR special carrying a local class suffix.
+// Use ordinary classes, not the venue, race count or a bare "(3歳)" suffix.
+function ordinaryLocalStart(race) {
+ const name=norm(race.race_name).normalize('NFKC');
+ if (/JPN|JRA|J交|交流|重賞|G[123I]|名古屋CC|マルチ|スター賞|フェルカド特別/i.test(name)) return false;
+ if (/^(?:サラ系)?(?:一般|[2-4]歳(?:以上|以下)?(?:条件|[一二三四五六七八九十1-9]|$))/.test(name)) return true;
+ if (/^(?:サラ系)?(?:[2-4]歳(?:以上|以下)?)?[BC][1-9]/.test(name)) return true;
+ // Mixed B2B3 handicaps also appear in JRA invitation races.
+ return /\((?:一般|[2-4]歳条件|[BC]\d+[一二三四五六七八九十組]*)\)/.test(name);
 }
 
 export function renderAffiliations(events=[],records=[],races=[],current='') {
@@ -147,12 +163,19 @@ export function renderAffiliations(events=[],records=[],races=[],current='') {
  const changes=groups.some(g=>observed(g.sources[0])!==observed(groups[0].sources[0]));
  const local=localRegions.has(affiliationName(current)) || groups.some(g=>localRegions.has(g.affiliation));
  const substantial=spans.filter(s=>s.region==='JRA' || s.races.length>=2 || s.tracks.has(affiliationName(current)));
- const regional=local && new Set(substantial.map(s=>s.region)).size>1;
+ const guestStarts=new Set(events.filter(e=>e.race_id && isCentral(e.affiliation)).map(e=>e.race_id));
+ const central=isCentral(current) || spans.some(s=>s.region==='JRA');
+ const regional=(local && new Set(substantial.map(s=>s.region)).size>1) ||
+  (central && spans.some(s=>s.region!=='JRA' && s.races.some(r=>!guestStarts.has(r.race_id) && ordinaryLocalStart(r))));
  if(!changes && !regional) return '';
  const ownerChanges=new Set(groups.map(g=>g.owner).filter(Boolean)).size>1;
  const observations=[];
  for(const g of groups) {
-  const start=observed(g.sources[0]), end=observed(g.sources.at(-1));
+  // A later catalogue snapshot may still name the last stable of a retired horse.
+  const dated=g.sources.filter(e=>e.kind==='historical_observation');
+  const evidence=dated.length ? dated : g.sources;
+  const start=observed(evidence[0]), end=observed(evidence.at(-1));
+  const entry=dated.find(e=>e.jra_entry)?.jra_entry;
   const label=[g.trainer,g.affiliation].filter(Boolean).join(' · ') || g.owner;
   const info=ownerChanges && g.owner && label!==g.owner ? `马主 ${g.owner}` : '';
   const previous=observations.at(-1);
@@ -160,15 +183,23 @@ export function renderAffiliations(events=[],records=[],races=[],current='') {
    previous.label=[...new Set([previous.label,label])].join(' / ');
    previous.info='同日资料并列';
    previous.end=end;
-  } else observations.push({start,end,label,info});
+  } else observations.push({start,end,label,info,entry});
  }
- const circuits=spans.map(s=>({start:s.first,end:s.last,label:s.region==='JRA' ? 'JRA · 中央' : `地方 · ${[...s.tracks].join('、')}`,info:`${s.races.length} 场`}));
- const links=[...new Map(events.filter(e=>/^https?:\/\//.test(e.source_url)).map(e=>[e.source_url,e])).values()]
-   .map(e=>`<a data-link-purpose="source" href="${h(e.source_url)}" target="_blank" rel="noreferrer">${h(e.source_name||'所属记录')} ${icon('external')}</a>`);
+ const circuits=spans.map(s=>{
+  const guest=s.region!=='JRA' && s.races.every(r=>guestStarts.has(r.race_id));
+  return {start:s.first,end:s.last,label:s.region==='JRA' ? 'JRA · 中央' : `地方 · ${[...s.tracks].join('、')}`,
+   info:`${guest ? '中央所属 · ' : ''}${s.races.length} 场`};
+ });
+ const references=[...records.filter(r=>r.source_name),...events];
+ const links=[...new Map(references.filter(e=>/^https?:\/\//.test(e.source_url)).map(e=>[e.source_url,e])).values()]
+   .map(e=>{
+    const title=e.kind==='historical_observation' && e.race_id ? `${e.date.replaceAll('-','.')} ${e.trainer}` : e.source_name || '所属记录';
+    return `<a data-link-purpose="source" href="${h(e.source_url)}" target="_blank" rel="noreferrer">${h(title)} ${icon('external')}</a>`;
+   });
  const counts=attributionCounts(records);
  return `<section class="profile-group affiliation-history"><h4>所属与转厩履历</h4>
   ${observations.length ? timeline('所属记录 · 首末观察月',observations) : ''}
-  ${circuits.length>1 ? timeline('出赛足迹 · 首末出赛月',circuits) : ''}
+  ${circuits.length>1 || (regional && circuits.length) ? timeline('出赛足迹 · 首末出赛月',circuits) : ''}
   <details class="profile-method"><summary>时间与来源</summary><p>月份取自所属资料和逐场赛果。跨区参赛也会留下赛场记录，转厩日期以登记为准。</p>
   ${counts.length ? `<p>有练马师署名的赛果 · ${counts.map(r=>`${h(r.trainer)} ${r.wins}胜 / ${r.races}场`).join('，')}</p>` : ''}
   ${links.join(' · ')}</details></section>`;
