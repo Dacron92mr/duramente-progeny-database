@@ -229,6 +229,38 @@
       }
     },
     {
+      "id": "media-e683d9d30ab3c642f2c2b249",
+      "source_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1uZkg5QUFKMklUY2pBQldxUTRoV2hIaVdLUWhRUk5jS1QzNlhmcEtIZjhBN25vWEg5Y19HLVJPeUwxdGdQeEhuZUVLR2tOUExhd2pCMzlTNUFzYmVPTmx6MHFrSlNaTnQ0ZUE?oc=5",
+      "title": "【有馬記念】マスカレードボール 坂路で素軽く4F55秒2 花本助手「何とか良馬場でできれば」 - スポニチ競馬Web",
+      "source_name": "スポニチ競馬Web",
+      "published_at": "2026-12-21",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "needs_review",
+      "score": 75,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 25,
+          "score": 75,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "detail": 6
+          },
+          "status": "needs_review"
+        }
+      }
+    },
+    {
       "id": "media-a72239af400c69ccca4a6eb1",
       "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39335.html",
       "title": "【尾頭橋Ｓ】（中京）最後の直線で内から突き抜けたミスタージーティーが初ダート戦で勝利",

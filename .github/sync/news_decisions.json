@@ -2449,5 +2449,46 @@
     },
     "published_at": "2026-12-17",
     "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcTlqcXV4T0xYeUc5RTJ0QnpOeHRhd2pOQk85NjhEUUpRMmZFel9RdEwxblIzQ216S3dvUG9CcGZINk4zWnFJNFp3NWhvNDF5dmRUemR3SWI1T0RMWk5ZQ3NBNFBCN1d0Nlk5ZVAzSFZRWjlzQXFtNktPX3BaeG1rVjVnOGV2dFZwTWl5WWxqNmlIY1poS1NEcUdXUHpYY0tkc3VaSWxBVkZTVzBac3c?oc=5"
+  },
+  "media-3fe1d2acf45ab9f4e10a34b6:6": {
+    "status": "auto_rejected",
+    "reason": "preview",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "preview": -35
+      },
+      "status": "auto_rejected"
+    },
+    "published_at": "2026-12-21",
+    "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1adEZPYVdyQXFTcGYtRGZGTzFGeGtUaTFRazhQV1ZPWDhzV1pLX0QxYWpHSjNWdkpSNnU0WThZMHZZbnNIMUUxYm5jV29OenFLdVltRnZwV1Z3NDNtYlpDWDBQbDBXUTdO?oc=5"
+  },
+  "x-2134153380843135160:151": {
+    "status": "auto_rejected",
+    "reason": "relative_only, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "equine_context": 16,
+        "relative_only": -55
+      },
+      "information_rules": {
+        "publisher": 19,
+        "detail": 6,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "published_at": "2026-12-19",
+    "source_url": "https://x.com/JS_CompanyJP/status/2134153380843135160"
   }
 }
