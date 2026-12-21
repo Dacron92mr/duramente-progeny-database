@@ -67,6 +67,40 @@
       }
     },
     {
+      "id": "media-c6daaf89bd083f540aaf1b59",
+      "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQXzBJMGVRdEp4UTVzeWduU09HaTE1cjJLamtGQnJlbGtrUGFHS3ptbE1RSEwtbUoxSXdLeDQxcUNOa3ZUZ1hiQ0JUYmhpbVdwbjFnSHRBTUFGYWk2RDU4VUF0YXlaLUNTVEJNdTl3Yk5HSTJSXzBUQTV0Rkl2N1BkUHZUVXlXWWJPcENEajRCc3BVSThPV0JQcHdFM3g2MEtHLXpJODdYaThLaHdVZWc?oc=5",
+      "title": "【有馬記念 日曜追い切り】電撃参戦のマスカレードボールは坂路4ハロン55秒2 花本助手「ヘタった感じもなく回復が早いですね」 - サンスポ",
+      "source_name": "サンスポ",
+      "published_at": "2026-12-20",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "health",
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-9cd6f6f57eb1be3b7f5beb05",
       "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE50WGlwaTJXemdXR2J4SjBlMko3b091bGFkbkpDMl9QSjd2aGlTMlkwZk9saHlwYmdtaEh4Q0ROTkxBeExTY1plS1cxZ01IU0xRMlBWYk9RaVNfYVY1a3J6bWhsNjNpRmk0UmVCcW43Z2TSAXZBVV95cUxOalR0QUxGOHBUak9YT2ZvbGRKbzJYQUJtZVdXbXNWbXB2MXQzR05mUXVDV3ctME54b3QxSFRxZG9xT2ItT2R6VGhTZFpOcWZIbGhRMVVXcjBFbEdpcEdWc2xWMFl6WmczWEdiSTR4aUptY25DSmRn?oc=5",
       "title": "【尾頭橋Sレース後コメント】ミスタージーティー富田暁騎手ら | 競馬ニュース - netkeiba - netkeiba",
@@ -157,6 +191,38 @@
           "information_rules": {
             "publisher": 19,
             "reported_fact": 23
+          },
+          "status": "needs_review"
+        }
+      }
+    },
+    {
+      "id": "media-3e815fca16ea4497a4cf070b",
+      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNZ3dlZGxLaFFUSVNTMm9RTUlGdGJqUmh2b1hpazFZUmowSGZJSFJkOXZzeklSbndfY1RwOHBZNEFKTVJsbVJyUGRwank1X3g1UFU2M1QtZ3pvTlVMblh2dkxJaklpZjJOWFhmSjA4RUxseW5zVnJieXU2SkdWOUk4eXpwTmtZamFyZmR5ZA?oc=5",
+      "title": "【有馬記念】マスカレードボール 坂路で素軽く4F55秒2 花本助手「何とか良馬場でできれば」 - スポニチ Sponichi Annex",
+      "source_name": "スポニチ Sponichi Annex",
+      "published_at": "2026-12-21",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "needs_review",
+      "score": 75,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 25,
+          "score": 75,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "detail": 6
           },
           "status": "needs_review"
         }

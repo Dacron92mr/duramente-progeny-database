@@ -2426,5 +2426,28 @@
     },
     "published_at": "2026-12-19",
     "source_url": "https://x.com/fujiko_r_fujiko/status/2134039702068187192"
+  },
+  "media-24afdde91097c9c77c9232f6:3": {
+    "status": "auto_rejected",
+    "reason": "repeat_3d",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "repeat_3d": -60
+      },
+      "duplicate_of": "media-c2995fb762b8218abcac7352-3",
+      "status": "auto_rejected"
+    },
+    "published_at": "2026-12-17",
+    "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcTlqcXV4T0xYeUc5RTJ0QnpOeHRhd2pOQk85NjhEUUpRMmZFel9RdEwxblIzQ216S3dvUG9CcGZINk4zWnFJNFp3NWhvNDF5dmRUemR3SWI1T0RMWk5ZQ3NBNFBCN1d0Nlk5ZVAzSFZRWjlzQXFtNktPX3BaeG1rVjVnOGV2dFZwTWl5WWxqNmlIY1poS1NEcUdXUHpYY0tkc3VaSWxBVkZTVzBac3c?oc=5"
   }
 }
