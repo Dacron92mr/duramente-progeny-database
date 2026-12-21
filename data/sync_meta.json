@@ -1,11 +1,11 @@
 {
-  "last_attempt_at": "2026-12-20T03:01:46.179670+00:00",
+  "last_attempt_at": "2026-12-21T07:07:41.223872+00:00",
   "run_url": "",
   "sources": [
     {
       "name": "netkeiba",
-      "status": "failed",
-      "detail": "5 匹中核对成功 0 匹"
+      "status": "partial",
+      "detail": "7 匹中核对成功 1 匹"
     },
     {
       "name": "JBIS",
@@ -25,7 +25,7 @@
     {
       "name": "NAR results",
       "status": "ok",
-      "detail": "官方成绩目录匹配 7 条出赛记录"
+      "detail": "官方成绩目录匹配 9 条出赛记录"
     },
     {
       "name": "netkeiba sire",
@@ -47,9 +47,9 @@
       "selected": 48,
       "deferred": 5,
       "unlinked": 1,
-      "at": "2026-12-20T03:01:46.179670+00:00",
+      "at": "2026-12-21T07:07:41.223872+00:00",
       "status": "failed",
-      "checked": 5,
+      "checked": 7,
       "updated": 0
     },
     "monthly": {
@@ -78,7 +78,7 @@
     }
   },
   "race_scope": {
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-21",
     "hot": 469,
     "cold": 256,
     "unlinked": 1,

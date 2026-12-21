@@ -557,7 +557,7 @@
       "cold_checked": "2026-12-07"
     },
     "539": {
-      "attempted": "2026-12-07",
+      "attempted": "2026-12-21",
       "checked": "2026-12-07",
       "result_date": "2026-12-06",
       "observed": [
@@ -566,6 +566,17 @@
           "date": "2026-12-06",
           "course": "高知",
           "finish": "7",
+          "race_no": "3",
+          "source": "NAR",
+          "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
+        }
+      ],
+      "pending": [
+        {
+          "horse_id": 539,
+          "date": "2026-12-20",
+          "course": "高知",
+          "finish": "11",
           "race_no": "3",
           "source": "NAR",
           "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
@@ -631,7 +642,7 @@
       ]
     },
     "34": {
-      "attempted": "2026-12-20",
+      "attempted": "2026-12-21",
       "checked": "2026-12-07",
       "result_date": "2026-10-11",
       "pending": [
@@ -646,7 +657,7 @@
           "url": "https://race.netkeiba.com/race/result.html?race_id=202606050511"
         }
       ],
-      "failed_at": "2026-12-20"
+      "failed_at": "2026-12-21"
     },
     "37": {
       "attempted": "2026-12-07",
@@ -690,9 +701,21 @@
       "result_date": "2026-11-21"
     },
     "48": {
-      "attempted": "2026-12-07",
+      "attempted": "2026-12-21",
       "checked": "2026-12-07",
-      "result_date": "2026-11-24"
+      "result_date": "2026-11-24",
+      "pending": [
+        {
+          "horse_id": 48,
+          "date": "2026-12-20",
+          "course": "水沢",
+          "finish": "8",
+          "race_no": "12",
+          "source": "NAR",
+          "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
+        }
+      ],
+      "failed_at": "2026-12-21"
     },
     "49": {
       "attempted": "2026-12-07",
@@ -725,7 +748,7 @@
       "result_date": "2026-04-11"
     },
     "58": {
-      "attempted": "2026-12-20",
+      "attempted": "2026-12-21",
       "checked": "2026-12-07",
       "result_date": "2026-10-04",
       "pending": [
@@ -740,7 +763,7 @@
           "url": "https://race.netkeiba.com/race/result.html?race_id=202607040511"
         }
       ],
-      "failed_at": "2026-12-20"
+      "failed_at": "2026-12-21"
     },
     "59": {
       "attempted": "2026-12-07",
@@ -1162,7 +1185,7 @@
       ]
     },
     "126": {
-      "attempted": "2026-12-20",
+      "attempted": "2026-12-21",
       "checked": "2026-12-07",
       "result_date": "2026-10-25",
       "pending": [
@@ -1177,7 +1200,7 @@
           "url": "https://race.netkeiba.com/race/result.html?race_id=202609050512"
         }
       ],
-      "failed_at": "2026-12-20"
+      "failed_at": "2026-12-21"
     },
     "190": {
       "attempted": "2026-12-08",
@@ -1391,7 +1414,7 @@
       "result_date": "2026-11-19"
     },
     "151": {
-      "attempted": "2026-12-20",
+      "attempted": "2026-12-21",
       "checked": "2026-12-08",
       "result_date": "2026-10-10",
       "pending": [
@@ -1406,7 +1429,7 @@
           "url": "https://race.netkeiba.com/race/result.html?race_id=202607040503"
         }
       ],
-      "failed_at": "2026-12-20"
+      "failed_at": "2026-12-21"
     },
     "153": {
       "attempted": "2026-12-08",
@@ -1857,7 +1880,7 @@
       "result_date": "2026-10-10"
     },
     "223": {
-      "attempted": "2026-12-11",
+      "attempted": "2026-12-21",
       "checked": "2026-12-11",
       "result_date": "2026-10-24",
       "pending": [
@@ -1871,7 +1894,8 @@
           "race_id": "202607040507",
           "url": "https://race.netkeiba.com/race/result.html?race_id=202607040507"
         }
-      ]
+      ],
+      "failed_at": "2026-12-21"
     },
     "225": {
       "attempted": "2026-12-11",
@@ -2592,7 +2616,18 @@
     "378": {
       "attempted": "2026-12-20",
       "checked": "2026-12-20",
-      "result_date": "2026-11-21"
+      "result_date": "2026-11-21",
+      "pending": [
+        {
+          "horse_id": 378,
+          "date": "2026-12-20",
+          "course": "佐賀",
+          "finish": "7",
+          "race_no": "5",
+          "source": "NAR",
+          "url": "https://www.keiba.go.jp/KeibaWeb/DataDownload/RaceDataDownload?type=monthly&k_year=2026&k_month=12"
+        }
+      ]
     },
     "380": {
       "attempted": "2026-12-20",
