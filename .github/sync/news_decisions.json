@@ -3089,5 +3089,47 @@
     },
     "published_at": "2026-12-20",
     "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39358.html"
+  },
+  "media-0cb16a6d8acc32db61c4342a:11": {
+    "status": "corroborated",
+    "reason": "media-eabf29c7e6009310db969592-11",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2026-12-22",
+    "source_url": "https://umanity.jp/racedata/race_newsdet.php?nid=11884776"
+  },
+  "media-1de8dcb06eae0429e0e11752:11": {
+    "status": "corroborated",
+    "reason": "media-eabf29c7e6009310db969592-11",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2026-12-22",
+    "source_url": "https://umanity.jp/racedata/race_newsdet.php?nid=11884776"
   }
 }

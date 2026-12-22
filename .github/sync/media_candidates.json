@@ -1,88 +1,5 @@
 {
-  "items": [
-    {
-      "id": "media-0cb16a6d8acc32db61c4342a",
-      "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOeXNlU3ZERjl2M0p5TGc5WjE0dlZyeG9raDB6R2pPZTl2UGRPTEZ1cG5VT3N0T3M3VE9JZzI3VU9QenRmOUhKTjBobXJQVjJmUlQ3QXNxOHVWWDE0NnFyOUotQmVXRVh0Wm5GTzFFSjhISnhJVjU1eFcwc0VueVpjcFRPQ2R4eE9hdjBlTHVBZXN5R2lBS3JlX1A3T3NoS0ZPOThZMWVGdFM4cVh6am1DNUlhTQ?oc=5",
-      "title": "【中山大障害の注目点】中山グランドJの1～3着馬が揃って参戦 エコロデュエル、ディナースタ、フォージドブリック（写真・画像 1/1） - サンスポ",
-      "source_name": "サンスポ",
-      "published_at": "2026-12-22",
-      "horse_ids": [
-        11
-      ],
-      "topics": [
-        "plans"
-      ],
-      "discovered_via": "keywords",
-      "status": "auto_ready",
-      "score": 98,
-      "ratings": {
-        "11": {
-          "identity": 50,
-          "objectivity": 48,
-          "score": 98,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "reported_fact": 23,
-            "detail": 6
-          },
-          "status": "auto_ready"
-        }
-      },
-      "auto_review": {
-        "11": {
-          "status": "HOLD",
-          "reason": "original_or_identity",
-          "fingerprint": "f13a03f07770468951327c7f18634d45606532b2d822187423a7ef8fc22c4291",
-          "retry_on": "2026-12-24"
-        }
-      }
-    },
-    {
-      "id": "media-1de8dcb06eae0429e0e11752",
-      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOYXZrNEJIMmNqamFuN21yQ3ctZFhfWXBabWVDbEhha2V3OG1FeElscS1xek44OHJSeERLNlVNbnBmZGxsdEFnUFNoTGxSX0NwYU9nZm10Ym9HVXpGMWpUM01la1NybmM3bHRKTE9LM01ZUDFtM3lKcEJVWHJBc0Q4R2ItOWJaTjA?oc=5",
-      "title": "【中山大障害の注目点】中山グランドJの1～3着馬が揃って参戦 エコロデュエル、ディナースタ、フォージドブリック - サンスポ",
-      "source_name": "サンスポ",
-      "published_at": "2026-12-22",
-      "horse_ids": [
-        11
-      ],
-      "topics": [
-        "plans"
-      ],
-      "discovered_via": "keywords",
-      "status": "auto_ready",
-      "score": 98,
-      "ratings": {
-        "11": {
-          "identity": 50,
-          "objectivity": 48,
-          "score": 98,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "reported_fact": 23,
-            "detail": 6
-          },
-          "status": "auto_ready"
-        }
-      },
-      "auto_review": {
-        "11": {
-          "status": "HOLD",
-          "reason": "original_or_identity",
-          "fingerprint": "5e8ebd0b355dac18f9029bfe3c52de834e16a7cf7918708127d4f9b97792692d",
-          "retry_on": "2026-12-24"
-        }
-      }
-    }
-  ],
+  "items": [],
   "resolved": {
     "media-2168a2d9403d6a71a2b3c982": [
       24
@@ -200,6 +117,12 @@
     ],
     "media-c2962aa1347edb639dc40c46": [
       3
+    ],
+    "media-0cb16a6d8acc32db61c4342a": [
+      11
+    ],
+    "media-1de8dcb06eae0429e0e11752": [
+      11
     ]
   }
 }

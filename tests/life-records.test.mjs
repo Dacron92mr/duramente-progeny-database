@@ -144,11 +144,12 @@ test('affiliations and actual starts stay distinct, with no trips or exclusions 
   return renderAffiliations(affiliations,race_attributions,races,horse.affiliation);
  }
  for (const id of [1,8,18,145]) assert.equal(html(id),'',String(id));
- assert.match(html(354),/2024\.10[\s\S]*中央[\s\S]*大井/);
+ assert.match(html(354),/2024\.10[\s\S]*栗東<\/span>中竹和也[\s\S]*大井/);
  assert.doesNotMatch(html(354),/2024\.06/);
  assert.match(html(379),/西脇<\/span>大塚信次[\s\S]*菅原勲[\s\S]*及川良春/);
  assert.match(html(9),/2025\.12[\s\S]*池添学[\s\S]*2026\.04[\s\S]*藤田輝信/);
- assert.match(html(86),/同日资料并列/);
+ assert.match(html(86),/美浦<\/span>古賀慎明[\s\S]*高知<\/span>中西達也[\s\S]*岩手<\/span>菅原学/);
+ assert.doesNotMatch(html(86),/同日资料并列/);
 });
 
 test('central returnees are visible from actual local classes even without a trainer backfill',()=>{
@@ -204,8 +205,41 @@ test('one timeline combines confirmed periods with the final stable, without cou
  };
  const text=show(15);
  assert.equal((text.match(/<li>/g)||[]).length,2);
- assert.match(text,/中央[\s\S]*region local"[^>]+>川崎<\/span>内田勝義/);
+ assert.match(text,/栗東<\/span>斉藤崇史[\s\S]*region local"[^>]+>川崎<\/span>内田勝義/);
  assert.doesNotMatch(text,/盛岡|佐賀|名古屋|时间与来源|首末|<details|出赛足迹|—/);
  assert.match(show(410),/門別[\s\S]*船橋/);
  assert.deepEqual([...show(105).matchAll(/class="region (\w+)"/g)].map(m=>m[1]),['ritto','local','ritto']);
+});
+
+test('central trainers precede local stables without stale snapshots creating return trips',()=>{
+ const read=name=>JSON.parse(fs.readFileSync(new URL('../data/'+name+'.json',import.meta.url)));
+ const history=read('career_history').horses;
+ const show=id=>{
+  const {horse,races}=read('horses/'+id);
+  return renderAffiliations(history[id].affiliations,[],races,horse.affiliation);
+ };
+ for(const [id,trainer] of [[168,'池上昌和'],[484,'小西一男']]){
+  const html=show(id);
+  assert.equal((html.match(/<li>/g)||[]).length,2);
+  assert.match(html,new RegExp('region miho"[^>]*>美浦</span>'+trainer+'[\\s\\S]*船橋</span>山下貴之'));
+ }
+ assert.match(show(150),/region ritto"[^>]*>栗東<\/span>藤原英昭[\s\S]*region miho"[^>]*>美浦<\/span>粕谷昌央/);
+ assert.match(show(646),/美浦<\/span>根本康広[\s\S]*笠松<\/span>後藤佑耶[\s\S]*岩手<\/span>橘友和/);
+ assert.equal((show(646).match(/橘友和/g)||[]).length,1);
+ assert.doesNotMatch(show(16),/2025\.07.*田中剛/);
+ assert.equal((show(16).match(/荒山勝徳/g)||[]).length,1);
+ assert.match(show(168),/2025\.05 – 2026\.11[\s\S]*船橋/);
+ assert.match(show(484),/2026\.09 – 2026\.11[\s\S]*船橋/);
+ let covered=0;
+ for(const [id,entry] of Object.entries(history)){
+  const previous=entry.affiliations.filter(e=>e.trainer_id && e.race_id && e.kind==='historical_observation' && ['美浦','栗東'].includes(e.affiliation));
+  if(!previous.length)continue;
+  covered++;
+  const html=show(id);
+  assert.match(html,/class="region (miho|ritto)"/,id);
+  assert.match(html,/class="region local"/,id);
+  assert.doesNotMatch(html,/>中央<\/span>/,id);
+  for(const record of previous)assert.ok(html.includes(record.trainer),id);
+ }
+ assert.ok(covered>=260);
 });

@@ -76,6 +76,10 @@ JBIS 指数只在维护者要求时人工核对。保存当次官方中央平地
 
 赛绩报告会列出暂缓更新的马匹 ID。仅当整批其余马匹都通过、单匹两套赛果一致且只多出一场已完赛的非胜场时，可保留该马上一版记录并继续核验整批。JRA 官方重赏胜场校验仍会执行。待来源数据一致后，在 Race data sync 的手动运行中填入 `horse_id`，先试跑，核实后再选 `apply`。只要仍有暂缓马匹，全库刷新日期就保持原值。增量模式下，已知赛果尚未写入逐马页时保留待核场次，个别连接中断也保留旧档案和重试记录。已经能读到当天赛果却发现赛事、场次或名次冲突时，整批停发。
 
+### 中央转地方的练马师
+
+在仓库外选一个缓存目录，运行 `python3 scripts/backfill_central_trainers.py --cache /tmp/duramente-trainers --fetch`。核对 `report.json` 和 `missing.json` 后，去掉 `--fetch`、加 `--apply` 即可离线更新两份履历。每个中央出赛阶段先读首末场，练马师编号不同或出现地方马赴中央参赛时逐场核对。比对赛事、日期、马号、名次、马名与 netkeiba 编号，按赛果里的 [東] 和 [西] 记录美浦和栗东。[地] 只证明地方所属，具体地区以同马的 NAR 成绩表为准。日期是直接观察到的出赛日。保留先前独立核实的转籍、马主和登记资料。
+
 ### 近况线索的评分与发布
 
 在 `scripts/news_rating.py` 中，每个来源按每匹马分别打分。媒体候选在 `.github/sync/media_candidates.json`，X 候选在 `data/horse_news_pending.json`。两个文件都在 `ratings` 中按马匹 ID 保留分数及逐条加扣分，顶层取最高分排序。X 署名由官方 oEmbed 核对，离线或署名不符时先等待原文。
@@ -93,7 +97,7 @@ JBIS 指数只在维护者要求时人工核对。保存当次官方中央平地
 
 用 `python3 scripts/track_news.py rescore` 重排现有候选。用 `review` 核定媒体原文、`corroborate` 补佐证或 `reject --candidate ID --horse-id 编号 --reason 理由` 排除。X 按 `scripts/ingest_x_news.py` 的原帖核验流程处理。一条只有链接的提交先入候选，等编辑补齐短讯。按能证明的发生日入档，未披露发生日时用原始刊发日。赛前计划、实际出赛与赛后采访分别核对。
 
-**云端审发**随 `horse-news.yml` 在采集后执行，手动选择 `review_only` 可只处理现有队列。每轮优先核对最多 25 个未审的马匹与线索组合，包括全部 `auto_ready` 及 65 分以上（含）的 `needs_review`。只有审核步骤读取 `DEEPSEEK_API_KEY`。未配置、超时或服务不可用时保留候选和已完成的采集。按 [DeepSeek 接口](https://api-docs.deepseek.com/quick_start/pricing/) 请求 JSON，温度 0.2。首先请求 `deepseek-chat`，服务明确报告该模型已停用或不存在时才改用 `deepseek-flash` 的非思考模式。
+**云端审发**随 `horse-news.yml` 在采集后执行，手动选择 `review_only` 可只处理现有队列。每轮优先核对最多 25 个未审的马匹与线索组合，包括全部 `auto_ready` 及 65 分以上（含）的 `needs_review`。只有审核步骤读取 `DEEPSEEK_API_KEY`。未配置、超时或服务不可用时保留候选和已完成的采集。使用 [DeepSeek 接口](https://api-docs.deepseek.com/api/create-chat-completion/) 的 `deepseek-chat`，强制返回 JSON，温度 0.2。
 
 媒体需核对原文标题与刊发日。X 需重新核对 oEmbed 署名、正文指纹和唯一主体，爱称、引用、无字照片等留给编辑。仅把公开来源、目标马名、近期同马短讯和必要日期送审。首轮按 `PUBLISH / REJECT / HOLD` 分流，拟发稿件再独立复核事实。以原文片段核对马名、日期、数字和高风险事实，复评分数仍须达 87。按同一事件优先处理内容更详实的原文，两轮都指向本站同一匹马已有事件的媒体原文可补作佐证。未通过的稿件保留在候选的 `auto_review`，缺原文可隔日重查。用既有入库程序生成单马索引和更新履历，完整 Python 与 Node 测试通过后才推送。
 

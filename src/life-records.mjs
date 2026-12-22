@@ -200,7 +200,27 @@ function ordinaryLocalStart(race) {
 }
 
 export function renderAffiliations(events=[],_records=[],races=[],current='') {
- const groups=affiliationChanges(events.filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(observed(e)) && (e.trainer || e.affiliation || e.owner))).reverse();
+ const records=events.filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(observed(e)) && (e.trainer || e.affiliation || e.owner));
+ // One catalogue may still name the former JRA trainer on the day another
+ // already lists a local stable. Retain the race evidence, not a false return.
+ const timelineEvents=records.filter(e=>{
+  if(e.kind!=='observation' || !isCentral(e.affiliation) || !e.trainer) return true;
+  const sameDayLocal=records.some(o=>o.kind==='observation' && observed(o)===observed(e)
+   && localRegions.has(affiliationName(o.affiliation)));
+  return !sameDayLocal || !records.some(o=>o.kind==='historical_observation' && o.race_id
+   && observed(o)<observed(e) && affiliationName(o.affiliation)===affiliationName(e.affiliation)
+   && o.trainer && compatibleTrainer(norm(o.trainer),norm(e.trainer)));
+ });
+ // The catalogue may name a facility (Morioka or Kobayashi) where NAR
+ // lists the registered district (Iwate or Oi). Require the same trainer.
+ const groups=affiliationChanges(timelineEvents.map(e=>{
+  if(e.kind!=='observation' || !e.trainer) return e;
+  const location=affiliationName(e.affiliation);
+  const district=location==='小林' ? '大井' : districts[location];
+  if(!district || district===location) return e;
+  return timelineEvents.some(o=>o.affiliation_url && o.affiliation===district && e.trainer===o.trainer)
+   ? {...e,affiliation:district} : e;
+ })).reverse();
  const spans=circuitSpans(races);
  const changes=groups.some(g=>observed(g.sources[0])!==observed(groups[0].sources[0]));
  const local=localRegions.has(affiliationName(current)) || groups.some(g=>localRegions.has(g.affiliation));

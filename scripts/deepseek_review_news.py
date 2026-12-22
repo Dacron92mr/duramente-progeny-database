@@ -35,6 +35,8 @@ SYSTEM = """你是大鸣大放产驹典藏的中文编辑。仅返回一个 JSON
 没有港译时完整保留日文原名，绝不自行意译、音译或使用花名。其他马若不确定规范名称则略去。
 用现代简体中文一到三句，约 40–110 字。先交代这匹马发生了什么，保留能说明状态的现场细节或原话。尽量以马名开头。
 有出处的采访可平实转述并注明说话者，保留不确定性。不要标题、项目符号、链接、表情、感叹号、港台繁体字或日式直译。
+用「赛马场」「草地」「泥地」「障碍一级赛」，不用「竞马场」「芝4100米」「J·GI」等日文简表写法。阿拉伯数字与两侧汉字之间留空格，不罗列赛事届次、年龄限制和满额数。报名短讯只需点明报名与赛程。
+报名范例：ディナースタ名列中山大障碍的 11 匹报名马之中。这场障碍一级赛定于 12 月 26 日在中山举行，全程 4100 米。
 禁用「据悉」「值得一提的是」「令人期待」「展现出惊人实力」「让我们拭目以待」「有望」「无疑」「强势来袭」等套话。
 REJECT：娱乐或体育同名误撞（如森山良子和家人过生日的セレブ）、只有亲属、游戏、赔率、博彩、推荐预测、纯转帖、粉丝吐槽、无官方依据的复出时间或下战猜想。只有比赛结果照抄、只有照片而无从辨认也不发。
 HOLD：原文缺失、署名或马匹不明、事实相互矛盾、短讯无法写清、证据不足。只有搜索标题时可以判定噪音，绝不可发稿。
@@ -71,21 +73,12 @@ class DeepSeek:
         payload = dict(model=self.model, temperature=0.2, response_format={'type':'json_object'},
                        max_tokens=1200, messages=[{'role':'system', 'content':system},
                        {'role':'user', 'content':json.dumps(data, ensure_ascii=False)}])
-        if self.model == 'deepseek-flash':
-            payload['thinking'] = {'type':'disabled'}
         request = Request(ENDPOINT, data=json.dumps(payload).encode(),
                           headers={'Authorization':'Bearer '+self.key, 'Content-Type':'application/json'})
         try:
             with self.open(request, timeout=25) as response:
                 raw = response.read(131073)
         except HTTPError as exc:
-            # The old alias was retired. Only an explicit unknown-model response
-            # permits a switch to the documented non-thinking Flash successor.
-            if (self.model == 'deepseek-chat' and exc.code in (400, 404, 422)
-                    and re.search(rb'model.{0,50}(?:not exist|not found|not_found|invalid|unavailable|retired|not supported)|invalid.model',
-                                  exc.read(2048), re.I)):
-                self.model = 'deepseek-flash'
-                return self.ask(system, data)
             raise Unavailable(f'HTTP {exc.code}') from None
         except (OSError, HTTPException):
             raise Unavailable('connection') from None
@@ -145,6 +138,7 @@ def dates(proposal, published, quotes):
 
 BANNED = re.compile(r'[!！?？<>#\n]|https?[:：]|据悉|值得一提的是|令人期待|展现出惊人实力|让我们拭目以待|'
                     r'无疑|有望|强势来袭|未来可期|拭目以待|令人瞩目|众所周知|重磅|令人振奋|'
+                    r'竞马场|途程芝|芝\s*\d|满额|J[・·]G[IⅠ]|该赛为|'
                     r'據|賽|騎|訓|練|戰|將|獎|獲|備|勝|歲|馬|發|歸|復|舉|體|區|處|國|訊')
 HIGH_RISK = {
     r'骨折':r'骨折', r'受伤|伤势':r'負傷|故障|怪我|けが|傷', r'手术':r'手術',
@@ -214,12 +208,16 @@ def evaluate(root, row, horse, original, api, catalogue):
                    source=original['publisher'] if original else row.get('source_name', ''),
                    original=original['text'] if original else '')
     if not original and row['id'].startswith('x-'):
+        needs_editor = {'publisher_role_unverified', 'quoted_or_reposted_attribution_requires_evidence',
+                        'publisher_nickname_requires_evidence', 'horse_attribution_unconfirmed'}
+        if needs_editor.intersection(row.get('reasons', [])):
+            return 'hold', 'attribution_review'
         return 'hold', 'original_or_identity'
     draft = api.ask(SYSTEM, payload)
     if not valid_decision(draft):
         return 'hold', 'invalid_response'
     if draft['decision'] == 'REJECT' and not draft.get('duplicate_of'):
-        return 'reject', 'editorial_noise'
+        return 'reject', '原文或标题无可收录的个体近况'
     if not original or not name_matcher(normalized(horse['name'])).search(original['text']):
         return 'hold', 'original_or_identity'
     duplicate = draft.get('duplicate_of')
@@ -229,6 +227,10 @@ def evaluate(root, row, horse, original, api, catalogue):
     elif draft['decision'] != 'PUBLISH':
         return 'hold', 'editor_review'
     else:
+        # Normalize Chinese numeric spacing before the independent editor sees the proposed text.
+        if isinstance(draft.get('summary'), str):
+            draft = dict(draft, summary=re.sub(r'(?<=[\u4e00-\u9fff])(?=\d)|(?<=\d)(?=[\u4e00-\u9fff])',
+                                               ' ', draft['summary']))
         event = validate(draft, row, horse, original, catalogue)
     check = api.ask(CHECK, dict(payload, proposed=draft))
     if not valid_decision(check):

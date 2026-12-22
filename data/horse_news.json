@@ -39942,7 +39942,7 @@
       "id": "media-567c26428f8e6f28936f7f86-3",
       "horse_id": 3,
       "netkeiba_id": "2022105519",
-      "title": "蒙面舞会在美浦坂路轻松跑完 4 弗隆，用时 55.2 秒，最后 1 弗隆 13.3 秒。花本助手说，虽然入秋以来已准备跑第三场，它仍然每顿都吃得干干净净，看不出疲态。",
+      "title": "蒙面舞会在美浦坂路轻松跑完 4 弗隆，用时 55.2 秒，最后 1 弗隆 13.3 秒。花本助手说，眼看就要迎来今秋第三战，它依然每顿都吃得干干净净，看不出疲态。",
       "category": "news",
       "event_kind": "reported_update",
       "date": "2026-12-20",
@@ -40032,7 +40032,7 @@
       "id": "media-eabf29c7e6009310db969592-11",
       "horse_id": 11,
       "netkeiba_id": "2019101507",
-      "title": "ディナースタ已报名12月26日在中山竞马场举行的第149届中山大障碍，该赛为3岁以上J·GI，途程芝4100米。报名名单共11匹，满额16匹，是否出赛尚未确定。",
+      "title": "ディナースタ名列中山大障碍的 11 匹报名马之中。这场障碍一级赛定于 12 月 26 日在中山举行，全程 4100 米。",
       "category": "news",
       "event_kind": "reported_update",
       "date": "2026-12-20",
@@ -40044,7 +40044,10 @@
       "discovery_id": "media-eabf29c7e6009310db969592",
       "discovery_url": "https://www.radionikkei.jp/keiba_article/news/post_39358.html",
       "date_kind": "publication",
-      "date_basis": "按报道发布日期，具体发生日未披露。"
+      "date_basis": "按报道发布日期，具体发生日未披露。",
+      "supporting_sources": [
+        "https://umanity.jp/racedata/race_newsdet.php?nid=11884776"
+      ]
     }
   ]
 }

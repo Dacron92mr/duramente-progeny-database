@@ -31,16 +31,22 @@ def article_text(page, url, row):
     check_access_challenge(page)
     site = urlsplit(url).hostname
     title = re.search(r'<title\b[^>]*>(.*?)</title>', page, re.S | re.I)
-    if not title or not headline(row['title']) or headline(unescape(title[1])) != headline(row['title']):
+    heading = normalized(unescape(title[1])) if title else ''
+    if site in ('www.jra.go.jp', 'jra.jp'):
+        heading = re.sub(r'\s+JRA$', '', heading)
+    if not headline(row['title']) or headline(heading) != headline(row['title']):
         raise ValueError('different headline')
     if site == 'www.radionikkei.jp':
         stamp = re.search(r'articles-time-date">\s*(\d{4}/\d{2}/\d{2})', page)
         day = stamp and stamp[1].replace('/', '-')
         pattern = r'<article class="article-box">(.*?)</article>'
     elif site in ('www.jra.go.jp', 'jra.jp'):
-        stamp = re.fullmatch(r'/news/(\d{4})(\d{2})/\2(\d{2})\d{2}\.html', urlsplit(url).path)
+        stamp = re.fullmatch(r'/news/(\d{4})(\d{2})/\2(\d{2})\d+\.html', urlsplit(url).path)
+        printed = re.search(r'<p class="date">\s*(\d{4}年\d{1,2}月\d{1,2}日)\s*</p>', page)
         day = stamp and '-'.join(stamp.groups())
-        pattern = r'<(?:div|section) [^>]*(?:class|id)="(?:news_body|news_contents|contentsBody|news_detail|news-main)"[^>]*>(.*?)<!--\s*/'
+        if not printed or datetime.strptime(printed[1], '%Y年%m月%d日').date().isoformat() != day:
+            raise ValueError('conflicting JRA posting date')
+        pattern = r'<div class="news_body">(.*?)<!--\s*/\[\.?news_body\]\s*-->'
     else:
         stamp = re.search(r'"datePublished"\s*:\s*"([^"]+)"', page)
         day = None

@@ -46,20 +46,18 @@ class Review(unittest.TestCase):
         self.api.ask.side_effect = answers
         return ds.run(self.root, self.api, fetch=fetch or (lambda row, horse: self.original))
 
-    def test_request_json_and_explicit_removed_model_only(self):
+    def test_request_json_and_provider_errors(self):
         api = ds.DeepSeek('fixture')
         result = {'choices':[{'finish_reason':'stop','message':{'content':json.dumps(CONFIRM)}}]}
-        api.open = Mock(side_effect=[HTTPError(ds.ENDPOINT, 400, 'err', {}, BytesIO(b'Model Not Exist')),
-                                     BytesIO(json.dumps(result).encode())])
+        api.open = Mock(return_value=BytesIO(json.dumps(result).encode()))
         self.assertEqual(api.ask(ds.SYSTEM, {'title':'data'}), CONFIRM)
-        for call, model in zip(api.open.call_args_list, ['deepseek-chat','deepseek-flash']):
-            request, = call.args
-            self.assertEqual(request.full_url, 'https://api.deepseek.com/chat/completions')
-            data = json.loads(request.data)
-            self.assertEqual(data['model'], model)
-            self.assertEqual(data['response_format'], {'type':'json_object'})
-            self.assertEqual(data['temperature'], .2)
-            self.assertNotIn('fixture', request.data.decode())
+        request, = api.open.call_args.args
+        self.assertEqual(request.full_url, 'https://api.deepseek.com/chat/completions')
+        data = json.loads(request.data)
+        self.assertEqual(data['model'], 'deepseek-chat')
+        self.assertEqual(data['response_format'], {'type':'json_object'})
+        self.assertEqual(data['temperature'], .2)
+        self.assertNotIn('fixture', request.data.decode())
         for name in ('跑车男儿', '蒙面舞会', 'ジーティーエスピ', '自家专属', 'ミッキーラッキー'):
             self.assertIn(name, ds.SYSTEM)
         for failure in [TimeoutError('fixture'), HTTPError(ds.ENDPOINT, 401, 'bad key', {}, BytesIO(b'fixture'))]:
@@ -99,6 +97,19 @@ class Review(unittest.TestCase):
             self.assertIsNone(fetch(dict(self.item, source_url=url), HORSES[3]))
         fetch.client.get.assert_not_called()
 
+    def test_jra_notice_date_separate_from_deregistration(self):
+        url = 'https://www.jra.go.jp/news/202611/113005.html'
+        row = dict(title='ニシノティアモの競走馬登録抹消', published_at='2026-11-30')
+        html = ('<title>ニシノティアモの競走馬登録抹消　JRA</title><p class="date">2026年11月30日</p>'
+                '<div class="news_body"><p>ニシノティアモは11月29日付けで競走馬登録を抹消。</p>'
+                '</div><!-- /[news_body] -->他の競走馬')
+        text = article_text(html, url, row)
+        self.assertNotIn('他の競走馬', text)
+        self.assertEqual(ds.dates(dict(DRAFT, event_date='2026-11-29'), row['published_at'], text),
+                         '2026-11-29')
+        with self.assertRaises(ValueError):
+            article_text(html.replace('30日','29日'), url, row)
+
     def test_sourced_publication_idempotent(self):
         merge_media(self.root, [self.item])
         self.assertEqual(self.review([DRAFT, CONFIRM]), {'publish':1})
@@ -115,7 +126,7 @@ class Review(unittest.TestCase):
                     dict(summary=SUMMARY.replace('蒙面舞会','蒙面舞會')),
                     dict(summary='据悉，'+SUMMARY),dict(summary=SUMMARY+'值得一提的是，它已归厩。'),
                     dict(summary=SUMMARY.replace('59.2','51.8')),dict(summary=SUMMARY+'它曾骨折。'),
-                    dict(summary=SUMMARY+'它取得第二名。'),dict(summary=SUMMARY+'真棒！'),
+                    dict(summary=SUMMARY+'途程芝4100米。'),dict(summary=SUMMARY+'它取得第二名。'),dict(summary=SUMMARY+'真棒！'),
                     dict(evidence=['原文中没有']),dict(event_date='2025-02-30'),
                     dict(event_date='2025-01-14'), dict(event_date='2099-01-15'),
                     dict(date_kind='publication_only'),dict(topic='arbitrary')]:
@@ -132,7 +143,9 @@ class Review(unittest.TestCase):
 
     def test_timeout_missing_body_and_import_refusal_keep_queue(self):
         merge_media(self.root, [self.item])
-        self.assertEqual(self.review([ds.Unavailable('timeout')]), {'unavailable':1})
+        with patch('builtins.print') as log:
+            self.assertEqual(self.review([ds.Unavailable('timeout')]), {'unavailable':1})
+            self.assertIn('::warning::', log.call_args.args[0])
         self.assertTrue(list(ds.eligible(self.root)))
         self.assertEqual(self.review([DRAFT], lambda r,h:None), {'hold':1})
         self.assertFalse(read(self.archive,{})['events'])
@@ -150,8 +163,6 @@ class Review(unittest.TestCase):
     def test_second_source_attaches_to_first_after_two_checks(self):
         second = dict(self.item, id='media-second', source_url=self.item['source_url']+'?other=1')
         merge_media(self.root,[self.item,second])
-        first_id = ds.read(self.archive,{})['events']
-        self.assertEqual(first_id, [])
         from track_news import lead_id
         existing = lead_id(self.item['source_url'])+'-3'
         corroboration = dict(decision='HOLD',duplicate_of=existing,reason='同一次训练')

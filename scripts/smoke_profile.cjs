@@ -109,17 +109,23 @@ const path = require('node:path');
     await page.waitForFunction(()=>!new URL(location.href).searchParams.has('horse'));
     console.log('PASS profile',id,width,theme);
   }
-  for (const id of [299,15,8,18]) {
+  for (const id of [299,15,168,484,8,18]) {
     await page.goto(`${process.env.TEST_BASE_URL || 'http://127.0.0.1:8765/'}?horse=${id}`);
     await page.locator('.profile-columns').waitFor();
     const history = page.locator('.affiliation-history');
-    const visible=[299,15].includes(id);
+    const visible=[299,15,168,484].includes(id);
     assert.equal(await history.count(), visible ? 1 : 0);
     if(visible){
       assert.equal(await history.locator('ol').count(),1);
       assert.equal(await history.locator('details').count(),0);
       assert.equal(await history.locator('.region.local').count(),1);
       assert(await history.evaluate(el=>el.matches('#profile-identity > :last-child')));
+    }
+    if (id === 168 || id === 484) {
+      assert.deepEqual(await history.locator('.region').allTextContents(),['美浦','船橋']);
+      assert.equal(await history.locator('.region.miho').count(), 1);
+      assert.match(await history.innerText(),id===168 ? /池上昌和[\s\S]*山下貴之/ : /小西一男[\s\S]*山下貴之/);
+      assert(await history.evaluate(el => el.scrollWidth <= el.clientWidth));
     }
     if (id === 299) {
       assert.deepEqual(await history.locator('.region').allTextContents(),['川崎','美浦']);
