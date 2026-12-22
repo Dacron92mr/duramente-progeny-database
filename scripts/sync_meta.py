@@ -114,6 +114,8 @@ def summarize(report, previous, run_url, event=None):
             detail = f'赛场完赛页匹配 {matches} 条，逐马复核后收录。' if status == 'ok' else '部分周末完赛页尚未取得，保留后续复核。'
         if name == 'netkeiba sire':
             detail = f'产驹出赛表匹配 {matches} 条，逐马复核后才收录。' if status == 'ok' else '备用名单覆盖不全，将在下轮补查。'
+            if 'fallback' in statuses and statuses <= {'ok', 'fallback'}:
+                status, detail = 'fallback', '产驹出赛表尚未更新，已按赛程逐场核对。'
         sources.append({'name': name, 'status': status, 'detail': detail})
     meta = {
         **previous, 'last_attempt_at': finished, 'run_url': run_url, 'sources': sources,
@@ -141,13 +143,15 @@ def summarize(report, previous, run_url, event=None):
             if all(row.get('status') in ('ok', 'fallback') for row in directories):
                 meta['last_complete_race_discovery'] = plan['as_of']
                 if any(row.get('status') == 'fallback' for row in directories):
-                    meta['last_attempt_detail'] = 'JRA 成绩表有乱码，本轮用 netkeiba 产驹出赛表补查中央赛。'
+                    meta['last_attempt_detail'] = 'JRA 成绩表有乱码，本轮用 netkeiba 赛果补查中央赛。'
             elif not report.get('skipped'):
                 meta.update(last_attempt_status='partial', last_attempt_detail='部分出赛名单未能完整核对，下轮将从上次完整记录补查。')
-        if accepted and report.get('deferred_official_results'):
+        deferred = len(report.get('deferred_official_results', [])) + len(report.get('deferred_transport', []))
+        if accepted and deferred:
+            meta['last_attempt_detail'] = f'{deferred} 匹因连接中断或赛果更新滞后，保留上次记录，等候补查。'
             meta['last_attempt_status'] = 'partial'
         meta['race_review'] = {'mode':plan['mode'], 'hot':plan['hot'], 'cold':plan['cold'],
-                               'selected':len(plan['selected']), 'deferred': len(report.get('deferred_official_results', []))}
+                               'selected':len(plan['selected']), 'deferred': deferred}
         meta['race_review']['unlinked'] = len(plan.get('unlinked_ids', []))
         reviews = dict(previous.get('race_reviews') or {})
         reviews[plan['mode']] = {**meta['race_review'], 'at':finished, 'status':meta['last_attempt_status'],

@@ -2535,5 +2535,523 @@
     },
     "published_at": "2026-12-22",
     "source_url": "https://x.com/fujisawa_EG/status/2135145992928612653"
+  },
+  "media-62142040d79ee87885131f55:339": {
+    "status": "auto_rejected",
+    "reason": "wrong_domain, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16,
+        "wrong_domain": -60
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "published_at": "2026-12-22",
+    "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5jX1FtZXBFeFpCb1N2eDJzNFlCdFFoRWtvMjNBdHlITEtUYWljbURoSTNTUmxwSUFlSDJSa2gtSTlIT3ViODFoUS1BS0Q5VFJ0ZGFmZTlCeGV4bEU0b09PaXZPTk9aMFlrQzN2YnZB?oc=5"
+  },
+  "media-9cd6f6f57eb1be3b7f5beb05:58": {
+    "status": "corroborated",
+    "reason": "media-59ca56e75a709f669e173fa8-58",
+    "rating": {
+      "identity": 50,
+      "objectivity": 42,
+      "score": 92,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2026-12-19",
+    "source_url": "https://own.netkeiba.com/news/news_detail.html?id=352653"
+  },
+  "media-a72239af400c69ccca4a6eb1:58": {
+    "status": "corroborated",
+    "reason": "media-59ca56e75a709f669e173fa8-58",
+    "rating": {
+      "identity": 50,
+      "objectivity": 19,
+      "score": 69,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19
+      },
+      "status": "needs_review"
+    },
+    "published_at": "2026-12-19",
+    "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39335.html"
+  },
+  "media-3401cbf31cb3c80a3c08dafd:34": {
+    "status": "corroborated",
+    "reason": "media-d1c318e2491af9b87ba1ea6f-34",
+    "rating": {
+      "identity": 39,
+      "objectivity": 42,
+      "score": 81,
+      "identity_rules": {
+        "body_match": 23,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "needs_review"
+    },
+    "published_at": "2026-12-19",
+    "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39334.html"
+  },
+  "media-4650e37a0a0366f51dde7a6d:3": {
+    "status": "rejected",
+    "reason": "赛前数据推荐，无新增马房消息",
+    "rating": {
+      "identity": 50,
+      "objectivity": 19,
+      "score": 69,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19
+      },
+      "status": "needs_review"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "published_at": "2026-12-22",
+    "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1iRFkwZGVSUERCT1NMaVBJYkNPdjVrdkttNjlja3RqTWVvb0REejZUN0dQUjZESDlIVkxvUVlzZzkya3Q1NXVZaDJVR0RwWVBXS3pKVjlOcW9tU2xqbGx5a1Z1VVdIQmZCOVdpQ01wNEh5cGtTUmfSAXZBVV95cUxNYkRZMGRlUlBEQk9TTGlQSWJDT3Y1a3ZLbTY5Y2t0ak1lb29ERHo2VDdHUFI2REg5SFZMb1FZc2c5Mmt0NTV1WWgyVUdEcFlQV0t6SlY5TnFvbVNsamxseWtWdVVXSEJmQjlXaUNNcDRIeXBrU1Jn?oc=5"
+  },
+  "media-655a73ee6d4721a8daf7f544:3": {
+    "status": "rejected",
+    "reason": "赛前数据推荐，无新增马房消息",
+    "rating": {
+      "identity": 50,
+      "objectivity": 19,
+      "score": 69,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19
+      },
+      "status": "needs_review"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "published_at": "2026-12-22",
+    "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBWTE4tNUJRTWI2Y211SkZWZWh5ejlwZWU3ZENBVDhia1VKZUpVSzhxNERBcmhOWEFjbzdyWnJkUnJNVFRfNHpTcnBING1Rbk8ycTNsbThQWWV0SVR3dmJ2MHN1T3hmM2VMOTEwWmk2SQ?oc=5"
+  },
+  "media-765ca2b509a0e914f0b84eb5:3": {
+    "status": "rejected",
+    "reason": "春季女皇杯前瞻重新出现，无新近况",
+    "rating": {
+      "identity": 50,
+      "objectivity": 23,
+      "score": 73,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23
+      },
+      "status": "needs_review"
+    },
+    "review_score": 50,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "editor_excluded": -50
+      },
+      "status": "rejected"
+    },
+    "published_at": "2026-12-22",
+    "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBjTkF1MHZfejBVeTVxT0N5MmpMb2ROaXFZRDUwamwwNUVoR3NuVDN5cXNxVmR3RTNfNWctODJqby1pclp5YWFUdXdYZzN3RzZaaEMtWkFOZmcwQU51VkV4VzBn?oc=5"
+  },
+  "media-22265c90e73deda78f9ef76c:3": {
+    "status": "published",
+    "reason": "verified_original",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 98,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2026-12-20",
+    "source_url": "https://www.nikkansports.com/keiba/news/202612200000289.html"
+  },
+  "media-40f7db4a65c202816a27cb28:3": {
+    "status": "corroborated",
+    "reason": "media-567c26428f8e6f28936f7f86-3",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2026-12-20",
+    "source_url": "https://www.nikkansports.com/keiba/news/202612200000289.html"
+  },
+  "media-c6daaf89bd083f540aaf1b59:3": {
+    "status": "corroborated",
+    "reason": "media-567c26428f8e6f28936f7f86-3",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2026-12-20",
+    "source_url": "https://umanity.jp/racedata/race_newsdet.php?nid=11884589"
+  },
+  "media-aebe93a08642dc5d2303c842:3": {
+    "status": "corroborated",
+    "reason": "media-567c26428f8e6f28936f7f86-3",
+    "rating": {
+      "identity": 50,
+      "objectivity": 42,
+      "score": 92,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2026-12-20",
+    "source_url": "https://news.netkeiba.com/?no=352818&pid=news_view"
+  },
+  "media-bfd44201530e090e2608ae37:3": {
+    "status": "corroborated",
+    "reason": "media-567c26428f8e6f28936f7f86-3",
+    "rating": {
+      "identity": 50,
+      "objectivity": 42,
+      "score": 92,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2026-12-20",
+    "source_url": "https://news.netkeiba.com/?no=352818&pid=news_view"
+  },
+  "media-3e815fca16ea4497a4cf070b:3": {
+    "status": "corroborated",
+    "reason": "media-567c26428f8e6f28936f7f86-3",
+    "rating": {
+      "identity": 50,
+      "objectivity": 25,
+      "score": 75,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "detail": 6
+      },
+      "status": "needs_review"
+    },
+    "published_at": "2026-12-21",
+    "source_url": "https://news.netkeiba.com/?no=352870&pid=news_view"
+  },
+  "media-e683d9d30ab3c642f2c2b249:3": {
+    "status": "corroborated",
+    "reason": "media-567c26428f8e6f28936f7f86-3",
+    "rating": {
+      "identity": 50,
+      "objectivity": 25,
+      "score": 75,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "detail": 6
+      },
+      "status": "needs_review"
+    },
+    "published_at": "2026-12-21",
+    "source_url": "https://news.netkeiba.com/?no=352870&pid=news_view"
+  },
+  "media-5cf1bf93a32f4c959f265406:3": {
+    "status": "published",
+    "reason": "verified_original",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 100,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 50,
+      "score": 100,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "verified_fact": 38
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2026-12-22",
+    "source_url": "https://news.netkeiba.com/?no=353032&pid=news_view"
+  },
+  "media-2fdae0f1dc4c76437bff83b8:3": {
+    "status": "corroborated",
+    "reason": "media-5144b04512d3c0b42a0f1070-3",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2026-12-22",
+    "source_url": "https://tospo-keiba.jp/breaking_news/79266"
+  },
+  "media-83c7b52c72e45ee748861c71:3": {
+    "status": "corroborated",
+    "reason": "media-5144b04512d3c0b42a0f1070-3",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2026-12-22",
+    "source_url": "https://tospo-keiba.jp/breaking_news/79266"
+  },
+  "media-c2962aa1347edb639dc40c46:3": {
+    "status": "corroborated",
+    "reason": "media-5144b04512d3c0b42a0f1070-3",
+    "rating": {
+      "identity": 50,
+      "objectivity": 29,
+      "score": 79,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "needs_review"
+    },
+    "published_at": "2026-12-22",
+    "source_url": "https://tospo-keiba.jp/breaking_news/79266"
+  },
+  "x-2133824007808139547:482": {
+    "status": "published",
+    "reason": "verified_original",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 100,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 50,
+      "score": 100,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "verified_fact": 38
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2026-12-18",
+    "source_url": "https://x.com/JS_CompanyJP/status/2133824007808139547"
+  },
+  "x-2134944468675784999:675": {
+    "status": "published",
+    "reason": "verified_original",
+    "rating": {
+      "identity": 40,
+      "objectivity": 48,
+      "score": 88,
+      "identity_rules": {
+        "local_call_name": 24,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 100,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 50,
+      "score": 100,
+      "identity_rules": {
+        "local_call_name": 24,
+        "equine_context": 16,
+        "checked_identity": 34
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "verified_fact": 38
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2026-12-21",
+    "source_url": "https://x.com/Tohoku_bokujo/status/2134944468675784999"
   }
 }

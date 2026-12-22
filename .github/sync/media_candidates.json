@@ -67,584 +67,6 @@
       }
     },
     {
-      "id": "media-22265c90e73deda78f9ef76c",
-      "source_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQaVNJNDR0bGpLQUJQbGR2NXczb1pRWGhBd2FaTnZwVlBzSGJrcTJIVVdEbmJ2d0g2aVo2OUVkQlowbHRpVjFWX3FJVVBCUzFsdGpZUEFmbE5UVFIzWWdpS1J1M1p1VmRpb3ZwMTBNcWRhY2t4ODQ2bHBhNEJmeWlIeFN1X2l5MzZKSWY5VmxOWVczRnFiWU1XTS1MTGtEMkttY0VYSnJNOVRiTXE0RGFhMlN4ZEJZUHFPTnRtM0p0dFlhR3phZHl4bTFsV2xzejV6MGtCUVZXaUZ3YTZzYl9DNXQzamF2cUNuZ1h6LWNxQWdXdFV1VklWNXdMWk9LaWVpb2QzQXRIbXVyeFk?oc=5",
-      "title": "【有馬記念】JC４着マスカレードボールはゆったり登坂「毎食完食」張りツヤ抜群／日曜追い切り - 日刊スポーツ",
-      "source_name": "日刊スポーツ",
-      "published_at": "2026-12-20",
-      "horse_ids": [
-        3
-      ],
-      "topics": [
-        "plans"
-      ],
-      "discovered_via": "keywords",
-      "status": "auto_ready",
-      "score": 98,
-      "ratings": {
-        "3": {
-          "identity": 50,
-          "objectivity": 48,
-          "score": 98,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "reported_fact": 23,
-            "detail": 6
-          },
-          "status": "auto_ready"
-        }
-      }
-    },
-    {
-      "id": "media-2fdae0f1dc4c76437bff83b8",
-      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQYVd0dGdscXdsdXN3RGFVcm1jWEZSSjhPcDg2R2I2aUdnZlRwSXNZQURjTXpCeUtNSC1meDQtczA0VC1FVnpMaE44MGRqSTc1amxWWEdUTEJEZ2ZjSW5fSzJBZjVqZ0YwODNBNHVKcUJCQ1pRRkF1NVUwMjJjOWFIT2R1NTRpd0hRX3NZS2tR?oc=5",
-      "title": "【有馬記念・耳より】使いつつ上昇マスカレードボールは坂路で調整 手塚貴久調教師「緩い馬場は嫌だね」 (東スポ競馬) - Yahoo!ニュース",
-      "source_name": "Yahoo!ニュース",
-      "published_at": "2026-12-22",
-      "horse_ids": [
-        3
-      ],
-      "topics": [
-        "plans"
-      ],
-      "discovered_via": "keywords",
-      "status": "auto_ready",
-      "score": 98,
-      "ratings": {
-        "3": {
-          "identity": 50,
-          "objectivity": 48,
-          "score": 98,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "reported_fact": 23,
-            "detail": 6
-          },
-          "status": "auto_ready"
-        }
-      }
-    },
-    {
-      "id": "media-40f7db4a65c202816a27cb28",
-      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1BVGt0RDQ4NUNOc3pTS2tUZzRiRWhPN1JUTDJoMHVReEZ6bXpwTDhySmVkbG5VdnJMZy1YRDd5WjB6dWlwM1UyRHpEOHV6eV80cWVzZlhkUzhqY1hVR0hyNWFNWUVWNHhDYkZsUdIBdEFVX3lxTE5PZnRXdXExV1RsdkQ2MUpKNURfM1RlYjc1X1NlYmZTd1Rvdy1yNlNqYk5ZZWNMOGZGVGhsNUIxYWVGbGt4b0pxZ0o3WUlPenRhS3FZUWhVb0k2c0VZRnZfUXR2ZEVmbTU5dzBYZ051Z1ZidXdl?oc=5",
-      "title": "【有馬記念】JC４着マスカレードボールはゆったり登坂「毎食完食」張りツヤ抜群／日曜追い切り - 日刊スポーツ",
-      "source_name": "日刊スポーツ",
-      "published_at": "2026-12-20",
-      "horse_ids": [
-        3
-      ],
-      "topics": [
-        "plans"
-      ],
-      "discovered_via": "keywords",
-      "status": "auto_ready",
-      "score": 98,
-      "ratings": {
-        "3": {
-          "identity": 50,
-          "objectivity": 48,
-          "score": 98,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "reported_fact": 23,
-            "detail": 6
-          },
-          "status": "auto_ready"
-        }
-      }
-    },
-    {
-      "id": "media-5cf1bf93a32f4c959f265406",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9wOHY5WEwtUXdoVi1Fa0tzOVpTRWFxbS1Nb1plVzdneHk0U0NYZmF1c1Z4WXZOOWpWeWZYS1VLZXp6WXM1RGxqUmM3QXJOYi05blJBMnZlNG1YWGlTWUxVZHJtVzZtb2VsdkpyVjUzaElSMlQ5TGfSAXZBVV95cUxPcDh2OVhMLVF3aFYtRWtLczlaU0VhcW0tTW9aZVc3Z3h5NFNDWGZhdXNWeFl2TjlqVnlmWEtVS2V6ellzNURsalJjN0FyTmItOW5SQTJ2ZTRtWFhpU1lMVWRybVc2bW9lbHZKclY1M2hJUjJUOUxn?oc=5",
-      "title": "【有馬記念】追い日を変更予定のマスカレードボール、昨秋の天皇賞V以来の木曜追いに手塚久調教師「左にチークピースを着ける」 | 競馬ニュース - netkeiba - netkeiba",
-      "source_name": "netkeiba",
-      "published_at": "2026-12-22",
-      "horse_ids": [
-        3
-      ],
-      "topics": [
-        "plans"
-      ],
-      "discovered_via": "keywords",
-      "status": "auto_ready",
-      "score": 98,
-      "ratings": {
-        "3": {
-          "identity": 50,
-          "objectivity": 48,
-          "score": 98,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "reported_fact": 23,
-            "detail": 6
-          },
-          "status": "auto_ready"
-        }
-      }
-    },
-    {
-      "id": "media-83c7b52c72e45ee748861c71",
-      "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBMZ3pYY1pqblI2cW1nRjFObjdBTThKOXBQdlloSVNqYU9LSEc5bmo1M1NoNTRrSnpSY1V0czNDcEY1cDhYaW0wUDQxbU1nOTdCbUt6Sk5zVFU3YnMyb1ZSb2lVR1FVSE9RcU9vTUdKNGs2TC1qY25uTDRVRXpvZlU?oc=5",
-      "title": "【有馬記念・耳より】使いつつ上昇マスカレードボールは坂路で調整 手塚貴久調教師「緩い馬場は嫌だね」（東スポ競馬） - Yahoo!ニュース",
-      "source_name": "Yahoo!ニュース",
-      "published_at": "2026-12-22",
-      "horse_ids": [
-        3
-      ],
-      "topics": [
-        "plans"
-      ],
-      "discovered_via": "keywords",
-      "status": "auto_ready",
-      "score": 98,
-      "ratings": {
-        "3": {
-          "identity": 50,
-          "objectivity": 48,
-          "score": 98,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "reported_fact": 23,
-            "detail": 6
-          },
-          "status": "auto_ready"
-        }
-      }
-    },
-    {
-      "id": "media-c6daaf89bd083f540aaf1b59",
-      "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQXzBJMGVRdEp4UTVzeWduU09HaTE1cjJLamtGQnJlbGtrUGFHS3ptbE1RSEwtbUoxSXdLeDQxcUNOa3ZUZ1hiQ0JUYmhpbVdwbjFnSHRBTUFGYWk2RDU4VUF0YXlaLUNTVEJNdTl3Yk5HSTJSXzBUQTV0Rkl2N1BkUHZUVXlXWWJPcENEajRCc3BVSThPV0JQcHdFM3g2MEtHLXpJODdYaThLaHdVZWc?oc=5",
-      "title": "【有馬記念 日曜追い切り】電撃参戦のマスカレードボールは坂路4ハロン55秒2 花本助手「ヘタった感じもなく回復が早いですね」 - サンスポ",
-      "source_name": "サンスポ",
-      "published_at": "2026-12-20",
-      "horse_ids": [
-        3
-      ],
-      "topics": [
-        "health",
-        "plans"
-      ],
-      "discovered_via": "keywords",
-      "status": "auto_ready",
-      "score": 98,
-      "ratings": {
-        "3": {
-          "identity": 50,
-          "objectivity": 48,
-          "score": 98,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "reported_fact": 23,
-            "detail": 6
-          },
-          "status": "auto_ready"
-        }
-      }
-    },
-    {
-      "id": "media-9cd6f6f57eb1be3b7f5beb05",
-      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE50WGlwaTJXemdXR2J4SjBlMko3b091bGFkbkpDMl9QSjd2aGlTMlkwZk9saHlwYmdtaEh4Q0ROTkxBeExTY1plS1cxZ01IU0xRMlBWYk9RaVNfYVY1a3J6bWhsNjNpRmk0UmVCcW43Z2TSAXZBVV95cUxOalR0QUxGOHBUak9YT2ZvbGRKbzJYQUJtZVdXbXNWbXB2MXQzR05mUXVDV3ctME54b3QxSFRxZG9xT2ItT2R6VGhTZFpOcWZIbGhRMVVXcjBFbEdpcEdWc2xWMFl6WmczWEdiSTR4aUptY25DSmRn?oc=5",
-      "title": "【尾頭橋Sレース後コメント】ミスタージーティー富田暁騎手ら | 競馬ニュース - netkeiba - netkeiba",
-      "source_name": "netkeiba",
-      "published_at": "2026-12-19",
-      "horse_ids": [
-        58
-      ],
-      "topics": [
-        "post_race"
-      ],
-      "discovered_via": "keywords",
-      "status": "auto_ready",
-      "score": 92,
-      "ratings": {
-        "58": {
-          "identity": 50,
-          "objectivity": 42,
-          "score": 92,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "reported_fact": 23
-          },
-          "status": "auto_ready"
-        }
-      }
-    },
-    {
-      "id": "media-aebe93a08642dc5d2303c842",
-      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9GNWxwMGh3bExVLUNqVkhTejlLVFRYTHpaTGRSQldXUkhSU1Axa2V0Q25fVEJTVHhuQ3BUZGI5RzlaM2NxdWY0ZXFrT015OUtacldWLXhpQndGb0pjWHRQM0RTeEF2dlpQYlluaVVLMFrSAXZBVV95cUxPZjJqRkQtUEM1VnV6S21Kcml3Y200NklUc1RsY3RKckExRDZnSGVKOHljUFNoWFJFdUluTk13Vm0tTVltNWgxRWNfMVFnU2kwTWxWTTlYa1V2RC02WVRMT3U3R2pkTjlsS2hvZjUtbzNQSTA3X3J3?oc=5",
-      "title": "【有馬記念・日曜気配】マスカレードボールは坂路を軽やかに駆け上がる 陣営「元気だけど我慢が利いている」 | 競馬ニュース - netkeiba - netkeiba",
-      "source_name": "netkeiba",
-      "published_at": "2026-12-20",
-      "horse_ids": [
-        3
-      ],
-      "topics": [
-        "plans"
-      ],
-      "discovered_via": "keywords",
-      "status": "auto_ready",
-      "score": 92,
-      "ratings": {
-        "3": {
-          "identity": 50,
-          "objectivity": 42,
-          "score": 92,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "reported_fact": 23
-          },
-          "status": "auto_ready"
-        }
-      }
-    },
-    {
-      "id": "media-bfd44201530e090e2608ae37",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9mMmpGRC1QQzVWdXpLbUpyaXdjbTQ2SVRzVGxjdEpyQTFENmdIZUo4eWNQU2hYUkV1SW5OTXdWbS1NWW01aDFFY18xUWdTaTBNbFZNOVhrVXZELTZZVExPdTdHamROOWxLaG9mNS1vM1BJMDdfcnfSAXZBVV95cUxPZjJqRkQtUEM1VnV6S21Kcml3Y200NklUc1RsY3RKckExRDZnSGVKOHljUFNoWFJFdUluTk13Vm0tTVltNWgxRWNfMVFnU2kwTWxWTTlYa1V2RC02WVRMT3U3R2pkTjlsS2hvZjUtbzNQSTA3X3J3?oc=5",
-      "title": "【有馬記念・日曜気配】マスカレードボールは坂路を軽やかに駆け上がる 陣営「元気だけど我慢が利いている」 | 競馬ニュース - netkeiba - netkeiba",
-      "source_name": "netkeiba",
-      "published_at": "2026-12-20",
-      "horse_ids": [
-        3
-      ],
-      "topics": [
-        "plans"
-      ],
-      "discovered_via": "keywords",
-      "status": "auto_ready",
-      "score": 92,
-      "ratings": {
-        "3": {
-          "identity": 50,
-          "objectivity": 42,
-          "score": 92,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "reported_fact": 23
-          },
-          "status": "auto_ready"
-        }
-      }
-    },
-    {
-      "id": "media-3401cbf31cb3c80a3c08dafd",
-      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39334.html",
-      "title": "【ターコイズＳ】（中山）別格の強さを見せたジョイフルニュースが他馬を寄せ付けず圧勝で重賞初制覇",
-      "source_name": "ラジオNIKKEI",
-      "published_at": "2026-12-19",
-      "horse_ids": [
-        34
-      ],
-      "topics": [
-        "post_race"
-      ],
-      "discovered_via": "media",
-      "status": "needs_review",
-      "score": 81,
-      "ratings": {
-        "34": {
-          "identity": 39,
-          "objectivity": 42,
-          "score": 81,
-          "identity_rules": {
-            "body_match": 23,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "reported_fact": 23
-          },
-          "status": "needs_review"
-        }
-      }
-    },
-    {
-      "id": "media-c2962aa1347edb639dc40c46",
-      "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNdnVWZEF4aGZnNXpGb1R4azNZODJwTk4xdFl6ZGFlQ1JaRWVaWC1pRTVZbS1LcTE5SURPc0FabzlEZXJMSk94TXVKV0owd1EwbjJGX2d2dUQzRmVhSS1JblV0RkV6LVNEQVVaOWxGTmp2anhoYV9Rc3BtbzB3ZFYtTmNITDBiZ9IBhgFBVV95cUxNdnVWZEF4aGZnNXpGb1R4azNZODJwTk4xdFl6ZGFlQ1JaRWVaWC1pRTVZbS1LcTE5SURPc0FabzlEZXJMSk94TXVKV0owd1EwbjJGX2d2dUQzRmVhSS1JblV0RkV6LVNEQVVaOWxGTmp2anhoYV9Rc3BtbzB3ZFYtTmNITDBiZw?oc=5",
-      "title": "【有馬記念・耳より】使いつつ上昇マスカレードボールは坂路で調整 手塚貴久調教師「緩い馬場は嫌だね」 - ｄメニューニュース",
-      "source_name": "ｄメニューニュース",
-      "published_at": "2026-12-22",
-      "horse_ids": [
-        3
-      ],
-      "topics": [
-        "plans"
-      ],
-      "discovered_via": "keywords",
-      "status": "needs_review",
-      "score": 79,
-      "ratings": {
-        "3": {
-          "identity": 50,
-          "objectivity": 29,
-          "score": 79,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "reported_fact": 23,
-            "detail": 6
-          },
-          "status": "needs_review"
-        }
-      }
-    },
-    {
-      "id": "media-3e815fca16ea4497a4cf070b",
-      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNZ3dlZGxLaFFUSVNTMm9RTUlGdGJqUmh2b1hpazFZUmowSGZJSFJkOXZzeklSbndfY1RwOHBZNEFKTVJsbVJyUGRwank1X3g1UFU2M1QtZ3pvTlVMblh2dkxJaklpZjJOWFhmSjA4RUxseW5zVnJieXU2SkdWOUk4eXpwTmtZamFyZmR5ZA?oc=5",
-      "title": "【有馬記念】マスカレードボール 坂路で素軽く4F55秒2 花本助手「何とか良馬場でできれば」 - スポニチ Sponichi Annex",
-      "source_name": "スポニチ Sponichi Annex",
-      "published_at": "2026-12-21",
-      "horse_ids": [
-        3
-      ],
-      "topics": [
-        "plans"
-      ],
-      "discovered_via": "keywords",
-      "status": "needs_review",
-      "score": 75,
-      "ratings": {
-        "3": {
-          "identity": 50,
-          "objectivity": 25,
-          "score": 75,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "detail": 6
-          },
-          "status": "needs_review"
-        }
-      }
-    },
-    {
-      "id": "media-e683d9d30ab3c642f2c2b249",
-      "source_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1uZkg5QUFKMklUY2pBQldxUTRoV2hIaVdLUWhRUk5jS1QzNlhmcEtIZjhBN25vWEg5Y19HLVJPeUwxdGdQeEhuZUVLR2tOUExhd2pCMzlTNUFzYmVPTmx6MHFrSlNaTnQ0ZUE?oc=5",
-      "title": "【有馬記念】マスカレードボール 坂路で素軽く4F55秒2 花本助手「何とか良馬場でできれば」 - スポニチ競馬Web",
-      "source_name": "スポニチ競馬Web",
-      "published_at": "2026-12-21",
-      "horse_ids": [
-        3
-      ],
-      "topics": [
-        "plans"
-      ],
-      "discovered_via": "keywords",
-      "status": "needs_review",
-      "score": 75,
-      "ratings": {
-        "3": {
-          "identity": 50,
-          "objectivity": 25,
-          "score": 75,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "detail": 6
-          },
-          "status": "needs_review"
-        }
-      }
-    },
-    {
-      "id": "media-62142040d79ee87885131f55",
-      "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5jX1FtZXBFeFpCb1N2eDJzNFlCdFFoRWtvMjNBdHlITEtUYWljbURoSTNTUmxwSUFlSDJSa2gtSTlIT3ViODFoUS1BS0Q5VFJ0ZGFmZTlCeGV4bEU0b09PaXZPTk9aMFlrQzN2YnZB?oc=5",
-      "title": "「皆さんお顔が似て来られたような」森山良子、娘夫婦とセレブ誕生日会3ショットに反響「3人、幸せ感がハンパないです〜！」 - au Webポータル",
-      "source_name": "au Webポータル",
-      "published_at": "2026-12-22",
-      "horse_ids": [
-        339
-      ],
-      "topics": [
-        "breeding"
-      ],
-      "discovered_via": "keywords",
-      "status": "needs_review",
-      "score": 73,
-      "ratings": {
-        "339": {
-          "identity": 50,
-          "objectivity": 23,
-          "score": 73,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "reported_fact": 23
-          },
-          "status": "needs_review"
-        }
-      }
-    },
-    {
-      "id": "media-765ca2b509a0e914f0b84eb5",
-      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBjTkF1MHZfejBVeTVxT0N5MmpMb2ROaXFZRDUwamwwNUVoR3NuVDN5cXNxVmR3RTNfNWctODJqby1pclp5YWFUdXdYZzN3RzZaaEMtWkFOZmcwQU51VkV4VzBn?oc=5",
-      "title": "【クイーンエリザベスⅡCの注目点】マスカレードボール筆頭に日本馬3頭が参戦 ロマンチックウォリアー＆強豪欧州勢と対決 - 競馬予想のウマニティ",
-      "source_name": "競馬予想のウマニティ",
-      "published_at": "2026-12-22",
-      "horse_ids": [
-        3
-      ],
-      "topics": [
-        "plans"
-      ],
-      "discovered_via": "keywords",
-      "status": "needs_review",
-      "score": 73,
-      "ratings": {
-        "3": {
-          "identity": 50,
-          "objectivity": 23,
-          "score": 73,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "reported_fact": 23
-          },
-          "status": "needs_review"
-        }
-      }
-    },
-    {
-      "id": "media-4650e37a0a0366f51dde7a6d",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1iRFkwZGVSUERCT1NMaVBJYkNPdjVrdkttNjlja3RqTWVvb0REejZUN0dQUjZESDlIVkxvUVlzZzkya3Q1NXVZaDJVR0RwWVBXS3pKVjlOcW9tU2xqbGx5a1Z1VVdIQmZCOVdpQ01wNEh5cGtTUmfSAXZBVV95cUxNYkRZMGRlUlBEQk9TTGlQSWJDT3Y1a3ZLbTY5Y2t0ak1lb29ERHo2VDdHUFI2REg5SFZMb1FZc2c5Mmt0NTV1WWgyVUdEcFlQV0t6SlY5TnFvbVNsamxseWtWdVVXSEJmQjlXaUNNcDRIeXBrU1Jn?oc=5",
-      "title": "【有馬記念】マスカレードボール 今年ラストで華麗に復活だ データも後押し！大きな減点項目なくトップ評価 | 競馬ニュース - netkeiba - netkeiba",
-      "source_name": "netkeiba",
-      "published_at": "2026-12-22",
-      "horse_ids": [
-        3
-      ],
-      "topics": [
-        "health"
-      ],
-      "discovered_via": "keywords",
-      "status": "needs_review",
-      "score": 69,
-      "ratings": {
-        "3": {
-          "identity": 50,
-          "objectivity": 19,
-          "score": 69,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19
-          },
-          "status": "needs_review"
-        }
-      }
-    },
-    {
-      "id": "media-655a73ee6d4721a8daf7f544",
-      "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBWTE4tNUJRTWI2Y211SkZWZWh5ejlwZWU3ZENBVDhia1VKZUpVSzhxNERBcmhOWEFjbzdyWnJkUnJNVFRfNHpTcnBING1Rbk8ycTNsbThQWWV0SVR3dmJ2MHN1T3hmM2VMOTEwWmk2SQ?oc=5",
-      "title": "【有馬記念】マスカレードボール 今年ラストで華麗に復活だ データも後押し！大きな減点項目なくトップ評価 - デイリースポーツ",
-      "source_name": "デイリースポーツ",
-      "published_at": "2026-12-22",
-      "horse_ids": [
-        3
-      ],
-      "topics": [
-        "health"
-      ],
-      "discovered_via": "keywords",
-      "status": "needs_review",
-      "score": 69,
-      "ratings": {
-        "3": {
-          "identity": 50,
-          "objectivity": 19,
-          "score": 69,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19
-          },
-          "status": "needs_review"
-        }
-      }
-    },
-    {
-      "id": "media-a72239af400c69ccca4a6eb1",
-      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39335.html",
-      "title": "【尾頭橋Ｓ】（中京）最後の直線で内から突き抜けたミスタージーティーが初ダート戦で勝利",
-      "source_name": "ラジオNIKKEI",
-      "published_at": "2026-12-19",
-      "horse_ids": [
-        58
-      ],
-      "topics": [
-        "post_race"
-      ],
-      "discovered_via": "media",
-      "status": "needs_review",
-      "score": 69,
-      "ratings": {
-        "58": {
-          "identity": 50,
-          "objectivity": 19,
-          "score": 69,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19
-          },
-          "status": "needs_review"
-        }
-      }
-    },
-    {
       "id": "media-eabf29c7e6009310db969592",
       "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39358.html",
       "title": "【中山大障害】エコロデュエル、ディナースタなど１１頭が登録",
@@ -657,21 +79,22 @@
         "plans"
       ],
       "discovered_via": "media",
-      "status": "needs_review",
-      "score": 69,
+      "status": "auto_ready",
+      "score": 92,
       "ratings": {
         "11": {
           "identity": 50,
-          "objectivity": 19,
-          "score": 69,
+          "objectivity": 42,
+          "score": 92,
           "identity_rules": {
             "full_name": 34,
             "equine_context": 16
           },
           "information_rules": {
-            "publisher": 19
+            "publisher": 19,
+            "reported_fact": 23
           },
-          "status": "needs_review"
+          "status": "auto_ready"
         }
       }
     }
@@ -762,6 +185,36 @@
       3
     ],
     "media-18b4cad8ed985c9656ce69e5": [
+      3
+    ],
+    "media-9cd6f6f57eb1be3b7f5beb05": [
+      58
+    ],
+    "media-40f7db4a65c202816a27cb28": [
+      3
+    ],
+    "media-c6daaf89bd083f540aaf1b59": [
+      3
+    ],
+    "media-aebe93a08642dc5d2303c842": [
+      3
+    ],
+    "media-bfd44201530e090e2608ae37": [
+      3
+    ],
+    "media-3e815fca16ea4497a4cf070b": [
+      3
+    ],
+    "media-e683d9d30ab3c642f2c2b249": [
+      3
+    ],
+    "media-2fdae0f1dc4c76437bff83b8": [
+      3
+    ],
+    "media-83c7b52c72e45ee748861c71": [
+      3
+    ],
+    "media-c2962aa1347edb639dc40c46": [
       3
     ]
   }

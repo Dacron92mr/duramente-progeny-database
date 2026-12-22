@@ -210,7 +210,7 @@
     {
       "source": "netkeiba",
       "race_id": "202607040503",
-      "race_url": "https://race.netkeiba.com/race/result.html?race_id=202607040503",
+      "race_url": "https://db.netkeiba.com/race/202607040503/",
       "race_date": "2026/12/19",
       "race_name": "3歳以上1勝クラス",
       "meeting": "4中京5",
@@ -240,7 +240,7 @@
       "data": {
         "source": "netkeiba",
         "race_id": "202607040503",
-        "race_url": "https://race.netkeiba.com/race/result.html?race_id=202607040503",
+        "race_url": "https://db.netkeiba.com/race/202607040503/",
         "race_date": "2026/12/19",
         "race_name": "3歳以上1勝クラス",
         "meeting": "4中京5",

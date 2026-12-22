@@ -4,6 +4,10 @@ on:
     - cron: '45 8,22 * * *'
   workflow_dispatch:
     inputs:
+      review_only:
+        description: 仅审核当前候选，不重新抓取
+        type: boolean
+        default: false
       candidate:
         description: 留空即检索全库。核发媒体线索时填候选 ID
         type: string
@@ -54,12 +58,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: 检索现役与退役马的公开近况
-        if: env.CANDIDATE == ''
+        if: env.CANDIDATE == '' && !inputs.review_only
         env:
           TWITTER_RSS_FEEDS: ${{ secrets.TWITTER_RSS_FEEDS || vars.TWITTER_RSS_FEEDS }}
         run: python scripts/track_news.py collect --out "$RUNNER_TEMP/news-scan.json"
       - name: 合并候选或核发原文
+        if: ${{ !inputs.review_only }}
         shell: bash
         env:
           HORSE_ID: ${{ inputs.horse_id }}
@@ -110,8 +118,31 @@ jobs:
             sleep "$((attempt * 2))"
           done
           cat "$RUNNER_TEMP/news-result.json" >> "$GITHUB_STEP_SUMMARY"
+      # Keep collection independent. A provider outage or a bad draft can
+      # never undo a committed scan. Only this step receives the secret.
+      - name: DeepSeek 核对原文与短讯
+        if: env.CANDIDATE == ''
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          set -euo pipefail
+          python scripts/deepseek_review_news.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: 完整校验后发布近况
+        if: env.CANDIDATE == ''
+        run: |
+          set -euo pipefail
+          git add -- data .github/sync
+          if git diff --cached --quiet; then exit 0; fi
+          git diff --cached --check
+          python -m unittest discover -s scripts/tests -q
+          node --test tests/*.test.mjs
+          git diff --exit-code -- data .github/sync
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Review horse news against original sources'
+          # Non-fast-forward means the next run must reassess against the newer archive.
+          git push origin "HEAD:refs/heads/$BASE_BRANCH"
+          echo "NEWS_CHANGED=true" >> "$GITHUB_ENV"
       - name: 更新 Pages
-        if: env.NEWS_CHANGED == 'true'
+        if: always() && env.NEWS_CHANGED == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

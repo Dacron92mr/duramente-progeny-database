@@ -176,7 +176,7 @@ def sire_starters(page, year, meetings, horses, url, read_next=None):
     return found, False
 
 
-def weekend_starters(client, day, horses):
+def weekend_starters(client, day, horses, *, required=None):
     """Discover runners while JRA meeting PDFs lag. Never publish from a race card."""
     url = f'https://www.jra.go.jp/keiba/calendar{day:%Y}/{day:%m}/{day:%m%d}.html'
     source = dict(name='netkeiba race', date=day.isoformat(), url=url, documents=[])
@@ -193,7 +193,12 @@ def weekend_starters(client, day, horses):
         raise ValueError('JRA race program contains no meetings')
     roster = {str(h['netkeiba_id']): h for h in horses if h.get('netkeiba_id')}
     signals = []
+    seen = set()
     for meet, course, number, body in meetings:
+        key = f'{int(meet)}{course}{int(number)}'
+        if required and key not in required:
+            continue
+        seen.add(key)
         races = re.findall(r'<th scope="row" class="num">(\d+)<span>レース</span></th>(.*?)</tr>', body, re.S)
         if course not in codes or not races or [int(n) for n, _ in races] != list(range(1, len(races)+1)):
             raise ValueError('unexpected JRA program layout')
@@ -237,6 +242,8 @@ def weekend_starters(client, day, horses):
                                     race_id=race_id, race_no=n, finish=clean(cells[0]['text']),
                                     source=source['name'], url=card['url']))
             card['status'] = 'ok'
+    if required and seen != required:
+        raise ValueError('JRA program does not match unreadable meeting')
     source.update(matches=len(signals),
                   status='ok' if all(c['status'] == 'ok' for c in source['documents']) else 'partial')
     return signals, source
@@ -309,8 +316,6 @@ def discover(client, horses, today, window=5):
             fallback = {'name': 'netkeiba sire', 'url': index}
             sources.append(fallback)
             page = read_source(fallback, client.get)
-            if page is None:
-                continue
             def read_next(next_url):
                 doc = {'name': fallback['name'], 'url': next_url}
                 fallback.setdefault('documents', []).append(doc)
@@ -318,10 +323,26 @@ def discover(client, horses, today, window=5):
                 if body:
                     doc['status'] = 'ok'
                 return body
-            found, covered = parse_source(fallback['name'], index, sire_starters, page, year,
-                                          unreadable, horses, index, read_next)
-            signals.extend(found)
-            fallback.update(status='ok' if covered else 'partial', matches=len(found))
+            covered = False
+            if page is not None:
+                found, covered = parse_source(fallback['name'], index, sire_starters, page, year,
+                                              unreadable, horses, index, read_next)
+                signals.extend(found)
+                fallback.update(status='ok' if covered else 'partial', matches=len(found))
+            if not covered:
+                # A PDF URL may exist before either its text or the sire index is usable.
+                # Revisit all affected dates in the window, even on a midweek catch-up.
+                cards = []
+                for iso in sorted({key[0] for key in unreadable}):
+                    required = {key for stamp, key in unreadable if stamp == iso}
+                    rows, source = weekend_starters(client, datetime.fromisoformat(iso).date(),
+                                                    horses, required=required)
+                    signals.extend(rows)
+                    sources.append(source)
+                    cards.append(source)
+                if all(source['status'] == 'ok' for source in cards):
+                    covered = True
+                    fallback.update(status='fallback', via='netkeiba race')
             if covered and all(d['status'] in ('ok', 'unreadable') for d in record['documents']):
                 record['status'] = 'fallback'
     yesterday = today - timedelta(days=1)

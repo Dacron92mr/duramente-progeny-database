@@ -319,6 +319,7 @@ def refresh(args):
         stage=Path(temp);shutil.copytree(root/'data',stage/'data')
         candidates=selected
         pending_source_lag = set()
+        temporary_failures = set()
         consecutive_failures=0
         for i,horse in enumerate(candidates):
             if 'db.netkeiba.com' in client.blocked: break
@@ -342,6 +343,8 @@ def refresh(args):
                     if mode != 'manual':
                         for signal in ledger.get(str(horse['id']), {}).get('pending', []):
                             matches = [r for r in races if (r.get('race_date') or '').replace('/','-') == signal['date']]
+                            if not matches:
+                                raise PendingOfficialResult('official result missing from reconciled history; retry later')
                             if signal.get('source') in ('netkeiba sire', 'netkeiba race'):
                                 race_id = signal['race_id']
                                 matches = [r for r in matches if r['race_id'] == race_id]
@@ -352,7 +355,10 @@ def refresh(args):
                                 matches = [r for r in matches if signal['course'] in (r.get('meeting') or '')]
                             if signal.get('finish', '').isdigit():
                                 matches = [r for r in matches if r.get('finish') == int(signal['finish'])]
-                            if not matches: raise PendingOfficialResult('official result missing from reconciled history; retry later')
+                            if signal.get('race_no'):
+                                matches = [r for r in matches if int(r.get('race_no') or 0) == int(signal['race_no'])]
+                            if not matches:
+                                raise ValueError('official result conflicts with race, course or finish')
                     updated,new_detail=merge(horse,detail,patch,races)
                     validated_results[horse['id']] = max(((r.get('race_date') or '').replace('/', '-') for r in races), default='')
                     if updated!=horse or new_detail!=detail:
@@ -370,6 +376,8 @@ def refresh(args):
                 except ValueError as exc:
                     check['error']=str(exc)
                     last_error=exc
+                    if not isinstance(exc, PendingOfficialResult):
+                        check['validation_failed'] = True
                     if ('snapshots disagree' in str(exc) or 'count mismatch' in str(exc)) and attempt<2:
                         report['netkeiba_retries']+=1;time.sleep(8*(attempt+1));continue
                     if isinstance(exc, PendingOfficialResult):
@@ -396,7 +404,17 @@ def refresh(args):
                 report['errors'].append(error)
                 if quarantine:
                     report['quarantined_horses'].append(horse['id'])
-                # Multiple schema failures indicate a source change; don't hammer the site.
+                # A delayed official result is not a broken parser. Never downgrade
+                # access blocks, identity failures, or a validation error on an earlier try.
+                attempts = report['horse_checks'][-(attempt + 1):]
+                if any(c.get('validation_failed') for c in attempts):
+                    pending_source_lag.discard(horse['id'])
+                elif (isinstance(last_error, (OSError, TransientSourceUnavailable))
+                      and not client.blocked and not check.get('kind')):
+                    temporary_failures.add(horse['id'])
+                if horse['id'] in pending_source_lag:
+                    consecutive_failures=0
+                    continue
                 consecutive_failures+=1
                 if consecutive_failures>=5: break
         jbis=[h for h in horses if re.fullmatch(r'\d+',str(h.get('jbis_id') or ''))]
@@ -448,12 +466,15 @@ def refresh(args):
                 and report['netkeiba_ok'] == len(candidates) - 1
                 and len(report['errors']) == 1):
             acceptable=True
-        if mode == 'incremental' and pending_source_lag:
+        if mode == 'incremental' and (pending_source_lag or temporary_failures):
+            deferred = pending_source_lag | temporary_failures
             report['deferred_official_results'] = sorted(pending_source_lag)
-            # Preserve every unavailable horse. A dated official result explicitly accounts for
-            # this specific source lag; identity, incomplete histories and schema errors stay fatal.
-            if (report['netkeiba_ok'] and report['netkeiba_ok'] + len(pending_source_lag) == len(candidates)
-                    and len(report['errors']) == len(pending_source_lag) and not client.blocked):
+            report['deferred_transport'] = sorted(temporary_failures)
+            # Keep the old profile and the pending signal. A broad outage or an
+            # incomplete loop still fails the batch, as do all validation errors.
+            if (report['netkeiba_ok'] and len(temporary_failures) <= max(1, len(candidates)//10)
+                    and report['netkeiba_ok'] + len(deferred) == len(candidates)
+                    and len(report['errors']) == len(deferred) and not client.blocked):
                 acceptable = True
         # Validated individual profiles can progress during a temporary outage.
         # Schema, identity and access failures retain the existing batch gate.

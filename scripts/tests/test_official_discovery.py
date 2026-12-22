@@ -131,6 +131,26 @@ class OfficialDiscoveryTests(unittest.TestCase):
         self.assertNotIn('last_complete_race_discovery', partial)
         self.assertEqual(partial['last_attempt_status'], 'partial')
 
+    def test_midweek_catchup_checks_each_unreadable_meeting_when_sire_index_lags(self):
+        from race_signals import UnreadableMeeting
+        self.client.get.side_effect = [CALENDAR, self.sire_table([('2026/11/29', '5東京9')])]
+        self.client.get_bytes.side_effect = [archive(HEADER), b'unreadable']
+        fallback = dict(name='netkeiba race', date=DAY.isoformat(), status='ok', matches=1)
+        with patch('race_signals.jra_pdf_starters', side_effect=UnreadableMeeting()), \
+             patch('race_signals.weekend_starters', return_value=([{'horse_id': 7}], fallback)) as pages:
+            signals, sources = discover(self.client, [], date(2026, 12, 9))
+        self.assertEqual(signals, [{'horse_id': 7}])
+        pages.assert_called_once_with(self.client, DAY, [], required={'5中山1'})
+        self.assertEqual([r['status'] for r in sources], ['ok', 'fallback', 'fallback', 'ok'])
+
+    def test_incomplete_daily_pages_do_not_advance_discovery(self):
+        from race_signals import UnreadableMeeting
+        self.client.get.side_effect = [CALENDAR, OSError('offline')]
+        self.client.get_bytes.side_effect = [archive(HEADER), b'unreadable', OSError('offline')]
+        with patch('race_signals.jra_pdf_starters', side_effect=UnreadableMeeting()):
+            _, sources = discover(self.client, [], date(2026, 12, 9))
+        self.assertEqual([r['status'] for r in sources], ['ok', 'partial', 'failed', 'failed'])
+
     @staticmethod
     def sire_table(dates):
         return ('<h1>ドゥラメンテ</h1><h2>抽出[中央&nbsp;種牡馬 2026年度 出走レース]</h2>'

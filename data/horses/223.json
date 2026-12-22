@@ -30,7 +30,7 @@
     "last_finish": 16,
     "hkjc_name_zh": null,
     "name_en": "Salice",
-    "search_aliases": "Salice",
+    "search_aliases": "Salice 牛柳 牛妹",
     "achievement_class": "未勝利・新馬",
     "dam_birth_date": null,
     "dam_birth_year": 2009,
@@ -210,7 +210,7 @@
     {
       "source": "netkeiba",
       "race_id": "202607040507",
-      "race_url": "https://race.netkeiba.com/race/result.html?race_id=202607040507",
+      "race_url": "https://db.netkeiba.com/race/202607040507/",
       "race_date": "2026/12/19",
       "race_name": "3歳以上1勝クラス",
       "meeting": "4中京5",
@@ -240,7 +240,7 @@
       "data": {
         "source": "netkeiba",
         "race_id": "202607040507",
-        "race_url": "https://race.netkeiba.com/race/result.html?race_id=202607040507",
+        "race_url": "https://db.netkeiba.com/race/202607040507/",
         "race_date": "2026/12/19",
         "race_name": "3歳以上1勝クラス",
         "meeting": "4中京5",

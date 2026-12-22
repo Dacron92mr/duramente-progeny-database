@@ -26,96 +26,25 @@
       "reasons": [
         "publisher_role_unverified",
         "missing_summary"
-      ]
-    },
-    {
-      "id": "x-2133824007808139547",
-      "post_id": "2133824007808139547",
-      "source_url": "https://x.com/JS_CompanyJP/status/2133824007808139547",
-      "matched_horse_ids": [
-        482
       ],
-      "related_horse_ids": [],
-      "hinted_horse_ids": [],
-      "metadata_status": "oembed_verified",
-      "source_handle": "@JS_CompanyJP",
-      "published_at": "2026-12-18",
-      "published_at_jst": "2026-12-18T16:17:42.651+09:00",
-      "source_excerpt": "【上場馬の写真公開】 2027年冬繁殖セール 上場No.12ドゥラミチャンの写真をUPいたしました！",
-      "has_media": true,
-      "source_digest": "7275da77c8af444a6baeab16df5c63d0694f46e4b7d7af280b5e83e18e040bfd",
-      "last_attempt_status": "oembed_verified",
-      "origins": [
-        "watch"
-      ],
-      "reasons": [
-        "editor_review_required",
-        "quoted_or_reposted_attribution_requires_evidence"
-      ],
+      "status": "needs_review",
+      "score": 75,
       "ratings": {
-        "482": {
+        "299": {
           "identity": 50,
-          "objectivity": 48,
-          "score": 98,
+          "objectivity": 25,
+          "score": 75,
           "identity_rules": {
             "full_name": 34,
             "equine_context": 16
           },
           "information_rules": {
-            "publisher": 19,
-            "reported_fact": 23,
+            "field_media": 19,
             "detail": 6
           },
-          "status": "auto_ready"
+          "status": "needs_review"
         }
-      },
-      "status": "auto_ready",
-      "score": 98
-    },
-    {
-      "id": "x-2134944468675784999",
-      "post_id": "2134944468675784999",
-      "source_url": "https://x.com/Tohoku_bokujo/status/2134944468675784999",
-      "matched_horse_ids": [],
-      "related_horse_ids": [
-        675
-      ],
-      "hinted_horse_ids": [],
-      "metadata_status": "oembed_verified",
-      "source_handle": "@Tohoku_bokujo",
-      "published_at": "2026-12-21",
-      "published_at_jst": "2026-12-21T18:30:01.339+09:00",
-      "source_excerpt": "仔馬たちの放牧地で水桶の水を交換中。",
-      "has_media": true,
-      "source_digest": "e8fa674b51a97693a8025e02ef19aeb0d78889426858491b5dbb8290a3c42922",
-      "last_attempt_status": "oembed_verified",
-      "origins": [
-        "watch"
-      ],
-      "reasons": [
-        "editor_review_required",
-        "publisher_nickname_requires_evidence",
-        "horse_attribution_unconfirmed"
-      ],
-      "ratings": {
-        "675": {
-          "identity": 40,
-          "objectivity": 48,
-          "score": 88,
-          "identity_rules": {
-            "local_call_name": 24,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "reported_fact": 23,
-            "detail": 6
-          },
-          "status": "auto_ready"
-        }
-      },
-      "status": "auto_ready",
-      "score": 88
+      }
     }
   ]
 }

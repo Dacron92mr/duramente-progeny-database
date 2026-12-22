@@ -156,6 +156,45 @@ class AccessBlockedBatchTests(unittest.TestCase):
         self.assertEqual(report['discovery_sources'][0]['status'], 'partial')
 
 
+    def test_isolated_ssl_eof_keeps_pending_signal_and_checks_remaining_profiles(self):
+        from ssl import SSLEOFError
+        signal = dict(horse_id=1, date='2026-12-20', source='NAR', course='水沢', finish='8')
+        with (patch('weekly_sync.discover', return_value=([signal], [])),
+              patch('weekly_sync.Client') as client, patch('weekly_sync.time.sleep'),
+              patch('weekly_sync.parse_profile', return_value={'career_summary':'0戦0勝'}),
+              patch('weekly_sync.parse_jra_winners', return_value=[]),
+              patch('weekly_sync.verify_known_winners', return_value=[]),
+              patch('weekly_sync.merge', side_effect=lambda h, detail, *args: (h, detail)),
+              redirect_stdout(io.StringIO())):
+            client.return_value.blocked = set()
+            client.return_value.get.side_effect = [SSLEOFError('EOF')]*3 + [PROFILE, 'JRA']
+            refresh(self.args)
+        result = json.loads(self.args.report.read_text())
+        self.assertTrue(result['batch_acceptable'])
+        self.assertEqual(result['deferred_transport'], [1])
+        self.assertEqual(result['netkeiba_ok'], 1)
+        ledger = json.loads(self.ledger.read_text())['horses']
+        self.assertEqual(ledger['1']['pending'], [signal])
+        self.assertNotIn('checked', ledger['1'])
+        self.assertIn('checked', ledger['2'])
+        self.assertEqual(self.catalogue, catalogue_snapshot(self.root))
+
+    def test_official_finish_disagreement_is_not_a_late_update(self):
+        self.args.limit = 1
+        signal = dict(horse_id=1, date='2026-12-20', source='NAR', course='水沢', finish='8')
+        race = dict(race_date='2026/12/20', meeting='水沢', finish=7, race_id='202636122012')
+        with (patch('weekly_sync.discover', return_value=([signal], [])),
+              patch('weekly_sync.Client') as client, patch('weekly_sync.parse_profile', return_value={}),
+              patch('weekly_sync.parse_races', return_value=[race]),
+              patch('weekly_sync.parse_dynamic_races', return_value=[race]),
+              patch('weekly_sync.reconcile_race_sources', return_value=[race]),
+              redirect_stdout(io.StringIO()), self.assertRaises(SystemExit)):
+            client.return_value.blocked = set()
+            refresh(self.args)
+        result = json.loads(self.args.report.read_text())
+        self.assertFalse(result['batch_acceptable'])
+        self.assertIn('conflicts', result['errors'][0]['reason'])
+
     def test_jra_rejection_stays_fatal_after_valid_netkeiba_profile(self):
         self.args.limit = 1
         report = self.batch([ALLOW, PROFILE, 403])

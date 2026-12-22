@@ -34727,7 +34727,10 @@
       "discovery_url": "https://tospo-keiba.jp/breaking_news/79159",
       "date_kind": "event",
       "date_basis": "按来源披露的实际发生日期。",
-      "event_date": "2026-12-19"
+      "event_date": "2026-12-19",
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/post_39334.html"
+      ]
     },
     {
       "id": "media-59ca56e75a709f669e173fa8-58",
@@ -34746,7 +34749,10 @@
       "discovery_url": "https://own.netkeiba.com/news/news_detail.html?id=352653",
       "date_kind": "event",
       "date_basis": "按来源披露的实际发生日期。",
-      "event_date": "2026-12-19"
+      "event_date": "2026-12-19",
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/post_39335.html"
+      ]
     },
     {
       "id": "media-9c818d25b1e941c05295f7f8-163",
@@ -39931,6 +39937,96 @@
       "event_kind": "stud_fee",
       "service_year": 2027,
       "category": "news"
+    },
+    {
+      "id": "media-567c26428f8e6f28936f7f86-3",
+      "horse_id": 3,
+      "netkeiba_id": "2022105519",
+      "title": "蒙面舞会在美浦坂路轻松跑完 4 弗隆，用时 55.2 秒，最后 1 弗隆 13.3 秒。花本助手说，虽然入秋以来已准备跑第三场，它仍然每顿都吃得干干净净，看不出疲态。",
+      "category": "news",
+      "event_kind": "reported_update",
+      "date": "2026-12-20",
+      "source_url": "https://www.nikkansports.com/keiba/news/202612200000289.html",
+      "source_name": "日刊スポーツ",
+      "verified_at": "2026-12-23",
+      "published_at": "2026-12-20",
+      "historical": false,
+      "discovery_id": "media-22265c90e73deda78f9ef76c",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQaVNJNDR0bGpLQUJQbGR2NXczb1pRWGhBd2FaTnZwVlBzSGJrcTJIVVdEbmJ2d0g2aVo2OUVkQlowbHRpVjFWX3FJVVBCUzFsdGpZUEFmbE5UVFIzWWdpS1J1M1p1VmRpb3ZwMTBNcWRhY2t4ODQ2bHBhNEJmeWlIeFN1X2l5MzZKSWY5VmxOWVczRnFiWU1XTS1MTGtEMkttY0VYSnJNOVRiTXE0RGFhMlN4ZEJZUHFPTnRtM0p0dFlhR3phZHl4bTFsV2xzejV6MGtCUVZXaUZ3YTZzYl9DNXQzamF2cUNuZ1h6LWNxQWdXdFV1VklWNXdMWk9LaWVpb2QzQXRIbXVyeFk?oc=5",
+      "date_kind": "event",
+      "date_basis": "按来源披露的实际发生日期。",
+      "event_date": "2026-12-20",
+      "supporting_sources": [
+        "https://umanity.jp/racedata/race_newsdet.php?nid=11884589",
+        "https://news.netkeiba.com/?no=352818&pid=news_view",
+        "https://news.netkeiba.com/?no=352870&pid=news_view"
+      ]
+    },
+    {
+      "id": "media-5144b04512d3c0b42a0f1070-3",
+      "horse_id": 3,
+      "netkeiba_id": "2022105519",
+      "title": "蒙面舞会在美浦坂路做了轻量调整。练马师手塚贵久说，它进跑道时容易兴奋，因此打算选在周四马少时做最后一次快操，试着在左侧加戴羊毛面箍。",
+      "category": "news",
+      "event_kind": "reported_update",
+      "date": "2026-12-22",
+      "source_url": "https://news.netkeiba.com/?no=353032&pid=news_view",
+      "source_name": "スポーツ報知 · netkeiba",
+      "verified_at": "2026-12-23",
+      "published_at": "2026-12-22",
+      "historical": false,
+      "discovery_id": "media-5cf1bf93a32f4c959f265406",
+      "discovery_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9wOHY5WEwtUXdoVi1Fa0tzOVpTRWFxbS1Nb1plVzdneHk0U0NYZmF1c1Z4WXZOOWpWeWZYS1VLZXp6WXM1RGxqUmM3QXJOYi05blJBMnZlNG1YWGlTWUxVZHJtVzZtb2VsdkpyVjUzaElSMlQ5TGfSAXZBVV95cUxPcDh2OVhMLVF3aFYtRWtLczlaU0VhcW0tTW9aZVc3Z3h5NFNDWGZhdXNWeFl2TjlqVnlmWEtVS2V6ellzNURsalJjN0FyTmItOW5SQTJ2ZTRtWFhpU1lMVWRybVc2bW9lbHZKclY1M2hJUjJUOUxn?oc=5",
+      "date_kind": "event",
+      "date_basis": "按来源披露的实际发生日期。",
+      "event_date": "2026-12-22",
+      "supporting_sources": [
+        "https://tospo-keiba.jp/breaking_news/79266"
+      ]
+    },
+    {
+      "id": "x-2133824007808139547-horse-482",
+      "horse_id": 482,
+      "date": "2026-12-18",
+      "published_at": "2026-12-18",
+      "published_at_jst": "2026-12-18T16:17:42.651+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/JS_CompanyJP/status/2133824007808139547",
+      "source_name": "株式会社 ジェイエス&アロースタッド · @JS_CompanyJP",
+      "source_handle": "@JS_CompanyJP",
+      "category": "x",
+      "title": "ジェイエス公开了ドゥラミチャン的上拍照片。它列在 2027 年冬季繁殖马拍卖名录的第 12 号。",
+      "verified_at": "2026-12-23",
+      "event_kind": "reported_update",
+      "ingest_origin": "reviewed_queue",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://www.thoroughbred-market.com/news/2027-js-winter-sale-list"
+      ],
+      "netkeiba_id": "2020105948"
+    },
+    {
+      "id": "x-2134944468675784999-horse-675",
+      "horse_id": 675,
+      "date": "2026-12-21",
+      "published_at": "2026-12-21",
+      "published_at_jst": "2026-12-21T18:30:01.339+09:00",
+      "date_kind": "publication",
+      "date_basis": "按原帖发布日期排列，具体发生日未注明。",
+      "source_url": "https://x.com/Tohoku_bokujo/status/2134944468675784999",
+      "source_name": "東北牧場 · @Tohoku_bokujo",
+      "source_handle": "@Tohoku_bokujo",
+      "category": "x",
+      "title": "东北牧场给小马们的水桶换水时，コンセンティメント的小母驹叼住了水管。水柱正好喷到旁边另一匹小马身上，它赶紧走开了。",
+      "verified_at": "2026-12-23",
+      "event_kind": "reported_update",
+      "ingest_origin": "reviewed_queue",
+      "source_review": "known_publisher",
+      "supporting_sources": [
+        "https://x.com/Tohoku_bokujo/status/2081696107487523160"
+      ],
+      "netkeiba_id": "2021101719"
     }
   ]
 }

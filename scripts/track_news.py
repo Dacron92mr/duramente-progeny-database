@@ -334,7 +334,7 @@ def rescore(root):
                     auto_rejected=len(set(log) - before))
 
 
-def reject(root, key, horse_id, reason, *, second=None):
+def reject(root, key, horse_id, reason, *, second=None, status=None):
     """Resolve only the reviewed horse. Siblings and shared posts remain independent."""
     from ingest_x_news import data_lock, refresh_pending_count
     if not reason.strip():
@@ -351,7 +351,7 @@ def reject(root, key, horse_id, reason, *, second=None):
         first = row['ratings'].pop(str(horse_id))
         second = second or assess(row, candidates(root).get(horse_id, {}),
                         read(root / 'data/horse_news.json', {})['events'], reject_reason=reason)
-        record_decision(log, row, horse_id, first, second=second, reason=reason)
+        record_decision(log, row, horse_id, first, second=second, reason=reason, status=status)
         if not row['ratings']:
             state['items'].remove(row)
         else:
@@ -430,6 +430,7 @@ def review(
     published_at='',
     source_name='',
     event_kind='reported_update',
+    *, defer_build=False,
 ):
     from ingest_x_news import data_lock, upsert_news
 
@@ -439,8 +440,9 @@ def review(
     if f'{key}:{horse_id}' in read(root / DECISIONS, {}) or horse_id in queue_state.get('resolved', {}).get(key, []) or any(
         e.get('discovery_id') == key and e['horse_id'] == horse_id for e in existing
     ):
-        build(root, datetime.now(JST).date().isoformat())
-        finish_review(root)
+        if not defer_build:
+            build(root, datetime.now(JST).date().isoformat())
+            finish_review(root)
         return 'duplicate'
     row = next((r for r in queue if r['id'] == key), None)
     if not row or horse_id not in row['horse_ids']:
@@ -513,12 +515,13 @@ def review(
         record_decision(log, row, horse_id, first, second=second, reason='verified_original',
                         status='published' if inserted else 'duplicate', url=url)
         write(root / DECISIONS, log)
-    build(root, today.isoformat())
-    finish_review(root)
+    if not defer_build:
+        build(root, today.isoformat())
+        finish_review(root)
     return 'published' if inserted else 'duplicate'
 
 
-def corroborate(root, key, horse_id, existing_id, source_url=''):
+def corroborate(root, key, horse_id, existing_id, source_url='', *, defer_build=False):
     """Attach the checked original to an existing event without publishing the same fact twice."""
     from ingest_x_news import data_lock
 
@@ -560,8 +563,9 @@ def corroborate(root, key, horse_id, existing_id, source_url=''):
             changed = False
         else:
             raise ValueError('choose a matching media candidate')
-    build(root, datetime.now(JST).date().isoformat())
-    finish_review(root)
+    if not defer_build:
+        build(root, datetime.now(JST).date().isoformat())
+        finish_review(root)
     return 'corroborated' if changed else 'duplicate'
 
 

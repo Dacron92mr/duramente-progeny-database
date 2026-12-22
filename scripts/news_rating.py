@@ -21,7 +21,7 @@ TURF = re.compile(r'馬術|馬なり|競走|種牡馬|産駒|繁殖|トレセン
                   r'香港[カ杯]|ターコイズ|出走|乗り運動|障害|牧场|骑师|赛后')
 PHOTO = re.compile(r'(?:pic\.(?:twitter|x)\.com/|撮影|近影|写真|動画|実写|实拍|近照|短片|影像|照片)', re.I)
 FACT = re.compile(r'レース後コメント|入線後に落馬|繁殖|馬術|種付料|追[い込]?切|併入|調教|実施|計時|出走(?:し|予定|確定|が決)|[0-9]+着|'
-                  r'制覇|騎乗|騎手[「(]|調教師|師「|参戦|予備登録|帰厩|放牧|入厩|到着|'
+                  r'制覇|騎乗|騎手[「(]|調教師|師「|参戦|予備登録|特別登録|(?:頭|馬)が登録|登録馬(?:は|一覧)|登録を(?:済|行)|帰厩|放牧|入厩|到着|'
                   r'休養|療養|骨折|治療|手術|怪我|引退|転厩|種付|交配|種牡馬入り|登録抹消|'
                   r'出産|初仔|誕生|当歳|離乳|受胎|練習|再開|馬体重|[0-9]{3}\s*(?:kg|キロ)|'
                   r'(?:坂路|馬路|走路|馬場|乗り運動).{0,12}(?:開始|駆け|再開|入り|乗り|調教|運動|復帰)|'
@@ -131,9 +131,12 @@ def score(row, horse, events=(), *, checked='', evidence=False):
         or re.search(rf'募集馬|(?:の|仔){FOAL_YEAR}|の\d{2}の募集', raw)
         or (hid in row.get('related_horse_ids', []) and not exact and not call and not caption))
     context = horse_context(raw, handle) or TURF.search(raw) or FACT.search(raw) or (trusted and not social)
-    noise = bool(NOISE.search(raw))
+    # A birthday in a celebrity headline is not a birth at a stud farm.
+    gossip = re.search(r'誕生日会|芸能|芸人|俳優|女優|歌手|タレント|芸能人|娘夫婦|家族ショット|セレブ婚|豪邸|熱愛', raw)
+    noise = bool(NOISE.search(raw) or gossip and not TURF.search(raw))
     # A tagged group photo can end with an aside about an entirely different horse.
-    fact = bool(FACT.search(raw.partition('ちなみに')[0]) or (caption and media))
+    fact = bool(FACT.search(raw.partition('ちなみに')[0]) or (caption and media)
+                or trusted and re.search(r'(?:が|を|に|の|も|特別)登録(?:した|済み|を|$|[、。\s])', raw))
     subjective = not trusted and bool(PERSONAL.search(raw))
     speculative = not trusted and bool(GUESS.search(raw))
     duplicate = duplicate_of(raw, hid, day, events)
@@ -225,7 +228,12 @@ def record_decision(log, row, hid, first, *, second=None, reason='', status=None
 def bucket(row, ratings):
     """Keep per-horse scores. A multi-horse post never supplies a blanket approval."""
     best = max(ratings.values(), key=lambda r: r['score'])
-    return dict(row, status=best['status'], score=best['score'], ratings=ratings)
+    result = dict(row, status=best['status'], score=best['score'], ratings=ratings)
+    if 'auto_review' in result:
+        result['auto_review'] = {k:v for k,v in result['auto_review'].items() if k in ratings}
+        if not result['auto_review']:
+            result.pop('auto_review')
+    return result
 
 
 def score_post(row, roster, events, log):
