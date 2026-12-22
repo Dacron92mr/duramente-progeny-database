@@ -3131,5 +3131,77 @@
     },
     "published_at": "2026-12-22",
     "source_url": "https://umanity.jp/racedata/race_newsdet.php?nid=11884776"
+  },
+  "x-2004804866536079822:299": {
+    "status": "published",
+    "reason": "verified_original",
+    "rating": {
+      "identity": 50,
+      "objectivity": 29,
+      "score": 79,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "needs_review"
+    },
+    "review_score": 100,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 50,
+      "score": 100,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "reported_fact": 23,
+        "detail": 6,
+        "verified_fact": 38
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2025-12-27",
+    "source_url": "https://x.com/horsegarden2011/status/2004804866536079822"
+  },
+  "x-2040652030935719937:299": {
+    "status": "published",
+    "reason": "verified_original",
+    "rating": {
+      "identity": 50,
+      "objectivity": 25,
+      "score": 75,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "field_media": 19,
+        "detail": 6
+      },
+      "status": "needs_review"
+    },
+    "review_score": 100,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 50,
+      "score": 100,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "field_media": 19,
+        "detail": 6,
+        "verified_fact": 38
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2026-04-05",
+    "source_url": "https://x.com/horsegarden_2nd/status/2040652030935719937"
   }
 }
