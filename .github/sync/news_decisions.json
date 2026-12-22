@@ -2490,5 +2490,50 @@
     },
     "published_at": "2026-12-19",
     "source_url": "https://x.com/JS_CompanyJP/status/2134153380843135160"
+  },
+  "x-2135133223369986500:36": {
+    "status": "auto_rejected",
+    "reason": "relative_only, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "equine_context": 16,
+        "relative_only": -55
+      },
+      "information_rules": {
+        "publisher": 19,
+        "field_media": 19,
+        "detail": 6,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "published_at": "2026-12-22",
+    "source_url": "https://x.com/shiraoifarm/status/2135133223369986500"
+  },
+  "x-2135145992928612653:292": {
+    "status": "auto_rejected",
+    "reason": "relative_only, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16,
+        "relative_only": -55
+      },
+      "information_rules": {
+        "publisher": 19,
+        "field_media": 19,
+        "detail": 6,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "published_at": "2026-12-22",
+    "source_url": "https://x.com/fujisawa_EG/status/2135145992928612653"
   }
 }
