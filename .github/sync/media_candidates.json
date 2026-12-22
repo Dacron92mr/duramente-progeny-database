@@ -133,6 +133,38 @@
       }
     },
     {
+      "id": "media-aebe93a08642dc5d2303c842",
+      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9GNWxwMGh3bExVLUNqVkhTejlLVFRYTHpaTGRSQldXUkhSU1Axa2V0Q25fVEJTVHhuQ3BUZGI5RzlaM2NxdWY0ZXFrT015OUtacldWLXhpQndGb0pjWHRQM0RTeEF2dlpQYlluaVVLMFrSAXZBVV95cUxPZjJqRkQtUEM1VnV6S21Kcml3Y200NklUc1RsY3RKckExRDZnSGVKOHljUFNoWFJFdUluTk13Vm0tTVltNWgxRWNfMVFnU2kwTWxWTTlYa1V2RC02WVRMT3U3R2pkTjlsS2hvZjUtbzNQSTA3X3J3?oc=5",
+      "title": "【有馬記念・日曜気配】マスカレードボールは坂路を軽やかに駆け上がる 陣営「元気だけど我慢が利いている」 | 競馬ニュース - netkeiba - netkeiba",
+      "source_name": "netkeiba",
+      "published_at": "2026-12-20",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 92,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 42,
+          "score": 92,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-bfd44201530e090e2608ae37",
       "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9mMmpGRC1QQzVWdXpLbUpyaXdjbTQ2SVRzVGxjdEpyQTFENmdIZUo4eWNQU2hYUkV1SW5OTXdWbS1NWW01aDFFY18xUWdTaTBNbFZNOVhrVXZELTZZVExPdTdHamROOWxLaG9mNS1vM1BJMDdfcnfSAXZBVV95cUxPZjJqRkQtUEM1VnV6S21Kcml3Y200NklUc1RsY3RKckExRDZnSGVKOHljUFNoWFJFdUluTk13Vm0tTVltNWgxRWNfMVFnU2kwTWxWTTlYa1V2RC02WVRMT3U3R2pkTjlsS2hvZjUtbzNQSTA3X3J3?oc=5",
       "title": "【有馬記念・日曜気配】マスカレードボールは坂路を軽やかに駆け上がる 陣営「元気だけど我慢が利いている」 | 競馬ニュース - netkeiba - netkeiba",
@@ -255,6 +287,99 @@
           "information_rules": {
             "publisher": 19,
             "detail": 6
+          },
+          "status": "needs_review"
+        }
+      }
+    },
+    {
+      "id": "media-765ca2b509a0e914f0b84eb5",
+      "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBjTkF1MHZfejBVeTVxT0N5MmpMb2ROaXFZRDUwamwwNUVoR3NuVDN5cXNxVmR3RTNfNWctODJqby1pclp5YWFUdXdYZzN3RzZaaEMtWkFOZmcwQU51VkV4VzBn?oc=5",
+      "title": "【クイーンエリザベスⅡCの注目点】マスカレードボール筆頭に日本馬3頭が参戦 ロマンチックウォリアー＆強豪欧州勢と対決 - 競馬予想のウマニティ",
+      "source_name": "競馬予想のウマニティ",
+      "published_at": "2026-12-22",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "needs_review",
+      "score": 73,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 23,
+          "score": 73,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "reported_fact": 23
+          },
+          "status": "needs_review"
+        }
+      }
+    },
+    {
+      "id": "media-4650e37a0a0366f51dde7a6d",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1iRFkwZGVSUERCT1NMaVBJYkNPdjVrdkttNjlja3RqTWVvb0REejZUN0dQUjZESDlIVkxvUVlzZzkya3Q1NXVZaDJVR0RwWVBXS3pKVjlOcW9tU2xqbGx5a1Z1VVdIQmZCOVdpQ01wNEh5cGtTUmfSAXZBVV95cUxNYkRZMGRlUlBEQk9TTGlQSWJDT3Y1a3ZLbTY5Y2t0ak1lb29ERHo2VDdHUFI2REg5SFZMb1FZc2c5Mmt0NTV1WWgyVUdEcFlQV0t6SlY5TnFvbVNsamxseWtWdVVXSEJmQjlXaUNNcDRIeXBrU1Jn?oc=5",
+      "title": "【有馬記念】マスカレードボール 今年ラストで華麗に復活だ データも後押し！大きな減点項目なくトップ評価 | 競馬ニュース - netkeiba - netkeiba",
+      "source_name": "netkeiba",
+      "published_at": "2026-12-22",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "health"
+      ],
+      "discovered_via": "keywords",
+      "status": "needs_review",
+      "score": 69,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 19,
+          "score": 69,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19
+          },
+          "status": "needs_review"
+        }
+      }
+    },
+    {
+      "id": "media-655a73ee6d4721a8daf7f544",
+      "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBWTE4tNUJRTWI2Y211SkZWZWh5ejlwZWU3ZENBVDhia1VKZUpVSzhxNERBcmhOWEFjbzdyWnJkUnJNVFRfNHpTcnBING1Rbk8ycTNsbThQWWV0SVR3dmJ2MHN1T3hmM2VMOTEwWmk2SQ?oc=5",
+      "title": "【有馬記念】マスカレードボール 今年ラストで華麗に復活だ データも後押し！大きな減点項目なくトップ評価 - デイリースポーツ",
+      "source_name": "デイリースポーツ",
+      "published_at": "2026-12-22",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "health"
+      ],
+      "discovered_via": "keywords",
+      "status": "needs_review",
+      "score": 69,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 19,
+          "score": 69,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19
           },
           "status": "needs_review"
         }

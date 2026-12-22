@@ -71,6 +71,51 @@
       },
       "status": "auto_ready",
       "score": 98
+    },
+    {
+      "id": "x-2134944468675784999",
+      "post_id": "2134944468675784999",
+      "source_url": "https://x.com/Tohoku_bokujo/status/2134944468675784999",
+      "matched_horse_ids": [],
+      "related_horse_ids": [
+        675
+      ],
+      "hinted_horse_ids": [],
+      "metadata_status": "oembed_verified",
+      "source_handle": "@Tohoku_bokujo",
+      "published_at": "2026-12-21",
+      "published_at_jst": "2026-12-21T18:30:01.339+09:00",
+      "source_excerpt": "仔馬たちの放牧地で水桶の水を交換中。",
+      "has_media": true,
+      "source_digest": "e8fa674b51a97693a8025e02ef19aeb0d78889426858491b5dbb8290a3c42922",
+      "last_attempt_status": "oembed_verified",
+      "origins": [
+        "watch"
+      ],
+      "reasons": [
+        "editor_review_required",
+        "publisher_nickname_requires_evidence",
+        "horse_attribution_unconfirmed"
+      ],
+      "ratings": {
+        "675": {
+          "identity": 40,
+          "objectivity": 48,
+          "score": 88,
+          "identity_rules": {
+            "local_call_name": 24,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      },
+      "status": "auto_ready",
+      "score": 88
     }
   ]
 }
