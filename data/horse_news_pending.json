@@ -44,6 +44,14 @@
           },
           "status": "needs_review"
         }
+      },
+      "auto_review": {
+        "299": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "5a659efed3fe895be7ba8608c4604f3f8cf5ebbe61ce33609db51050fbfafd20",
+          "retry_on": "2026-12-24"
+        }
       }
     }
   ]

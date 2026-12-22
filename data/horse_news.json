@@ -40027,6 +40027,24 @@
         "https://x.com/Tohoku_bokujo/status/2081696107487523160"
       ],
       "netkeiba_id": "2021101719"
+    },
+    {
+      "id": "media-eabf29c7e6009310db969592-11",
+      "horse_id": 11,
+      "netkeiba_id": "2019101507",
+      "title": "ディナースタ已报名12月26日在中山竞马场举行的第149届中山大障碍，该赛为3岁以上J·GI，途程芝4100米。报名名单共11匹，满额16匹，是否出赛尚未确定。",
+      "category": "news",
+      "event_kind": "reported_update",
+      "date": "2026-12-20",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39358.html",
+      "source_name": "ラジオNIKKEI",
+      "verified_at": "2026-12-23",
+      "published_at": "2026-12-20",
+      "historical": false,
+      "discovery_id": "media-eabf29c7e6009310db969592",
+      "discovery_url": "https://www.radionikkei.jp/keiba_article/news/post_39358.html",
+      "date_kind": "publication",
+      "date_basis": "按报道发布日期，具体发生日未披露。"
     }
   ]
 }

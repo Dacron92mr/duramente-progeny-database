@@ -31,6 +31,14 @@
           },
           "status": "auto_ready"
         }
+      },
+      "auto_review": {
+        "11": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "f13a03f07770468951327c7f18634d45606532b2d822187423a7ef8fc22c4291",
+          "retry_on": "2026-12-24"
+        }
       }
     },
     {
@@ -64,37 +72,13 @@
           },
           "status": "auto_ready"
         }
-      }
-    },
-    {
-      "id": "media-eabf29c7e6009310db969592",
-      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39358.html",
-      "title": "【中山大障害】エコロデュエル、ディナースタなど１１頭が登録",
-      "source_name": "ラジオNIKKEI",
-      "published_at": "2026-12-20",
-      "horse_ids": [
-        11
-      ],
-      "topics": [
-        "plans"
-      ],
-      "discovered_via": "media",
-      "status": "auto_ready",
-      "score": 92,
-      "ratings": {
+      },
+      "auto_review": {
         "11": {
-          "identity": 50,
-          "objectivity": 42,
-          "score": 92,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "reported_fact": 23
-          },
-          "status": "auto_ready"
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "5e8ebd0b355dac18f9029bfe3c52de834e16a7cf7918708127d4f9b97792692d",
+          "retry_on": "2026-12-24"
         }
       }
     }
