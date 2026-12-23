@@ -42,6 +42,41 @@
       }
     },
     {
+      "id": "media-362e3261f6726654fefb3f33",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39375.html",
+      "title": "【中山大障害】栗東レポート ディナースタ 高田潤騎手「予定通り馬の動きも良くなっている」",
+      "source_name": "ラジオNIKKEI",
+      "published_at": "2026-12-23",
+      "horse_ids": [
+        11
+      ],
+      "topics": [
+        "health",
+        "plans",
+        "post_race"
+      ],
+      "discovered_via": "media",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "11": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-4be2295ded43d330852500bc",
       "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdUNkRDNabmgtUGtsUGZGbjR4OWk3aXU0MWRpTmtlMEpSMmpaYThxaW42SGRBc1paSkNZNWJsVWJmQjJlbm9HMzBEVVVYZGdrTnJqN3NGMDhwWENoeFQyN0txZGt6VVlKWlNlU3E5QzVaV0owVlBDWUdpS2tZMk9venZhd092MlB0QWtvYXBZb2l5TDFuSGdfUWdtYkF6VTcybndmZEZNa3N3X2N3Vk1yMUg3dw?oc=5",
       "title": "【中山大障害】J・GⅠ4連勝狙うエコロデュエル、春の雪辱誓うディナースタなど11頭が登録（写真・画像 1/1） - サンスポ",
