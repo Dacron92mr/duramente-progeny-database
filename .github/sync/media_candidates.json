@@ -31,6 +31,14 @@
           },
           "status": "auto_ready"
         }
+      },
+      "auto_review": {
+        "11": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "e5ab9454341c616e1944bdff832704b0ba9c957b2e63b69e3b5c581adc411884",
+          "retry_on": "2026-12-24"
+        }
       }
     },
     {
@@ -63,6 +71,14 @@
             "detail": 6
           },
           "status": "auto_ready"
+        }
+      },
+      "auto_review": {
+        "11": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "23dc108a5ac72fa2e2115847039841681b48a41437c9e1d3afc3619670679653",
+          "retry_on": "2026-12-24"
         }
       }
     },
@@ -97,6 +113,14 @@
           },
           "status": "auto_ready"
         }
+      },
+      "auto_review": {
+        "11": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "57a847e77f1ecc9824f6b869670381f844683d130a531d7ed8f8be4165386325",
+          "retry_on": "2026-12-24"
+        }
       }
     },
     {
@@ -129,6 +153,14 @@
           },
           "status": "auto_ready"
         }
+      },
+      "auto_review": {
+        "6": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "b446f2914932d7e15f67e7e47d144bfc63b89c3eefe8bb945bcadc190e4ad975",
+          "retry_on": "2026-12-24"
+        }
       }
     },
     {
@@ -160,6 +192,14 @@
             "reported_fact": 23
           },
           "status": "auto_ready"
+        }
+      },
+      "auto_review": {
+        "11": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "14232b8a52b378b1cb3dea52777e06404b70a0f48767bd9834f292b2527db3b4",
+          "retry_on": "2026-12-24"
         }
       }
     }
