@@ -3226,5 +3226,26 @@
     },
     "published_at": "2026-12-23",
     "source_url": "https://x.com/fujisawa_EG/status/2135496488403050786"
+  },
+  "media-362e3261f6726654fefb3f33:11": {
+    "status": "corroborated",
+    "reason": "media-eabf29c7e6009310db969592-11",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2026-12-23",
+    "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39375.html"
   }
 }
