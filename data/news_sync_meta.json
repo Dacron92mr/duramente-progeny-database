@@ -1,27 +1,27 @@
 {
-  "last_attempt_at": "2026-12-23T01:14:12.268078+09:00",
+  "last_attempt_at": "2026-12-23T11:57:50.853457+09:00",
   "last_attempt_status": "success",
-  "last_success_at": "2026-12-23T01:14:12.268078+09:00",
+  "last_success_at": "2026-12-23T11:57:50.853457+09:00",
   "sources": [
     {
       "key": "media",
       "name": "媒体、牧场与马术机构",
       "status": "ok",
-      "detail": "4/4 个检索窗口返回 · 2 次匹配。JRA、ラジオNIKKEI、ジェイエス・アロースタッド、関西大学スポーツ振興グループ",
+      "detail": "4/4 个检索窗口返回 · 1 次匹配。JRA、ラジオNIKKEI、ジェイエス・アロースタッド、関西大学スポーツ振興グループ",
       "attempts": 4,
       "ok": 4,
-      "entries": 152,
-      "matched": 2
+      "entries": 150,
+      "matched": 1
     },
     {
       "key": "keywords",
       "name": "Google News JP",
       "status": "ok",
-      "detail": "91/91 个检索窗口返回 · 24 次匹配",
+      "detail": "91/91 个检索窗口返回 · 28 次匹配",
       "attempts": 91,
       "ok": 91,
-      "entries": 327,
-      "matched": 24
+      "entries": 331,
+      "matched": 28
     },
     {
       "key": "x_rss",
@@ -37,14 +37,14 @@
       "key": "x_watch",
       "name": "X 关注账号",
       "status": "ok",
-      "detail": "@nxm7e、@fujisawa_eg、@ous_vet_horse、@lqgvlzbdbmgysco、@blooming_hc · 5/5 个公开索引返回 · 13 条待比对链接",
+      "detail": "@nxm7e、@fujisawa_eg、@ous_vet_horse、@lqgvlzbdbmgysco、@blooming_hc · 5/5 个公开索引返回 · 15 条待比对链接",
       "attempts": 5,
       "ok": 5,
       "entries": 96,
-      "matched": 13
+      "matched": 15
     }
   ],
   "scanned_horses": 726,
   "keyword_horses": 726,
-  "pending_count": 0
+  "pending_count": 5
 }

@@ -3203,5 +3203,28 @@
     },
     "published_at": "2026-04-05",
     "source_url": "https://x.com/horsegarden_2nd/status/2040652030935719937"
+  },
+  "x-2135496488403050786:292": {
+    "status": "auto_rejected",
+    "reason": "relative_only, unrelated_fact",
+    "rating": {
+      "identity": 0,
+      "objectivity": 0,
+      "score": 0,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16,
+        "relative_only": -55
+      },
+      "information_rules": {
+        "publisher": 19,
+        "field_media": 19,
+        "detail": 6,
+        "unrelated_fact": -45
+      },
+      "status": "auto_rejected"
+    },
+    "published_at": "2026-12-23",
+    "source_url": "https://x.com/fujisawa_EG/status/2135496488403050786"
   }
 }

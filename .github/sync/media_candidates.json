@@ -1,5 +1,169 @@
 {
-  "items": [],
+  "items": [
+    {
+      "id": "media-0359ece4c2824022de83b8fb",
+      "source_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQQVA3M01JVmUzNURzNFVieWxaTE1fbk1pUzdZVkZrNFRyUF83bXk4ZzgyRkRYMUV2b09ndEJxOHNTVjJvM21tRExwNXhpSUkta0dwN1RYemNNSkdUeXhGX2lfN0ZQUWticzNNbUZrdUNPY0paV0pXalZlSExwQlhpS0tBWktTVFo4R1pF?oc=5",
+      "title": "【中山大障害】連覇狙う王者エコロデュエル、中山グランドＪ２着ディナースタなど11頭が登録 - 日刊スポーツ",
+      "source_name": "日刊スポーツ",
+      "published_at": "2026-12-20",
+      "horse_ids": [
+        11
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "11": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
+      "id": "media-4be2295ded43d330852500bc",
+      "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdUNkRDNabmgtUGtsUGZGbjR4OWk3aXU0MWRpTmtlMEpSMmpaYThxaW42SGRBc1paSkNZNWJsVWJmQjJlbm9HMzBEVVVYZGdrTnJqN3NGMDhwWENoeFQyN0txZGt6VVlKWlNlU3E5QzVaV0owVlBDWUdpS2tZMk9venZhd092MlB0QWtvYXBZb2l5TDFuSGdfUWdtYkF6VTcybndmZEZNa3N3X2N3Vk1yMUg3dw?oc=5",
+      "title": "【中山大障害】J・GⅠ4連勝狙うエコロデュエル、春の雪辱誓うディナースタなど11頭が登録（写真・画像 1/1） - サンスポ",
+      "source_name": "サンスポ",
+      "published_at": "2026-12-20",
+      "horse_ids": [
+        11
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "11": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
+      "id": "media-64ebeda216046d91d68ec4d6",
+      "source_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbTV0NlZaUGVRWkd4NVdJbl9iM0h0enRiQ29MZ1RxdThxR21VZDJxSmo2SjBOS1gxMmUwZ00tRmthdWU0cGJTZEVtX2ZrQVVGcGRuRnRld2FJdUg4NjRmLXliT0tMeExzZENzelVnV0VRQU5ZTndnQ0JVUGZTejljckpualRCRDJENnZvTkk2XzI1WFQxWTllbWFqRlRZVmtEcUc2dkJVVmRkcnNTS2tMbmhvYmXSAXRBVV95cUxQZVNJNTFJY05FREdrbThJTU5qeS16Y05Pdl91M2dwOV9lSmlpdThYQnJ4Y1JLSUk0cHJJTXMxRTFib0pxaVdROWxfNTZwOGRzNWl1LVZFODZxeERYNGF4LVVMSEtrc3lBaGM4bUxnRDMyMFJYSA?oc=5",
+      "title": "【中山大障害】連覇狙う王者エコロデュエル、中山グランドＪ２着ディナースタなど11頭が登録 - 日刊スポーツ",
+      "source_name": "日刊スポーツ",
+      "published_at": "2026-12-20",
+      "horse_ids": [
+        11
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "11": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
+      "id": "media-43152984cf1a065211671a2c",
+      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNREpRWXpIZy1jeFBzYjBWUTdOVkh2SGZGRGd2Z282c2ZrenpXMFNXLTViZjNNTFZJT3FPakVXVHNGZHltYlZoYWtRR2pUVVZQRFVCS2g5OHR3azVNUHU1WHlzd1BNcFdDdGRtQ2dDY2h3cWZzelZsMVpSclJXN3FMQXdyVlBfV2M?oc=5",
+      "title": "【阪神C】シックスペンスにカヴァレリッツォ、ルガルなどGI馬3頭含む16頭が登録 - サンスポ",
+      "source_name": "サンスポ",
+      "published_at": "2026-12-20",
+      "horse_ids": [
+        6
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 92,
+      "ratings": {
+        "6": {
+          "identity": 50,
+          "objectivity": 42,
+          "score": 92,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
+      "id": "media-cf8a4181d27776b0362d9037",
+      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQd2JrMjVtTXZMUHhoWUdhSG9Mb2RCR3RLejVTeGREcGt0Y1NUYnNLWkNYLUV3eVRCZXM1REdHTlVyRTNpamJoUjl5Nl80QjUyTVlUMWgzUzFIYkQtWkZfYlB5bTVTZHkySFlkRkM4blhrVVU5ZWpaVHNPT05jNHdQOHp4eURpcTQ?oc=5",
+      "title": "【中山大障害】J・GⅠ4連勝狙うエコロデュエル、春の雪辱誓うディナースタなど11頭が登録 - サンスポ",
+      "source_name": "サンスポ",
+      "published_at": "2026-12-20",
+      "horse_ids": [
+        11
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 92,
+      "ratings": {
+        "11": {
+          "identity": 50,
+          "objectivity": 42,
+          "score": 92,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23
+          },
+          "status": "auto_ready"
+        }
+      }
+    }
+  ],
   "resolved": {
     "media-2168a2d9403d6a71a2b3c982": [
       24
