@@ -72,6 +72,14 @@
           },
           "status": "auto_ready"
         }
+      },
+      "auto_review": {
+        "3": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "c629a5f5d1f30eb7116da1f3ce644b2a1a326c0d03fc6885433de208c800913b",
+          "retry_on": "2026-12-25"
+        }
       }
     },
     {
@@ -187,6 +195,14 @@
           },
           "status": "auto_ready"
         }
+      },
+      "auto_review": {
+        "6": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "aa1bc35a4e8ab1599795cdd1e7e5ea99217d1e794be6d8d0a5e54b21233e3781",
+          "retry_on": "2026-12-25"
+        }
       }
     },
     {
@@ -298,6 +314,14 @@
             "detail": 6
           },
           "status": "needs_review"
+        }
+      },
+      "auto_review": {
+        "3": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "49bfd3e8fc1c36aad8816dad9a134c512c1f243b1f1fc588e55e730a2e208f4c",
+          "retry_on": "2026-12-25"
         }
       }
     }
