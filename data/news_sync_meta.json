@@ -1,28 +1,27 @@
 {
-  "last_attempt_at": "2026-12-24T01:16:18.082488+09:00",
-  "last_attempt_status": "partial",
-  "last_success_at": "2026-12-23T11:57:50.853457+09:00",
+  "last_attempt_at": "2026-12-24T11:56:50.384921+09:00",
+  "last_attempt_status": "success",
+  "last_success_at": "2026-12-24T11:56:50.384921+09:00",
   "sources": [
     {
       "key": "media",
       "name": "媒体、牧场与马术机构",
       "status": "ok",
-      "detail": "4/4 个检索窗口返回 · 1 次匹配。JRA、ラジオNIKKEI、ジェイエス・アロースタッド、関西大学スポーツ振興グループ",
+      "detail": "4/4 个检索窗口返回 · 0 次匹配。JRA、ラジオNIKKEI、ジェイエス・アロースタッド、関西大学スポーツ振興グループ",
       "attempts": 4,
       "ok": 4,
       "entries": 152,
-      "matched": 1
+      "matched": 0
     },
     {
       "key": "keywords",
       "name": "Google News JP",
-      "status": "failed",
-      "detail": "0/91 个检索窗口返回 · 0 次匹配 · 重试 170 次 · 未返回原因 HTTP 429、HTTP 503",
+      "status": "ok",
+      "detail": "91/91 个检索窗口返回 · 26 次匹配",
       "attempts": 91,
-      "ok": 0,
-      "entries": 0,
-      "matched": 0,
-      "retries": 170
+      "ok": 91,
+      "entries": 317,
+      "matched": 26
     },
     {
       "key": "x_rss",
@@ -37,15 +36,15 @@
     {
       "key": "x_watch",
       "name": "X 关注账号",
-      "status": "failed",
-      "detail": "@nxm7e、@naoyauma、@thoroughb_ret、@yanofarm1、@tfc_koushiki · 0/5 个公开索引返回 · 0 条待比对链接",
+      "status": "ok",
+      "detail": "@nxm7e、@naoyauma、@thoroughb_ret、@yanofarm1、@tfc_koushiki · 5/5 个公开索引返回 · 26 条待比对链接",
       "attempts": 5,
-      "ok": 0,
-      "entries": 0,
-      "matched": 0
+      "ok": 5,
+      "entries": 100,
+      "matched": 26
     }
   ],
   "scanned_horses": 726,
-  "keyword_horses": 0,
-  "pending_count": 5
+  "keyword_horses": 726,
+  "pending_count": 8
 }

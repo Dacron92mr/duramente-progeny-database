@@ -42,6 +42,39 @@
       }
     },
     {
+      "id": "media-0fb83a6f147d62c4d7f6f2c2",
+      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBWcHh2NjdTeU9sazRtRnB6LThQd1B0SlNFZi1jWUcxNUxsNGJCXzZnUDdldUxuWWFhdkdMYkFsZ1ZORVA3SE1LbDBKdHpwMkYtU01ZcGtJbXp0Nk5kX0JqRUwzdFdGaGJoYmNwWNIBdEFVX3lxTE50dGJZdmVDMjZtY2ZGWmM1cHRZMkstLXo1bmVicVZfOE1ETmtGRWZERUk2ZE80dlBSVy1scVBQNzJkc29IaWdXMWp6ZGpfNWlXWVgwYjBaYzVhYnl0c0phWWZNSXRtQURKQnhzaUhDOUxkeTN4?oc=5",
+      "title": "【有馬記念】マスカレードボールは左チーク着用で11秒４「非常にスムーズ」／G1追い切り速報 - 日刊スポーツ",
+      "source_name": "日刊スポーツ",
+      "published_at": "2026-12-24",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-4be2295ded43d330852500bc",
       "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdUNkRDNabmgtUGtsUGZGbjR4OWk3aXU0MWRpTmtlMEpSMmpaYThxaW42SGRBc1paSkNZNWJsVWJmQjJlbm9HMzBEVVVYZGdrTnJqN3NGMDhwWENoeFQyN0txZGt6VVlKWlNlU3E5QzVaV0owVlBDWUdpS2tZMk9venZhd092MlB0QWtvYXBZb2l5TDFuSGdfUWdtYkF6VTcybndmZEZNa3N3X2N3Vk1yMUg3dw?oc=5",
       "title": "【中山大障害】J・GⅠ4連勝狙うエコロデュエル、春の雪辱誓うディナースタなど11頭が登録（写真・画像 1/1） - サンスポ",
@@ -124,6 +157,39 @@
       }
     },
     {
+      "id": "media-ec1732698f3a5b57ebc3c31e",
+      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxONlVLNFFiMzViNzBQUUkzeWtLVjY2c0g1VHRPcGxGSGR6djFUcDVYeFhiZkd4dVBWMTRsV3VlbHBQeFFwci0xelc1aHJIblpXbFBfRFFteElxUlhzNFlrMGtld0RBcFBjTkNZd1dUVmwyZ1Fqd214REoxaEI5a3NvYjdmZkU5N3c?oc=5",
+      "title": "【阪神C 追い切り】有終Vへ ルガルが『S』追い！ 馬なりで坂路一番時計4ハロン50秒0 杉山晴師「いいときのルガルの時計」 - サンスポ",
+      "source_name": "サンスポ",
+      "published_at": "2026-12-23",
+      "horse_ids": [
+        6
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "6": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-43152984cf1a065211671a2c",
       "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNREpRWXpIZy1jeFBzYjBWUTdOVkh2SGZGRGd2Z282c2ZrenpXMFNXLTViZjNNTFZJT3FPakVXVHNGZHltYlZoYWtRR2pUVVZQRFVCS2g5OHR3azVNUHU1WHlzd1BNcFdDdGRtQ2dDY2h3cWZzelZsMVpSclJXN3FMQXdyVlBfV2M?oc=5",
       "title": "【阪神C】シックスペンスにカヴァレリッツォ、ルガルなどGI馬3頭含む16頭が登録 - サンスポ",
@@ -200,6 +266,38 @@
           "reason": "original_or_identity",
           "fingerprint": "14232b8a52b378b1cb3dea52777e06404b70a0f48767bd9834f292b2527db3b4",
           "retry_on": "2026-12-25"
+        }
+      }
+    },
+    {
+      "id": "media-476f0188b8dd35d1d107794f",
+      "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQaHpVcDZndldSVnltNnlLSFZQQUNGNU9wT3ZLRjRKT3BBQ3g3dTF0TFRmbG95NGpsMVlxV1lWRUhDUjBaWGRfcnh6OWxnZ01Cblc3WFBhODZEQnhGVi01Q1hUbGlja29SajhmdjJiajVTM3NSVjR2ZW5JUXZlcGw0TUFSdXZfV1NLWTZjYVFQQzRGOWg3dnJYVFJ4VU5yZ0JMWnFuektnS3JmcHpXX0JJTlVYLVdKZ1ZKRnhYb3BsOFdBekkzdGNaeWljRkh0d0lSaE9DbGZR0gGGAUFVX3lxTE5icWY1bFduMDlQT2o1cXd4Z2J2RVFxUE90c0ozN0ZTdFVSc3NtOVZVSGZHYmh2dG9LOE1ES21GaXNRbjVaTmNjeGUtM1ZSQy11MTA1TWNlZjc2SnR4RmxnSjZTa0x2YkR6SDBhMzdOczNkTmh4OENsbWlyOUFNREhXc2RBU2RB?oc=5",
+      "title": "【有馬記念・木曜追い切り】マスカレードボールは楽々先着 手塚貴久調教師「グランプリに出走するだけのデキにある」 - ｄメニューニュース",
+      "source_name": "ｄメニューニュース",
+      "published_at": "2026-12-24",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "needs_review",
+      "score": 79,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 29,
+          "score": 79,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "needs_review"
         }
       }
     }
