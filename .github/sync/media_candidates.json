@@ -165,6 +165,72 @@
       }
     },
     {
+      "id": "media-80d472b5718930a4269d9b8c",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAtUjh5T2VoXzFzWTBLUUx1R2ZONWtKQUdGRGsxTkZFX0h4VmNuTHJrXzcyakFDN05nRjRpdFNGOXptWkUtN1lUc2RLcTlEbXhhM3l4bXh3QUNjMXk3eHdfREtTQXVaNllDdVBpeTJOYU02QTZJLXfSAXZBVV95cUxQLVI4eU9laF8xc1kwS1FMdUdmTjVrSkFHRkRrMU5GRV9IeFZjbkxya183MmpBQzdOZ0Y0aXRTRjl6bVpFLTdZVHNkS3E5RG14YTN5eG14d0FDYzF5N3h3X0RLU0F1WjZZQ3VQaXkyTmFNNkE2SS13?oc=5",
+      "title": "【有馬記念】マスカレードボールは左チークの効果で右回りも不安なし 手塚久調教師「スムーズな追い切りができた」 | 競馬ニュース - netkeiba - netkeiba",
+      "source_name": "netkeiba",
+      "published_at": "2026-12-24",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
+      "id": "media-95cf63e5f64e3b3e7374d39f",
+      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5fQ21JcjVrZzlOLS1nZFBua3VHSFJvSmF3bV8xUlZmVXUxLVNha2hYbXZRajY4bWxoZHdxUkh0Yy1aT3RscmI0NmNWZllSaVlXaXJOWQ?oc=5",
+      "title": "【有馬記念・耳より】使いつつ上昇マスカレードボールは坂路で調整 手塚貴久調教師「緩い馬場は嫌だね」 - 東スポ競馬",
+      "source_name": "東スポ競馬",
+      "published_at": "2026-12-22",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-ec1732698f3a5b57ebc3c31e",
       "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxONlVLNFFiMzViNzBQUUkzeWtLVjY2c0g1VHRPcGxGSGR6djFUcDVYeFhiZkd4dVBWMTRsV3VlbHBQeFFwci0xelc1aHJIblpXbFBfRFFteElxUlhzNFlrMGtld0RBcFBjTkNZd1dUVmwyZ1Fqd214REoxaEI5a3NvYjdmZkU5N3c?oc=5",
       "title": "【阪神C 追い切り】有終Vへ ルガルが『S』追い！ 馬なりで坂路一番時計4ハロン50秒0 杉山晴師「いいときのルガルの時計」 - サンスポ",
@@ -246,6 +312,38 @@
       }
     },
     {
+      "id": "media-a1543066be2bb3f5ad48d22d",
+      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBYczBfQklvNEJEM3FvYjgzUzZrSHdnY1dTU0dfYlRad2JIRGJhUFVUS2ljcTJqSWJRZ2c4eGs0YUxKY0UzUkdNYV9LZTA3OGVjTjAtazVoV2UydVk2eEFRbTJDREdpZDFZa0pfbm9kTDFyeVFucWfSAXZBVV95cUxQWHMwX0JJbzRCRDNxb2I4M1M2a0h3Z2NXU1NHX2JUWndiSERiYVBVVEtpY3EyakliUWdnOHhrNGFMSmNFM1JHTWFfS2UwNzhlY04wLWs1aFdlMnVZNnhBUW0yQ0RHaWQxWWtKX25vZEwxcnlRbnFn?oc=5",
+      "title": "【中山大障害出走馬・騎手確定】エコロデュエル＆草野太郎騎手、ディナースタ＆高田潤騎手など10頭 | 競馬ニュース - netkeiba - netkeiba",
+      "source_name": "netkeiba",
+      "published_at": "2026-12-24",
+      "horse_ids": [
+        11
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 92,
+      "ratings": {
+        "11": {
+          "identity": 50,
+          "objectivity": 42,
+          "score": 92,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-cf8a4181d27776b0362d9037",
       "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQd2JrMjVtTXZMUHhoWUdhSG9Mb2RCR3RLejVTeGREcGt0Y1NUYnNLWkNYLUV3eVRCZXM1REdHTlVyRTNpamJoUjl5Nl80QjUyTVlUMWgzUzFIYkQtWkZfYlB5bTVTZHkySFlkRkM4blhrVVU5ZWpaVHNPT05jNHdQOHp4eURpcTQ?oc=5",
       "title": "【中山大障害】J・GⅠ4連勝狙うエコロデュエル、春の雪辱誓うディナースタなど11頭が登録 - サンスポ",
@@ -286,6 +384,103 @@
       }
     },
     {
+      "id": "media-89127543fc86349b4606ffa2",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/16524522524.html",
+      "title": "【有馬記念】（中山）出走16頭 調教後の馬体重が発表 ダノンデサイル524キロ、クロワデュノール522キロ、ロブチェン524キロ",
+      "source_name": "ラジオNIKKEI",
+      "published_at": "2026-12-24",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "media",
+      "status": "auto_ready",
+      "score": 87,
+      "ratings": {
+        "3": {
+          "identity": 39,
+          "objectivity": 48,
+          "score": 87,
+          "identity_rules": {
+            "body_match": 23,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
+      "id": "media-49060108c1a520130f3e383b",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/161212713.html",
+      "title": "【有馬記念】（中山）出走16頭 枠順確定 クロワデュノール1枠1番、ダノンデサイル1枠2番、ロブチェン7枠13番",
+      "source_name": "ラジオNIKKEI",
+      "published_at": "2026-12-24",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "media",
+      "status": "needs_review",
+      "score": 81,
+      "ratings": {
+        "3": {
+          "identity": 39,
+          "objectivity": 42,
+          "score": 81,
+          "identity_rules": {
+            "body_match": 23,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23
+          },
+          "status": "needs_review"
+        }
+      }
+    },
+    {
+      "id": "media-394a0d09d0dd98de0c33aea7",
+      "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9TOEVxRVUyQjZrSFBZX19wZnFHWUs2V1dhMlJRb2VtQm9FdHpjSC1aREVoMVN3alVKZ3oza05FaUJLOVFOUVpLNkw4eXh6blZIcmViN2xyM0U3NWpzYjRBdldXS2JwUWlsSDlVSm9yRnZtT0ZqSzZQMTVhS3RUTlk?oc=5",
+      "title": "【有馬記念・木曜追い切り】マスカレードボールは楽々先着 手塚貴久調教師「グランプリに出走するだけのデキにある」 - Yahoo!ニュース",
+      "source_name": "Yahoo!ニュース",
+      "published_at": "2026-12-24",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "needs_review",
+      "score": 79,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 29,
+          "score": 79,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "needs_review"
+        }
+      }
+    },
+    {
       "id": "media-476f0188b8dd35d1d107794f",
       "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQaHpVcDZndldSVnltNnlLSFZQQUNGNU9wT3ZLRjRKT3BBQ3g3dTF0TFRmbG95NGpsMVlxV1lWRUhDUjBaWGRfcnh6OWxnZ01Cblc3WFBhODZEQnhGVi01Q1hUbGlja29SajhmdjJiajVTM3NSVjR2ZW5JUXZlcGw0TUFSdXZfV1NLWTZjYVFQQzRGOWg3dnJYVFJ4VU5yZ0JMWnFuektnS3JmcHpXX0JJTlVYLVdKZ1ZKRnhYb3BsOFdBekkzdGNaeWljRkh0d0lSaE9DbGZR0gGGAUFVX3lxTE5icWY1bFduMDlQT2o1cXd4Z2J2RVFxUE90c0ozN0ZTdFVSc3NtOVZVSGZHYmh2dG9LOE1ES21GaXNRbjVaTmNjeGUtM1ZSQy11MTA1TWNlZjc2SnR4RmxnSjZTa0x2YkR6SDBhMzdOczNkTmh4OENsbWlyOUFNREhXc2RBU2RB?oc=5",
       "title": "【有馬記念・木曜追い切り】マスカレードボールは楽々先着 手塚貴久調教師「グランプリに出走するだけのデキにある」 - ｄメニューニュース",
@@ -322,6 +517,69 @@
           "reason": "original_or_identity",
           "fingerprint": "49bfd3e8fc1c36aad8816dad9a134c512c1f243b1f1fc588e55e730a2e208f4c",
           "retry_on": "2026-12-25"
+        }
+      }
+    },
+    {
+      "id": "media-a3c157585efbb06d3cd196c1",
+      "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Eemx5Q1h4VGJlSU13amJERmJNM0MxZ0IzM3dPMUxsMDNKenBGVldYOWVSS1lMX3dyNDhZbFhLYThEamt4TTZkc2dCY1lCcDRqeUtkU1poWGJ0QQ?oc=5",
+      "title": "【阪神カップ2026】最終追い切り診断｜ルガル坂路50秒0！ダイヤモンドノットら有力馬の調教評価・注目5頭・穴馬を徹底考察 - note",
+      "source_name": "note",
+      "published_at": "2026-12-24",
+      "horse_ids": [
+        6
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "needs_review",
+      "score": 79,
+      "ratings": {
+        "6": {
+          "identity": 50,
+          "objectivity": 29,
+          "score": 79,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "needs_review"
+        }
+      }
+    },
+    {
+      "id": "media-7be8150fffe57ba21b83aec5",
+      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBNSUt6QzNJY1M0SXpsaTkzYWNNZEh0aG1ycnRzQzNOeVpRaUVld05rVUp6SkZTUGEwMFVyTkllLTlfaFhWak5pZENvUFEtMVR5LUtRSHAtY1ZSTlJJaVo4?oc=5",
+      "title": "【中山大障害出走馬・騎手確定】エコロデュエル＆草野太郎騎手、ディナースタ＆高田潤騎手など10頭 - ライブドアニュース",
+      "source_name": "ライブドアニュース",
+      "published_at": "2026-12-24",
+      "horse_ids": [
+        11
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "needs_review",
+      "score": 73,
+      "ratings": {
+        "11": {
+          "identity": 50,
+          "objectivity": 23,
+          "score": 73,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "reported_fact": 23
+          },
+          "status": "needs_review"
         }
       }
     }
