@@ -37,7 +37,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "e5ab9454341c616e1944bdff832704b0ba9c957b2e63b69e3b5c581adc411884",
-          "retry_on": "2026-12-25"
+          "retry_on": "2026-12-26"
         }
       }
     },
@@ -78,7 +78,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "c629a5f5d1f30eb7116da1f3ce644b2a1a326c0d03fc6885433de208c800913b",
-          "retry_on": "2026-12-25"
+          "retry_on": "2026-12-26"
         }
       }
     },
@@ -119,7 +119,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "23dc108a5ac72fa2e2115847039841681b48a41437c9e1d3afc3619670679653",
-          "retry_on": "2026-12-25"
+          "retry_on": "2026-12-26"
         }
       }
     },
@@ -160,7 +160,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "57a847e77f1ecc9824f6b869670381f844683d130a531d7ed8f8be4165386325",
-          "retry_on": "2026-12-25"
+          "retry_on": "2026-12-26"
         }
       }
     },
@@ -195,6 +195,13 @@
           },
           "status": "auto_ready"
         }
+      },
+      "auto_review": {
+        "3": {
+          "status": "HOLD",
+          "reason": "failed_validation",
+          "fingerprint": "6920b78b2c995b848b8a252e9f435a99e0ee2f189c7f45247e9ca7480918dcf0"
+        }
       }
     },
     {
@@ -227,6 +234,14 @@
             "detail": 6
           },
           "status": "auto_ready"
+        }
+      },
+      "auto_review": {
+        "3": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "75588f48df93a3da242ef546dd52a188e248851b6f4b57661fbda2c047006fb7",
+          "retry_on": "2026-12-26"
         }
       }
     },
@@ -267,7 +282,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "aa1bc35a4e8ab1599795cdd1e7e5ea99217d1e794be6d8d0a5e54b21233e3781",
-          "retry_on": "2026-12-25"
+          "retry_on": "2026-12-26"
         }
       }
     },
@@ -307,39 +322,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "b446f2914932d7e15f67e7e47d144bfc63b89c3eefe8bb945bcadc190e4ad975",
-          "retry_on": "2026-12-25"
-        }
-      }
-    },
-    {
-      "id": "media-a1543066be2bb3f5ad48d22d",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBYczBfQklvNEJEM3FvYjgzUzZrSHdnY1dTU0dfYlRad2JIRGJhUFVUS2ljcTJqSWJRZ2c4eGs0YUxKY0UzUkdNYV9LZTA3OGVjTjAtazVoV2UydVk2eEFRbTJDREdpZDFZa0pfbm9kTDFyeVFucWfSAXZBVV95cUxQWHMwX0JJbzRCRDNxb2I4M1M2a0h3Z2NXU1NHX2JUWndiSERiYVBVVEtpY3EyakliUWdnOHhrNGFMSmNFM1JHTWFfS2UwNzhlY04wLWs1aFdlMnVZNnhBUW0yQ0RHaWQxWWtKX25vZEwxcnlRbnFn?oc=5",
-      "title": "【中山大障害出走馬・騎手確定】エコロデュエル＆草野太郎騎手、ディナースタ＆高田潤騎手など10頭 | 競馬ニュース - netkeiba - netkeiba",
-      "source_name": "netkeiba",
-      "published_at": "2026-12-24",
-      "horse_ids": [
-        11
-      ],
-      "topics": [
-        "plans"
-      ],
-      "discovered_via": "keywords",
-      "status": "auto_ready",
-      "score": 92,
-      "ratings": {
-        "11": {
-          "identity": 50,
-          "objectivity": 42,
-          "score": 92,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "reported_fact": 23
-          },
-          "status": "auto_ready"
+          "retry_on": "2026-12-26"
         }
       }
     },
@@ -379,7 +362,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "14232b8a52b378b1cb3dea52777e06404b70a0f48767bd9834f292b2527db3b4",
-          "retry_on": "2026-12-25"
+          "retry_on": "2026-12-26"
         }
       }
     },
@@ -414,6 +397,13 @@
           },
           "status": "auto_ready"
         }
+      },
+      "auto_review": {
+        "3": {
+          "status": "HOLD",
+          "reason": "failed_validation",
+          "fingerprint": "d4a736c8b2d685f4b3270fe686e263514f2d6984cb7636fcc76d66d93a652467"
+        }
       }
     },
     {
@@ -446,6 +436,13 @@
           },
           "status": "needs_review"
         }
+      },
+      "auto_review": {
+        "3": {
+          "status": "HOLD",
+          "reason": "failed_validation",
+          "fingerprint": "b5cfe3df20382ccc7617bff715f62707b8b740bb2535b4ee25faca312dee8424"
+        }
       }
     },
     {
@@ -477,6 +474,14 @@
             "detail": 6
           },
           "status": "needs_review"
+        }
+      },
+      "auto_review": {
+        "3": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "bfd321fc30172df5148f325418ede98271fdf1288c0c68faa9826114f63a8b0b",
+          "retry_on": "2026-12-26"
         }
       }
     },
@@ -516,7 +521,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "49bfd3e8fc1c36aad8816dad9a134c512c1f243b1f1fc588e55e730a2e208f4c",
-          "retry_on": "2026-12-25"
+          "retry_on": "2026-12-26"
         }
       }
     },
@@ -550,6 +555,14 @@
           },
           "status": "needs_review"
         }
+      },
+      "auto_review": {
+        "6": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "41f36f8a18091c87c6425ce85bc42fc78358aa042c7def0a8db5ac88d7c382f9",
+          "retry_on": "2026-12-26"
+        }
       }
     },
     {
@@ -580,6 +593,14 @@
             "reported_fact": 23
           },
           "status": "needs_review"
+        }
+      },
+      "auto_review": {
+        "11": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "4898ad10c5b4a6d7f44c51764c3900078a0ae5ac6ebc440ce9dd3103a238e1a3",
+          "retry_on": "2026-12-26"
         }
       }
     }
@@ -706,6 +727,9 @@
       11
     ],
     "media-1de8dcb06eae0429e0e11752": [
+      11
+    ],
+    "media-a1543066be2bb3f5ad48d22d": [
       11
     ]
   }

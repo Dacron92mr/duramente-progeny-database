@@ -3269,5 +3269,25 @@
     },
     "published_at": "2026-12-21",
     "source_url": "https://x.com/Shi_mo_ko_be/status/2134910563834855627"
+  },
+  "media-a1543066be2bb3f5ad48d22d:11": {
+    "status": "corroborated",
+    "reason": "media-eabf29c7e6009310db969592-11",
+    "rating": {
+      "identity": 50,
+      "objectivity": 42,
+      "score": 92,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2026-12-24",
+    "source_url": "https://news.netkeiba.com/?pid=news_view&no=353252"
   }
 }
