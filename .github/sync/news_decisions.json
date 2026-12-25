@@ -3289,5 +3289,43 @@
     },
     "published_at": "2026-12-24",
     "source_url": "https://news.netkeiba.com/?pid=news_view&no=353252"
+  },
+  "media-24ac7e2c04c2def284d5d6fb:3": {
+    "status": "published",
+    "reason": "verified_original",
+    "rating": {
+      "identity": 50,
+      "objectivity": 48,
+      "score": 98,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6
+      },
+      "status": "auto_ready"
+    },
+    "review_score": 100,
+    "review_rating": {
+      "identity": 50,
+      "objectivity": 50,
+      "score": 100,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23,
+        "detail": 6,
+        "verified_fact": 38
+      },
+      "status": "auto_ready"
+    },
+    "published_at": "2026-12-25",
+    "source_url": "https://news.netkeiba.com/?pid=news_view&no=353424"
   }
 }

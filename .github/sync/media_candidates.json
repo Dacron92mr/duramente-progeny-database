@@ -37,7 +37,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "e5ab9454341c616e1944bdff832704b0ba9c957b2e63b69e3b5c581adc411884",
-          "retry_on": "2026-12-26"
+          "retry_on": "2026-12-27"
         }
       }
     },
@@ -78,40 +78,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "c629a5f5d1f30eb7116da1f3ce644b2a1a326c0d03fc6885433de208c800913b",
-          "retry_on": "2026-12-26"
-        }
-      }
-    },
-    {
-      "id": "media-24ac7e2c04c2def284d5d6fb",
-      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1fSGpvMWhBS2Raek5mSG04VnJkRXhXVWlMMm42VnA2Q1NsYlVmTHphWFc0U3NJMFc5a3J6ZEQ2WjNHR2NqTHppa21QRUhjTUVLVXdKNzc1NWZGZXJQaHdV?oc=5",
-      "title": "【有馬記念・金曜気配】追い切り翌日のマスカレードボールは厩舎周りで運動 手塚久調教師「状態がいいから使います」 - netkeiba",
-      "source_name": "netkeiba",
-      "published_at": "2026-12-25",
-      "horse_ids": [
-        3
-      ],
-      "topics": [
-        "plans"
-      ],
-      "discovered_via": "keywords",
-      "status": "auto_ready",
-      "score": 98,
-      "ratings": {
-        "3": {
-          "identity": 50,
-          "objectivity": 48,
-          "score": 98,
-          "identity_rules": {
-            "full_name": 34,
-            "equine_context": 16
-          },
-          "information_rules": {
-            "publisher": 19,
-            "reported_fact": 23,
-            "detail": 6
-          },
-          "status": "auto_ready"
+          "retry_on": "2026-12-27"
         }
       }
     },
@@ -152,7 +119,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "23dc108a5ac72fa2e2115847039841681b48a41437c9e1d3afc3619670679653",
-          "retry_on": "2026-12-26"
+          "retry_on": "2026-12-27"
         }
       }
     },
@@ -193,7 +160,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "57a847e77f1ecc9824f6b869670381f844683d130a531d7ed8f8be4165386325",
-          "retry_on": "2026-12-26"
+          "retry_on": "2026-12-27"
         }
       }
     },
@@ -274,7 +241,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "75588f48df93a3da242ef546dd52a188e248851b6f4b57661fbda2c047006fb7",
-          "retry_on": "2026-12-26"
+          "retry_on": "2026-12-27"
         }
       }
     },
@@ -315,7 +282,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "aa1bc35a4e8ab1599795cdd1e7e5ea99217d1e794be6d8d0a5e54b21233e3781",
-          "retry_on": "2026-12-26"
+          "retry_on": "2026-12-27"
         }
       }
     },
@@ -349,6 +316,14 @@
             "detail": 6
           },
           "status": "auto_ready"
+        }
+      },
+      "auto_review": {
+        "11": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "7f2c0e5dde7501d5cb257a47d918684341777f24a81591ae7d59a118a59523d9",
+          "retry_on": "2026-12-27"
         }
       }
     },
@@ -388,7 +363,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "b446f2914932d7e15f67e7e47d144bfc63b89c3eefe8bb945bcadc190e4ad975",
-          "retry_on": "2026-12-26"
+          "retry_on": "2026-12-27"
         }
       }
     },
@@ -428,7 +403,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "14232b8a52b378b1cb3dea52777e06404b70a0f48767bd9834f292b2527db3b4",
-          "retry_on": "2026-12-26"
+          "retry_on": "2026-12-27"
         }
       }
     },
@@ -547,7 +522,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "bfd321fc30172df5148f325418ede98271fdf1288c0c68faa9826114f63a8b0b",
-          "retry_on": "2026-12-26"
+          "retry_on": "2026-12-27"
         }
       }
     },
@@ -587,7 +562,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "49bfd3e8fc1c36aad8816dad9a134c512c1f243b1f1fc588e55e730a2e208f4c",
-          "retry_on": "2026-12-26"
+          "retry_on": "2026-12-27"
         }
       }
     },
@@ -627,7 +602,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "41f36f8a18091c87c6425ce85bc42fc78358aa042c7def0a8db5ac88d7c382f9",
-          "retry_on": "2026-12-26"
+          "retry_on": "2026-12-27"
         }
       }
     },
@@ -667,7 +642,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "98b149037a5a37e899ac02a1eaf5eded6e93a03344403c40a3fbb4087d238561",
-          "retry_on": "2026-12-26"
+          "retry_on": "2026-12-27"
         }
       }
     },
@@ -700,6 +675,14 @@
             "detail": 6
           },
           "status": "needs_review"
+        }
+      },
+      "auto_review": {
+        "11": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "4e714dc3898be109e08328fe7bff5a73fdea2fc47d4a395b829d835e8893ef34",
+          "retry_on": "2026-12-27"
         }
       }
     },
@@ -738,7 +721,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "4898ad10c5b4a6d7f44c51764c3900078a0ae5ac6ebc440ce9dd3103a238e1a3",
-          "retry_on": "2026-12-26"
+          "retry_on": "2026-12-27"
         }
       }
     },
@@ -770,6 +753,14 @@
             "reported_fact": 23
           },
           "status": "needs_review"
+        }
+      },
+      "auto_review": {
+        "253": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "c13d5624787ad63f4460792fbc3dbd6e3d6a7b13b72961f6a4708a5aa28ea01d",
+          "retry_on": "2026-12-27"
         }
       }
     },
@@ -808,7 +799,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "fcf1c8c89ac9a559cd48e3c6ffb850b6456596eadae5c0d5f348ca0376bd3762",
-          "retry_on": "2026-12-26"
+          "retry_on": "2026-12-27"
         }
       }
     }
