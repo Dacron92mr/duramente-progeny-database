@@ -595,6 +595,14 @@
           },
           "status": "needs_review"
         }
+      },
+      "auto_review": {
+        "3": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "98b149037a5a37e899ac02a1eaf5eded6e93a03344403c40a3fbb4087d238561",
+          "retry_on": "2026-12-26"
+        }
       }
     },
     {
@@ -664,6 +672,14 @@
             "publisher": 19
           },
           "status": "needs_review"
+        }
+      },
+      "auto_review": {
+        "11": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "fcf1c8c89ac9a559cd48e3c6ffb850b6456596eadae5c0d5f348ca0376bd3762",
+          "retry_on": "2026-12-26"
         }
       }
     }
