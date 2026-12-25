@@ -83,6 +83,39 @@
       }
     },
     {
+      "id": "media-24ac7e2c04c2def284d5d6fb",
+      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1fSGpvMWhBS2Raek5mSG04VnJkRXhXVWlMMm42VnA2Q1NsYlVmTHphWFc0U3NJMFc5a3J6ZEQ2WjNHR2NqTHppa21QRUhjTUVLVXdKNzc1NWZGZXJQaHdV?oc=5",
+      "title": "【有馬記念・金曜気配】追い切り翌日のマスカレードボールは厩舎周りで運動 手塚久調教師「状態がいいから使います」 - netkeiba",
+      "source_name": "netkeiba",
+      "published_at": "2026-12-25",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-4be2295ded43d330852500bc",
       "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdUNkRDNabmgtUGtsUGZGbjR4OWk3aXU0MWRpTmtlMEpSMmpaYThxaW42SGRBc1paSkNZNWJsVWJmQjJlbm9HMzBEVVVYZGdrTnJqN3NGMDhwWENoeFQyN0txZGt6VVlKWlNlU3E5QzVaV0owVlBDWUdpS2tZMk9venZhd092MlB0QWtvYXBZb2l5TDFuSGdfUWdtYkF6VTcybndmZEZNa3N3X2N3Vk1yMUg3dw?oc=5",
       "title": "【中山大障害】J・GⅠ4連勝狙うエコロデュエル、春の雪辱誓うディナースタなど11頭が登録（写真・画像 1/1） - サンスポ",
@@ -283,6 +316,39 @@
           "reason": "original_or_identity",
           "fingerprint": "aa1bc35a4e8ab1599795cdd1e7e5ea99217d1e794be6d8d0a5e54b21233e3781",
           "retry_on": "2026-12-26"
+        }
+      }
+    },
+    {
+      "id": "media-ef4c50beef35979e1359f078",
+      "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNEVqcUpMV2FDSnl6TXpoM0ZhY3NIaGk1dmFWckxoNVBSNmg0eGFkakdYU3dFamtuSHQ0ZWdJR1JmbWtPTGVoaDZzTHNNbENDZ0YzUVRkUThZUTE3U1JkaE4zanRpNGJGTU52UkpsekI1WDI0aTFMYkxsM0ZXTHB5UkxsTzJRZWtocE9QMmNtUlF2bk44amFCS3gxT2V4UW45YkZWRWV5MDJvQkdHZEMzV0tB?oc=5",
+      "title": "【中山大障害 枠順確定】J・GⅠ4連覇を狙うエコロデュエル2枠2番 悲願の初戴冠を目指すディナースタは3枠3番（写真・画像 1/1） - サンスポ",
+      "source_name": "サンスポ",
+      "published_at": "2026-12-25",
+      "horse_ids": [
+        11
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 94,
+      "ratings": {
+        "11": {
+          "identity": 50,
+          "objectivity": 44,
+          "score": 94,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "field_media": 19,
+            "detail": 6
+          },
+          "status": "auto_ready"
         }
       }
     },
@@ -606,6 +672,38 @@
       }
     },
     {
+      "id": "media-fb7098def9c8bf23d012894b",
+      "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1ZbmZhTVBaMmMzVnZkbndONDk0Zk4ySG5DWXpwckZFOGlla3A3VlpsbE1mVVFSXzJma29nd0lMUVBtQ01xUUdPMnVWQTdQSGpNOVRHRmdFb19hYlZsTWc?oc=5",
+      "title": "【中山大障害出走馬・騎手確定】エコロデュエル＆草野太郎騎手、ディナースタ＆高田潤騎手など10頭 (2026年12月24日掲載) - ライブドアニュース",
+      "source_name": "ライブドアニュース",
+      "published_at": "2026-12-25",
+      "horse_ids": [
+        11
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "needs_review",
+      "score": 79,
+      "ratings": {
+        "11": {
+          "identity": 50,
+          "objectivity": 29,
+          "score": 79,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "needs_review"
+        }
+      }
+    },
+    {
       "id": "media-7be8150fffe57ba21b83aec5",
       "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBNSUt6QzNJY1M0SXpsaTkzYWNNZEh0aG1ycnRzQzNOeVpRaUVld05rVUp6SkZTUGEwMFVyTkllLTlfaFhWak5pZENvUFEtMVR5LUtRSHAtY1ZSTlJJaVo4?oc=5",
       "title": "【中山大障害出走馬・騎手確定】エコロデュエル＆草野太郎騎手、ディナースタ＆高田潤騎手など10頭 - ライブドアニュース",
@@ -641,6 +739,37 @@
           "reason": "original_or_identity",
           "fingerprint": "4898ad10c5b4a6d7f44c51764c3900078a0ae5ac6ebc440ce9dd3103a238e1a3",
           "retry_on": "2026-12-26"
+        }
+      }
+    },
+    {
+      "id": "media-bd47511a64e3b1cfc2304dbe",
+      "source_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5iYVp6NG9Ldk04WmMxeXpMZDJpOWRCRWhCNVlWQUJvbUZhWTlCT0lzXzlWaks2T2dORDJTZVBzb19wZk9FTFB3WDBWUkpmbmItZmFPdHIyc3IzNTdCLUJUZ3EwNFk4T2lDZFE?oc=5",
+      "title": "ハリウッドの伝説グレース・ケリーの映画代表作5選！アカデミー賞受賞の栄光と銀幕引退の真相 - www.abvmucet25.co.in",
+      "source_name": "www.abvmucet25.co.in",
+      "published_at": "2026-12-21",
+      "horse_ids": [
+        253
+      ],
+      "topics": [
+        "retirement"
+      ],
+      "discovered_via": "keywords",
+      "status": "needs_review",
+      "score": 73,
+      "ratings": {
+        "253": {
+          "identity": 50,
+          "objectivity": 23,
+          "score": 73,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "reported_fact": 23
+          },
+          "status": "needs_review"
         }
       }
     },
