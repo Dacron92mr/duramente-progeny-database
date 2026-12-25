@@ -1,7 +1,7 @@
 {
-  "last_attempt_at": "2026-12-25T00:57:38.573566+09:00",
-  "last_attempt_status": "partial",
-  "last_success_at": "2026-12-24T11:56:50.384921+09:00",
+  "last_attempt_at": "2026-12-25T11:47:44.310399+09:00",
+  "last_attempt_status": "success",
+  "last_success_at": "2026-12-25T11:47:44.310399+09:00",
   "sources": [
     {
       "key": "media",
@@ -10,18 +10,18 @@
       "detail": "4/4 个检索窗口返回 · 2 次匹配。JRA、ラジオNIKKEI、ジェイエス・アロースタッド、関西大学スポーツ振興グループ",
       "attempts": 4,
       "ok": 4,
-      "entries": 160,
+      "entries": 162,
       "matched": 2
     },
     {
       "key": "keywords",
       "name": "Google News JP",
-      "status": "partial",
-      "detail": "88/91 个检索窗口返回 · 22 次匹配 · 未返回原因 HTTP 429",
+      "status": "ok",
+      "detail": "91/91 个检索窗口返回 · 24 次匹配",
       "attempts": 91,
-      "ok": 88,
-      "entries": 300,
-      "matched": 22
+      "ok": 91,
+      "entries": 328,
+      "matched": 24
     },
     {
       "key": "x_rss",
@@ -37,14 +37,14 @@
       "key": "x_watch",
       "name": "X 关注账号",
       "status": "ok",
-      "detail": "@nxm7e、@shi_mo_ko_be、@js_companyjp、@flugel_aiba、@inseltcofficial · 5/5 个公开索引返回 · 36 条待比对链接",
+      "detail": "@nxm7e、@shi_mo_ko_be、@js_companyjp、@flugel_aiba、@inseltcofficial · 5/5 个公开索引返回 · 48 条待比对链接",
       "attempts": 5,
       "ok": 5,
-      "entries": 83,
-      "matched": 36
+      "entries": 82,
+      "matched": 48
     }
   ],
   "scanned_horses": 726,
-  "keyword_horses": 702,
-  "pending_count": 15
+  "keyword_horses": 726,
+  "pending_count": 17
 }
