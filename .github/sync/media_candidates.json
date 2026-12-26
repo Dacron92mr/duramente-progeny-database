@@ -154,6 +154,14 @@
           },
           "status": "auto_ready"
         }
+      },
+      "auto_review": {
+        "22": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "edfdc3815b581cb9941d238612bdf208844a968ef1e558de013a3299c70a3a42",
+          "retry_on": "2026-12-27"
+        }
       }
     },
     {
@@ -349,6 +357,14 @@
             "detail": 6
           },
           "status": "auto_ready"
+        }
+      },
+      "auto_review": {
+        "11": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "465b84a1d0d42ed5d83d1a499587904aafd1dc9bea43002ef7fc4a72e8823cff",
+          "retry_on": "2026-12-27"
         }
       }
     },
