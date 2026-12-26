@@ -83,6 +83,39 @@
       }
     },
     {
+      "id": "media-3a152c6992bc44bc7010c07e",
+      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQRG9iaWVjb1V3TlNkZWRXbFJWZjVYOGU5dFMwdGNxY3NXZDBtYnlkYVNWeUVndDg2NUdMdnFTR3dvaDlIZG1vRFdwd0Q5U1duNGtwRVNaUXpiWnJ0T3lCZlVEbnp5VGhNT3hieFM1ZUR0YThOemE0RFNTSjhvcDVpbXhBdWRsWFNMZjhFaWh3?oc=5",
+      "title": "ジャパンC12着のファイアンクランツは2・20ダイヤモンドSを目標に調整【次走報】 (東スポ競馬) - Yahoo!ニュース",
+      "source_name": "Yahoo!ニュース",
+      "published_at": "2026-12-26",
+      "horse_ids": [
+        22
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "22": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-4be2295ded43d330852500bc",
       "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdUNkRDNabmgtUGtsUGZGbjR4OWk3aXU0MWRpTmtlMEpSMmpaYThxaW42SGRBc1paSkNZNWJsVWJmQjJlbm9HMzBEVVVYZGdrTnJqN3NGMDhwWENoeFQyN0txZGt6VVlKWlNlU3E5QzVaV0owVlBDWUdpS2tZMk9venZhd092MlB0QWtvYXBZb2l5TDFuSGdfUWdtYkF6VTcybndmZEZNa3N3X2N3Vk1yMUg3dw?oc=5",
       "title": "【中山大障害】J・GⅠ4連勝狙うエコロデュエル、春の雪辱誓うディナースタなど11頭が登録（写真・画像 1/1） - サンスポ",
@@ -565,6 +598,73 @@
           "status": "HOLD",
           "reason": "failed_validation",
           "fingerprint": "b5cfe3df20382ccc7617bff715f62707b8b740bb2535b4ee25faca312dee8424"
+        }
+      }
+    },
+    {
+      "id": "media-db80150e3c25ba81ec05937c",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39402.html",
+      "title": "【ホープフルＳ】（中山）エフフォーリア産駒のスタースポットがゴール前で差し返してＧＩ制覇",
+      "source_name": "ラジオNIKKEI",
+      "published_at": "2026-12-26",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "breeding",
+        "plans",
+        "post_race"
+      ],
+      "discovered_via": "media",
+      "status": "needs_review",
+      "score": 81,
+      "ratings": {
+        "3": {
+          "identity": 39,
+          "objectivity": 42,
+          "score": 81,
+          "identity_rules": {
+            "body_match": 23,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23
+          },
+          "status": "needs_review"
+        }
+      }
+    },
+    {
+      "id": "media-fdf1a5c19fc45935a10489d1",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39399.html",
+      "title": "【中山大障害】（中山）マイペースで逃げ切ったスマイルスルーがＪ・ＧＩ初制覇",
+      "source_name": "ラジオNIKKEI",
+      "published_at": "2026-12-26",
+      "horse_ids": [
+        11
+      ],
+      "topics": [
+        "health",
+        "post_race"
+      ],
+      "discovered_via": "media",
+      "status": "needs_review",
+      "score": 81,
+      "ratings": {
+        "11": {
+          "identity": 39,
+          "objectivity": 42,
+          "score": 81,
+          "identity_rules": {
+            "body_match": 23,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23
+          },
+          "status": "needs_review"
         }
       }
     },
