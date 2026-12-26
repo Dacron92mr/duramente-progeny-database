@@ -45550,7 +45550,10 @@
       "discovery_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1fSGpvMWhBS2Raek5mSG04VnJkRXhXVWlMMm42VnA2Q1NsYlVmTHphWFc0U3NJMFc5a3J6ZEQ2WjNHR2NqTHppa21QRUhjTUVLVXdKNzc1NWZGZXJQaHdV?oc=5",
       "date_kind": "event",
       "date_basis": "按来源披露的实际发生日期。",
-      "event_date": "2026-12-25"
+      "event_date": "2026-12-25",
+      "supporting_sources": [
+        "https://www.radionikkei.jp/keiba_article/news/post_39402.html"
+      ]
     }
   ]
 }

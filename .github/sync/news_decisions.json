@@ -3365,5 +3365,25 @@
     },
     "published_at": "2026-12-26",
     "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5RNWkwYjVwNjRvaG5VaDdPdmlOUmt3NlhDVWh6a3NNLTM2Z1h3dGZuVEZXakhoUU9laWZLakprMXpKVWs5VU13OG1lNjQ3RzVMUHpJ?oc=5"
+  },
+  "media-db80150e3c25ba81ec05937c:3": {
+    "status": "corroborated",
+    "reason": "media-69d1025f2276071485777088-3",
+    "rating": {
+      "identity": 39,
+      "objectivity": 42,
+      "score": 81,
+      "identity_rules": {
+        "body_match": 23,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "reported_fact": 23
+      },
+      "status": "needs_review"
+    },
+    "published_at": "2026-12-26",
+    "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39402.html"
   }
 }
