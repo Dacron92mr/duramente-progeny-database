@@ -124,6 +124,39 @@
       }
     },
     {
+      "id": "media-591eda611c2bb99e1af77202",
+      "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5MVGpKZFFsa1BSeGZyckFSVHJ1VkVxbVdaVFA3aGFiYzJ3TkNNR0N2RWtwdkxsQWFlWFhzV1J2bW8xNTNZSG9peDB3VVRnTEt6YzRsLWxJaGtrWjNsSWtkS1NZWHRuUDRUeXpDLWJnc0YzT2phWXRnaXhmTDJpLTQ?oc=5",
+      "title": "ジャパンC12着のファイアンクランツは2・20ダイヤモンドSを目標に調整【次走報】（東スポ競馬） - Yahoo!ニュース",
+      "source_name": "Yahoo!ニュース",
+      "published_at": "2026-12-26",
+      "horse_ids": [
+        22
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "22": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-64ebeda216046d91d68ec4d6",
       "source_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbTV0NlZaUGVRWkd4NVdJbl9iM0h0enRiQ29MZ1RxdThxR21VZDJxSmo2SjBOS1gxMmUwZ00tRmthdWU0cGJTZEVtX2ZrQVVGcGRuRnRld2FJdUg4NjRmLXliT0tMeExzZENzelVnV0VRQU5ZTndnQ0JVUGZTejljckpualRCRDJENnZvTkk2XzI1WFQxWTllbWFqRlRZVmtEcUc2dkJVVmRkcnNTS2tMbmhvYmXSAXRBVV95cUxQZVNJNTFJY05FREdrbThJTU5qeS16Y05Pdl91M2dwOV9lSmlpdThYQnJ4Y1JLSUk0cHJJTXMxRTFib0pxaVdROWxfNTZwOGRzNWl1LVZFODZxeERYNGF4LVVMSEtrc3lBaGM4bUxnRDMyMFJYSA?oc=5",
       "title": "【中山大障害】連覇狙う王者エコロデュエル、中山グランドＪ２着ディナースタなど11頭が登録 - 日刊スポーツ",
@@ -283,6 +316,39 @@
           "reason": "original_or_identity",
           "fingerprint": "aa1bc35a4e8ab1599795cdd1e7e5ea99217d1e794be6d8d0a5e54b21233e3781",
           "retry_on": "2026-12-27"
+        }
+      }
+    },
+    {
+      "id": "media-e3e7e62f668194c269978c32",
+      "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcG1zTmZNS0I5ald0VHJMNHFZWWZNWkVkSE5pQTlBbjFYYllQN2pKNXZ2VGtzRnBYOXh2MmFmZS1VNnd0YUVXMVlEWDk4U3hQTHpnT0g0NnVTYmZZVnV5QldfM3JSeUo1aDFNVWZOdVFPb19PR2tvX3hMMmFzUWh5TDJOQm1YcjJYMlJWUDhyZDFBMG8wZGpYaURNUGZZVlBveVE1clozb2dob09BUmQ3dkotVQ?oc=5",
+      "title": "【中山大障害 枠順確定】J・GⅠ4連覇を狙うエコロデュエル2枠2番 悲願の初戴冠を目指すディナースタは3枠3番（写真・画像 1/1） - サンスポ",
+      "source_name": "サンスポ",
+      "published_at": "2026-12-25",
+      "horse_ids": [
+        11
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 94,
+      "ratings": {
+        "11": {
+          "identity": 50,
+          "objectivity": 44,
+          "score": 94,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "field_media": 19,
+            "detail": 6
+          },
+          "status": "auto_ready"
         }
       }
     },
