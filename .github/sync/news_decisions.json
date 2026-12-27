@@ -3385,5 +3385,45 @@
     },
     "published_at": "2026-12-26",
     "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39402.html"
+  },
+  "media-2fa69f7e9706fc5b2c5f3c6b:103": {
+    "status": "auto_rejected",
+    "reason": "insufficient_evidence",
+    "rating": {
+      "identity": 39,
+      "objectivity": 19,
+      "score": 58,
+      "identity_rules": {
+        "body_match": 23,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19
+      },
+      "status": "auto_rejected"
+    },
+    "published_at": "2026-12-27",
+    "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39422.html"
+  },
+  "media-97b02aa9072a81aa06f0e9d3:10": {
+    "status": "auto_rejected",
+    "reason": "preview",
+    "rating": {
+      "identity": 50,
+      "objectivity": 0,
+      "score": 50,
+      "identity_rules": {
+        "full_name": 34,
+        "equine_context": 16
+      },
+      "information_rules": {
+        "publisher": 19,
+        "detail": 6,
+        "preview": -35
+      },
+      "status": "auto_rejected"
+    },
+    "published_at": "2026-12-26",
+    "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBueTdmSThnQi1VdElzam0ySUZsbGpCcGt5QTQtZjdwamNhclk0cFNlZWluc1FHUERmLTdpM1IzVG1aZ3NEWUxKMlZUNFA2NEt0SWtqbGNnX0NNdmlFbFJrV1piMzVwd1nSAWxBVV95cUxOa2xoRzRyeTgxQk55Nkhza1p3a1ZBUlRtLUpqQVkzUHdiM1loY0lpVDk0dTl6SEtvLU1mbzBKcERITmRHRkFzWU81Q0xUR2lIcnctZnQycktkZXc2eDdsOFFYZHFkWDFib0ZSVng?oc=5"
   }
 }

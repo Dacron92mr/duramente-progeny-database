@@ -651,6 +651,85 @@
       }
     },
     {
+      "id": "media-655a9e24141021b7b32124ef",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39425.html",
+      "title": "【有馬記念】（中山）ゴール直前で差し切ったクロワデュノールが今年三度目のＧＩ制覇",
+      "source_name": "ラジオNIKKEI",
+      "published_at": "2026-12-27",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "post_race"
+      ],
+      "discovered_via": "media",
+      "status": "needs_review",
+      "score": 81,
+      "ratings": {
+        "3": {
+          "identity": 39,
+          "objectivity": 42,
+          "score": 81,
+          "identity_rules": {
+            "body_match": 23,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23
+          },
+          "status": "needs_review"
+        }
+      }
+    },
+    {
+      "id": "media-ae49ae4fd43b3dbdc898aa8f",
+      "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39426.html",
+      "title": "【中山金杯】（中山）トロヴァトーレ、カラマティアノス、タガノデュードなど21頭が登録",
+      "source_name": "ラジオNIKKEI",
+      "published_at": "2026-12-27",
+      "horse_ids": [
+        13,
+        69
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "media",
+      "status": "needs_review",
+      "score": 81,
+      "ratings": {
+        "13": {
+          "identity": 39,
+          "objectivity": 42,
+          "score": 81,
+          "identity_rules": {
+            "body_match": 23,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23
+          },
+          "status": "needs_review"
+        },
+        "69": {
+          "identity": 39,
+          "objectivity": 42,
+          "score": 81,
+          "identity_rules": {
+            "body_match": 23,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23
+          },
+          "status": "needs_review"
+        }
+      }
+    },
+    {
       "id": "media-fdf1a5c19fc45935a10489d1",
       "source_url": "https://www.radionikkei.jp/keiba_article/news/post_39399.html",
       "title": "【中山大障害】（中山）マイペースで逃げ切ったスマイルスルーがＪ・ＧＩ初制覇",
