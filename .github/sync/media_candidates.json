@@ -113,6 +113,14 @@
           },
           "status": "auto_ready"
         }
+      },
+      "auto_review": {
+        "3": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "2d675fbe87d7a3bb4cb65764a1fb5560a6467a46ce47a84a5392fec5a8c9c909",
+          "retry_on": "2026-12-28"
+        }
       }
     },
     {
