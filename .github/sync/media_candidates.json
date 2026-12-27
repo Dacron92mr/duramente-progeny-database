@@ -83,6 +83,39 @@
       }
     },
     {
+      "id": "media-1fc3fd8299c6a832e20413aa",
+      "source_url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE8tNUdjSFhEY2FaUHpjblZtbDJOT21yelQ2Q0VzSmFEU1dGRHg5cE91SFUwOEJWLU9YTktNVnFxZERsNDF3SC1HeUdR?oc=5",
+      "title": "VIDEO: 【有馬記念2026】マスカレードボール・手塚貴久調教師「先週よりも非常にスムーズな追い切りができた」「右回りはそれほど心配していない」《JRA共同会見》 | 動画 - 東スポ競馬",
+      "source_name": "東スポ競馬",
+      "published_at": "2026-12-24",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-3a152c6992bc44bc7010c07e",
       "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQRG9iaWVjb1V3TlNkZWRXbFJWZjVYOGU5dFMwdGNxY3NXZDBtYnlkYVNWeUVndDg2NUdMdnFTR3dvaDlIZG1vRFdwd0Q5U1duNGtwRVNaUXpiWnJ0T3lCZlVEbnp5VGhNT3hieFM1ZUR0YThOemE0RFNTSjhvcDVpbXhBdWRsWFNMZjhFaWh3?oc=5",
       "title": "ジャパンC12着のファイアンクランツは2・20ダイヤモンドSを目標に調整【次走報】 (東スポ競馬) - Yahoo!ニュース",
