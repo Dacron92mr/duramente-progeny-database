@@ -532,6 +532,38 @@
       }
     },
     {
+      "id": "media-62cd822746bc81e7df64c0d7",
+      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE05V3Z4NWFSUm45Ny1kbEU5czJhRW1GY0hlZlBBS1RKenY0OHkyU0xmVF9vZ293Slg3VTY4QWlZM1dWa0dqZUhuOFYtYmcxZjRVY29yOXJRNmxzTld2X1N1SS15aVRWcU1PaDF5etIBdEFVX3lxTFBmN0xBWmpuMXFjQmVfVWwwaFZreGVLWTJmeVRMVlVwVzlucWg3R0V3WHNKZU44LS1fOTVTamlJdTVaSWtEb1NoQ19hTTcwbnV5RVhXdEJ0djNpTWlEc3NhbGYzQV9CbDE4QWJnWmlmY3FoQUtE?oc=5",
+      "title": "【有馬記念・前日情報】マスカレードボールは坂路をゆったり駆け上がる「いい感じでピリッと…」 - 日刊スポーツ",
+      "source_name": "日刊スポーツ",
+      "published_at": "2026-12-26",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 92,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 42,
+          "score": 92,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-cf8a4181d27776b0362d9037",
       "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQd2JrMjVtTXZMUHhoWUdhSG9Mb2RCR3RLejVTeGREcGt0Y1NUYnNLWkNYLUV3eVRCZXM1REdHTlVyRTNpamJoUjl5Nl80QjUyTVlUMWgzUzFIYkQtWkZfYlB5bTVTZHkySFlkRkM4blhrVVU5ZWpaVHNPT05jNHdQOHp4eURpcTQ?oc=5",
       "title": "【中山大障害】J・GⅠ4連勝狙うエコロデュエル、春の雪辱誓うディナースタなど11頭が登録 - サンスポ",
@@ -568,6 +600,38 @@
           "reason": "original_or_identity",
           "fingerprint": "14232b8a52b378b1cb3dea52777e06404b70a0f48767bd9834f292b2527db3b4",
           "retry_on": "2026-12-29"
+        }
+      }
+    },
+    {
+      "id": "media-d09aa61383c5ef99f821885c",
+      "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1HOHhZcE5rZElCa05JU3RPZEdVQzZ4cUZSV1c5RjJxMzg2MnkxLUpoRmg0aFhUa2lfTGplb0h6WUtMZkhNcXlsOUdGYVhzeDAzOXdMSjRpX2hKeU1fVlZPSmg1bnhVSjlqa2F3dGVXaWVnc0oxOXlMUVo3dk1VNk0?oc=5",
+      "title": "【中山大障害出走馬・騎手確定】エコロデュエル＆草野太郎騎手、ディナースタ＆高田潤騎手など10頭（netkeiba） - Yahoo!ニュース",
+      "source_name": "Yahoo!ニュース",
+      "published_at": "2026-12-24",
+      "horse_ids": [
+        11
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 92,
+      "ratings": {
+        "11": {
+          "identity": 50,
+          "objectivity": 42,
+          "score": 92,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23
+          },
+          "status": "auto_ready"
         }
       }
     },
