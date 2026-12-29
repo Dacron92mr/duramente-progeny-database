@@ -277,6 +277,14 @@
           },
           "status": "auto_ready"
         }
+      },
+      "auto_review": {
+        "3": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "68fa51fcad7ef5c3aa30b97b4ef49ea47cf9c43884f7cb1c401e0be5af244267",
+          "retry_on": "2026-12-30"
+        }
       }
     },
     {
