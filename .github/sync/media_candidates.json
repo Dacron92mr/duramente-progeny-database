@@ -247,6 +247,39 @@
       }
     },
     {
+      "id": "media-6227bc264a53aff1ed3b5504",
+      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5STUJIVDVobUZTX2dkVmZaVnVEWkRhQnBCcHBsUnd4WngwamZYMTM5Z0tMSHhkTmtOWHNjcWliZmRHX2hNSXBUbEx5c2hnQjllbHZRRVJVQzI4Rnpha3FWVVNtb2ZueE1aSWVvZ0dzS2XSAXZBVV95cUxQLVI4eU9laF8xc1kwS1FMdUdmTjVrSkFHRkRrMU5GRV9IeFZjbkxya183MmpBQzdOZ0Y0aXRTRjl6bVpFLTdZVHNkS3E5RG14YTN5eG14d0FDYzF5N3h3X0RLU0F1WjZZQ3VQaXkyTmFNNkE2SS13?oc=5",
+      "title": "【有馬記念】マスカレードボールは左チークの効果で右回りも不安なし 手塚久調教師「スムーズな追い切りができた」 | 競馬ニュース - netkeiba - netkeiba",
+      "source_name": "netkeiba",
+      "published_at": "2026-12-24",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-64ebeda216046d91d68ec4d6",
       "source_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbTV0NlZaUGVRWkd4NVdJbl9iM0h0enRiQ29MZ1RxdThxR21VZDJxSmo2SjBOS1gxMmUwZ00tRmthdWU0cGJTZEVtX2ZrQVVGcGRuRnRld2FJdUg4NjRmLXliT0tMeExzZENzelVnV0VRQU5ZTndnQ0JVUGZTejljckpualRCRDJENnZvTkk2XzI1WFQxWTllbWFqRlRZVmtEcUc2dkJVVmRkcnNTS2tMbmhvYmXSAXRBVV95cUxQZVNJNTFJY05FREdrbThJTU5qeS16Y05Pdl91M2dwOV9lSmlpdThYQnJ4Y1JLSUk0cHJJTXMxRTFib0pxaVdROWxfNTZwOGRzNWl1LVZFODZxeERYNGF4LVVMSEtrc3lBaGM4bUxnRDMyMFJYSA?oc=5",
       "title": "【中山大障害】連覇狙う王者エコロデュエル、中山グランドＪ２着ディナースタなど11頭が登録 - 日刊スポーツ",
