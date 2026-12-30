@@ -83,6 +83,39 @@
       }
     },
     {
+      "id": "media-114b68e523bd7f9b7aac6938",
+      "source_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPYjhDTm9zVXgyWmRIM3drR29PSWc2RUlkalp1ZWNOUlY4MVFrQ3pzTUZLU0Zzd19iMG1nMjJ5MGhJWDRSQjhvWVRQbllsa2gybnlpZTZ5dVNaZUlXMzRIYVd1Z1NFM2V0eDliTFBtY3Vaak05a1IyTHdtZmVuYVctT2lnNzlnNlVrTEpF?oc=5",
+      "title": "G1馬シャンパンカラーは坂路で51秒０、田中剛師「エンジンはいいし力はある」／中山金杯 - 日刊スポーツ",
+      "source_name": "日刊スポーツ",
+      "published_at": "2026-12-30",
+      "horse_ids": [
+        13
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "13": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-1fc3fd8299c6a832e20413aa",
       "source_url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE8tNUdjSFhEY2FaUHpjblZtbDJOT21yelQ2Q0VzSmFEU1dGRHg5cE91SFUwOEJWLU9YTktNVnFxZERsNDF3SC1HeUdR?oc=5",
       "title": "VIDEO: 【有馬記念2026】マスカレードボール・手塚貴久調教師「先週よりも非常にスムーズな追い切りができた」「右回りはそれほど心配していない」《JRA共同会見》 | 動画 - 東スポ競馬",
@@ -120,6 +153,39 @@
           "reason": "original_or_identity",
           "fingerprint": "2d675fbe87d7a3bb4cb65764a1fb5560a6467a46ce47a84a5392fec5a8c9c909",
           "retry_on": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": "media-2ee387d4fc9ba9add785342f",
+      "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE10QUxCYy1fYjU2dER4ZXVWRWtRTFJVc2g1alVRaHEyNTFESTVzY1hXdzdPUllCMFIwa3E2WGNOOFBnZGdycEFkQlVVR3pHeGxLUlVYMjhUQjBVLUVJcHh3SVNoTjY5aDh3WWZFZFFSVWJNbDJlU1lSWHR4ekZ5Z9IBdEFVX3lxTE9YY3FDa1NoNmhmNm1OVVVFS2lUX0d6Z2Z4NmNsOVphczZDelFlMUdRWHB1ZWxWcndfdHltQkFVRjBCVy1GYlpjbnM3V3kxb2VTOHAydWdwOW1ZcVhzb0pSSE1JbzlhTzRYREFnYnl0eEh2ZGhJ?oc=5",
+      "title": "G1馬シャンパンカラーは坂路で51秒０、田中剛師「エンジンはいいし力はある」／中山金杯 - 日刊スポーツ",
+      "source_name": "日刊スポーツ",
+      "published_at": "2026-12-30",
+      "horse_ids": [
+        13
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "13": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
         }
       }
     },
@@ -533,6 +599,38 @@
       }
     },
     {
+      "id": "media-0ea1d8314e028b17ac3f056c",
+      "source_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA0d1RnNzZvemZRbEE0NzBzU2drcEFWYVhmdWdpRGtqQmMyTUtoRVFqWWVYcUQtOTFBRnc0b1g2X0NjU0lKNXZwT0pMY0JIYXFIMnNlcnJCX3NmV2g4clp4ZmtTN3p6RlozOE4xMEtBVTLSAXZBVV95cUxQbU9wLVZxZG1FNURueHpRNEVRTHc4dUI0WnVPMDZqYXU3aVdTUlNmQ0FhMFJHdHpvWlVvVXA1Sm50MlVPMk1HX0JsY19qdHBWc1I0OHZoWHZtQ0YwSXRQQ09VV0h5U0tQUFF0S3IzMTZnTlFQZDZR?oc=5",
+      "title": "【中山金杯】史上初のGI馬の戴冠へ NHKマイルC覇者のシャンパンカラーが参戦 | 競馬ニュース - netkeiba - netkeiba",
+      "source_name": "netkeiba",
+      "published_at": "2026-12-30",
+      "horse_ids": [
+        13
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 92,
+      "ratings": {
+        "13": {
+          "identity": 50,
+          "objectivity": 42,
+          "score": 92,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-43152984cf1a065211671a2c",
       "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNREpRWXpIZy1jeFBzYjBWUTdOVkh2SGZGRGd2Z282c2ZrenpXMFNXLTViZjNNTFZJT3FPakVXVHNGZHltYlZoYWtRR2pUVVZQRFVCS2g5OHR3azVNUHU1WHlzd1BNcFdDdGRtQ2dDY2h3cWZzelZsMVpSclJXN3FMQXdyVlBfV2M?oc=5",
       "title": "【阪神C】シックスペンスにカヴァレリッツォ、ルガルなどGI馬3頭含む16頭が登録 - サンスポ",
@@ -689,6 +787,38 @@
           "reason": "original_or_identity",
           "fingerprint": "745a72eee682e88aa9a29c2de69812f0614350a823ed70ef6f1e80abe70aa8b9",
           "retry_on": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": "media-f862d10f1cb16d18909e0240",
+      "source_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE43aWpKWWJsZEVfWG5EekNXYVZIRDZaaWNFOWw2aE1HM0ZNVlI2RDhOelpieG80WUNXOGkxVHRZMDdFNjBqclJIUGQwQ09ERVg5QUVHTk5LMnBkRU5qcGxzZ3BDbw?oc=5",
+      "title": "【中山金杯】史上初のGI馬の戴冠へ NHKマイルC覇者のシャンパンカラーが参戦 - netkeiba",
+      "source_name": "netkeiba",
+      "published_at": "2026-12-30",
+      "horse_ids": [
+        13
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 92,
+      "ratings": {
+        "13": {
+          "identity": 50,
+          "objectivity": 42,
+          "score": 92,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23
+          },
+          "status": "auto_ready"
         }
       }
     },
@@ -1106,6 +1236,37 @@
           "reason": "original_or_identity",
           "fingerprint": "4e714dc3898be109e08328fe7bff5a73fdea2fc47d4a395b829d835e8893ef34",
           "retry_on": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": "media-27e68f05d568c3a6126439a7",
+      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0tWUJ1NEFuTkZXM3Y3OC1zX3BmOGFiTk5WelhYLV9ScGsxUFA3UUYxb0NlUXA0ZUs4Y09ZOGRLd2VOUmV0MldRUmRpSzlBS3BYX0Z4R294aXBuNjhra3pz?oc=5",
+      "title": "【中山金杯】史上初のGI馬の戴冠へ NHKマイルC覇者のシャンパンカラーが参戦 - ライブドアニュース",
+      "source_name": "ライブドアニュース",
+      "published_at": "2026-12-30",
+      "horse_ids": [
+        13
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "needs_review",
+      "score": 73,
+      "ratings": {
+        "13": {
+          "identity": 50,
+          "objectivity": 23,
+          "score": 73,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "reported_fact": 23
+          },
+          "status": "needs_review"
         }
       }
     },
