@@ -411,6 +411,39 @@
       }
     },
     {
+      "id": "media-67990994de29394cb2d45bc9",
+      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOaUMyb2w2Y01LeEJtakoxQ3hoNmI1RTIwNUtoVDNoSkJEN29oRWM1YlNiXzJINHFWMTBaTnhBdllPQmZtelBHd3V4X1Y4eUxCQlNnLV9pV3VIV3JwT09lOHE2cmVtWGpXdjU4VjFJQXEtYzRZRzR2ZVlHcHVEbzFLc2w2cGMxdWM?oc=5",
+      "title": "【中山金杯 追い切り】シャンパンカラーは坂路で好時計も左右へヨレる 田中剛師「真面目に走ってくれるかどうかですね」 - サンスポ",
+      "source_name": "サンスポ",
+      "published_at": "2026-12-31",
+      "horse_ids": [
+        13
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "13": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-80d472b5718930a4269d9b8c",
       "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAtUjh5T2VoXzFzWTBLUUx1R2ZONWtKQUdGRGsxTkZFX0h4VmNuTHJrXzcyakFDN05nRjRpdFNGOXptWkUtN1lUc2RLcTlEbXhhM3l4bXh3QUNjMXk3eHdfREtTQXVaNllDdVBpeTJOYU02QTZJLXfSAXZBVV95cUxQLVI4eU9laF8xc1kwS1FMdUdmTjVrSkFHRkRrMU5GRV9IeFZjbkxya183MmpBQzdOZ0Y0aXRTRjl6bVpFLTdZVHNkS3E5RG14YTN5eG14d0FDYzF5N3h3X0RLU0F1WjZZQ3VQaXkyTmFNNkE2SS13?oc=5",
       "title": "【有馬記念】マスカレードボールは左チークの効果で右回りも不安なし 手塚久調教師「スムーズな追い切りができた」 | 競馬ニュース - netkeiba - netkeiba",
@@ -488,6 +521,72 @@
           "reason": "original_or_identity",
           "fingerprint": "75588f48df93a3da242ef546dd52a188e248851b6f4b57661fbda2c047006fb7",
           "retry_on": "2027-01-01"
+        }
+      }
+    },
+    {
+      "id": "media-9c81eeb8a431c650120ea436",
+      "source_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB6WjdEVkRYbGlKUXJFZVVKSnNSYzA4OWNMT1kwWnphOG4xUFVwOUxWOHVBbzNlYVZuaE0zSEVTMW12U1JvUDZVcW43Ry1MY1cyZXduZUlZUWxxeENLcmw4UlFqZE54emhPZ3c?oc=5",
+      "title": "【中山金杯】シャンパンカラー 復活へ闘魂注入 田中剛師「速い時計が出た」 - スポニチ競馬Web",
+      "source_name": "スポニチ競馬Web",
+      "published_at": "2026-12-31",
+      "horse_ids": [
+        13
+      ],
+      "topics": [
+        "health"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "13": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
+      "id": "media-c7b74845f01d4e00ba18304e",
+      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPR3pON1JRYlduYlhJWmhjVjlpOTBEWE9TTDdMdzFjX2xuUm9DSFVzZlNPRUZzalFnTjZ0STdXLU1EZGFzTHRXYnlWbW5iYW1aenBQcXlmX2pZWmdxNU8yTXBydVN2Uy1hM2gzUGFEWmxjTkRlMjJiRjZfVWIwZm0xZnJMSXJqalJpN0tDNQ?oc=5",
+      "title": "＜中山金杯追い切り＞坂路で追い切るシャンパンカラー（撮影・郡司 修） - スポニチ Sponichi Annex",
+      "source_name": "スポニチ Sponichi Annex",
+      "published_at": "2026-12-31",
+      "horse_ids": [
+        13
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "13": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
         }
       }
     },

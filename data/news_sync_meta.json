@@ -1,6 +1,6 @@
 {
-  "last_attempt_at": "2026-12-31T03:57:43.366786+09:00",
-  "last_attempt_status": "success",
+  "last_attempt_at": "2026-12-31T12:08:04.816798+09:00",
+  "last_attempt_status": "partial",
   "last_success_at": "2026-12-31T03:57:43.366786+09:00",
   "sources": [
     {
@@ -17,11 +17,11 @@
       "key": "keywords",
       "name": "Google News JP",
       "status": "ok",
-      "detail": "91/91 个检索窗口返回 · 14 次匹配",
+      "detail": "91/91 个检索窗口返回 · 17 次匹配",
       "attempts": 91,
       "ok": 91,
-      "entries": 213,
-      "matched": 14
+      "entries": 220,
+      "matched": 17
     },
     {
       "key": "x_rss",
@@ -36,15 +36,15 @@
     {
       "key": "x_watch",
       "name": "X 关注账号",
-      "status": "ok",
-      "detail": "@nxm7e、@fujisawa_eg、@ous_vet_horse、@lqgvlzbdbmgysco、@blooming_hc · 5/5 个公开索引返回 · 1 条待比对链接",
+      "status": "partial",
+      "detail": "@nxm7e、@kandai_uma、@amb_hidaka、@9zzf4、@maijifarm · 4/5 个公开索引返回 · 0 条待比对链接",
       "attempts": 5,
-      "ok": 5,
-      "entries": 96,
-      "matched": 1
+      "ok": 4,
+      "entries": 72,
+      "matched": 0
     }
   ],
   "scanned_horses": 726,
   "keyword_horses": 726,
-  "pending_count": 35
+  "pending_count": 38
 }
