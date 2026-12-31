@@ -574,6 +574,39 @@
       }
     },
     {
+      "id": "media-c1fac8a5ce9a2953454d2824",
+      "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNVHdRRHlxN0dRTlpMeU1pX3p0LXY1RnprU045NEtQNHhzZllkN09TbS1uMXg2M0hrMUE5TkdGbnppeWJiZnBNWnc5QUNCOXhkSDZGUmtZelRSbDYzaDBBNjB4VWVtbnVXQm5QNkhNZzJBeG9sSkJPaVNUZ29Jd0ItTHZVSnN4RHNLLXRjX3pkcXNXeFFPelQxQjRxZUlLcmhLd1V4Wkk3eTJCZkFueGxJSzVzYw?oc=5",
+      "title": "【中山金杯 追い切り】シャンパンカラーは坂路で好時計も左右へヨレる 田中剛師「真面目に走ってくれるかどうかですね」（写真・画像 1/1） - サンスポ",
+      "source_name": "サンスポ",
+      "published_at": "2026-12-31",
+      "horse_ids": [
+        13
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "13": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-c7b74845f01d4e00ba18304e",
       "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPR3pON1JRYlduYlhJWmhjVjlpOTBEWE9TTDdMdzFjX2xuUm9DSFVzZlNPRUZzalFnTjZ0STdXLU1EZGFzTHRXYnlWbW5iYW1aenBQcXlmX2pZWmdxNU8yTXBydVN2Uy1hM2gzUGFEWmxjTkRlMjJiRjZfVWIwZm0xZnJMSXJqalJpN0tDNQ?oc=5",
       "title": "＜中山金杯追い切り＞坂路で追い切るシャンパンカラー（撮影・郡司 修） - スポニチ Sponichi Annex",
@@ -1233,6 +1266,38 @@
       }
     },
     {
+      "id": "media-45a732860a86132543bd04cd",
+      "source_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBvenhqTWFLUXlyY1N2VkM5aTRLZ2pPU3NveTk0ZGdTeWcxRnd6QUV4cGhBcFItR0FfZXVaamtDQ3BhbVVNb3hNUV90bzVJajE1b25oWHdrU2FhTkVuNDBrWFRqdFlycXBfRGtsZ3BtVmJkc1ZIY3RHQ1pXZlg?oc=5",
+      "title": "【画像】【中山金杯】シャンパンカラー 復活へ闘魂注入 田中剛師「速い時計が出た」 - ライブドアニュース",
+      "source_name": "ライブドアニュース",
+      "published_at": "2026-12-31",
+      "horse_ids": [
+        13
+      ],
+      "topics": [
+        "health"
+      ],
+      "discovered_via": "keywords",
+      "status": "needs_review",
+      "score": 79,
+      "ratings": {
+        "13": {
+          "identity": 50,
+          "objectivity": 29,
+          "score": 79,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "needs_review"
+        }
+      }
+    },
+    {
       "id": "media-476f0188b8dd35d1d107794f",
       "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQaHpVcDZndldSVnltNnlLSFZQQUNGNU9wT3ZLRjRKT3BBQ3g3dTF0TFRmbG95NGpsMVlxV1lWRUhDUjBaWGRfcnh6OWxnZ01Cblc3WFBhODZEQnhGVi01Q1hUbGlja29SajhmdjJiajVTM3NSVjR2ZW5JUXZlcGw0TUFSdXZfV1NLWTZjYVFQQzRGOWg3dnJYVFJ4VU5yZ0JMWnFuektnS3JmcHpXX0JJTlVYLVdKZ1ZKRnhYb3BsOFdBekkzdGNaeWljRkh0d0lSaE9DbGZR0gGGAUFVX3lxTE5icWY1bFduMDlQT2o1cXd4Z2J2RVFxUE90c0ozN0ZTdFVSc3NtOVZVSGZHYmh2dG9LOE1ES21GaXNRbjVaTmNjeGUtM1ZSQy11MTA1TWNlZjc2SnR4RmxnSjZTa0x2YkR6SDBhMzdOczNkTmh4OENsbWlyOUFNREhXc2RBU2RB?oc=5",
       "title": "【有馬記念・木曜追い切り】マスカレードボールは楽々先着 手塚貴久調教師「グランプリに出走するだけのデキにある」 - ｄメニューニュース",
@@ -1428,6 +1493,37 @@
           "reason": "original_or_identity",
           "fingerprint": "689b9fd720fd61f4d7e662dc1e15fe26619fced8346e011b08c18186bbba4305",
           "retry_on": "2027-01-01"
+        }
+      }
+    },
+    {
+      "id": "media-4d19f0900c7113680134b059",
+      "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9IMVpKZVdDdFdRYzhlTEhqeUtHWXhpN0JXRUJfYWRpRGVDUmlfSXhSaHBfcUdZdnBlajBIQVV5bFR0SHRMSjU1Q3Z2RHRWVGpvbUtMTS0xQktBNVVSNEVrNkdQYjdnR0U?oc=5",
+      "title": "マスカレードボール、昨年以上を 競馬のジャパンカップ追い切り - 山陽新聞",
+      "source_name": "山陽新聞",
+      "published_at": "2026-12-31",
+      "horse_ids": [
+        3
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "needs_review",
+      "score": 73,
+      "ratings": {
+        "3": {
+          "identity": 50,
+          "objectivity": 23,
+          "score": 73,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "reported_fact": 23
+          },
+          "status": "needs_review"
         }
       }
     },
