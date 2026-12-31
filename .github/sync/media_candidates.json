@@ -441,6 +441,14 @@
           },
           "status": "auto_ready"
         }
+      },
+      "auto_review": {
+        "13": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "70f92218253965a8c28c796c8519ad000dd5d9f2645626ccc081cd4bcf3bba17",
+          "retry_on": "2027-01-01"
+        }
       }
     },
     {
@@ -555,6 +563,14 @@
           },
           "status": "auto_ready"
         }
+      },
+      "auto_review": {
+        "13": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "47c473473c4e76adcb2aebe78b4eb212377297252ee8cbe9452edb3da6c4dcba",
+          "retry_on": "2027-01-01"
+        }
       }
     },
     {
@@ -587,6 +603,14 @@
             "detail": 6
           },
           "status": "auto_ready"
+        }
+      },
+      "auto_review": {
+        "13": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "8a029baf75a361f98bf2f69c65aec35ea290bb8136d0275f33343bea2d6dbca6",
+          "retry_on": "2027-01-01"
         }
       }
     },
@@ -1364,7 +1388,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "4e714dc3898be109e08328fe7bff5a73fdea2fc47d4a395b829d835e8893ef34",
-          "retry_on": "2026-12-31"
+          "retry_on": "2027-01-01"
         }
       }
     },
@@ -1442,7 +1466,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "4898ad10c5b4a6d7f44c51764c3900078a0ae5ac6ebc440ce9dd3103a238e1a3",
-          "retry_on": "2026-12-31"
+          "retry_on": "2027-01-01"
         }
       }
     },
@@ -1481,7 +1505,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "c13d5624787ad63f4460792fbc3dbd6e3d6a7b13b72961f6a4708a5aa28ea01d",
-          "retry_on": "2026-12-31"
+          "retry_on": "2027-01-01"
         }
       }
     },
@@ -1520,7 +1544,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "fcf1c8c89ac9a559cd48e3c6ffb850b6456596eadae5c0d5f348ca0376bd3762",
-          "retry_on": "2026-12-31"
+          "retry_on": "2027-01-01"
         }
       }
     }
