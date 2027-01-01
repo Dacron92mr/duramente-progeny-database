@@ -124,6 +124,39 @@
       }
     },
     {
+      "id": "media-16a9964da2f130a7b22802e0",
+      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5wTzZ6Z21KUHdyOGpHN0k5dDlDOTJ1MVVMeG85VlVITDdfZDBEMFRudGZyS0hKYnI2X2N6V2tfblhGSkhwcVBHUkxlVWJacDlxRzVVTHZ5UV9vaHl3V3ZZcTVKVTZlYmh6T3RWTtIBdEFVX3lxTE9YY3FDa1NoNmhmNm1OVVVFS2lUX0d6Z2Z4NmNsOVphczZDelFlMUdRWHB1ZWxWcndfdHltQkFVRjBCVy1GYlpjbnM3V3kxb2VTOHAydWdwOW1ZcVhzb0pSSE1JbzlhTzRYREFnYnl0eEh2ZGhJ?oc=5",
+      "title": "G1馬シャンパンカラーは坂路で51秒０、田中剛師「エンジンはいいし力はある」／中山金杯 - 日刊スポーツ",
+      "source_name": "日刊スポーツ",
+      "published_at": "2026-12-30",
+      "horse_ids": [
+        13
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "13": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-1fc3fd8299c6a832e20413aa",
       "source_url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE8tNUdjSFhEY2FaUHpjblZtbDJOT21yelQ2Q0VzSmFEU1dGRHg5cE91SFUwOEJWLU9YTktNVnFxZERsNDF3SC1HeUdR?oc=5",
       "title": "VIDEO: 【有馬記念2026】マスカレードボール・手塚貴久調教師「先週よりも非常にスムーズな追い切りができた」「右回りはそれほど心配していない」《JRA共同会見》 | 動画 - 東スポ競馬",
@@ -1548,6 +1581,37 @@
           "reason": "original_or_identity",
           "fingerprint": "20ed75b9f3345dd3b6d78e9affbe8737f1c247db956e28ab66915da57361fbba",
           "retry_on": "2027-01-02"
+        }
+      }
+    },
+    {
+      "id": "media-554a3355ba5baa6a6a4da720",
+      "source_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9wNU45SENyZGxkWEtXLTRYcW94d3NOMmQwdVlXRlo1NzVMbDdsU05GM3ZwSFRYOFFCcUdwQWl1QUpEcjJOa0Fz?oc=5",
+      "title": "【中山金杯】史上初のGI馬の戴冠へ NHKマイルC覇者のシャンパンカラーが参戦 - スポーツブル",
+      "source_name": "スポーツブル",
+      "published_at": "2026-12-30",
+      "horse_ids": [
+        13
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "needs_review",
+      "score": 73,
+      "ratings": {
+        "13": {
+          "identity": 50,
+          "objectivity": 23,
+          "score": 73,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "reported_fact": 23
+          },
+          "status": "needs_review"
         }
       }
     },
