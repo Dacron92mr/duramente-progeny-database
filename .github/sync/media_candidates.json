@@ -1554,6 +1554,37 @@
       }
     },
     {
+      "id": "media-4167eacc47723815e263ee63",
+      "source_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1QdkYtUV9KaGl0TkFESXNZV0NMY2ZDUHRITkdEaTNhR0t0TVVHdG1nSlRINnRRRndMNXBHZHcyd2ppc1E4UXVZR0N0Y0dRMzFKZDlmS2ZidWhnVG5LVDhSRE95bmNOalRJdmFFWW5oT2taZDZCRjFjQ0d6Umg?oc=5",
+      "title": "【画像】【中山金杯】史上初のGI馬の戴冠へ NHKマイルC覇者のシャンパンカラーが参戦 - ライブドアニュース",
+      "source_name": "ライブドアニュース",
+      "published_at": "2026-12-30",
+      "horse_ids": [
+        13
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "needs_review",
+      "score": 73,
+      "ratings": {
+        "13": {
+          "identity": 50,
+          "objectivity": 23,
+          "score": 73,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "reported_fact": 23
+          },
+          "status": "needs_review"
+        }
+      }
+    },
+    {
       "id": "media-4d19f0900c7113680134b059",
       "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9IMVpKZVdDdFdRYzhlTEhqeUtHWXhpN0JXRUJfYWRpRGVDUmlfSXhSaHBfcUdZdnBlajBIQVV5bFR0SHRMSjU1Q3Z2RHRWVGpvbUtMTS0xQktBNVVSNEVrNkdQYjdnR0U?oc=5",
       "title": "マスカレードボール、昨年以上を 競馬のジャパンカップ追い切り - 山陽新聞",
