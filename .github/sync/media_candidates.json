@@ -37,7 +37,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "e5ab9454341c616e1944bdff832704b0ba9c957b2e63b69e3b5c581adc411884",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -78,7 +78,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "c629a5f5d1f30eb7116da1f3ce644b2a1a326c0d03fc6885433de208c800913b",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -119,7 +119,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "0fe4c04002fd3b47ae8f2df4579805f5723c79e57b78249009d07f3ccb882111",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -160,7 +160,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "cbd2fe116fe17d99de975e13a2a3e55ec09c2dd33d57e1af7d49a3e4a3fa8da5",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -201,7 +201,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "2d675fbe87d7a3bb4cb65764a1fb5560a6467a46ce47a84a5392fec5a8c9c909",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -242,7 +242,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "0829981763e5d94a61d17a90ce5fdcfdd3d49fef50823d07d973b094f4ccb30f",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -283,7 +283,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "2aba7c1fb50ef158882075fe6ad022a46b0f433948dba77486047fb8a84714b8",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -324,7 +324,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "23dc108a5ac72fa2e2115847039841681b48a41437c9e1d3afc3619670679653",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -365,7 +365,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "edfdc3815b581cb9941d238612bdf208844a968ef1e558de013a3299c70a3a42",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -406,7 +406,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "68fa51fcad7ef5c3aa30b97b4ef49ea47cf9c43884f7cb1c401e0be5af244267",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -447,7 +447,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "57a847e77f1ecc9824f6b869670381f844683d130a531d7ed8f8be4165386325",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -488,7 +488,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "70f92218253965a8c28c796c8519ad000dd5d9f2645626ccc081cd4bcf3bba17",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -569,7 +569,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "75588f48df93a3da242ef546dd52a188e248851b6f4b57661fbda2c047006fb7",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -610,7 +610,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "47c473473c4e76adcb2aebe78b4eb212377297252ee8cbe9452edb3da6c4dcba",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -651,7 +651,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "4f97536b400593e57fde90e7f4dcf5e8bd3c37d5cbdd56d298127a8a5994b2e2",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -692,7 +692,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "8a029baf75a361f98bf2f69c65aec35ea290bb8136d0275f33343bea2d6dbca6",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -733,7 +733,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "aa1bc35a4e8ab1599795cdd1e7e5ea99217d1e794be6d8d0a5e54b21233e3781",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -774,7 +774,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "465b84a1d0d42ed5d83d1a499587904aafd1dc9bea43002ef7fc4a72e8823cff",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -815,7 +815,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "7f2c0e5dde7501d5cb257a47d918684341777f24a81591ae7d59a118a59523d9",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -894,7 +894,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "b446f2914932d7e15f67e7e47d144bfc63b89c3eefe8bb945bcadc190e4ad975",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -934,7 +934,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "9f8f58a093fe97e3857135ec82a75b0aaec5311db1b57c91619a1a66b2d1541e",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -974,7 +974,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "14232b8a52b378b1cb3dea52777e06404b70a0f48767bd9834f292b2527db3b4",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -1014,7 +1014,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "745a72eee682e88aa9a29c2de69812f0614350a823ed70ef6f1e80abe70aa8b9",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -1310,7 +1310,7 @@
           "status": "HOLD",
           "reason": "original_or_identity",
           "fingerprint": "bfd321fc30172df5148f325418ede98271fdf1288c0c68faa9826114f63a8b0b",
-          "retry_on": "2027-01-02"
+          "retry_on": "2027-01-03"
         }
       }
     },
@@ -1581,6 +1581,14 @@
             "reported_fact": 23
           },
           "status": "needs_review"
+        }
+      },
+      "auto_review": {
+        "13": {
+          "status": "HOLD",
+          "reason": "original_or_identity",
+          "fingerprint": "6bc316b76cb5183df1a71ad0f202d69117e0a0ec528ac2eef639f2fb7c410dbe",
+          "retry_on": "2027-01-03"
         }
       }
     },
