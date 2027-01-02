@@ -329,6 +329,39 @@
       }
     },
     {
+      "id": "media-55f45cc89655532a3b1a32a8",
+      "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZHFydTd1dzEtSU9JR3hsTWRmZHBFd001XzRtRk91b1BPZjlNX1pIZmstb0lWMWFMNTNGRDhudHdoSUs1U1Y4NGI0ME10bEw2ck9WTEUyNWpUaThIQmo0X0FIRUtSdWxVV0I1UTZCYzZZQ2JEN2NRaU1BWlJkV1R6MmxYVmk2c2sxelF2bEU1TENhRVVKSmhmZG92Mzlnc0tjMkZ2cGdIeE9JLVdDR3ZQMVB3?oc=5",
+      "title": "【中山金杯 追い切り】シャンパンカラーは坂路で好時計も左右へヨレる 田中剛師「真面目に走ってくれるかどうかですね」（写真・画像 1/1） - サンスポ",
+      "source_name": "サンスポ",
+      "published_at": "2026-12-31",
+      "horse_ids": [
+        13
+      ],
+      "topics": [
+        "plans"
+      ],
+      "discovered_via": "keywords",
+      "status": "auto_ready",
+      "score": 98,
+      "ratings": {
+        "13": {
+          "identity": 50,
+          "objectivity": 48,
+          "score": 98,
+          "identity_rules": {
+            "full_name": 34,
+            "equine_context": 16
+          },
+          "information_rules": {
+            "publisher": 19,
+            "reported_fact": 23,
+            "detail": 6
+          },
+          "status": "auto_ready"
+        }
+      }
+    },
+    {
       "id": "media-591eda611c2bb99e1af77202",
       "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5MVGpKZFFsa1BSeGZyckFSVHJ1VkVxbVdaVFA3aGFiYzJ3TkNNR0N2RWtwdkxsQWFlWFhzV1J2bW8xNTNZSG9peDB3VVRnTEt6YzRsLWxJaGtrWjNsSWtkS1NZWHRuUDRUeXpDLWJnc0YzT2phWXRnaXhmTDJpLTQ?oc=5",
       "title": "ジャパンC12着のファイアンクランツは2・20ダイヤモンドSを目標に調整【次走報】（東スポ競馬） - Yahoo!ニュース",
